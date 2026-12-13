@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>AI papers — lattice and triangle</title>
+<rect width="64" height="64" rx="14" fill="#102f39"/>
+<path d="M14 48 32 14 50 48Z" stroke="#83e0c1" stroke-width="4" fill="#235762"/>
+<g fill="#fff5de"><circle cx="14" cy="48" r="5"/><circle cx="32" cy="14" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="32" cy="34" r="4"/></g>
+</svg>

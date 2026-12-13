@@ -1,0 +1,44 @@
+name = "slope_theorem"
+version = "1.0.0"
+defaultTargets = ["Extension", "Lattice"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "85e3a25e006c35636f0e53b0e9296caca2685bc0"
+
+[[lean_lib]]
+name = "Base"
+
+[[lean_lib]]
+name = "Local"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Cone"
+
+[[lean_lib]]
+name = "Pieces"
+
+[[lean_lib]]
+name = "Global"
+
+[[lean_lib]]
+name = "Group"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "End"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Extension"
+
+[[lean_lib]]
+name = "Lattice"
