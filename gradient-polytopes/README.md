@@ -4,6 +4,31 @@
 
 December 13, 2026 working draft. [PDF](main.pdf) · [LaTeX](main.tex) · [Exact example](example.py)
 
-The paper gives an outer-facet theorem for sequential merges, counts their gradients, constructs minimal functions with prescribed vertex sets up to a linear map, and separates standard merges from other facets. See Section 9 for the scope of the companion Lean project. The new arguments have not been formally verified.
+The paper gives an outer-facet theorem for sequential merges, counts their gradients, constructs minimal functions with prescribed vertex sets up to a linear map, and separates standard merges from other facets. See Section 9 for the scope of the companion Lean project. The formal verification is partial. See the [audit](lean/audit.txt) for the exact statements.
 
 Compile with pdfLaTeX twice. Run `python3 example.py 3 9` to reproduce Appendix A. The script uses the standard library and checks arithmetic and chord directions only.
+
+## Replaying the Lean proofs
+
+Install Git and elan. From this directory run
+
+```sh
+cd lean
+lake update
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The toolchain and mathlib revision are pinned. The recorded audit used Lean directly with the prebuilt mathlib dependency. It prints 24 axiom checks. The earlier slope-theorem modules are included so this folder stands alone.
+
+| Source | Checked conclusion |
+| --- | --- |
+| [Merge](lean/Merge.lean) and [Example](lean/Example.lean) | Outer facet theorem and explicit nonextreme inner example |
+| [Formula](lean/Formula.lean) and [GenuineMerge](lean/GenuineMerge.lean) | Exact gradient count and preservation of genuine dimensionality |
+| [Tower](lean/Tower.lean) | Conditional 3n theorem on nested products. Unfold Tower to see the universal quantifiers over merge parameters and the final facet conclusion. |
+| [Median](lean/Median.lean) and [Distance](lean/Distance.lean) | One-third test, median minimality and periodic support envelope |
+| [Realization](lean/Realization.lean) and [Pair](lean/Pair.lean) | Realization with a compatible seed and lattice map, supplied explicitly for an opposite coordinate pair |
+| [Extension](lean/Extension.lean) and [NonMerge](lean/NonMerge.lean) | Support-function facet criterion and cardinality obstruction for layered sets |
+
+The audit does not establish seed existence for every count, arbitrary target reduction, the full simplex embedding, the perturbation dimension bound, or existence of all nonmerge examples. The two-sided 3n corollary remains partially formalized.

@@ -1,0 +1,160 @@
+def Slope.MinimalValid : {V : Type} → [inst : NormedAddCommGroup V] → AddSubgroup V → V → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] L b f =>
+  Slope.Valid L b f ∧ ∀ (u : V → ℝ), Slope.Valid L b u → (∀ (x : V), u x ≤ f x) → u = f
+def Slope.Facet : {V : Type} → [inst : NormedAddCommGroup V] → AddSubgroup V → V → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] L b f =>
+  Slope.Valid L b f ∧
+    ∀ (u : V → ℝ), Slope.Valid L b u → (∀ (l : List V), Slope.Tight L b f l → Slope.Tight L b u l) → u = f
+def Slope.Initial : ℝ → (ℝ → ℝ) → Prop :=
+fun β f => ∀ (t : ℝ), 0 ≤ t → t ≤ β → f t = t / β
+def Slope.merge : {V : Type} → ℝ → ℝ → (ℝ → ℝ) → (V → ℝ) → ℝ × V → ℝ :=
+fun {V} A β f g z => (A * g z.2 + β * f (z.1 - A * g z.2)) / (A + β)
+def Slope.Genuine : {V : Type} → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] π => ∀ (v : V), (∀ (x : V) (t : ℝ), π (x + t • v) = π x) → v = 0
+def Slope.grads : {V : Type} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (V → ℝ) → Set (V →ₗ[ℝ] ℝ) :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] g => {p | ∃ x, ∀ᶠ (h : V) in nhds 0, g (x + h) = g x + p h}
+def Slope.Rich : {V : Type} → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] g => ∀ (x : V), ∀ s ∈ nhds x, ∃ y ∈ s, ∃ p, Slope.AffAt g p y
+def Slope.Templates : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (V → ℝ) → Set (V →ₗ[ℝ] ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] f B => ∀ (x : V), ∀ᶠ (y : V) in nhds x, ∃ p ∈ B, f y = f x + p (y - x)
+def Slope.Inradius : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → {k : ℕ} → Slope.Forms V k → ℝ → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] {k} g r => ∀ (x : V), ∃ i, r * ‖x‖ ≤ (g i) x
+def Slope.Exposed : {k : ℕ} →
+  {V : Type} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → Slope.Forms V k → Prop :=
+fun {k} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] g =>
+  ∀ (i : Slope.Idx k), ∃ x, ∀ (j : Slope.Idx k), j ≠ i → (g j) x < (g i) x
+def Slope.Indecomposable : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → {k : ℕ} → Slope.Forms V k → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] {k} g =>
+  ∀ (f h : V → ℝ),
+    Slope.PolySupport f →
+      Slope.PolySupport h →
+        (∀ (x : V) (i : Slope.Idx k), Slope.Wins g i x → f x + h x = (g i) x) →
+          ∃ c a, 0 ≤ c ∧ ∀ (x : V) (i : Slope.Idx k), Slope.Wins g i x → f x = c * (g i) x + a x
+Slope.laws {V : Type} [NormedAddCommGroup V] {L : AddSubgroup V} {b : V} {f : V → ℝ} (m : Slope.MinimalValid L b f) :
+  Slope.Laws L b f
+'Slope.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.Laws.minimal {V : Type} [NormedAddCommGroup V] {L : AddSubgroup V} {b : V} {f : V → ℝ} (h : Slope.Laws L b f) :
+  Slope.MinimalValid L b f
+'Slope.Laws.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.transfer {V : Type} [NormedAddCommGroup V] {L : AddSubgroup V} {b : V} {f u : V → ℝ} (h : Slope.Laws L b f)
+  (k : Slope.Laws L b u) (inc : Slope.Inherits f u) (l : List V) (hl : Slope.Tight L b f l) : Slope.Tight L b u l
+'Slope.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.preserves {V : Type} [NormedAddCommGroup V] {L : AddSubgroup V} {b : V} {f u : V → ℝ}
+  (m : Slope.MinimalValid L b f) (v : Slope.Valid L b u)
+  (t : ∀ (l : List V), Slope.Tight L b f l → Slope.Tight L b u l) : Slope.Laws L b u ∧ Slope.Inherits f u
+'Slope.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.outerFacet {V : Type} [NormedAddCommGroup V] {L : AddSubgroup V} {K : AddSubgroup ℝ} {b : V} {f : ℝ → ℝ}
+  {g : V → ℝ} {β A : ℝ} [NormedSpace ℝ V] (F : Slope.MinimalValid K β f) (fac : Slope.Facet K β f)
+  (G : Slope.MinimalValid L b g) (pa : 0 < A) (pb : 0 < β) (start : Slope.Initial β f)
+  (reg : ContinuousAt g 0 ∨ 2 * A ≤ β) : Slope.Facet (K.prod L) (β + A, b) (Slope.merge A β f g)
+'Slope.outerFacet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.gmiOuter {b : ℝ} (p : 0 < b) (q : b < 1) {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : AddSubgroup V}
+  {x : V} {g : V → ℝ} {A : ℝ} (m : Slope.MinimalValid L x g) (c : ContinuousAt g 0) (a : 0 < A) :
+  Slope.Facet (Slope.integers.prod L) (b + A, x) (Slope.merge A b (Slope.gmi b) g)
+'Slope.gmiOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.exampleFacet :
+  Slope.MinimalValid Slope.integers (1 / 3) Slope.seed ∧
+    ¬Slope.Extreme Slope.integers (1 / 3) Slope.seed ∧
+      Slope.Facet (Slope.integers.prod Slope.integers) (1 / 2 + 1 / 3, 1 / 3)
+        (Slope.merge (1 / 3) (1 / 2) (Slope.gmi (1 / 2)) Slope.seed)
+'Slope.exampleFacet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.mergeGenuine {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {K : AddSubgroup ℝ} {f : ℝ → ℝ} {g : V → ℝ}
+  {β A : ℝ} (F : Slope.Laws K β f) (gen : Slope.Genuine g) (pa : 0 < A) (pb : 0 < β) :
+  Slope.Genuine (Slope.merge A β f g)
+'Slope.mergeGenuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.mergeGrads {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {A β : ℝ} {f : ℝ → ℝ} {g : V → ℝ}
+  [FiniteDimensional ℝ V] (pa : 0 < A) (pb : 0 < β) (rich : Slope.Rich g) :
+  Slope.grads (Slope.merge A β f g) = Slope.layer A β '' Slope.slopes f ×ˢ Slope.grads g
+'Slope.mergeGrads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.mergeCount {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {A β : ℝ} {f : ℝ → ℝ} {g : V → ℝ}
+  [FiniteDimensional ℝ V] (pa : 0 < A) (pb : 0 < β) (rich : Slope.Rich g) (hs : (Slope.slopes f).Finite)
+  (ht : (Slope.grads g).Finite) :
+  (Slope.grads (Slope.merge A β f g)).ncard =
+    if 1 / β ∈ Slope.slopes f then 1 + ((Slope.slopes f).ncard - 1) * (Slope.grads g).ncard
+    else (Slope.slopes f).ncard * (Slope.grads g).ncard
+'Slope.mergeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.gmiCount {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {A β : ℝ} {g : V → ℝ} [FiniteDimensional ℝ V]
+  (pa : 0 < A) (pb : 0 < β) (q : β < 1) (rich : Slope.Rich g) (ht : (Slope.grads g).Finite) :
+  (Slope.grads (Slope.merge A β (Slope.gmi β) g)).ncard = 1 + (Slope.grads g).ncard
+'Slope.gmiCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.third {V : Type} [NormedAddCommGroup V] {b : V} {π : V → ℝ} (s : ∀ (x : V), π x + π (b - x) = 1)
+  (h : ∀ (x : V), π x < 1 / 3 → ∀ (y : V), π (x + y) ≤ π x + π y) : Slope.Subadd π
+'Slope.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.medianMinimal {V : Type} [NormedAddCommGroup V] {L : AddSubgroup V} {b : V} {d h : V → ℝ}
+  (nd : ∀ (x : V), 0 ≤ d x) (z : d 0 = 0) (pd : Slope.Periods L d) (sd : Slope.Subadd d) (hit : 1 ≤ d b)
+  (ph : Slope.Periods L h) (sh : ∀ (x : V), h x + h (b - x) = 1) (low : ∀ (x : V), 1 / 3 ≤ h x)
+  (lip : Slope.Controlled d h) : Slope.MinimalValid L b (Slope.clip b d h)
+'Slope.medianMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.distanceExists {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : AddSubgroup V} {k : ℕ}
+  {g : Slope.Forms V k} (sp : Slope.Sparse L) {r : ℝ} (pr : 0 < r) (rad : Slope.Inradius g r) :
+  ∃ d, Slope.Envelope L g d
+'Slope.distanceExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.distanceProps {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : AddSubgroup V} {k : ℕ}
+  {g : Slope.Forms V k} [FiniteDimensional ℝ V] {d : V → ℝ} (sp : Slope.Sparse L) {r : ℝ} (pr : 0 < r)
+  (rad : Slope.Inradius g r) (env : Slope.Envelope L g d) :
+  Slope.Templates d (Set.range g) ∧ (∀ (x : V), 0 ≤ d x) ∧ d 0 = 0 ∧ Slope.Support d g
+'Slope.distanceProps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.background {V W : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup W]
+  [NormedSpace ℝ W] {L : AddSubgroup V} {K : AddSubgroup W} {k : ℕ} {g : Slope.Forms V k} {a : W} {u : W → ℝ}
+  {B : Set (W →ₗ[ℝ] ℝ)} (J : V →ₗ[ℝ] W) (z : ∀ v ∈ L, J v ∈ K) (m : Slope.MinimalValid K a u) (tu : Slope.Templates u B)
+  (α : ℝ) (pa : 0 < α) (sub : ∀ p ∈ B, α • p ∘ₗ J ∈ Set.range g) (b : V) :
+  ∃ h, Slope.Periods L h ∧ Slope.Templates h (Set.range g) ∧ (∀ (x : V), h x + h (b - x) = 1) ∧ ∀ (x : V), 1 / 3 ≤ h x
+'Slope.background' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.realizeClip {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {d h : V → ℝ} {L : AddSubgroup V} {b : V} {k : ℕ}
+  {g : Slope.Forms V k} [FiniteDimensional ℝ V] (env : Slope.Envelope L g d) (dPL : Slope.Templates d (Set.range g))
+  (nd : ∀ (x : V), 0 ≤ d x) (zero : d 0 = 0) (hit : 1 ≤ d b) (near : Slope.Support d g) (ex : Slope.Exposed g)
+  (ph : Slope.Periods L h) (th : Slope.Templates h (Set.range g)) (sh : ∀ (x : V), h x + h (b - x) = 1)
+  (low : ∀ (x : V), 1 / 3 ≤ h x) :
+  Slope.MinimalValid L b (Slope.clip b d h) ∧
+    Slope.grads (Slope.clip b d h) = Set.range g ∧ Slope.Templates (Slope.clip b d h) (Set.range g)
+'Slope.realizeClip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.piecesOfTemplates {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {f : V → ℝ} {k : ℕ}
+  {g : Slope.Forms V k} (tp : Slope.Templates f (Set.range g)) (r : Set.range g ⊆ Slope.grads f) : Slope.Pieces f g
+'Slope.piecesOfTemplates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.realization {V W : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup W]
+  [NormedSpace ℝ W] {L : AddSubgroup V} {K : AddSubgroup W} {b : V} {k : ℕ} {g : Slope.Forms V k} {r : ℝ}
+  (sp : Slope.Sparse L) (pr : 0 < r) (rad : Slope.Inradius g r) (separation : ∀ z ∈ L, 1 ≤ r * ‖b - z‖)
+  (ex : Slope.Exposed g) {a : W} {u : W → ℝ} {B : Set (W →ₗ[ℝ] ℝ)} (J : V →ₗ[ℝ] W) (z : ∀ v ∈ L, J v ∈ K)
+  (m : Slope.MinimalValid K a u) (tu : Slope.Templates u B) (α : ℝ) (pa : 0 < α)
+  (sub : ∀ p ∈ B, α • p ∘ₗ J ∈ Set.range g) :
+  ∃ π,
+    Slope.MinimalValid L b π ∧
+      Slope.grads π = Set.range g ∧
+        Slope.Pieces π g ∧ Slope.Genuine π ∧ (Slope.Indecomposable g → Slope.Facet L b π ∧ Slope.Extreme L b π)
+'Slope.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.oppositePair {n k : ℕ} {g : Slope.Forms (Slope.Space n) k} {r : ℝ} {b : Slope.Space n} (pr : 0 < r)
+  (rad : Slope.Inradius g r) (sep : ∀ z ∈ Slope.lattice n, 1 ≤ r * ‖b - z‖) (ex : Slope.Exposed g) (i : Fin n) {t : ℝ}
+  (pt : 0 < t) (plus : t • LinearMap.proj i ∈ Set.range g) (minus : -t • LinearMap.proj i ∈ Set.range g) :
+  ∃ π,
+    Slope.MinimalValid (Slope.lattice n) b π ∧
+      Slope.grads π = Set.range g ∧
+        Slope.Pieces π g ∧
+          Slope.Genuine π ∧
+            (Slope.Indecomposable g → Slope.Facet (Slope.lattice n) b π ∧ Slope.Extreme (Slope.lattice n) b π)
+'Slope.oppositePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.indecomposable_facet {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ} {g : Slope.Forms V k}
+  [FiniteDimensional ℝ V] {L : AddSubgroup V} {b : V} {π : V → ℝ} (m : Slope.MinimalValid L b π) (p : Slope.Pieces π g)
+  (ex : Slope.Exposed g) (ind : Slope.Indecomposable g) : Slope.Facet L b π ∧ Slope.Extreme L b π
+'Slope.indecomposable_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.obstruct {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {A β : ℝ} (pa : 0 < A)
+  (pb : 0 < β) (S : Set ℝ) (T : Set (Slope.DualV V)) (nt : ∃ p ∈ T, ∃ q ∈ T, p ≠ q) (n : ℕ)
+  (few : Slope.FewInSlice (Slope.layer A β '' S ×ˢ T) n) (np : Slope.NoParallel (Slope.layer A β '' S ×ˢ T)) :
+  (Slope.layer A β '' S ×ˢ T).ncard ≤ n + 1
+'Slope.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Slope.Tower : ℕ →
+  (V : Type) → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → AddSubgroup V → V → (V → ℝ) → ℕ → Prop :=
+fun x x_1 x_2 x_3 x_4 x_5 x_6 x_7 =>
+  Nat.brecOn (motive := fun x =>
+    (x : Type) → (x_8 : NormedAddCommGroup x) → NormedSpace ℝ x → AddSubgroup x → x → (x → ℝ) → ℕ → Prop) x
+    Slope.Tower._f x_1 x_2 x_3 x_4 x_5 x_6 x_7
+Slope.iterateGmi {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {g : V → ℝ}
+  {B : Set (V →ₗ[ℝ] ℝ)} (j : ℕ) {L : AddSubgroup V} {b : V} (m : Slope.MinimalValid L b g) (gen : Slope.Genuine g)
+  (t : Slope.Templates g B) (fin : B.Finite) : Slope.Tower (j + 1) V L b g ((Slope.grads g).ncard + j + 1)
+'Slope.iterateGmi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slope.threeN {n : ℕ} (hn : 2 ≤ n) {b : ℝ} {g : ℝ → ℝ} (m : Slope.MinimalValid Slope.integers b g) {B : Set (ℝ →ₗ[ℝ] ℝ)}
+  (t : Slope.Templates g B) (fin : B.Finite) (count : (Slope.grads g).ncard = 2 * n + 1) :
+  Slope.Tower (n - 1) ℝ Slope.integers b g (3 * n)
+'Slope.threeN' depends on axioms: [propext, Classical.choice, Quot.sound]

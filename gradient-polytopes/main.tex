@@ -659,26 +659,43 @@ standard merges. A lattice basis $B$ gives the standard-lattice version
 $x\mapsto\pi(Bx)$ with target $B^{-1}e_1$.
 
 \section{Verification and remaining questions}\label{sec:scope}
-The \href{\linklean}{companion Lean project} verifies the original
-$(n+1)$-slope theorem and the support-function formulation of
-Theorem~\ref{thm:rigid}. In particular \texttt{Slope.indecomposable\_facet}
-takes the local cell hypothesis, exposedness of the gradients, and
-indecomposability expressed by sums of finite maxima of linear forms.
-The elementary identifications with conventional polytope language
-remain outside that statement. To replay with Git and elan installed:
+The accompanying Lean project extends the \href{\linklean}{earlier formalization}.
+The file \texttt{lean/Audit.lean} prints definitions, theorem statements and axiom
+dependencies. The checked statements use finite lists for valid inequalities
+and local affine formulas for gradients.
+
+\paragraph{Merging.}
+Lean checks the tight-list argument, the outer-facet theorem in sheared
+coordinates, the example with a nonextreme inner function, the gradient
+formula and count, and preservation of genuine dimension.
+In \texttt{Tower.lean}, \texttt{Slope.threeN} takes a one-dimensional
+minimal seed with finite local affine templates and exactly $2n+1$
+gradients. After $n-1$ GMI merges it gives a genuine facet with $3n$
+gradients on the iterated product. The seed construction and reduction
+to arbitrary targets in Theorem~\ref{thm:spectrum} remain handwritten.
+
+\paragraph{Realization and separation.}
+Lean checks the one-third test, median construction, periodic distance,
+and realization given an auxiliary minimal function and a compatible
+lattice map. The theorem \texttt{Slope.oppositePair} supplies these inputs
+for a scaled opposite coordinate pair under the stated support bound,
+separation and exposedness assumptions. The general simplex and change
+of coordinates remain handwritten. The gradient criterion uses finite
+maxima of linear forms to express indecomposability. Lean checks the
+layer obstruction in Theorem~\ref{thm:outside}. The geometric existence
+argument, the perturbation bound, and the full two-sided $3n$ corollary
+remain outside the verification.
+
+\paragraph{Replay.}
+With elan and Git installed, run the following from the paper directory.
 {\small
 \begin{verbatim}
-git clone https://github.com/RobertHildebrand/AI-papers.git
-cd AI-papers
-git checkout 037cb100599f3ce049fdabe53f5c615dbc38086d
-cd slope-theorem/lean
+cd lean
 lake update && lake exe cache get && lake build && lake env lean Audit.lean
 \end{verbatim}
 }
-The axiom audit for that project lists \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. The merge,
-realization, perturbation-dimension and separation results in this
-paper have mathematical proofs here but no accompanying formalization.
+The audit reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
 
 Three questions remain for these arguments. Can one prescribe the
 gradient polytope up to scaling alone while fixing the lattice?
