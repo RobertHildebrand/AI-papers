@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{thm}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A sharp vertex bound for lattice 3-polytopes}\\[4pt]
+{\large A polygon inequality and fifteen remaining cases for the edge bound}
+\end{center}
+\smallskip
+\textit{AI-generated research draft by Astra 6.3. The geometric arguments have not been independently verified. Priority is unverified.}
+
+Let $P$ be a full-dimensional lattice 3-polytope with $N$ vertices, $E$ edges, $f$ facets and normalized volume $U=6\vol(P)$. Volumes are in lattice coordinates.
+\begin{thm}
+We have
+\[
+ \boxed{N\le4\sqrt U,\qquad E\le\frac{33}{\sqrt{29}}\sqrt U,
+ \qquad f\le\frac{22}{\sqrt{29}}\sqrt U.}
+\]
+The vertex coefficient is attained by a unimodular tetrahedron. The stronger conjecture $E\le6\sqrt U$ holds unless $(E,N,U)$ belongs to the following list.
+\[
+\begin{array}{c|l}
+ N &(E,U)\\\hline
+11 &(27,20)\\
+12 &(29,23),\ (30,24)\\
+13 &(31,26),\ (32,28),\ (33,29),\ (33,30)\\
+14 &(33,30),\ (34,32),\ (35,34),\ (36,35)\\
+15 &(37,38),\ (38,40),\ (39,42)\\
+17 &(45,56)
+\end{array}
+\]
+Every counterexample has an interior lattice point and no boundary lattice points other than vertices. The list records necessary conditions only.
+\end{thm}
+
+The fixed-dimensional exponent in the flag problem is classical \cite{barany}. We focus on the constants. The proof uses an inequality for arbitrary convex polygons, integer determinants of facet normals, and counts of lattice points in the first layer above a facet. The numerical checks use only rational arithmetic in \texttt{check-edges.py}.
+
+\section*{1. A polygon inequality}
+For a convex $k$-gon with all corners extreme, let $a_i$ be the area of the triangle formed by vertex $i$ and its two neighbors. Then
+\[
+ \boxed{\operatorname{area}(K)\ge
+ \frac{k}{4\sin^2(\pi/k)}\left(\prod_{i=1}^k a_i\right)^{1/k}.}
+\]
+Regular polygons attain equality, as do their nonsingular affine images.
+\newpage
+We prove the determinant version needed below. Let $u_i$ be positive multiples of the cyclic vertices of a convex polygon in an affine plane missing zero in $\R^3$. Write $[abc]=|\det(u_a,u_b,u_c)|$ and
+\[
+ D_j=\left(\prod_i [i,i+1,i+j]\right)^{1/k},\qquad 2\le j\le k-1.
+\]
+Indices are cyclic and $D_{k-1}=D_2$. For $2\le j\le k-3$, the two-dimensional determinant identity after quotienting by $u_0$ gives
+\[
+ [-1,0,j][0,1,j+1]=[-1,0,1][0,j,j+1]+[-1,0,j+1][0,1,j].
+\]
+The signs follow from cyclic order. Take geometric means over all shifts of the indices. The geometric mean is superadditive by H\"older, so
+\[
+ D_{j+1}^2\ge D_2 D_{k-j}+D_{j+2}D_j.
+\]
+For the regular polygon with columns $(\cos(2\pi i/k),\sin(2\pi i/k),1)$, all shifted copies agree, giving equality. Its ratios by the triangle area formula are
+\[
+ R_j=\frac{\sin(j\pi/k)\sin((j-1)\pi/k)}{\sin(2\pi/k)\sin(\pi/k)}.
+\]
+In general $D_j\ge D_2 R_j$. Indeed, if the minimum $t$ of $D_j/(D_2 R_j)$ were below one it would occur at an interior index $j+1$. Substitution would give
+$t^2R_{j+1}^2\ge t R_{k-j}+t^2R_{j+2}R_j>t^2R_{j+1}^2$.
+The endpoints alone suffice for $k=3,4$.
+
+For any $h_i>0$ such that $u_i/h_i$ lie in a common plane missing zero, average all fan triangulations of their polygon and apply AM--GM separately for each offset. The normalized volume of its cone to zero satisfies
+\[
+ B_v=\frac1k\sum_i\sum_{j=2}^{k-1}
+ \frac{[i,i+1,i+j]}{h_i h_{i+1}h_{i+j}}
+ \ge \frac{\sum_j D_j}{(\prod_i h_i)^{3/k}},
+ \qquad \sum_j R_j=\frac{k}{4\sin^2(\pi/k)}.
+\]
+The last sum follows by taking the ratio of regular polygon area to one ear area. Taking $u_i=(p_i,1)$ for the planar vertices $p_i$ and $h_i=1$ proves the displayed polygon inequality.
+
+\section*{2. The polar volume estimate}
+Take the Santal\'o point $z$ and let $B=6\vol((P-z)^\circ)$. Blaschke--Santal\'o gives $UB\le64\pi^2$ \cite{fm}. For a facet $F$ let $u_F$ be its primitive outward integer normal, $h_F=\max_{x\in P}u_F^\top(x-z)$, $r_F$ its vertex count and $A_F$ twice its area in affine lattice coordinates. Put $\ell_F=3A_F/r_F$.
+\newpage
+Use a uniform vertex--facet incidence $(v,F)$, with expectation $\EE$. There are $2E$ incidences. Pyramid decomposition gives
+\[
+ U=\sum_F h_FA_F\ge(2E/3)\exp\EE[\log h_F+\log\ell_F].
+\]
+Indeed the facet lattice has covolume $\|u_F\|$ by primitivity. At vertex $v$ of degree $k$, apply Section 1 to the corresponding polar facet with columns the incident $u_F$ and heights $h_F$. Define $g_v=\log((3/k)\sum_jD_j)$. Summing the cones and using Jensen with weights $k/(2E)$ gives
+\[
+ B\ge (2E/3)\exp\EE[g_v-3\log h_F].
+\]
+Multiply by the cube of the primal inequality to cancel heights. Thus
+\[
+ \left(\frac{E}{6\sqrt U}\right)^4\le
+ \frac{\pi^2}{4}\exp(-\EE[g_v+3\log\ell_F]).
+\]
+
+Put $a=1.59$, $x=3-6/k$. We claim $g_v\ge\log3+a(x-2)$.
+Since $D_2\ge1$ by integrality, Section 1 gives $g_v\ge\log(3/4)-2\log\cos(\pi x/6)$. For $k\ge6$ use convexity and the derivative $\pi/\sqrt3>a$ at $x=2$. For $k=3,4$ use $\log3<a$ and $\log2<a/2$. For $k=5$, $D_3^5\ge((1+\sqrt5)/2)^5>11$ is an integer. Hence $D_3>1.643$ and $\log(5/3.643)<a/5$, proving the claim.
+
+Let $D=\sum_F(r_F-3)=3N-6-E$ by Euler's formula. Then $\EE[x-2]=-(6+D)/E$. Define the cost
+\[
+ C(r,A)=3r\log(3A/r)-2a(r-3).
+\]
+Writing $C_F=C(r_F,A_F)$ gives
+\begin{equation}\label{bound}
+ \left(\frac{E}{6\sqrt U}\right)^4\le\frac{\pi^2}{12}
+ \exp\left(\frac{12a-\sum_F C_F}{2E}\right).
+\end{equation}
+We use $A\ge\max\{r-2,\lceil r^3/40\rceil\}$ from triangulation and Rabinowitz's planar area estimate \cite{rab} $A\ge r^3/(4\pi^2)$ recalled in \cite[proof of Theorem 3.10]{chs}. This gives $C\ge1.68(r-3)$ by substitution for $3\le r\le9$, and by $3A/r\ge6$ thereafter. Thus a counterexample satisfies
+\[
+ \sum_F C_F<12a-2E\log(12/\pi^2)<19.08-0.39E,
+\]
+so $E\le48$. All terminating decimals denote rationals.
+\newpage
+\section*{3. Small edge counts}
+Pyramids satisfy the conjecture since $E=2r$ and $U\ge A_{\rm base}\ge r^2/9$ by the same area estimates (check $r=3,4$ separately). Otherwise $r_F\le N-2$. For a vertex $w$ let $H_F(w)$ be the nonnegative integral lattice height above $F$. Averaging the pyramid formula over the vertices gives
+\[
+ NU=\sum_F A_F\sum_w H_F(w),\qquad
+ \sum_w H_F(w)\ge N-r_F+\mathbf1\{N-r_F>\max_{G\ne F} r_G\}.
+\]
+Indeed if all outside vertices are at height one, they form the opposite face. If there is an interior lattice point, coning from it gives $U\ge\sum_F A_F$.
+
+For clarity, the following is the complete finite test for $6\le E\le24$ in the accompanying script.
+\begin{enumerate}
+\item Loop over $\lceil E/3\rceil+2\le N\le\lfloor2E/3\rfloor$ by the planar degree bounds. Partition $D$ into positive parts $r-3\le N-5$, padding with zeros to $f=E+2-N$ parts. Start each area at its lower bound in Section 2.
+\item Reject if the height bound rounded up gives $36U\ge E^2$ or the cost budget fails. Every survivor has $N>8$ and $36\sum A_F\ge E^2$, hence any counterexample is hollow.
+\item Two vertices of the same parity have a lattice midpoint on the boundary. If on an edge, raise both incident facet bounds to at least $r-1$. If in the relative interior of a facet, raise its bound to at least $r$. These follow by triangulating through the extra point. In the second case the endpoints are nonadjacent in that facet, so $r\ge4$. Try every possible pair or single facet and repeat step 2.
+\end{enumerate}
+Only $E=23,N=10$ with one quadrilateral and fourteen triangles survives, with the midpoint inside the quadrilateral. No edge midpoint is possible. At least two parity repetitions are needed, so both diagonals have equal-parity endpoints within each pair. For each of the four triangles adjoining a quadrilateral edge, the other two quadrilateral vertices therefore have positive even heights. Each of these four distinct triangles contributes at least one more than the height bound. Thus
+\[
+ 10U\ge4(10-4+1)+14(10-2)+4=144,
+\]
+giving $U\ge15$, a contradiction.
+\newpage
+\section*{4. The first lattice layer}
+For $25\le E\le48$ the budget is below $9.34$. An extra lattice point on an edge costs at least $2\cdot9\log2$ across its two facets, since $C(r,r-1)$ is increasing for $r\ge3$ by differentiation and $\log(1+s)\le s$. An interior point of a facet costs at least $C(3,3)=9\log3$ since $C(r,r)$ increases. Both are impossible. By planar parity every facet has at most four vertices, and triangulation into empty lattice triangles gives $A_F=r_F-2$ by Pick's theorem. Since $N\ge11$, parity forces an interior lattice point $c$.
+
+Write $h'_F=H_F(c)$, $q=U-(2N-4)=\sum_F A_F(h'_F-1)$. There are $D$ quadrilaterals and $T=f-D$ triangles. We show
+\begin{equation}\label{layer}
+ NU\ge T(2N-9)-q(N-7)-4D-6q+2D(N-3).
+\end{equation}
+Every facet has height sum at least $N-r_F+1$ by Section 3. For a triangle $F$ with $h'_F=1$, translate $c$ to zero. The three vertices of $F$ are a lattice basis since $A_F=1$. In those coordinates $H_F(x)=1-\sum_i x_i$. A vertex at height one has a negative coordinate $x_i=-s$, $s\ge1$, since it is not zero.
+
+Let $G$ be the neighbor across the edge opposite basis vector $i$. Then $H_G(x)=h'_G H_F(x)+b x_i$ for a positive integer $b$, by agreement on the common edge and evaluation at zero and the opposite vertex. Thus $H_G(x)=h'_G-bs\ge0$. For positive values there are at most $h'_G-1$ choices of $s$, each giving a line with at most two vertices. For value zero there are at most $r_G-2$ vertices. Summing over the three neighbors bounds the number of vertices at height one by
+\[
+ 3+\sum_{G\sim F}(r_G-3+2(h'_G-1)).
+\]
+All other outside vertices have height at least two. This gives a height sum of at least $2N-9$ minus the displayed neighbor corrections. At most $q$ triangles have $h'_F>1$, losing at most $N-7$ each from the baseline $2N-9$. Each quadrilateral contributes at most four times to the first correction, and $2r_G\le6A_G$ bounds the second after summation. Adding the quadrilateral height sums proves \eqref{layer}.
+
+\newpage
+\section*{5. Reproducing the reduction}
+Use the same ranges for $N$ as before and loop through $2N-4\le U\le\lfloor(E^2-1)/36\rfloor$. In \eqref{bound} replace $\sum C_F$ by $1.68D$. With $y=(1.68D-12a)/(2E)$ a necessary condition is
+\[
+ e^y\le\frac{\pi^2}{12}\left(\frac{36U}{E^2}\right)^2.
+\]
+Discard $y\ge0$ and use the degree-nine Taylor lower bound for $e^y$ and $\pi<355/113$. This leaves nineteen triples. Inequality \eqref{layer} removes four, giving precisely the table. The script bounds logarithms by summing 24 terms of $2\operatorname{arctanh}((x-1)/(x+1))$ with a geometric tail estimate.
+
+Outside the table, $3N,3f\le2E$ gives the theorem. Within it, direct comparison gives $N^2<16U$, $E^2/U\le1089/29$, $f^2/U\le484/29$. This proves all unconditional bounds.
+
+\textbf{A finite search remains.} Translate a maximum-volume vertex tetrahedron to have one vertex zero and put its edge matrix into upper triangular row Hermite normal form $H$ by a unimodular transformation. Its determinant is at most $U\le56$. Every vertex $w$ has $\|H^{-1}w\|_\infty\le1$ by column replacement. Hence there are finitely many matrices and candidate lattice points. This is a finiteness argument only. The checker does not enumerate realizations.
+
+\section*{6. What the bound counts}
+Let $X\subset\Z^3$ be finite with full-dimensional hull $P$. Every unique linear optimizer is a vertex, and each vertex can be exposed. Thus at most $\lfloor4\sqrt U\rfloor$ different unique answers can occur over all objectives. The number of distinct nonempty optimal sets, allowing ties, is exactly $N+E+f+1=2E+3$, since each exposed face is recovered from its points in $X$. This includes the zero objective.
+
+For a game with fixed finite strategy sets and costs linear in a player's own strategy given the others, each best-response set has this form. Consequently the number of joint best-response set patterns is at most
+$\prod_i(2\lfloor33\sqrt{U_i/29}\rfloor+3)$
+for full-dimensional three-dimensional player hulls. This does not bound the number of pure equilibria by the same expression. A single tied pattern can contain many equilibria. A known containing body can replace each hull for an upper volume estimate. Volume can be exponential in input length, so the estimate alone gives no polynomial-time guarantee.
+\section*{7. From faces to optimization}
+For a compact convex relaxation $K$ with full-dimensional integer hull $P$, a known upper bound on $6\vol(K)$ suffices in all three estimates. One may further divide this upper bound by the index of any full-rank sublattice containing all differences of vertices. Indeed, after translating a vertex to zero, a change to a basis of that sublattice divides volume by its index and preserves the face lattice.
+
+For example, at $U=10^4$ the theorem permits at most $400$ vertices, $612$ edges and $408$ facets. Thus $408$ inequalities suffice for an irredundant facet description. This is a bound on the final description size. A particular cutting-plane algorithm may generate many additional inequalities. At most $1227$ different optimal sets occur, including the full feasible set.
+
+For $m$ players as in Section 6, at most $4^m\prod_i\sqrt{U_i}$ tuples of unique best responses can occur. Restricting to these tuples can miss equilibria with ties. For example, if every objective vanishes identically, the only best-response pattern is the tuple of full strategy sets, yet every feasible profile is an equilibrium.
+
+\textbf{Relation to flags.} A complete flag in dimension three consists of an incident vertex, edge and facet. Each edge gives four flags, so the conjecture is equivalent to $T(P)/4!\le\sqrt U$. The vertex result already has the best possible coefficient for the pure power bound. The remaining fifteen triples concern the stronger flag statement.
+
+\begin{thebibliography}{9}\small
+\bibitem{barany} I. B\'ar\'any. \href{https://www.renyi.hu/~barany/cikkek/psurveyAMS.pdf}{Extremal problems for convex lattice polytopes: A survey}. \emph{Contemporary Mathematics} \textbf{453} (2008), 87--103.
+\bibitem{fm} M. Fradelizi and M. Meyer. \href{https://doi.org/10.1007/s00209-006-0078-z}{Some functional forms of Blaschke--Santal\'o inequality}. \emph{Math. Z.} \textbf{256} (2007), 379--395.
+\bibitem{chs} S. R. Chestnut, R. Hildebrand, and R. Zenklusen. \href{https://doi.org/10.1137/16M1100095}{Sublinear bounds for a quantitative Doignon--Bell--Scarf theorem}. \emph{SIAM J. Discrete Math.} \textbf{32} (2018), 352--371. \href{https://arxiv.org/abs/1512.07126v2}{Preprint numbering}.
+\bibitem{rab} S. Rabinowitz. $O(n^3)$ bounds for the area of a convex lattice $n$-gon. \emph{Geombinatorics} \textbf{2} (1993), 85--88.
+\end{thebibliography}
+\end{document}

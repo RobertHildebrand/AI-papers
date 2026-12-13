@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{thm}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{blue!55!black}AI-generated research draft by Astra 6.3. Not independently checked. Priority unverified.}
+\begin{center}
+{\Large\bfseries A polar bound for the entire flag vector}\\[4pt]
+{\large Counting faces of lattice polytopes relative to a simplex}
+\end{center}
+Let $P\subset\R^d$ be a full-dimensional lattice polytope, $d\ge2$, with normalized volume $U=d!\vol(P)$. Let $T(P)$ count complete flags, chains of nonempty proper faces of dimensions $0,1,\ldots,d-1$. For $S\subseteq\{0,\ldots,d-1\}$ let $f_S$ count chains with precisely those dimensions. Write $\Delta_d$ for the standard simplex and $\omega_d$ for the unit ball volume.
+
+The fixed-dimensional exponent for complete flags is classical \cite[Theorem 3.2]{barany}. Our aim is to track the coefficient explicitly. The proof works with all flags at once by subdividing the polar using a different center for each face.
+\begin{thm}
+For every interior point $z$ and $Q=(P-z)^\circ$,
+\begin{equation}\label{main}
+ \boxed{\left(\frac{T(P)}{d!}\right)^{d+1}\le U^d\,d!\vol(Q).}
+\end{equation}
+Consequently, with $p=(d-1)/(d+1)$,
+\[
+ \frac{f_S(P)}{f_S(\Delta_d)}
+ \le \frac{T(P)}{(d+1)!}
+ \le \frac{(d!\omega_d)^{2/(d+1)}}{d+1}\,U^p
+ <\frac{2\pi}{e}\,U^p .
+\]
+\end{thm}
+
+\textbf{A flag-counting observation.} In an $m$-polytope $R$, at least $1/(m+1)$ of the complete flags start outside any specified facet $H$. To see this, first show that at most $1/(m+1)$ end in $H$. This is immediate for a segment. For $m\ge2$, every ridge of $R$ in $H$ has a distinct other incident facet. By induction each such facet has at least $m$ times as many flags as its shared ridge. Summation gives $T(R)\ge(m+1)T(H)$, with $T(\mathrm{point})=1$. Now condition on the last facet $G\ne H$. Its intersection with $H$ is empty or contained in a facet of $G$. Induction for starting vertices gives probability at least $1/m$ of starting outside $H$. Multiplication by $m/(m+1)$ proves the observation, with the segment again immediate.
+
+\textbf{An elementary volume bound.} If $R$ is a lattice $m$-polytope, then $T(R)\le(m+1)!\,U(R)$, with normalized volume in its affine lattice. Induct from dimension zero. Fix a vertex $v$. By duality the observation gives at least $T(R)/(m+1)$ flags ending in facets avoiding $v$. Their number is at most $m!\sum_{G\not\ni v}U(G)$ by induction. Pyramids from $v$ over these facets partition $R$ up to boundaries, with integral lattice heights at least one. Hence the sum is at most $U(R)$.
+\newpage
+\section*{The polar subdivision}
+\begin{proof}[Proof of the theorem]
+Write $u_F$ for the primitive integral outward normal of facet $F$ and $h_F=\max_{x\in P}\langle u_F,x-z\rangle>0$. The polar vertices are $y_F=u_F/h_F$. A pyramid over $F$ from $z$ has normalized volume $h_F U(F)$, since its Euclidean height is $h_F/\|u_F\|$ and the facet lattice has covolume $\|u_F\|$. The latter identity follows by extending a lattice basis of the kernel by a vector pairing to one with $u_F$. Thus
+\[
+ \sum_F T(F)h_F\le d!\sum_F U(F)h_F=d!\,U .
+\]
+Choose a uniform complete flag $G_1\subset\cdots\subset G_d$ of $Q$ with $\dim G_r=r-1$. For each nonempty proper face $G$ let $\lambda_G(F)$ be the probability that a uniform flag of $G$ starts at $y_F$ (unit mass for a point). Define
+\[
+ H_G=\sum_F\lambda_G(F)h_F,\qquad
+ c_G=\frac{\sum_F\lambda_G(F)u_F}{H_G}.
+\]
+As the coefficients of $y_F$ in $c_G$ are $\lambda_G(F)h_F/H_G$, this point is in the relative interior of $G$. Conditional on $G_r=G$, the subflag below $G$ is uniform: each choice has the same number of upper completions. By duality precisely $T(F)$ flags start at $y_F$. For every $r$ this gives
+\begin{equation}\label{average}
+ \mathbb E H_{G_r}=\frac{\sum_F T(F)h_F}{T(P)}\le\frac{d!\,U}{T(P)} .
+\end{equation}
+
+Recursively cone each face from $c_G$ over its subdivided boundary, and finally cone from zero. The resulting simplices have vertices $0,c_{G_1},\ldots,c_{G_d}$. Their normalized volumes are at least
+\[
+ \frac{1}{d!\prod_{r=1}^d H_{G_r}}.
+\]
+Indeed, expand the numerator determinant by multilinearity, sampling one normal independently from each distribution $\lambda_{G_r}$. Set $G_0=\varnothing$. A selection with $y_{F_r}\in G_{r-1}$ at any step is dependent. All remaining selections have the same determinant sign and absolute determinant at least one. To check the sign, $\operatorname{span}G_r$ has dimension $r$, and all vertices in $G_r\setminus G_{r-1}$ lie on the same open side of $\operatorname{span}G_{r-1}$ within it. This follows by homogenizing the supporting equation of the subfacet in the affine hull of $G_r$, which misses zero. Positive rescaling to $u_F$ preserves that side. In a basis adapted to the nested spans the matrices are triangular with fixed diagonal signs. The probability of success at step $r$ is at least $1/r$ by the observation, giving the claimed factor $1/d!$.
+\newpage
+Summing over simplices and using AM--GM and Jensen's inequality for $t^{-d}$ yields, with $T=T(P)=T(Q)$,
+\[
+ d!\vol(Q)\ \ge\ \frac{T}{d!}\mathbb E\!\left[\frac{1}{\prod_r H_{G_r}}\right]
+ \ \ge\ \frac{T}{d!}\left(\frac1d\sum_r\mathbb E H_{G_r}\right)^{-d}
+ \ \ge\ \frac{(T/d!)^{d+1}}{U^d}.
+\]
+No independence of the faces in the flag is needed. This proves \eqref{main}. Choose the Santal\'o point so that $\vol(P)\vol(Q)\le\omega_d^2$ by Blaschke--Santal\'o \cite{fm}. To see $(d!\omega_d)^{2/(d+1)}<2\pi d/e$, compare $A_d=d!\omega_d$ and $B_d=(2\pi d/e)^{(d+1)/2}$. Directly $A_i<B_i$ for $i=1,2$, and
+$A_{d+2}/A_d=2\pi(d+1)<2\pi(d+2)\le B_{d+2}/B_d$ by $\log(1+2/d)\ge 2/(d+1)$.
+
+Finally, each partial chain has at least as many completions as a chain of the same ranks in a simplex. Insert the empty face and the whole polytope. Each interval of rank difference $b$ is the face lattice of a $(b-1)$-polytope, with at least $b!$ maximal chains by induction on facets, and exactly $b!$ for a simplex. The choices multiply over intervals. Double counting completions proves the first inequality.
+\end{proof}
+
+\textbf{Consequences.} Write $C=(d!\omega_d)^{2/(d+1)}U^p$. Then both vertices and facets number at most $C$, edges number at most $dC/2$, and vertex--facet incidences number at most $dC$. More generally $f_j(P)\le\binom{d+1}{j+1}C/(d+1)$. The intermediate bound \eqref{main} is exact for $\Delta_d$ at its barycenter: $U=1$, $T=(d+1)!$, and the polar has normalized volume $(d+1)^{d+1}$. This does not assert sharpness after applying Blaschke--Santal\'o.
+
+\textbf{Integer hulls.} For $P=\conv(K\cap\Z^d)$ full-dimensional with $K$ compact convex, one may replace $U$ throughout the flag-vector estimate by $d!\vol(K)/I$, where $I$ is the index of the lattice generated by differences of vertices of $P$. Translate a vertex to zero and use a basis of that lattice. The transformation preserves all flags and divides volume by $I$. Any known sublattice of index $J$ containing all differences also gives a valid bound with $J$.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{barany} I. B\'ar\'any. \href{https://www.renyi.hu/~barany/cikkek/psurveyAMS.pdf}{Extremal problems for convex lattice polytopes: A survey}. \emph{Contemporary Mathematics} \textbf{453} (2008), 87--103.
+\bibitem{fm} M. Fradelizi and M. Meyer. \href{https://doi.org/10.1007/s00209-006-0078-z}{Some functional forms of Blaschke--Santal\'o inequality}. \emph{Mathematische Zeitschrift} \textbf{256} (2007), 379--395.
+\end{thebibliography}
+\endgroup
+\end{document}

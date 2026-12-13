@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{thm}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{blue!55!black}AI-generated research draft by Astra 6.3. Not independently checked. Priority unverified.}
+\begin{center}
+{\Large\bfseries Flag bounds for lattice polytopes}\\[4pt]
+{\large The octagon comparison in dimension three and the simple case in higher dimensions}
+\end{center}
+Let $P$ be a full-dimensional lattice polytope of dimension $d$, $U=d!\vol(P)$ and $T$ the number of complete flags of nonempty proper faces. Consider
+\[
+ R(P)=\frac{T}{(d+1)!\,U^{(d-1)/(d+1)}}.
+\]
+The lattice octagon cut from $[0,3]^2$ by removing the four unit corner triangles has $T=16$, $U=14$, hence $R=(256/189)^{1/3}$. We compare to this specific example directly. No tables of planar minima are needed for the three-dimensional result.
+
+\begin{thm}
+Every lattice 3-polytope with $E$ edges satisfies
+\[
+ \boxed{R(P)=\frac{E}{6\sqrt U}<\left(\frac{256}{189}\right)^{1/3}.}
+\]
+If $P$ is simple or $E\le14$, then $R(P)\le1$.
+\end{thm}
+
+Each edge gives four flags. The main idea is to triangulate a polar polygon from every one of its vertices and average the volume identities. Parity forces some integer determinants to contribute a factor of at least two. The classical flag bound controls the exponent \cite{barany}; here the numerical coefficient is the issue.
+
+\section*{1. The volume estimate with local factors}
+Choose the Santal\'o point $z$ of $P$. Put $Q=(P-z)^\circ$ and $B=6\vol(Q)$. By Blaschke--Santal\'o \cite{fm},
+\[
+ UB\le 36(4\pi/3)^2=64\pi^2 .
+\]
+For each facet $F$ write $r_F$ for its number of vertices, $A_F$ for twice its area in affine lattice coordinates, $u_F$ for its primitive outward integral normal, and $h_F=\max_{x\in P}u_F^\top(x-z)$. Write $\ell_F=3A_F/r_F$. The facet lattice has covolume $\|u_F\|$, since a basis of its direction lattice extends to a lattice basis by a vector pairing to one with $u_F$. Thus the pyramid decomposition gives $U=\sum_F h_F A_F$.
+
+Take a uniform vertex--facet incidence $(v,F)$ of $P$, with expectation denoted by $\EE$. There are $2E$ incidences, so
+\[
+ U=\frac{2E}{3}\EE[h_F\ell_F]\ge \frac{2E}{3}\exp\EE[\log h_F+\log\ell_F].
+\]
+\newpage
+The polar facet corresponding to $v$ is a $k$-gon, where $k=k_v$ is the degree of $v$. Index its vertices $u_i/h_i$ cyclically. Triangulate it by a fan from vertex $j$ and cone to zero. The normalized pyramid volume is
+\[
+ B_v=\sum_{i:\ j\notin\{i,i+1\}}
+ \frac{|\det(u_i,u_{i+1},u_j)|}{h_i h_{i+1}h_j}.
+\]
+All these determinants are nonzero since the triangles are nondegenerate and their plane misses zero. Let $D_v$ count even determinants among the $k(k-2)$ ordered terms as $j$ varies. Define
+\[
+ x_k=3-6/k,\qquad g_v=\log x_k+\frac{D_v\log 2}{k(k-2)}.
+\]
+Average over all $k$ fans and apply AM--GM. Each index appears equally often among the three positions combined. Therefore
+\[
+ B_v\ge (k-2)\exp\left(\frac{D_v\log2}{k(k-2)}
+                   -\frac3k\sum_{F\ni v}\log h_F\right).
+\]
+Since $(k-2)=kx_k/3$, summing and applying Jensen with vertex weights $k_v/(2E)$ gives
+\[
+ B\ge\frac{2E}{3}\exp\EE[g_v-3\log h_F].
+\]
+Multiplying by $U^3$ eliminates the heights. With $G=\EE[g_v+3\log\ell_F]$, we obtain
+\begin{equation}\label{goal}
+ (2E/3)^4 e^G\le U^3B\le64\pi^2U^2,\qquad
+ R(P)^4\le(\pi^2/4)e^{-G}.
+\end{equation}
+It suffices to prove $G\ge0.499$ since
+$\log(\pi^2/4)-\tfrac43\log(256/189)<0.499$.
+All terminating decimals here denote exact rationals.
+
+\section*{2. A seven-color calculation}
+We claim
+\begin{equation}\label{gain}
+ g_v\ge a(x_k-1),\quad a=0.647,
+ \qquad g_v\ge b(x_k-1)\text{ for }k\le10,\quad b=0.699.
+\end{equation}
+Color each primitive normal by its nonzero residue modulo two. For any adjacent pair with distinct colors of multiplicities $s,t$, at least $s+t-2$ choices of third index repeat a color and give an even determinant. If the colors agree, all $k-2$ choices work. Consequently, when all multiplicities $s_c$ are at most $k/2$,
+\[
+ D_v\ge2\sum_c s_c(s_c-1)\ge 2k^2/7-2k .
+\]
+\newpage
+If some color occurs $s>k/2$ times, counting $s-1$ per mixed pair and $k-2$ per equal pair of the majority color gives at least
+$2s(s-1)-(2s-k)s=s(k-2)$, since at most $s$ pairs are equal pairs of that color. Thus $D_v\ge k(k-2)/2$ in this case.
+
+For $k\ge7$ the resulting bound on $g_v$ is
+$\log x_k+(1-15/(7x_k))\log2$.
+On $[15/7,3]$ this function is concave and dominates $a(x-1)$ at both endpoints. For small degrees the following lower bounds suffice:
+\[
+\begin{array}{c|rrrrrrrr}
+ k&3&4&5&6&7&8&9&10\\\hline
+ D_v\text{ at least}&0&0&0&1&2&5&8&12
+\end{array}
+\]
+Indeed, in the absence of a majority the multiplicity bound gives at least four per occurrence beyond the first of each color. If all seven colors occur, every adjacent pair contributes at least one: for distinct colors their sum is present. If six colors occur once each, at most three adjacent pairs sum to the missing color, since these pairs are disjoint. This proves the table. Substitution proves the second part of \eqref{gain}, including the remaining degrees for the first part.
+
+\section*{3. Euler's relation and the large cases}
+Let $N$ be the number of vertices and put $D=\sum_F(r_F-3)=3N-6-E$ by Euler's relation. Then
+\[
+ \EE[x_k-1]=2-3N/E=1-(6+D)/E.
+\]
+Triangulation gives $A_F\ge r_F-2$. Since $\log x$ lies above its chord between $1$ and $3$,
+\[
+ 3r_F\log\ell_F\ge3\log(3)(r_F-3).
+\]
+Combining these and using $3\log(3)-2a>2$ gives
+\begin{equation}\label{global}
+ G\ge a(1-6/E)+D/E.
+\end{equation}
+For $E\ge27$ the first term exceeds $0.499$. For $20\le E\le26$ with $D\ge1$, the sum is at least $0.647(14/20)+1/20>0.499$. Otherwise in that range all facets are triangles, so $E=21$ or $24$, $N\le10$, and hence $k_v\le9$. Use $b$ in \eqref{gain} to get $G\ge0.699(15/21)>0.499$.
+\newpage
+If $P$ is simple then $D=E-6$. For $E\ge15$, \eqref{global} gives $G\ge1.647(9/15)>\log(\pi^2/4)$, proving the coefficient-one claim in this case.
+
+\section*{4. Small edge counts}
+Suppose $6\le E\le19$. Every facet has $3\le r\le9$ vertices, since its $r$ vertices each require a further incident edge leaving the facet. For these sizes
+\[
+ A_F\ge \max\{r-2,\lceil r^3/(4\pi^2)\rceil\}
+ \ge \max\{r(r-1)/6,r^2/9\}.
+\]
+The first inequality uses triangulation and the classical planar area bound recalled in \cite[proof of Theorem 3.10]{chs}. The second is a seven-case integer check. If $P$ is a pyramid, its base has $r$ vertices, $E=2r$ and $U\ge A_{\rm base}\ge r^2/9$, as needed.
+
+Otherwise $N\ge r_F+2$ for every facet. Let $z'$ be the mean of the $N$ vertices. Each vertex outside $F$ has positive integral lattice height, so the height of $z'$ is at least $(N-r_F)/N$. Since
+$(r-1)(N-r)-2(N-3)=(r-3)(N-r-2)\ge0$, the pyramid decomposition yields
+\[
+ U\ge\sum_F A_F\frac{N-r_F}{N}\ge\frac{2E(N-3)}{3N}.
+\]
+Use $N\ge N_0=\lceil E/3\rceil+2$ and round up since $U$ is integral:
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+ E&6&7&8&9&10&11&12&13&14&15&16&17&18&19\\\hline
+ U\text{ at least}&1&2&3&3&4&4&4&5&6&6&7&8&8&9
+\end{array}
+\]
+This gives the claim for $E\le19$, including $R\le1$ for $E\le14$. This completes the proof.
+
+\newpage
+\section*{5. Coefficient one for simple polytopes in higher dimensions}
+\begin{thm}
+Every simple lattice $d$-polytope with $d\ge3$ satisfies
+\[
+ \boxed{\frac{T(P)}{(d+1)!}=\frac{f_0(P)}{d+1}\le U^{(d-1)/(d+1)}.}
+\]
+Equality holds precisely for unimodular simplices.
+\end{thm}
+\begin{proof}
+Each vertex starts $d!$ flags. For simplices the claim follows from integrality of $U$. For simple non-simplices in dimension three, the proof above gives strictness for $E\ge15$. For $E<15$ we have $E=9$ or $12$ since $3N=2E$. A triangulation using the vertices gives $U\ge N-3$, which suffices strictly in both cases. In general, a triangulation of an $m$-polytope with $r$ vertices uses at least $r-m$ maximal simplices: traverse its connected dual graph starting with one simplex, adding at most one new vertex per step.
+
+\textbf{Two combinatorial facts.} Let $P$ be simple and not a simplex. In dimension $d\ge3$ two simplex facets cannot meet. Otherwise they share a ridge with $d-1$ vertices. Each such vertex is adjacent to the other $d-2$ ridge vertices and both extra vertices of the facets. This exhausts its degree. Deleting the two extra vertices disconnects the ridge from the rest, contrary to Balinski's theorem \cite{bal}. There is a remaining vertex because $P$ has more than $d+1$ vertices.
+
+Also a simple non-simplex of dimension $m\ge2$ has at least $2m$ vertices. This holds for polygons. If it has a simplex facet, the $m$ vertices of that facet each have one neighbor outside. If fewer than $m$ vertices lay outside, there would be at least two of them, since a single one gives a simplex. To justify the lower bound on the number outside, observe that each outside vertex has at least $m-(s-1)$ neighbors on the facet when there are $s$ outside vertices. Thus $s(m-s+1)\le m$, impossible for $1<s<m$. If no facet is a simplex, any facet has at least $2(m-1)$ vertices by induction, and there are at least two outside since a simple pyramid is a simplex. Indeed its apex is adjacent to all base vertices.
+
+\textbf{Volume gain.} Let $d\ge4$. Use the Santal\'o point $z$, $Q=(P-z)^\circ$ and the primitive heights as before. Now $U_F$ is the normalized $(d-1)$-volume of a facet. Triangulation gives $U_F\ge r_F-d+1$. For a simplex facet $U_F/r_F\ge1/d$. Every other facet is simple with $r_F\ge2(d-1)$, hence $U_F/r_F\ge1/2$. Each vertex sees at most one exceptional facet.
+\newpage
+Define $a_v=\sum_{F\ni v} h_F U_F/r_F$ and let $b_v$ be the normalized volume of the pyramid from zero over the polar facet of $v$. We have $\sum a_v=U$ and $\sum b_v=d!\vol(Q)$. The latter pyramid is a simplex with base vertices $u_F/h_F$ for $F\ni v$, so the determinant of the primitive normals is a nonzero integer. Consequently
+\[
+ b_v\ge\frac1{\prod_{F\ni v} h_F},\qquad
+ a_v^d b_v\ge d^d\prod_{F\ni v}\frac{U_F}{r_F}
+      \ge (d/2)^{d-1}.
+\]
+The middle inequality is AM--GM. With $N=f_0(P)$, H\"older and Blaschke--Santal\'o give
+\[
+ N^{d+1}(d/2)^{d-1}
+ \le U^d d!\vol(Q)
+ \le(d!\omega_d)^2 U^{d-1},
+\]
+where $\omega_d$ is the Euclidean unit ball volume. This proves, for simple non-simplices, the stronger estimate
+\[
+ \frac{N}{d+1}\le
+ \underbrace{\frac{(d!\omega_d)^{2/(d+1)}}{d+1}
+             \left(\frac2d\right)^{(d-1)/(d+1)}}_{\displaystyle c_d}
+ U^{(d-1)/(d+1)}.
+\]
+For $d=4,5,6$, the ball volumes are $\pi^2/2,8\pi^2/15,\pi^3/6$. This gives $c_d<0.891,0.777,0.683$, respectively. For $d\ge7$, $(d/2)^{(d-1)/(d+1)}\ge (7/2)^{3/4}>2\pi/e$. To finish, put $A_d=d!\omega_d$ and $B_d=(2\pi d/e)^{(d+1)/2}$. The cases $d=1,2$ give $A_d<B_d$, and
+\[
+ A_{d+2}/A_d=2\pi(d+1)<2\pi(d+2)\le B_{d+2}/B_d
+\]
+by $\log(1+2/d)\ge 2/(d+1)$. Hence $c_d<1$. In fact $c_d\sim4\pi/(ed)$ by Stirling's formula.
+\end{proof}
+
+\textbf{Corollary for joins.} Coefficient one also holds for any join of total dimension at least four whose factors have dimension at most three or are simple. Indeed $T/(d+1)!$ multiplies under joins by shuffling full chains, and normalized volume is at least multiplicative by joining lattice triangulations. For the latter claim the determinant acquires an additional positive integer index from the two direction lattices and the vector joining their origins. A three-dimensional factor of volume $U\ge3$ absorbs the octagon coefficient since $(256/189)^{1/3}<3^{1/10}$ and $p_4-p_3=1/10$, where $p_j=(j-1)/(j+1)$. If $U\le2$ then the triangulation bound gives at most five vertices and hence at most nine edges. With five vertices and $E=9$, the small-case estimate forces $U\ge3$, so $E\le8$ at $U=2$. A polygon factor satisfies $N/3\le U^{1/2}$ by the same planar area bound as in Section 4 for $N\ge5$, and directly for triangles and quadrilaterals. Point and segment factors contribute one.
+
+\textbf{Scope and checks.} The octagon comparison now holds in dimension three and for simple polytopes in all higher dimensions. The companion paper \emph{A sharp vertex bound for lattice 3-polytopes} reduces the remaining edge question to fifteen parameter triples. The stronger $E\le6\sqrt U$ is unresolved here for general nonsimple 3-polytopes. Neither statement is proved here for arbitrary nonsimple polytopes in dimensions four and above. The accompanying script checks numerical steps with rational enclosures. It does not formalize the geometric proofs.
+
+\newpage
+\section*{6. Review of the earlier arguments}
+\textbf{The planar constant.} The direct computation for the octagon gives $R^3=256/189$, whereas the hexagon gives $252/189$. The earlier hexagon conjecture was false. I rechecked the row interpolation estimate, the periodic weights and the threshold $n=85$ in the companion note. The denominator in the finite comparison is fixed by $512U\ge14n^3$ with $U$ twice area. The arithmetic checker passes for all 82 sizes from 3 to 84. Its inputs are the externally tabulated minima \cite{even,odd}. Rechecking those inequalities does not independently establish minimality. The dimension-three proof above uses only the octagon itself and a weaker classical polygon area bound.
+
+\textbf{General polar proof.} The determinant expansion in the flag argument uses independent choices \emph{conditional on a fixed flag}. The faces of a random flag are dependent. The separate averaging of the support heights needs only the one-rank marginals. For each fixed flag, the columns first leaving the preceding spans have fixed pivot signs in a basis adapted to those spans, so no cancellation occurs among the nonzero determinants. The starting-vertex estimate follows by the two inductions on facets and ridges given in the flag note. I found no gap in those steps. They supply the larger general coefficient, not coefficient one.
+
+\textbf{Numerical audit.} The proof uses $a=647/1000$ throughout. Rounding it up to $648/1000$ would invalidate $3\log 3-2a>2$. The checker uses a rational series for $\log$, Machin's identity for $\pi$, and integer ceilings for small volumes. There is no reliance on the earlier floating-point search of a small grid. None of the new theorems in this note is certified by the conditional Lean verification of the earlier vertex bound.
+
+\begin{thebibliography}{9}\small
+\bibitem{barany} I. B\'ar\'any. \href{https://www.renyi.hu/~barany/cikkek/psurveyAMS.pdf}{Extremal problems for convex lattice polytopes: A survey}. \emph{Contemporary Mathematics} \textbf{453} (2008), 87--103.
+\bibitem{fm} M. Fradelizi and M. Meyer. \href{https://doi.org/10.1007/s00209-006-0078-z}{Some functional forms of Blaschke--Santal\'o inequality}. \emph{Math. Z.} \textbf{256} (2007), 379--395.
+\bibitem{chs} S. R. Chestnut, R. Hildebrand, and R. Zenklusen. \href{https://doi.org/10.1137/16M1100095}{Sublinear bounds for a quantitative Doignon--Bell--Scarf theorem}. \emph{SIAM J. Discrete Math.} \textbf{32} (2018), 352--371. \href{https://arxiv.org/abs/1512.07126v2}{Preprint numbering}.
+\bibitem{bal} M. L. Balinski. \href{https://msp.org/pjm/1961/11-2/pjm-v11-n2-p03-p.pdf}{On the graph structure of convex polyhedra in $n$-space}. \emph{Pacific Journal of Mathematics} \textbf{11} (1961), 431--434.
+\bibitem{even} OEIS Foundation Inc. \href{https://oeis.org/A089187}{A089187}, minimum area of convex lattice $2n$-gons, extended by G. Rote (2023).
+\bibitem{odd} OEIS Foundation Inc. \href{https://oeis.org/A070911}{A070911}, twice the minimum area of convex lattice $n$-gons, extended by G. Rote (2023).
+\end{thebibliography}
+\end{document}

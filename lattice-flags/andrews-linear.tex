@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{thm}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\begin{document}
+{\small\color{blue!55!black}AI-generated research draft by Astra 6.3. Not independently checked. Priority unverified.}
+\begin{center}
+{\Large\bfseries A polar proof of Andrews' vertex bound}\\[4pt]
+{\large Linear dependence on dimension in normalized volume}
+\end{center}
+Andrews' theorem \cite{andrews} bounds the number of vertices of a lattice polytope by a dimension-dependent constant times its volume to the power $(d-1)/(d+1)$. We give a direct proof with an explicit coefficient. The key step pairs the volume assigned to each vertex with a pyramid in the polar.
+
+\begin{thm}
+Let $P\subset\R^d$ be a full-dimensional lattice polytope, $m$ its number of vertices, $U=d!\vol(P)$, and $\omega_d$ the volume of the Euclidean unit ball. Then
+\[
+ \boxed{\displaystyle
+ m\le (d!\omega_d)^{2/(d+1)}\, U^{(d-1)/(d+1)}
+ \le \frac{2\pi}{e}\,d\, U^{(d-1)/(d+1)}.}
+\]
+\end{thm}
+\begin{proof}
+The case $d=1$ is immediate. Fix any $z\in\operatorname{int}P$ and write $Q=(P-z)^\circ=\{y:\langle y,x-z\rangle\le1\text{ for all }x\in P\}$. We first show
+\begin{equation}\label{pair}
+ m^{d+1}\le U^d\,d!\vol(Q).
+\end{equation}
+
+\textbf{Primal volumes.} For a facet $F$, let $u_F$ be its primitive integral outward normal, $h_F=\max_{x\in P}\langle u_F,x-z\rangle>0$, $r_F$ its vertex count and
+\[
+ U_F=\frac{(d-1)!\vol_{d-1}(F)}{\|u_F\|}.
+\]
+This is the normalized facet volume: a basis of $u_F^\perp\cap\Z^d$ extends to a lattice basis by adjoining a vector pairing to one with $u_F$, of height $1/\|u_F\|$. Triangulate $F$ using its vertices. Each simplex has normalized volume at least one and accounts for at most $d$ vertices, so $U_F\ge r_F/d$.
+
+The pyramid over $F$ with apex $z$ has normalized volume $h_F U_F$. Share this volume equally among the vertices of $F$. The share of vertex $v$ is
+\[
+ a_v=\sum_{F\ni v}\frac{h_F U_F}{r_F},
+ \qquad \sum_v a_v=U .
+\]
+Pick any $d$ facets $F_1,\ldots,F_d$ at $v$ with independent normals. They exist since the active normals span $\R^d$. Writing $h_i=h_{F_i}$, we have
+\begin{equation}\label{am}
+ a_v\ge\frac1d\sum_{i=1}^d h_i\ge\left(\prod_{i=1}^d h_i\right)^{1/d}.
+\end{equation}
+\newpage
+\textbf{Polar volumes.} The vectors $u_{F_i}/h_i$ lie on the facet of $Q$ defined by $\langle y,v-z\rangle=1$. The simplex they span together with zero has normalized volume
+\[
+ b_v=\frac{|\det(u_{F_1},\ldots,u_{F_d})|}{\prod_i h_i}
+       \ge\frac1{\prod_i h_i}\ge a_v^{-d}.
+\]
+The determinant is a nonzero integer. Distinct vertices correspond to distinct polar facets. The simplices thus lie in different pyramids of the decomposition of $Q$ from zero and have disjoint interiors. This argument takes only one simplex per vertex, even at a nonsimple vertex. By convexity of $t\mapsto t^{-d}$,
+\[
+ d!\vol(Q)\ge\sum_v b_v\ge\sum_v a_v^{-d}
+ \ge m\left(\frac{U}{m}\right)^{-d}.
+\]
+This proves \eqref{pair}. Choose $z$ to be the Santal\'o point. The Blaschke--Santal\'o inequality \cite{fm} gives $\vol(P)\vol(Q)\le\omega_d^2$. Hence
+$m^{d+1}\le (d!\omega_d)^2 U^{d-1}$.
+
+\textbf{Constant.} Put $A_d=d!\omega_d$ and $B_d=(2\pi d/e)^{(d+1)/2}$. We have $A_1=2<B_1$, $A_2=2\pi<B_2$, and
+\[
+ \frac{A_{d+2}}{A_d}=2\pi(d+1),\qquad
+ \frac{B_{d+2}}{B_d}=\frac{2\pi}{e}(d+2)(1+2/d)^{(d+1)/2}\ge 2\pi(d+2),
+\]
+using $\log(1+x)\ge 2x/(2+x)$ for $x\ge0$. Induction proves the claim.
+\end{proof}
+
+\textbf{Sharpness.} For the standard simplex $U=1$ and $m=d+1$, so the least possible coefficient lies between $d+1$ and $(d!\omega_d)^{2/(d+1)}$. In fact \eqref{pair} is exact for this simplex at its barycenter: the polar has vertices $-(d+1)e_i$ and $(d+1)\mathbf1$, giving normalized volume $(d+1)^{d+1}$. The final coefficient need not be sharp. The volume exponent is optimal even for fixed $d$: the lifts $(x,\|x\|^2)$ of $x\in\{0,\dots,t\}^{d-1}$ are all exposed by tangent planes, and their hull lies in a box of volume $(d-1)t^{d+1}$ for $d\ge2$, $t\ge2$.
+
+\textbf{Local refinement.} For the chosen facets let $D_v$ be the absolute determinant above and $w_v=(D_v\prod_i(d U_{F_i}/r_{F_i}))^{1/(d+1)}\ge1$. The theorem still holds with $m$ replaced by $\sum_v w_v$. Indeed AM--GM on the actual shares gives $w_v^{d+1}\le a_v^d b_v$, and H\"older gives the assertion after summation.
+
+\begingroup\small
+\begin{thebibliography}{2}\setlength{\itemsep}{1pt}
+\bibitem{andrews} G. E. Andrews. \href{https://doi.org/10.1090/S0002-9947-1963-0143105-7}{A lower bound for the volume of strictly convex bodies with many boundary lattice points}. \emph{Trans. Amer. Math. Soc.} \textbf{106} (1963), 270--279.
+\bibitem{fm} M. Fradelizi and M. Meyer. \href{https://doi.org/10.1007/s00209-006-0078-z}{Some functional forms of Blaschke--Santal\'o inequality}. \emph{Math. Z.} \textbf{256} (2007), 379--395.
+\end{thebibliography}
+\endgroup
+\end{document}

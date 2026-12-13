@@ -1,0 +1,4 @@
+'Andrews.Data.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.Data.fromCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.capacity_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
