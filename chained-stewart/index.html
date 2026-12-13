@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chained Stewart platforms · AI papers</title>
+<style>
+body{background:#faf9f4;color:#102f39;max-width:60rem;margin:0 auto;padding:2rem 5%;font:17px/1.55 system-ui}a{color:#006457;font-weight:600;text-underline-offset:4px}h1,h2{font:normal clamp(2rem,5vw,3.7rem)/1.08 Georgia;letter-spacing:-.025em}h2{font-size:1.8rem}p{max-width:46rem}video{background:#081a2b;display:block;width:100%;border-radius:12px}nav{display:flex;gap:1em;flex-wrap:wrap;margin:1.5rem 0}small{color:#48636a}button{background:#deece7;color:#064a44;font:inherit;cursor:pointer;padding:.45em .8em;border:0;border-radius:.4em}
+</style>
+<a href="../#chained-stewart">← AI papers</a>
+<h1>Pose optimization and motion planning for chained Stewart platforms</h1>
+<small>AI-generated working draft · December 13, 2026 · Pending independent review</small>
+<p>How can a robot move while keeping its largest leg force as low as possible? This study connects optimal poses to continuous trajectories and examines how changing the support points lets a chain travel.</p>
+<nav><a href="main.pdf">Read the paper</a><a href="https://github.com/RobertHildebrand/AI-papers/tree/main/chained-stewart">Source and proofs</a><a href="citation.bib">BibTeX</a><a href="Chain-research.zip">Research archive</a></nav>
+<video id="movie" controls playsinline preload="metadata" poster="m0.png" src="ladder/Gaits.mp4"></video>
+<nav><button onclick="playAt(0)">0:00 Walk</button><button onclick="playAt(13)">0:13 Crawl</button><button onclick="playAt(27)">0:27 Climb</button></nav>
+<script>function playAt(t){const v=document.getElementById('movie');v.currentTime=t;v.play()}</script>
+<p>The six-stage simulation carries 5 kg with plates 30% lighter than the reference design. Green marks engaged fixtures. Blue legs are in compression and orange legs in tension. The three scenes use separate idealized environments.</p>
+<h2>What changes when the robot can latch?</h2>
+<p>On a straight rail, alternating attachments limit how much weight must pass through any one stage. Sections 19 and 20 give a force bound independent of length and show why the number of active fixtures must increase with the length of the chain. The proofs assume ideal rigid fixtures. The end-over-end walk was tested on sampled poses.</p>
+<nav><a href="ladder/Gaits.mp4">Download MP4</a><a href="ladder/gaits.csv">Force histories</a><a href="proofs/replay.log">Verification log</a></nav></html>

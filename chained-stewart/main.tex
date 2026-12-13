@@ -1,0 +1,1059 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,top=.9in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,enumitem,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{16344B}\definecolor{sea}{HTML}{00745F}\definecolor{mute}{HTML}{435E73}\definecolor{wash}{HTML}{E9F4F1}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Pose optimization and motion planning for chained Stewart platforms}}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{sea}\sffamily\small CHAINED STEWART PLATFORMS}\rhead{\color{mute}\sffamily\small POSE \quad / \quad MOTION \quad / \quad SUPPORT}
+\lfoot{\small\color{mute}\sffamily Research draft \quad $\cdot$ \quad December 2026}\rfoot{\color{sea}\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{mute}\sffamily #1\par}}
+\newcounter{alg}
+\newenvironment{alg}[1]{\par\medskip\refstepcounter{alg}\hrule\smallskip{\color{sea}\sffamily\bfseries Algorithm \thealg\quad #1}\par\small\begin{enumerate}}{\end{enumerate}\smallskip\hrule\medskip}
+\newtheorem{thm}{Theorem}[section]\newtheorem{prop}[thm]{Proposition}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
+\raggedbottom
+\begin{document}\color{ink}
+{\small\sffamily\bfseries\color{sea} OPTIMIZATION \quad / \quad ROBOTICS \hfill AI-GENERATED DRAFT FOR REVIEW}\par
+\vspace{8pt}
+{\fontsize{23}{27}\selectfont\bfseries Pose optimization and motion planning\\for chained Stewart platforms\par}
+\medskip
+{\large\color{mute}Sharp force bounds, globally optimal paths and locomotion with changing supports\par}
+\bigskip
+\textbf{Abstract.} A chain of Stewart platforms can realize a prescribed terminal pose with many different internal configurations. We study when that freedom lowers the largest absolute axial force and when optimal poses can be selected continuously. For symmetric anchors, a sharp inequality for the vertical direction cosines determines the universal bottom-stage bound. Equality fixes the first plate. The remaining horizontal balance equation admits a globally contractive elimination of two coordinates. We construct an explicit six-dimensional region in which a four-stage chain carrying 5 kg admits a smooth globally optimal lift at approximately 102.266 N.
+
+For a compressed two-stage example, interval exclusion and verified witnesses put the 5 kg optimum between 417.227 and 417.228 N. The optimized value is neither convex nor concave in payload. A single pose selected before the payload is known incurs optimal worst regret between 9.86592 and 9.86598 N over 0--10 kg.
+
+We also study paths outside the optimal region, including floor contact and changes of support. For a straight chain with periodically spaced rigid latches we construct a 0.28 m crawl cycle and prove a uniform force bound independent of chain length. Six-stage simulations compare walking, crawling and climbing. We distinguish closed-form results, computer-assisted exclusions and local numerical searches throughout.
+
+\medskip
+\includegraphics[width=\linewidth]{sequence.pdf}
+\captext{Figure 1. One step of the six-stage chain. Green and orange distinguish the two ends. Triangles mark the supporting ends. Plate centers follow the simulation. The leg connections are schematic.}
+\smallskip
+
+{\small\textbf{Status.} Prepared for Robert Hildebrand as an extension of Beach et al.~\cite{beach}. No authorship or peer review is implied. All hardware conclusions require separate validation.}
+\sect{Questions and evidence}
+Beach et al.~\cite{beach} formulate inverse pose optimization as a quadratically constrained quadratic program and build trajectories using trust regions. Their experiments identify a tension between the force criterion and motion cost. Chapin~\cite{chapin} gives further background on stacked parallel mechanisms. This study takes up three questions left by a numerical solution of a pose problem.
+
+\begin{enumerate}
+\item \textbf{Globality.} How far might the best available pose be from a global optimum, especially when the stack must bend to fit a short terminal height?
+\item \textbf{Selection.} If many terminal poses admit a common optimum, is there one continuous rule for moving the internal plates along an entire path?
+\item \textbf{Support.} If either end or an intermediate plate can become the base, can we move the chain while controlling the loads at every stage?
+\end{enumerate}
+Changing the anchored end has a physical precedent in the two latching end effectors of Canadarm2~\cite{csa}. The model below concerns a different mechanism under uniform terrestrial gravity. It treats the rail and latches as ideal constraints. It includes no orbital dynamics.
+
+\sub{How to read the claims}
+\begin{tabular}{@{}p{.25\linewidth}p{.69\linewidth}@{}}\toprule
+Evidence & Conclusion and scope\\\midrule
+Analytic proof & A sharp force floor, rigidity, a local selection, an explicit optimal workspace, bounds for interpolation and a uniform rail construction.\\[3pt]
+Computer-assisted proof & Two-stage threshold exclusions and witnesses, checks of scalar inequalities and a path using rounded anchors. These depend on the specified executables and arithmetic.\\[3pt]
+Finite search & Taper selection among 120 alternatives on prescribed samples. The result concerns the finite design list.\\[3pt]
+Local computation & Optimized large bends, step lengths and force histories. Success yields candidates. Failure supplies no infeasibility proof.\\\bottomrule
+\end{tabular}
+
+\sub{The distinction between pose and path}
+For a terminal curve $y(t)$ let $\mathcal X(y)$ be its feasible internal poses and $F$ the peak force. With unrestricted endpoint fibers define
+\[
+ V(y)=\inf_{x\in\mathcal X(y)}F(x),\qquad
+ P(y(\cdot))=\inf_{\substack{x(\cdot)\ {\rm continuous}\\x(t)\in\mathcal X(y(t))}}\sup_t F(x(t)).
+\]
+Always $P\ge\sup_t V(y(t))$ by restriction to any time. A continuous section attaining $V$ gives equality by substitution. The same conclusion holds for specified full endpoints only if the constructed lift meets them or can be connected to them without increasing the peak. This distinction matters even if every pointwise optimization can be solved exactly.
+
+\sect{Geometry, equilibrium and the pose oracle}
+Let plate $i=0,\ldots,n$ have center $p_i$ and rotation $R_i\in SO(3)$. Unless stated otherwise $(p_0,R_0)=(0,I)$. Stage $i$ links plates $i-1$ and $i$. With local anchors $b_{ij},t_{ij}$ set
+\[
+ B_{ij}=p_{i-1}+R_{i-1}b_{ij},\quad T_{ij}=p_i+R_i t_{ij},\quad
+ L_{ij}=T_{ij}-B_{ij},\quad \ell_{ij}=\norm{L_{ij}},\quad u_{ij}=L_{ij}/\ell_{ij}.
+\]
+The symmetric anchor coordinates are specified in Section~\ref{sharp}. A separate reconstruction uses the printed coordinates in Appendix~\ref{instance}. SI units apply throughout. The leg bounds are $b=.38044$ and $L=.580434$ m. For a unit neutral axis $U_{ij}$ in the aligned pose with center spacing .5069351 m, require
+\[
+ \min\{u_{ij}^{T}R_{i-1}U_{ij},u_{ij}^{T}R_iU_{ij}\}\ge\cos55^\circ,\quad
+ e_3^TR_{i-1}^TL_{ij}\ge0,\quad (R_{i-1}^TR_i)_{kk}\ge1/2 .
+\]
+Additional restrictions on obstacles, singularity margin and actuators must be stated separately. A typical axial limit is 889.644 N.
+
+\sub{One consistent origin for all wrenches}
+Let $\mathbf g=-9.81e_3$. If the mass and first mass moment above a cut are $M_i,H_i$, let
+\[
+ A_{ij}=\binom{B_{ij}\times u_{ij}}{u_{ij}},\qquad
+ W_i=\binom{H_i\times\mathbf g}{M_i\mathbf g},\qquad
+ A_i\tau_i=W_i .
+\]
+Here $A_{ij}$ is column $j$ of $A_i$. With this sign, positive forces mean tension. Using $T_{ij}$ gives the same moment since $L_{ij}\times u_{ij}=0$. A change of moment origin by $a$ subtracts $a\times f$ from every torque with corresponding force $f$, on both sides. A rotation of coordinates acts on both blocks.
+
+The reference cut includes the upper plate and everything higher, omitting the legs on the cut itself. The terminal mass is $7.235+m$ with centered payload $m$. Interior plates weigh 14.47 kg. A higher leg contributes .35 kg and first moment
+\[
+ .2B_{ij}+.15T_{ij}+.0103u_{ij},
+ \qquad .0103=.2(.089)-.15(.05).
+\]
+We use this convention for the original pose, workspace and design studies. For multiple supports we introduce a separate allocation of actuator weight to the two incident nodes so that all cuts belong to one system of equilibrium equations.
+
+\sub{Reduced formulation}
+For prescribed $(p_n,R_n)$ minimize $t$ over the $6(n-1)$ internal coordinates with $\pm(A_i^{-1}W_i)_j\le t$ and the geometric constraints. Use a solve instead of forming an inverse. The formulation applies on the nonsingular domain. At a singular pose equilibrium may have no solution or many. Dropping nonsingularity is a relaxation for exclusion.
+
+\sect{Algorithms for a pose and a payload set}
+\begin{prop}[Linear evaluation and differentiation]
+With a fixed six legs per stage, a force evaluation, one directional derivative of all forces and the gradient of one scalar weighted sum of forces take $O(n)$ arithmetic and $O(n)$ storage.
+\end{prop}
+\begin{proof}
+The wrench above each cut is a suffix sum of constant-size terms. Differentiating gives another suffix sum and
+$A_i\dot\tau_i=\dot W_i-\dot A_i\tau_i$. For weights $v_i$, solve $A_i^T\lambda_i=v_i$. Then
+$\sum_i v_i^T\dot\tau_i=\sum_i\lambda_i^T(\dot W_i-\dot A_i\tau_i)$.
+A given local wrench contribution appears in each lower cut, so its multiplier is a prefix sum of $\lambda_i$. Each contribution and each column of $A_i$ depends only on adjacent plates in global coordinates. Accumulating these local derivatives proves the assertion. The full dense Jacobian can require quadratic output size.
+\end{proof}
+\begin{alg}{Reduced pose optimization with verification}
+\item Pick several initial stacks. Use a nearby solved pose, a vertical stack or bent arcs of both handedness. Keep the base and target fixed.
+\item From the tool to the base, update the cumulative mass and first moment. Factor each $A_i$ and solve for $\tau_i$. Flag singular or ill-conditioned stages.
+\item Solve the reduced epigraph problem locally with signed inequalities. Recompute all slacks and residuals independently. Retain the best feasible incumbent $U$.
+\item If a lower bound $L_0$ is available, report $[L_0,U]$. For the compressed instance apply the box algorithm in the appendix to sharpen $L_0$. Otherwise label $U$ a local result.
+\end{alg}
+\sub{Payload uncertainty}
+\begin{prop}[Finite extreme loads]
+For a fixed nonsingular pose and wrench affine in $\xi$, the peak is convex piecewise affine in $\xi$. For a polytope of loads, a largest peak is attained at a vertex. For scalar $m\ge0$ with signed forces $a_j+b_jm$ and $|a_j|\le C$, the last feasible mass is
+\[
+ \min_{j:b_j\ne0}\frac{C-\operatorname{sign}(b_j)a_j}{|b_j|},
+\]
+where an empty minimum is infinite.
+\end{prop}
+\begin{proof}
+Each inverse is fixed, so each signed force is affine. Maximize its two signs over all legs. Convex combinations of vertices cannot exceed the largest vertex value. Intersect the scalar intervals obtained from the two signed inequalities.
+\end{proof}
+The same argument applies at each point of a fixed path. Reoptimizing the pose takes an infimum over such functions and can destroy convexity. The two-stage example below also rules out concavity.
+
+\sect{The sharp vertical bound and its equality cases}\label{sharp}
+Here and in the analytic workspace sections the anchors are exactly symmetric. Take $r=.1553292$, $o=.016637$, $d=2r\sin15^\circ$, $L=.580434$ and use $g=9.81$ as a positive scalar. Assume $1/4\le r/L\le3/10$. The symbols $b_j,t_j$ below denote planar coordinates.
+
+The planar lower anchors $b_j$ are at angles $-15,15,105,135,225,255$
+degrees on the circle of radius $r$. Upper anchors $t_j$ have angles
+$-45,45,75,165,195,285$. Both lists turn by $30^\circ$ on even stages.
+The anchor heights in the plate frames are $o,-o$. Write $\mathbb E$ for the
+six-leg average, $c=\sqrt3/2$. By averaging the two triples rotated through
+opposite angles,
+$\mathbb Et=\mathbb Eb=0$, $\mathbb Ett^\top=\mathbb Ebb^\top=r^2I/2$,
+$\mathbb Etb^\top=cr^2I/2$.
+
+\textbf{Lemma 4.1 (vertical efficiency).} Let $l_j$ be leg lengths on stage 1 and $z_j$ their vertical
+components. Under $0<l_j\le L$, $z_j\ge0$ and $R_{33}\ge1/2$,
+$\mathbb E(z_j/l_j)\le\sqrt{1-d^2/L^2}$.
+Equality requires the centered, aligned, fully extended pose.
+
+\textit{Proof.} Divide all lengths by $L$ and reuse the symbols, setting $L=1$, so $.25\le r\le.30$. Write the horizontal
+leg components as $h_j=a+Ht_j-b_j$, $H$ the horizontal block of the
+rotation. Write $z_j=z+v^\top t_j$, $t=R_{33}$, $s=\|v\|=\sqrt{1-t^2}$ and
+$u=2-\operatorname{tr} H\ge1-t$ since the singular values are $1,t$. Then
+\[
+ B=\mathbb E\|h_j\|^2=d^2+\|a\|^2+r^2(cu-s^2/2).
+\]
+If $B\ge d^2$, then $\mathbb E(\|h_j\|^2/l_j^2)\ge d^2$, proving the bound
+by Cauchy--Schwarz. Equality forces all vertical direction cosines equal to
+$\sqrt{1-d^2}$, hence each horizontal component is nonzero and each $l_j=1$.
+Then $z_j$ is constant, so $v=0$, $t=1$. Now $B=d^2$ forces $a=0,u=0$,
+and $R=I$.
+
+Suppose $B<d^2$. Then $u<s^2/(2c)$, $t>2c-1$, $0<s<.682$.
+For $e_j=(t_j-b_j)/d$ one has $\mathbb E e_j^\top h_j=d(1-u/4)$.
+Cauchy--Schwarz applied to $l_j$ and $e_j^\top h_j/l_j$ gives the desired
+strict inequality if $A=\mathbb E l_j^2<(1-u/4)^2$.
+
+Otherwise $u<.269$, $d<.156$ and
+$z^2=A-B-r^2s^2/2>.90^2$. Since
+$\|a\|^2+r^2\|H-I\|_F^2/2=B-d^2+r^2(1-c)u$,
+$\|h_j-de_j\|\le\sqrt{3(1-c)u}\,r<.483rs$.
+The largest gap between top anchors is $90^\circ$, so some leg has
+$z_j\ge z+rs/\sqrt2$. For that leg,
+\[
+ 1-A\ge l_j^2-A\ge(\sqrt2z-2d\cdot.483)rs>.28s,\quad
+ 1-A\le u/2<s^2/(4c)<.197s ,
+\]
+a contradiction. \hfill$\square$
+
+\textbf{Theorem 4.2 (rigidity).} For supported mass $M$, vertical equilibrium gives
+\[
+ \max_{i,j}|\tau_{ij}|\ge T_0=\frac{Mg}{6\sqrt{1-d^2/L^2}},
+ \qquad Mg\le\sum_j|\tau_{1j}|z_j/l_j .
+\]
+Here we have restored physical units. Equality requires the centered aligned first stage at full extension. At equality all six forces are
+equal with the same sign. Their horizontal moments cancel and so must the
+horizontal first moment of supported mass. Conversely, with this first pose
+and zero first moment, equal forces work by symmetry. Thus only the upper
+stage feasibility and force tests remain after imposing these conditions.
+
+\sect{A smooth optimal section for any finite stack}
+
+Let $M$ be the mass supported by the bottom stage. Its six legs must
+transmit a total vertical force $Mg$, where $g=9.81$ here denotes a scalar.
+Lemma 4.1 immediately implies, for any number $n$ of stages,
+\[
+ \max_{i,j}|\tau_{ij}|\ \ge\ T_0:=\frac{Mg}{6\sqrt{1-d^2/L^2}} .
+\]
+Indeed, sum the vertical equilibrium equation in absolute value. No restrictions
+on the shape of the higher stages enter this argument.
+
+\textbf{Theorem 5.1.} Consider the exact symmetric geometry of Section 4, with
+$n\ge3$. Start with an upright stack. The first stage is centered and fully
+extended. Assume every higher stage is strictly kinematically feasible and
+has peak force strictly below $T_0$. Assume nonsingular stage matrices.
+Then every terminal pose in an open neighborhood of the reference terminal
+pose has optimum $T_0$. There is a smooth choice of optimal interior poses.
+Consequently any continuous terminal path in this neighborhood has a continuous
+lift attaining the global lower bound throughout.
+
+\textit{Proof.} Fix the first plate. If the horizontal first moment of all mass
+it supports is zero, the six equal bottom forces of magnitude $T_0$ satisfy
+equilibrium. Horizontal components and horizontal moments cancel by threefold
+symmetry. The two opposite twists cancel the vertical moment. Uniqueness
+follows from nonsingularity.
+
+Use just two controls, the horizontal displacement $w\in\R^2$ of plate 2.
+Let $y$ denote the six local coordinates of the terminal pose and $\Phi(w,y)$
+the horizontal first moment about the base. At the reference pose $\Phi=0$.
+Only two adjacent stages change when $w$ varies. A leg of unit direction $u$
+and length $l$ has horizontal direction derivative
+$P=(I_2-u_{xy}u_{xy}^\top)/l$ with respect to a horizontal displacement of its
+top attachment. Moving the bottom attachment reverses the sign. By [1, (16)],
+\[
+ D_w\Phi=16.57I_2+.0103\left(\sum_{j=1}^6 P_{2j}
+                    -\sum_{j=1}^6 P_{3j}\right).
+\]
+Here stages count from one. The coefficient 16.57 includes the middle plate,
+six shafts below and six motors above. The perturbation norm is at most
+$12(.0103)/.38044<.325$. The derivative is invertible. The implicit function
+theorem gives a smooth solution $w(y)$, and strict slack and nonsingularity
+persist by continuity. The first stage remains unchanged. \hfill$\square$
+
+\textbf{Existence for every finite $n\ge3$.} At full extension each upright
+upper stage supports strictly less mass. Shorten these stages slightly to
+obtain strict slack. To see nonsingularity at alignment, consider a twist
+orthogonal to all leg columns, taking the origin in the lower anchor plane.
+Averaging the three equations of each handedness gives zero vertical speed
+and yaw since the two signed planar cross products are opposite. The remaining
+equations have the form $(R_{\pm30^\circ}-I)^\top v+l_z J\omega=0$ for horizontal
+velocity and rotation, with $J$ a quarter turn. Subtracting gives $v=0$, then
+$\omega=0$ since the vertical separation $l_z$ is positive.
+
+\sect{A global elimination and a six-dimensional workspace}
+
+Use global positions and rotations. Let $w$ denote the horizontal position
+of any one free interior plate above plate 1. Let $\Phi$ denote the horizontal
+first moment of all mass above stage 1. Each interior plate contributes mass
+14.47. Six shafts below and six motors above add $.9+1.2$ to its translation
+coefficient. Each upper leg contributes a direction correction of
+$.2(.089)-.15(.05)=.0103$ times its upward unit vector. Thus
+\[
+ \Phi=16.57w+h+.0103\sum_{j=1}^{12}P u_j(w),
+\]
+where $P$ projects horizontally, the twelve directions are for the adjacent
+stages, and $h$ is independent of $w$. For every raw leg vector $v$ replace
+normalization by $N(v)=v/\max\{.38044,\|v\|\}$. This agrees on all feasible
+poses.
+
+\textbf{Lemma 6.1.} With the other variables fixed, the map
+$G(w)=-(h+.0103\sum P N(v_j(w)))/16.57$ has a unique fixed point in
+$\R^2$. It depends continuously on those variables. The map’s Lipschitz constant
+in $w$ is less than $.00981$.
+
+\textit{Proof.} $N$ is projection onto the unit ball after scaling. Along
+any nonconstant line its derivative off the sphere is symmetric between
+$0$ and $I/.38044$ in the positive semidefinite order. The two stages have
+opposite translation signs, with six terms each. Their projected derivative
+sum is between $\pm6I_2/.38044$. Integrating along the segment gives the
+claim since $.0618/(.38044\cdot16.57)<.00981$. Apply the contraction theorem.
+Continuity follows by comparing the two fixed point equations and dividing
+the parameter perturbation by $1-.00981$. \hfill$\square$
+
+
+\textbf{Theorem 6.2 (explicit selection).}  For four stages and a 5 kg load let $\mathcal W^*$ denote terminal poses with a nonsingular lift attaining $T_0$. Write terminal position as $(x,H)$, $x\in\R^2$, and
+orientation as the rotation of the normalized quaternion $(1,q)$,
+$q\in\R^3$. Let $o=.016637$, $r=.1553292$, $L=.580434$,
+$d=2r\sin15^\circ$, $h_1=2o+\sqrt{L^2-d^2}$ and $h_3=h_1+2(.5+2o)$.
+Then the following set lies in $\mathcal W^*$:
+\[
+ \boxed{\quad \|x\|_2\le .07,\qquad .46\le H-h_3-2o\le .53,\qquad
+ \|q\|_2\le .01.\quad}
+\]
+The terminal height ranges from approximately 2.167934 to 2.237934 m.
+The rotation axis is arbitrary and the angle can reach $2\arctan(.01)$,
+about $1.146^\circ$. On this set a single smooth choice of interior plates
+attains
+\[
+ T_0=\frac{61.945(9.81)}{6\sqrt{1-d^2/L^2}}\simeq102.26602\ \mathrm N,
+\]
+with each higher stage below 98 N. The set is convex in the displayed
+coordinates and represented by two second-order cone constraints and two
+linear bounds.
+
+
+\sect{Proof of the explicit workspace theorem}
+\sub{A self-mapping ball for the correction}
+ Plates 1, 2 and 3 have identity orientation,
+heights $h_1,h_1+.5+2o,h_3$ and horizontal positions $0,-.16x,w$.
+Let $n=R(q)e_3$. The balance equation is
+\[
+ 16.57(w-.16x)+13.135x-.9oPn+
+ .0103\sum_{i=2}^4\sum_{j=1}^6 P u_{ij}=0 .
+\]
+Here $13.135=7.235+5+.9$. Iterate $G$ from $-.64x$. The ball of radius
+$.002$ around this point maps strictly inside itself. Indeed the horizontal
+stage translations have norms at most $.0112,.0356,.1168$.
+The top anchor perturbation is at most $.157(.02)=.00314$. The six reference
+directions of each aligned stage sum to zero horizontally. Comparing directions
+along a straight interpolation of the leg vectors, the residual after removing
+$16.57(w+.64x)$ is bounded by
+\[
+ |13.135-.8(16.57)|(.07)+.01498(.02)+
+ .0618\left(\frac{.0112+.0356}{.5}+
+ \frac{.1168+.00314}{.46-.00314}\right)<16.57(.002).
+\]
+All upper vertical components exceed .456, and lengths are at most
+$\operatorname{hypot}(.53+.00314,.1168+.08041+.00314)<L$.
+Joint deviations are below $.44+.17+.02$ radians by bounding both
+inclinations to vertical and the top rotation. The first stage satisfies
+the same joint limits directly. The fixed point is smooth by the implicit
+function theorem since clipping is inactive and $\|D_wG\|<1$.
+
+\begin{alg}{Lift a terminal pose without a nonlinear optimizer}
+\item Verify the three bounds of Theorem 6.2. Set the first three plate heights and the first two horizontal positions as above.
+\item Starting at $w_0=-.64x$, assemble the directions of stages 2--4. Set $w_{k+1}$ by isolating $16.57w$ in the balance equation, evaluating the directions at $w_k$.
+\item Stop when $\kappa\norm{w_{k+1}-w_k}/(1-\kappa)$ is below the required horizontal error, with $\kappa=.00981$. Return $w_{k+1}$ and recompute the wrenches.
+\end{alg}
+The stopping rule follows by summing the remaining geometric tail. Starting in the indicated ball, the exact arithmetic error after $k$ iterations is at most $.002\kappa^k$ m. Floating point introduces an additional error. The theorem describes the limiting selection.
+
+\sect{Force bounds on parallel stages}
+
+Let $J$ be positive planar rotation by $90^\circ$ and $\sigma_j=\pm1$
+the twist sign, so $t_j=cb_j+\sigma_j Jb_j/2$. Take moments about the
+center of the lower anchor plane. Write $a$ for the horizontal translation
+of the upper plate center, $B$ for the horizontal center of supported mass
+relative to that origin, and $z$ for the nominal vertical anchor separation.
+For parallel plates each leg is $(a+t_j-b_j,z)$. Put $v_j$ equal to the
+signed upward component of the reaction divided by one sixth of the weight.
+Define
+\[
+ \Delta=\mathbb E(\sigma_j v_j),\qquad C=\mathbb E(\sigma_j b_j v_j).
+\]
+Force and moment balance give
+\[
+ \mathbb E v_j=1,\quad \mathbb E b_jv_j=B,\quad
+ C=2J(a-(1-c)B),\qquad \Delta=-2(B\times a)/r^2,
+\]
+where the planar cross product is scalar. Indeed horizontal force balance
+reads $a+(c-1)B+JC/2=0$, and the axial moment equation reads
+$B\times a+r^2\Delta/2=0$. On each equilateral triple the constant and
+two coordinates form an orthogonal basis. Therefore the unique solution is
+\[
+ \boxed{v_j=1+\sigma_j\Delta+2b_j^\top(B+\sigma_j C)/r^2.}
+\]
+This also proves nonsingularity, including at stage 1. For supported mass
+$M_i$ the axial magnitudes are $(9.81M_i/6)|v_j|l_j/z$.
+
+\textbf{Bounds for stages 2 and 3.} Put $U_i=\sum_j Pu_{ij}$. Subtracting
+the masses below each cut from the zero total horizontal first moment gives
+\begin{align*}
+ B_2&=-\big(.9(-.16x)+.0103U_2\big)/45.375,\\
+ B_3&=.16x-\big(16.57(-.16x)+.9w+.0103(U_2+U_3)\big)/28.805 .
+\end{align*}
+Using $\|U_i\|\le6\|a_i\|/.5$ and Section 7 gives the following parameters for
+$a=Ax+\alpha$, $B=Dx+\beta$, $\|\alpha\|\le p$, $\|\beta\|\le b$.
+\begin{center}
+\begin{tabular}{rrrrrrr}\toprule
+Stage &Mass (kg)&$A$&$D$&$p$&$b$&Peak bound (N)\\\midrule
+2&45.375&$-.16$&0&0&.00026&97.52\\
+3&28.805&$-.48$&.272&.002&.00030&97.82\\\bottomrule
+\end{tabular}
+\end{center}
+With $X=.07$, use orthogonality of $x,Jx$ to obtain
+\begin{align*}
+ |\Delta|&\le 2(X(|A|b+Dp)+pb)/r^2,\\
+ \|B\pm C\|&\le X\sqrt{D^2+4(|A|+.134D)^2}+b+2(p+.134b).
+\end{align*}
+Substitute these bounds into the boxed formula and use
+$l_j/z\le\sqrt{1+((d+X|A|+p)/.5)^2}$.
+
+\sect{The tilted last stage and path lifting}
+
+Now $B=a=x-w$ and $\|a\|\le A=.1168$. Write a leg as
+$(h_j,z_j)=(a+t_j-b_j,z)+(\delta_j,\eta_j)$, with
+$\|(\delta_j,\eta_j)\|\le\epsilon=.00314$ and $z\ge.46$.
+In the horizontal and yaw equations replace $a+t_j-b_j$ by
+$zh_j/z_j=a+t_j-b_j+e_j$. Hence
+\[
+ \|e_j\|\le e=\frac{\epsilon(1+(A+d)/.46)}{1-\epsilon/.46}<.00454.
+\]
+The previous decomposition into two triples is still exact. The horizontal
+and yaw equations now add $2J\mathbb E(e_jv_j)$ to $C$ and
+$-2\mathbb E((b_j\times e_j)v_j)/r^2$ to $\Delta$. Write $v^0$ for the
+unperturbed solution and $\|v\|_{\rm rms}^2=\mathbb E v_j^2$.
+The two corrections have magnitudes at most $2e\|v\|_{\rm rms}$ and
+$2e\|v\|_{\rm rms}/r$, respectively. Thus $v=v^0+Kv$ where the orthogonal
+triple decomposition yields
+\[
+ \|Kv\|_{\rm rms}^2=(\delta\Delta)^2+
+ \frac{2}{r^2}\|\delta C\|^2\le 12(e/r)^2\|v\|_{\rm rms}^2,\qquad
+ \|Kv\|_\infty\le (6e/r)\|v\|_{\rm rms}.
+\]
+In particular $k=\sqrt{12}e/r<.102$ gives invertibility. Since $B=a$,
+$\Delta^0=0$ and $C^0=2cJa$. Hence
+$\|v^0\|_{\rm rms}\le\sqrt{1+8(A/r)^2}$ and
+$\|v^0\|_\infty\le 1+4A/r$. The axial peak is bounded by
+\[
+ \frac{12.235(9.81)}6
+ \left(1+\frac{4A}{r}+\frac{6e}{r}
+ \frac{\sqrt{1+8(A/r)^2}}{1-k}\right)
+ \sqrt{1+\left(\frac{A+d+e}{.46}\right)^2}<98\ \mathrm N .
+\]
+This completes the proof of Theorem 6.2. The accompanying \texttt{margins.py}
+checks the scalar estimates using rational bounds. The independent numerical
+evaluation in \texttt{planner.py} uses the full equilibrium matrices.
+
+\textbf{What remains open.} Theorem 4.2 and Lemma 6.1 give an exact reduction for the
+whole workspace. Fix the first plate, choose all remaining coordinates
+except $w$, recover the unique clipped fixed point and keep precisely those
+choices that pass all original kinematic, nonsingularity and force tests.
+Projecting these choices onto the terminal coordinates gives $\mathcal W^*$.
+On the retained set the clipped and original normalizations agree. The free coordinates can still be
+restricted by nonconvex constraints. The reduction does not establish path
+connectivity of their projection, nor continuous lifting of every path there.
+
+\sect{Printed geometry and a near-optimal translation}
+
+\begingroup\small Use the coordinates of [1, Sec.\ 5] reproduced in the appendix.
+For $r=.1553292$ m the distance of each printed anchor to its ideal
+counterpart is below $.0000006$ m, as checked with radicals in
+\texttt{vertical.py}. Thus a leg changes by at most $\epsilon=.0000012$ m.
+Write $D=.580434$ and $b=.38044$ for the actual stroke bounds.
+
+\textbf{Corollary 10.1.} For these printed coordinates a universal lower bound is
+\[
+ \frac{Mg}{6\sqrt{1-\rho^2}},\qquad
+ \rho=\frac{d}{D+\epsilon}-\frac{\epsilon}{b}.
+\]
+\textit{Proof.} The corresponding ideal legs have length at most $D+\epsilon$.
+Their vertical components stay positive by the fixed lower joint cones
+(the rest directions deviate by less than $11^\circ$ from vertical).
+The proof of Lemma 4.1 bounds the root mean square of their horizontal
+direction components below by $d/(D+\epsilon)$. Normalizing two nonzero vectors
+$x,y$ changes them by at most $\|x-y\|/\sqrt{\|x\|\|y\|}$ in direction,
+by expanding the squared norms. Here a slightly sharper argument avoids
+using the shorter ideal length. If $x$ is actual and $y$ ideal then
+$\|\widehat x-\widehat y\|$ need not be bounded by $\epsilon/b$.
+Instead compare $\|x_{xy}\|/\|x\|$ to $\|y_{xy}\|/\|y\|$ via their polar angles.
+Both angles are acute, so the difference of their sines is at most the sine
+of their difference, bounded by the sine of the angle between the vectors
+when that angle is acute. The latter is at most $\epsilon/\|x\|$ by projecting
+$x$ orthogonally to $y$. Apply the reverse triangle inequality for the root
+mean square and the vertical equilibrium argument. \hfill$\square$
+
+\textbf{Numerical checks at 5 kg.} Here $M=12.235+16.57(n-1)$ kg. Upper
+bounds use the first plate height .6081120046 m and spacing .5069351 m above it,
+with all plates centered. These targets vary with $n$.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+Stages & Universal lower bound (N)& Upright upper bound (N)\\\midrule
+3&74.91029&74.91158\\
+4&102.26597&102.26771\\
+8&211.68866&211.69226\\
+16&430.53404&430.54137\\
+32&868.22480&868.23957\\
+33&895.58047&895.59570\\\bottomrule
+\end{tabular}
+\end{center}
+Thus 32 is the largest feasible stage count for \emph{some} pose at 5 kg under
+the paper's 889.644 N cap in this static model.
+
+For a moving example use the four-stage heights in this table, identity orientations, zero $y$ coordinates and linear interpolation of $x$.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Plate & Height (m)&Starting $x$ (mm)&Finishing $x$ (mm)\\\midrule
+Base &0&0&0\\
+1&0.6081120046&0&0\\
+2&1.1150471046&12&$-12$\\
+3&1.6219822046&52&$-52$\\
+4 (end effector)&2.1289173046&$-80$&80\\\bottomrule
+\end{tabular}
+\end{center}
+The straight-interior baseline exceeds 122.48280 N at the right endpoint. For the compensated motion, \texttt{sweep.py} covers $[-1,1]$ by 2,048 closed
+intervals. It checks stroke, both joint cones, upward direction and equilibrium
+with interval Gaussian elimination on each interval. The four peak bounds
+in newtons are $102.26969,97.64242,95.40260,88.83920$ from bottom to top.
+All pivots exclude zero. This proves a gap at most .00372 N throughout.
+
+\endgroup
+\sect{A globally bounded two-stage instance}\label{compressed}
+
+\medskip
+The two-stage example of Beach et al.\ [1, Sec.\ 2.5] fixes the top plate at
+$(0,0,0.65)$ m with identity orientation. The stack must bend to fit this height.
+The paper reports local peaks of 457--519 N and difficulty solving the QCQP globally.
+The paragraph does not identify the external load. We reconstruct the example at
+three explicit loads using the printed geometry. Direct comparison requires the original instance.
+
+\textbf{Theorem 11.1 (computer-assisted).}
+Let $F(x,m)$ be the largest absolute leg force at pose $x$ with a centered
+payload of $m$ kg, and $V(m)=\inf_x F(x,m)$ under the static model in Appendix~\ref{instance}.
+For either upper-stage convention described there, the following strict bounds hold.
+The last two columns describe the lower-bound computation on an Apple silicon Mac
+with eight worker threads. Times exclude compilation and control runs.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Payload & Lower bound (N)& Upper bound (N)& Boxes visited & Seconds\\\midrule
+0 kg &348.760&348.761&544,762&2.90\\
+5 kg &417.227&417.228&549,984&2.82\\
+10 kg &485.105&485.106&540,730&2.86\\\bottomrule
+\end{tabular}
+\end{center}
+\textit{Proof.} The checker in the appendix excludes the lower thresholds even when
+upper-stage force limits are dropped. Separate interval evaluations of explicit
+poses in \texttt{witnesses.py} establish the upper bounds. \hfill$\square$
+
+\textbf{Corollary 11.2.} For $M=5,10$, the optimal worst peak for a single pose
+over $[0,M]$ lies in the same interval as $V(M)$. Nevertheless $V$ is nonconvex.
+
+\textit{Proof.} At a fixed nonsingular pose the equilibrium right-hand sides are
+affine in mass. Each leg force is affine, so $F(x,\cdot)$ is convex. The worst peak
+occurs at an endpoint. The $M$-kg witnesses give peaks below 356.741 and 363.856 N,
+respectively, at zero load. The heavy endpoint supplies the lower bound.
+Meanwhile $V(5)>417.227>416.9335>(V(0)+V(10))/2$. \hfill$\square$
+
+\textbf{Theorem 11.3 (cost of one pose).} For the two possible loads 0 and 10 kg,
+\[
+ 9.865 < \inf_x\max_{m\in\{0,10\}}\big(F(x,m)-V(m)\big)<9.867\quad\text{N}.
+\]
+\textit{Proof.} The joint search excludes a common pose with peaks at most
+358.626 and 494.971 N (573,780 boxes, 4.23 s). Subtract the upper bounds of
+Theorem 11.1. Conversely one witness gives peaks below 358.627 and 494.972 N.
+Subtract the lower bounds. The strict lower bound follows also for an infimum
+since both upper inequalities in Theorem 11.1 have positive slack. \hfill$\square$
+
+\small This last statement concerns two loads. Convexity of $F$ alone does not place the
+maximum of $F(x,m)-V(m)$ over a continuous interval at an endpoint.
+\normalsize
+
+\sect{Minimax regret over a continuum of payloads}
+
+Return to the two-stage instance in the appendix. For fixed pose $x$ let
+$F(x,m)$ denote the peak and $V(m)=\inf_xF(x,m)$. The same results hold
+under both upper-stage conventions in the appendix.
+
+\textbf{Theorem 12.1 (computer-assisted).} The continuous-load minimax regret satisfies
+\[
+ 9.86592<\inf_x\sup_{0\le m\le10}\{F(x,m)-V(m)\}<9.86598 \quad\text{N}.
+\]
+Furthermore $V$ is neither convex nor concave.
+
+\textit{Proof.} The joint exclusion in \texttt{fine.cpp} rules out simultaneous
+peaks at most 358.62676 and 494.97138 N for 0 and 10 kg (595,928 boxes).
+Individual witnesses in \texttt{extended.py} give $V(0)<348.76084$ and
+$V(10)<485.10546$. Subtraction gives the strict lower bound, with uniform
+positive slack from the two witnesses.
+
+For the upper bound, let $L_1,L_2$ be the affine functions specified by
+the table below. The seven-variable interval search \texttt{continuous.cpp}
+excludes $F(x,m)\le L_i(m)$ over the entire product of pose space and
+$[0,10]$ for each row separately.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+&0 kg&5 kg&10 kg&Boxes\\\midrule
+$L_1$&348.76081&409.345405&469.93000&1,510,054\\
+$L_2$&333.58000&409.34272&485.10544&1,554,596\\
+One fixed pose, upper bounds&358.62679&419.20700&494.97141&\\\bottomrule
+\end{tabular}
+\end{center}
+Use $L_1$ on $[0,5]$ and $L_2$ on $[5,10]$. For the last witness in
+\texttt{extended.py}, $F(x,\cdot)-L_i$ is convex. Its endpoint values on
+each respective interval are strictly below 9.86598 N. Since $V\ge L_i$,
+this proves the claim for every mass without assuming convex regret.
+
+For nonconvexity use $V(5)>417.227$ from the fixed-mass search and the
+two individual upper bounds. Conversely the 7 kg witness gives
+$V(7)<443.82974<.3(348.76081)+.7(485.10544)$, violating concavity.
+In particular interpolating only the optimal endpoint values would give
+an invalid lower bound. \hfill$\square$
+
+\textbf{How the continuum is covered.} The seventh variable is mass. In
+Lemma C.1 of the appendix add its exact linear contribution to the right
+side of each preconditioned equation. For a row multiplier $(\mu,\nu)$
+the new coefficient is $-9.81\nu_3$. In the reciprocal-length inequality
+retain $L_i(m)/d_j$ exactly as an affine term. Enclose the factor $L_i(m)$
+of the pose derivative and remainder by its interval range. This covers
+the mixed terms. The proof otherwise uses the same contractions. Run
+\texttt{sh replay-new.sh} to reproduce the new checks.
+
+\sect{Motion planning inside and outside the optimal region}
+\begin{thm}[A path of globally optimal poses]
+For every continuous terminal curve in Theorem 6.2 the explicit selection gives $P=T_0$. For any two terminal coordinates in that set the minimax path value over all connecting terminal paths is also $T_0$. These statements allow the endpoint internal plates to be chosen by the selection.
+\end{thm}
+\begin{proof}
+The product of two Euclidean balls and a height interval is convex in the coordinates $(x,H,q)$. Interpolate there and apply the smooth selection. For a prescribed curve use the same selection pointwise. Theorem 4.2 proves optimality at every time. A smooth scalar change of time preserves all quasi-static bounds.
+\end{proof}
+\includegraphics[width=\linewidth]{lift.pdf}
+\captext{Figure 2. The tool traces a 70 mm radius circle with gap $.495+.034\sin(4\pi t)$ and $q=.01(\cos6\pi t,\sin6\pi t,0)$. The compensating plates move oppositely. The right panel evaluates the full matrices. The proof covers all paths in the region.}
+
+\sub{Planning beyond a single section}
+Near large bends the section need not exist. A finite planner can instead build a layered graph. At task waypoint $k$ store several internal poses, including different local minima. Between successive layers keep only edges with feasible interpolation. Assign each edge a peak bound $c_e$ and nonnegative secondary cost $d_e$, for example the integral of squared leg forces plus weighted squared stroke rates for a specified time law.
+\begin{alg}{Bottleneck first, secondary cost second}
+\item Set the source value to zero and the rest to $\infty$. Update in layer order by $B(v)=\min_{uv}\max\{B(u),c_{uv}\}$.
+\item Set $C=B(\mathrm{sink})$. Report failure on this graph if $C$ is infinite. Otherwise delete edges with $c_e>(1+\epsilon)C$.
+\item On the retained graph compute a shortest path with lengths $d_e$ and return its interpolants. Use $\epsilon=0$ for exact priority.
+\end{alg}
+\sect{Bottleneck paths and continuous edge bounds}
+\begin{prop}[Finite-graph guarantee]
+Algorithm 3 obtains the smallest peak edge label and then the least total cost under the chosen peak allowance in $O(|V|+|E|)$ operations on a layered graph. With valid upper labels the output has a certified peak at most $(1+\epsilon)C$.
+\end{prop}
+\begin{proof}
+Every path to $v$ arrives via a predecessor $u$. The maximum is monotone in the prefix peak, proving the recurrence by induction. A path meets the allowance precisely when every edge survives deletion. Additivity then gives the second recurrence by the same induction. Each pass visits each edge once. Conservative labels optimize a bound, and a finite graph can miss better continuous paths.
+\end{proof}
+A single lexicographic prefix label can fail. Suppose two prefixes have (peak, cost) pairs $(1,100)$ and $(2,1)$. A final edge $(3,0)$ equalizes the peaks, so pruning the second prefix loses the optimal cost. For cyclic support graphs one can replace the two scans with bottleneck and ordinary nonnegative shortest-path searches. This algorithm is a planning option, distinct from the local trajectory fits used in the experiments.
+
+\begin{lem}[Between-sample force enclosure]
+On a time cell let $A=A_0+E$ and $W=W_0+e$, with $\norm E\le\delta$, $\norm e\le\eta$ in compatible Euclidean norms. If $\norm{A_0^{-1}}\le K$, $K\delta<1$ and $f_0=A_0^{-1}W_0$, then every point of the cell is nonsingular and
+\[
+ \norm{f-f_0}\le \frac{K}{1-K\delta}\big(\eta+\delta\norm{f_0}\big).
+\]
+\end{lem}
+\begin{proof}
+Apply the geometric series to $I+A_0^{-1}E$. Then use $A(f-f_0)=e-Ef_0$.
+\end{proof}
+\begin{alg}{Adaptive validation of one interpolant}
+\item Enclose lengths and clearances on a cell. For a leg vector with speed at most $v$ and length at least $b'>0$, its unit direction has speed at most $v/b'$ by differentiating normalization.
+\item Bound changes of every moment column by the product rule, and every mass moment by its weighted speed sum. Multiply by the half-width to obtain $\delta,\eta$ at the midpoint. Use consistent origin shifts and moment scaling.
+\item Accept if every geometric inequality and the peak bound have adequate margin. Reject a verified violation. Otherwise subdivide or return unresolved at the depth limit.
+\end{alg}
+With convergent enclosures, compactness, strict margins and uniform nonsingularity, sufficiently small cells pass. Exact boundary contacts may require separate one-sided arguments. A floating-point implementation needs outward bounds for certification.
+
+\sect{Large bends, ground contact and support reversal}
+Let $D_i$ and $v_i$ be the final relative rotation and translation of stage $i$ expressed in the preceding frame. Use the principal logarithm on the selected rotation branch, a nominal upright spacing $h=.5069351$, control $c_i\in\R^3$ and scalar $|\gamma_i|<1$. For $0\le s\le1$ set
+\begin{align*}
+ R_i(s)&=R_{i-1}(s)\exp\big((s+\gamma_i s(1-s))\log D_i\big),\\
+ p_i(s)&=p_{i-1}(s)+R_{i-1}(s)
+ \big((1-s)h e_3+s v_i+s(1-s)c_i\big).
+\end{align*}
+All variables are shared over the path. The controls vanish at the endpoints. Differentiation gives phase speed $1+\gamma_i(1-2s)>0$. In the first reach and the original four-stage walk $\gamma_i=0$.
+
+\begin{alg}{Local search for a large bend}
+\item Fit an endpoint by minimizing a peak epigraph with terminal position and orientation constraints. Start from a bent arc or a previously fitted pose. For walking, prescribe landing separation and a half-turn about the world $y$ axis.
+\item Initialize the relative interpolant. For each path sample evaluate all lengths, joint directions, relative diagonal entries, floor gaps and static solves. For a walking search include both choices of fixed end.
+\item Apply sequential least squares programming to minimize scaled peak plus a quadratic deviation penalty. Refine the phase grid and warm start. To seek a longer step, free the separation and maximize it with a peak cap.
+\item Recheck on a dense independent grid. Where continuous evidence is required, apply Algorithm 4 or interval evaluation. Keep unresolved edges out of a certified graph.
+\end{alg}
+\sub{Geometry of the contact test}
+For a centered cylindrical plate with normal $v$, radius $a$ and half-thickness $o$, the minimum height is $p_z-a\norm{v_{xy}}-o|v_z|$. This follows from the support function of a disk and a segment. At the two end faces replace the final term by $\min(0,ov_z)$ at plate 0 and $\min(0,-ov_z)$ at plate $n$. The payload is a point at the end face. The four-stage reach ends at approximately $(.73783,-.05732,0)$ m with downward normal.
+
+The reach diagnostic uses 20,000 midpoint cells and scales torques by $1/.157$. Its force bounds are 694.39, 697.09, 701.79 and 269.21 N, rounded up. It checks the final rim using a one-sided descent estimate. These are ordinary floating-point estimates. The interval proof in Section 10 concerns a different, shorter motion.
+\sect{A periodic two-ended gait}
+\begin{thm}[Change of base]
+Let $(p_i(s),R_i(s))$ be a path with plate 0 fixed, ending at $s=1$ with plate $n$ at $(b,D)$. Define
+\[
+ Q(s)=D R_n(s)^T,\qquad
+ \widetilde p_i(s)=b+Q(s)(p_i(s)-p_n(s)),\qquad
+ \widetilde R_i(s)=Q(s)R_i(s).
+\]
+The new path fixes plate $n$, agrees with the old one at touchdown, and preserves all interplate kinematics and internal distances. It preserves rank of every stage matrix.
+\end{thm}
+\begin{proof}
+Substitution gives $(b,D)$ at the last plate and $Q(1)=I$. At each parameter the operation is a single rigid transformation. Relative rotations and relative translations in local coordinates are unchanged. A stage matrix is premultiplied by a block rotation followed by a block triangular change of moment origin, both invertible.
+\end{proof}
+Gravity and the floor are fixed in world coordinates, so both must be reevaluated. For a fixed end at $n$ take the gravity wrench on the plate-0 side with reversed sign, keeping the original direction of every leg. In the reference cut approximation the leg on the cut itself is still excluded.
+
+\begin{prop}[Repeatable translation]
+Suppose two arch paths from the same aligned start of height $H$ end with last plate at $(\pm a e_1,D)$ for $D=\operatorname{diag}(-1,1,-1)$. Assume both anchoring choices are feasible and the stationary handoffs are feasible. Then alternating the arches advances the upright stack by $2a e_1$ in two steps.
+\end{prop}
+\begin{proof}
+Follow the positive arch and reverse its changed-base path. At the upright end the last plate is at $ae_1$ and the first at $ae_1+He_3$, since $De_3=-e_3$. Translate the negative arch by $2ae_1$. Its changed-base upright state has exactly those centers and all the same rotations, including the internal frames. Follow this changed-base path forward and the translated original path backward. The last state is the starting stack translated by $2ae_1$. Translation preserves gravity forces after the corresponding change of moment origin.
+\end{proof}
+\sub{What the proof requires}
+The two arches may have different internal shapes at touchdown. The join occurs upright. No reflection symmetry of the anchor pattern is assumed. In particular a single arch played forward and backward about the original base gives zero translation. A pause at each change of support allows a smooth transfer. A flat foot without a resisting couple is generally insufficient. In the four-stage walk the largest horizontal mass-center offset is about .501 m, well outside the .177 m plate radius.
+
+\sect{Multiple supports and static load sharing}
+When a moving base changes, the two one-sided approximations omit different cut-leg weights. For a single equilibrium system during handoff, attach the motor mass .2 at $B+.089u$ to the lower node and shaft mass .15 at $T-.05u$ to the upper node. This is a specified nodal allocation, preserving total gravity force and moment. It changes some internal forces relative to Section 2. With plate and payload masses included, denote the nodal world gravity wrenches by $w_i$. At each fixed plate $i\in S$ allow a reaction $r_i$ about the same origin. Elsewhere put $r_i=0$.
+
+\begin{prop}[Fixed-pose load sharing]
+At a nonsingular pose the complete nodal equilibrium is equivalent to
+\[
+ \sum_{i=0}^n (w_i+r_i)=0,\qquad
+ A_j\tau_j=\sum_{i=j}^n(w_i+r_i),\quad 1\le j\le n .
+\]
+For polyhedral fixture limits, minimizing the largest absolute axial load is a linear program. With Euclidean force and moment capacities it is a second-order cone program.
+\end{prop}
+\begin{proof}
+Sum the node equations from the tip down. Opposite internal wrenches cancel because the two points on each leg have the same moment along its axis. Conversely subtract consecutive cuts, taking the total at the left and zero beyond the tip. With fixed geometry, $r_i=(m_i,f_i)$ has local moment $m_i-p_i\times f_i$, a linear function. Add $-t\le\tau_{jk}\le t$ and the specified convex limits.
+\end{proof}
+\begin{thm}[Stationary transfer]
+At a common pose suppose two support patterns have feasible equilibria. Extend reactions by zero on unused fixtures. If the union can engage simultaneously and the limits on it are convex and contain both solutions, the linear interpolation of reactions and leg forces is feasible, with peak no larger than the larger endpoint peak.
+\end{thm}
+\begin{proof}
+The equations are affine with identical geometry and external load. Convexity preserves the constraints. The infinity norm is convex.
+\end{proof}
+This gives a continuous schedule after composing the interpolation with $3s^2-2s^3$. It does not predict actual elastic load sharing. Locked interfaces can develop internal preload. The earlier four-stage film uses an illustrative interpolation of the two reference-cut solves. The theorem applies directly to the common nodal model in the new six-stage film.
+
+\sub{Computational alternatives}
+After solving the LP, fix a peak allowance and minimize total squared loads or squared changes from the preceding state by convex quadratic programming. Unknown attachment locations introduce a discrete choice. For fixed candidate poses, a binary attachment variable can bound each reaction by a scaled fixture capacity. A moving plate cannot remain rigidly latched unless its frame is constant.
+\sect{A rail gait with bounded support spacing}
+Let $n=4k+2$, $k\ge1$. Place the chain along a straight horizontal or upward vertical rail with all plate frames aligned and their common third axis pointing along the rail. Ignore fixture dimensions and assume rigid attachment at the specified indices and positions. Write $a_i$ for axial center coordinate and repeat the pattern
+\[
+ d_i=(-1,0,1,0)_{i\bmod4},\qquad
+ a_i=.49i+\lambda d_i+c,\qquad -.07\le\lambda\le.07.
+\]
+Here $d_0=-1$. Sets $S_0=\{i:i\equiv0\pmod4\}$ and $S_2=\{i:i\equiv2\pmod4\}$ alternate. The pattern is independent of the two alternating anchor orientations.
+\begin{alg}{Periodic rail motion and local support reactions}
+\item Begin with $\lambda=-.07$ and $c=0$. Latch $S_0$. Increase $\lambda$ to .07 and increase $c$ by the same amount. Thus $c$ advances .14 while every latched coordinate stays fixed.
+\item At rest engage $S_2$, transfer the load and release $S_0$. Decrease $\lambda$ to $-.07$, increasing $c$ by .14. Engage $S_0$ and transfer back.
+\item For each moving phase assign every node to its nearest active plate in index distance, splitting ties equally. Set each reaction to the negative total assigned wrench. Evaluate the cut equations. During a handoff use the preceding theorem.
+\item Repeat with the new $c$. Only the scalar shift has changed, by .28 m.
+\end{alg}
+In the first stroke $da_i=(1+d_i)d\lambda$, and in the second $da_i=(d_i-1)d\lambda$. All plates move monotonically along the rail. Neighbor spacings are .42 to .56 m, so the axial anchor gap is $z\in[.386726,.526726]$. The length $\ell=\sqrt{z^2+d^2}$ lies within the stated stroke. Inclinations to the common axis are below $12^\circ$, well inside the neutral-axis cones. The parallel-stage inverse proves nonsingularity.
+
+\includegraphics[width=\linewidth]{latches.pdf}
+\captext{Figure 3. Latches at plates 0 and 4 exchange load with plates 2 and 6. Intermediate chain lengths $4k+2$ insert more copies of the same four-index pattern.}
+
+\sect{A force bound independent of chain length}
+\begin{thm}[Uniform rail bound]
+For the symmetric anchors, original plate masses, 5 kg centered at node $n$ and nodal gravity model, Algorithm 6 has peak axial force below 852 N on a horizontal rail and below 50 N on an upward vertical rail, for every $n=4k+2$, $k\ge1$. This assumes fixtures can supply the assigned wrenches.
+\end{thm}
+\begin{proof}
+Each node's assigned weight and the opposite part of its support reaction cancel in a cut unless the node and support lie on different sides. Between consecutive supports four intervals apart, the crossing contributions are from at most a full neighboring node and half the middle node, all on one side. At the ends an overhang contains at most one interior node plus one terminal node. Consequently the crossing masses at distance one and two from the support are at most 16.57 and 13.135 kg. Put $M\le29.705$ for their sum, counting fractional assignments.
+
+Use the cut ring nearer the support as the local lower ring, reversing the axial direction and interchanging rings when needed. The two triples still have opposite twists of $30^\circ$. The aggregate of each motor or shaft group has zero transverse first moment by symmetry. The absolute axial first moment of one node relative to its center is at most
+\[
+ 6[.2(o+.089)+.15(o+.05)]<.187\ \mathrm{kg\,m}.
+\]
+Thus for nonzero crossing mass the center of gravity has positive axial distance $b'$ from the lower anchor plane. Indeed even a mass center shifted by $.187/8$ m remains above it. Using the same bound twice,
+\[
+ M b'\le .56(16.57+2\cdot13.135)+.374<24.38,
+ \qquad b'\le1.12+.187/8<1.144 .
+\]
+For vertical gravity symmetry gives six equal magnitudes $Mg\ell/(6z)$, less than 50 N since $\ell/z<1.022$.
+
+For horizontal gravity let $K$ denote the required transverse resultant of magnitude $Mg$. Use unnormalized columns $(t_j-b_j,z)$ with coefficients $s_j$, so axial magnitudes are $\ell|s_j|$. Vertical balance and yaw give $\sum s_j=\sum\sigma_j s_j=0$. The bending moment and transverse force equations give
+\[
+ B=\sum b_js_j=-b'K/z,\qquad
+ C=\sum\sigma_jb_js_j=-2J(K+(1-\cos30^\circ)B).
+\]
+Indeed the transverse moment is $-zJB=b'JK$. By the triple decomposition of Section 8, $s_j=b_j^T(B+\sigma_j C)/(3r^2)$. Here $B$ and $C$ are orthogonal and $0\le(1-\cos30^\circ)b'/z<1$. Hence
+\[
+ \ell|s_j|\le\frac{9.81}{3r}
+ \sqrt{(1.022\cdot24.38)^2+(2\cdot.534\cdot29.705)^2}<852 .
+\]
+An empty cut is trivial. The stationary transfer theorem completes the proof.
+\end{proof}
+
+\sect{How many attachments are necessary?}
+The construction in Section 18 uses a number of active fixtures proportional to chain length. Could an entirely different support pattern have a sublinear count? The following obstruction holds even for a robot that may select its internal forces without the nearest-support rule.
+
+\begin{thm}[A lower bound on simultaneous attachments]
+Consider a static chain under gravity in the nodal model with original masses, no other external support and axial cap $C$. Let $a$ be the number of attached plates, including any supporting ends. Suppose every leg has absolute vertical direction cosine at most $\eta$. Then with
+\[
+ b_\eta=\left\lfloor\frac{12C\eta}{16.57g}\right\rfloor,\qquad
+ a\ge\left\lceil\frac{n}{1+b_\eta}\right\rceil-1 .
+\]
+For the horizontal rail of Section 18 one may use $\eta=.204$ and $C=889.644$ N, giving $b_\eta=13$. In any orientation $\eta=1$ gives $b_\eta=65$.
+\end{thm}
+\begin{proof}
+Sum the force equations over a consecutive block of $b$ unattached interior plates. Every internal leg cancels. At most six legs on either side can contribute vertical support. Each contributes at most $C\eta$, whereas each interior node weighs $16.57g$ including its allocated actuator masses. Hence $16.57gb\le12C\eta$. At least $n-1-a$ interior plates are free, partitioned into at most $a+1$ such blocks. Thus $n-1-a\le b_\eta(a+1)$, giving the stated bound. On a horizontal rail the gravity direction is transverse to the common axis. The transverse leg component has length $d$, and $d/\sqrt{.386726^2+d^2}<.204$.
+\end{proof}
+
+\begin{prop}[Order of growth]
+For the straight horizontal family $n=4k+2$ with the stated cap, the minimum number of simultaneous attachments required at a moving phase grows as $\Theta(n)$. The same order holds if the maximum over an entire rail cycle, including stationary transfers, is counted.
+\end{prop}
+\begin{proof}
+The theorem gives $\lceil n/14\rceil-1$ at every instant. Algorithm 6 uses $k+1$ during a stroke and at most $2(k+1)$ during a transfer. Theorem 19.1 supplies the axial cap. These bounds differ by constants independent of $n$.
+\end{proof}
+\sub{Interpretation}
+The extra fixtures allow arbitrarily long chains at a bounded peak in this ideal model. Each carries only a bounded neighborhood of loads. A fixed number of fixtures would eventually fail even with unlimited reaction capacity at each fixture, since a long unsupported block must still transmit its weight through two sets of six legs. The lower bound is deliberately conservative. Moment balance, local geometry or constrained fixture reactions may force closer spacing.
+
+\sect{Six-stage experiments with changing supports}
+The same six-stage mechanism is evaluated in three separate tasks. The first uses two end fixtures. The rail tasks alternate sets $\{0,4\}$ and $\{2,6\}$. Four latches may engage during a stationary transfer. We model full wrenches applied at plate centers. The rods connecting the plates to the rail in the animation symbolize these constraints. We do not plan a transition between the three environments.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Peak leg (N)}&\multicolumn{2}{c}{Peak fixture moment (N\,m)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Motion & Original & Lighter & Original & Lighter\\\midrule
+End-over-end &1134.8&863.4&566.1&422.5\\
+Horizontal crawl &643.7&502.6&184.3&136.6\\
+Vertical climb &49.6&38.7&0&0\\
+Horizontal, single support &3740.5&2843.6&1652.4&1258.9\\
+Vertical, single support &160.3&120.4&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 1. Maxima over 10,001 phase samples of each shape family and the relevant supports. The last two rows hold only plate 0 fixed and replay the same straight shapes as static controls. They provide no net motion. Moments are about each supported plate center.}
+\medskip
+\includegraphics[width=.49\linewidth]{m0.png}\hfill\includegraphics[width=.49\linewidth]{m1.png}
+\captext{Figure 4. Stationary transfer during a walk and recovery during a crawl. Reaction bars show only the vertical components.}
+
+The film uses 70\% of each plate mass, unchanged actuator masses and a 5 kg point payload. This reduces total mass from 104.42 to 78.374 kg. At this mass the maximum fixture forces in the three tasks are 768.85, 527.44 and 527.44 N. Even with zero modeled bending moment, an upward climb needs a fixture that resists gravity. A lateral offset of the actual connection from the plate center adds a transport moment.
+
+The two arches traverse 1.56 m. Four rail cycles advance 1.12 m horizontally or vertically. Presentation times are illustrative. Nonzero reaction at a latch requires that the latch be engaged. We assume make-before-break engagement at rest. The nodal balance residuals were below $10^{-8}$ in SI units. The smallest sampled actuator centerline separation was about 33.27 mm. This is no clearance guarantee for physical cylinders or latches.
+
+\sect{Length, mass and walking distance}
+\sub{The cost of a long unsupported span}
+In the midpoint model, $n$ identical horizontal links of length $\ell$ and mass $m$ place their centers at $(i-\tfrac12)\ell$. The bending moment of gravity at the base is
+\[
+ mg\ell\sum_{i=1}^n(i-\tfrac12)=\tfrac12mg\ell n^2 .
+\]
+If only six legs with base anchor radius $r$ resist the moment about the anchor-plane center, each contributes at most $rT$ at peak $T$. Thus $T\ge mg\ell n^2/(12r)$ in this idealization. The rail construction changes which loads cross each cut. It trades a growing free span for a growing number of fixtures.
+
+\sub{Matched 0.78 m steps in the reference cut model}
+These earlier tests retain the cut-leg omission of Section 2 to compare with the four-stage design. Each sign uses a separate local fit. On the last pass we also allowed the stage rotations to progress at different rates. Reported forces and moments are the larger values across both arch signs and both choices of support.
+
+\includegraphics[width=\linewidth]{length.pdf}
+\captext{Figure 5. The same 5 kg payload with uniform unmodified stages. The dashed threshold is 889.644 N. The six-stage force differs from Table 1 because of the actuator weight allocation.}
+
+For four, five and six stages the upright heights are 2.028, 2.535 and 3.042 m. Keeping the same paths and bringing total mass down to 71.28 kg by reducing only plate masses gives peaks 701.9, 767.8 and 796.3 N. For $n$ stages the required plate ratio is $(4\cdot16.57/n-2.1)/14.47$. This calculation uses the affine payload argument of Section 3 with a structural parameter instead of payload. Material feasibility is unknown.
+
+\sub{Longer steps}
+The four-stage 0.78 m example with synchronous rotations reaches 705.4 N. Refitting for a common 1.07 m separation gave sampled peaks 854.7 and 872.5 N on the two signs, or about 37\% more travel per step. This is a feasible candidate on the test grid. There is no optimality claim. The largest force need not occur at touchdown. Searching only the stationary arch can miss a severe intermediate load.
+
+\sect{Design search with a secondary objective}
+Return to the four-stage reach with a prescribed tool path. The second task fixes reach phase .55 and turns all moving plates by a common world yaw from $-.22$ to $+.22$ rad, keeping the bottom anchors fixed. The two chain designs share all plate frames. A third design, the hybrid, follows only the last two. These choices isolate changes in geometry and supported mass.
+
+For stage $i$ scale both anchor radii by $q_i$. Model each half-plate as $7.235q_i^2$ kg, with fixed thickness and fixed actuator weights. Fix $q_1=1$ and take nonincreasing $q_2,q_3,q_4$ in $\{.65,.70,\ldots,1\}$. There are $\binom{10}{3}=120$ triples. Let $P$ and $S$ denote the maximum absolute load and root-mean-square load over all samples and legs of both motions.
+\begin{alg}{Finite design search}
+\item Generate the ordered triples. Update the neutral directions for the new radii. Screen lengths, two joint cones and determinant signs on each task.
+\item Evaluate $P,S$ on the surviving designs. Retain those with $P\le1.01\min P$. Minimize $S$ among them. Strict lexicographic priority would use factor one.
+\item Repeat with a denser grid and evaluate payload and mass perturbations without changing the paths.
+\end{alg}
+All candidates passed the initial screens. Both 401 and 10,001 points per task selected $(1,.80,.75,.65)$. On the dense grid, strict peak minimization selected $(1,.75,.75,.65)$ at 554.98 N peak and 298.60 N RMS. Accepting 555.85 N reduced RMS to 293.35 N. These are finite-grid results.
+
+\includegraphics[width=\linewidth]{trade.pdf}
+\captext{Figure 6. Left, competing criteria on the coarse design grid. Right, peak reach force as the predicted weight saving is realized proportionally.}
+
+Keeping the selected small radii but restoring the original masses raises the floor-reach peak to 920.05 N. The crossover with the original 692.82 N reach occurs when roughly 62.21\% of the assumed 19.89625 kg saving is realized. The radius change alone can therefore make performance worse. The design envelope depends on the mass model as strongly as on the optimization method.
+
+\sect{A serial arm with a Stewart wrist}
+An alternative carries the last full-size stage on two $L=.8$ m links with base yaw, two pitch axes and a three-axis gimbal. Each link weighs 3 kg at its midpoint. The elbow and gimbal each add 2 kg. Let $w=p_3$, $\psi=\operatorname{atan2}(w_y,w_x)$ and $\theta=\operatorname{atan2}(\norm{w_{xy}},w_z)$. Set
+\[
+ \delta=\arccos\frac{\norm w}{2L},\qquad
+ \alpha=\theta-\delta,\quad\beta=\theta+\delta,\qquad
+ e=L R_z(\psi)R_y(\alpha)e_3 .
+\]
+Adding the equal-length vectors at $\theta\pm\delta$ gives $w=e+LR_z(\psi)R_y(\beta)e_3$. Factor $(R_z(\psi)R_y(\beta))^TR_3$ in intrinsic ZYX angles. Resolve the wrist moment along the successive gimbal axes. At the upright yaw singularity use the outgoing direction. No physical gimbal stops are specified.
+
+With distal mass $c=18.57+m$, distal first moment about $w$ denoted by $h_w$ and $E=(R_z(\psi)e_y)^T(h_w\times\mathbf g)$, taking moments gives
+\[
+ a=gL(6.5+c)\sin\alpha,\quad b=gL(1.5+c)\sin\beta,\qquad
+ (\tau_s,\tau_e)=(a+b+E,\ b+E).
+\]
+The 6.5 kg coefficient is the half-link equivalent 1.5 plus the 2 kg elbow and 3 kg forearm. Ideal compensation subtracts $(a_5+b_5,b_5)$ evaluated at the current angles and 5 kg calibration. At this payload both residuals equal $E$, at most 59.7 N\,m on the grid, versus raw peaks 236.3 and 238.3 N\,m. Compensation adds no mass in this model. Spring synthesis is a separate problem~\cite{gravity}.
+
+\includegraphics[width=.87\linewidth]{profiles.pdf}
+\captext{Figure 7. Blue, uniform chain. Green, taper. Orange, hybrid. The hybrid curve includes only its six linear legs in the first row. Its largest base moment, 236.3 N\,m, exceeds the taper's 205.9 N\,m. Internal compensation cannot remove the external gravity moment.}
+
+\sect{Conclusions and open problems}
+The pose and motion questions coincide in one useful situation. Once the bottom plate is fixed at the unique equality geometry, two horizontal degrees of freedom can remove the net bending moment. If the other stages retain force slack, the terminal pose may vary without any change in the optimum. This explains why a path can move a payload while leaving the largest axial force exactly constant. It also explains why a different objective is needed to distinguish such paths.
+
+For a changing base the governing distinction is which weights cross each stage. The two-ended walk changes the direction of the cumulative load. Intermediate fixtures change the length of the loaded span. A vertical rail retains approximately axial loading. A horizontal rail still requires substantial bending moments from the fixtures. These differences matter even when the same geometric stroke is used.
+
+\sub{Questions for a subsequent study}
+\begin{enumerate}
+\item \textbf{Topology of the equality set.} Does each attainable terminal pose at $T_0$ belong to the same path component as the upright pose? The contraction gives a unique correction for fixed remaining coordinates. It leaves nonconvex inequalities in those coordinates.
+\item \textbf{Positive stroke margin.} What is the largest terminal region at a prescribed force premium if every stage must stay a fixed distance away from both stroke stops? The necessary bound follows by replacing $L$ with the reduced maximum. A useful inner approximation must also control the higher stages.
+\item \textbf{Computable path certificates.} Can a validated covering of regular pose fibers supply a finite graph whose bottleneck value converges from both sides? A shortest path on sampled vertices alone gives no such lower bound.
+\item \textbf{Support selection.} How few latches suffice for a prescribed payload, leg limit and fixture moment limit? The uniform construction uses a number of simultaneous supports proportional to chain length. It is a sufficient pattern. Its optimality is open.
+\item \textbf{Real hardware.} Can a proposed plate and latch assembly meet the assumed mass, stiffness and capture tolerances? The 30\% plate reduction is hypothetical. Impact, fatigue, buckling, cable routing, compliance and actuator speed can change the ranking.
+\end{enumerate}
+
+\note{\textbf{Recommended experiment.} Test one four-stage span between two fixtures under calibrated static loads. Measure individual leg forces and the complete reaction wrench at each fixture. Vary the preload at fixed geometry. This separates errors in mass allocation from errors in the assumed reaction sharing before attempting a complete gait.}
+\appendix\sect{The printed two-stage instance}\label{instance}
+
+Use SI units. Let $z=(0,0,.65)$, $g=(0,0,-9.81)$ and let $p,R$ be the position and
+orientation of the middle plate. Write $O$ for a positive $30^\circ$ rotation
+about the vertical. Bottom and top anchor pairs $b_j,t_j$ have heights
+$.016637,-.016637$, respectively. Their horizontal coordinates in micrometers are
+\[
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\\\hline
+ b_x&150037&150037&-40202&-109834&-109834&-40202\\
+ b_y&-40202&40202&150037&109834&-109834&-150037\\
+ t_x&109834&109834&40202&-150037&-150037&40202\\
+ t_y&-109834&109834&150037&40202&-40202&-150037
+\end{array}
+\]
+The global lower and upper leg vectors are respectively
+\[
+ L_j=p+Rt_j-b_j,\qquad K_j=z+Ot_j-p-RO b_j.
+\]
+Write $\widehat v=v/\|v\|$. Set $U_j=\widehat{t_j-b_j+.5069351e_3}$.
+Every leg has length in $[.38044,.580434]$. The direction of $L_j$ lies within
+$55^\circ$ of both $U_j$ and $RU_j$. For $K_j$ use $OU_j$ and $ROU_j$.
+Require $e_3^\top L_j\ge0$, $(Re_3)^\top K_j\ge0$, and $R_{kk}\ge1/2$.
+
+\textbf{Equilibrium.} The top plate has mass 7.235 kg and the middle plate
+14.47 kg. A motor and shaft have masses .2 and .15 kg. Their centers lie
+.089 and .05 m inward from their respective ends. Thus the first moment of
+mass above the lower stage, omitting terms parallel to gravity, is
+\[
+ h=14.47p+\sum_{j=1}^6
+ \left(.2(p+RO b_j)+.15Ot_j+.0103\widehat K_j\right).
+\]
+Here $.0103=.2(.089)-.15(.05)$. For the lower stage use
+\[
+ A_j=\binom{b_j\times L_j}{L_j},\qquad
+ As=W=\binom{h\times g}{(23.805+m)g},\qquad
+ \tau_j=s_j\|L_j\|.
+\]
+This rescaling removes every lower leg normalization from the equilibrium
+matrix. It preserves linear dependence on the unnormalized leg vectors.
+
+For the upper stage replace $(b_j,L_j)$ by $(p+RO b_j,K_j)$.
+With $f=(7.235+m)g$, use either the global wrench $(z\times f,f)$ or the
+right-hand side $(R^\top((z-p)\times f),R^\top f)$ of [1, M17] with the global
+columns of M15. These calculations differ. The second is included to test the
+printed equations. We make no inference about the authors' code.
+The optimization uses nonsingular poses. The lower-bound relaxation admits even
+singular lower systems with a bounded solution.
+
+\textbf{Scope.} This model follows [1, (16)--(18)] and includes the upper leg
+masses in the lower equilibrium. It does not certify collision clearance,
+dynamics, manufacturing tolerances or hardware safety. Near-optimal witnesses
+have only about two nanometers of slack at some stroke limits.
+\sect{Covering and contracting the pose space}
+
+Use Cayley coordinates $q$, with quaternion $(1,q)/\sqrt{1+\|q\|^2}$.
+For the vector part $v$ of the unit quaternion, each pair of squared components
+sums to at most $1/4$ by the diagonal constraints. Thus $\|v\|^2\le3/8$,
+the scalar component can be chosen positive, and $q_j^2\le2/5$.
+The mean lower leg equals $p+R\bar t-\bar b$. Both anchor means have norm
+below .017, so $\|p\|<.615$. Each fixed-end joint axis makes less than
+$11^\circ$ with vertical, hence both sets of global legs point upward.
+Averaging their vertical coordinates and using $R_{33}\ge1/2$ gives
+$0<p_3<.65$ (the horizontal anchor means have norm below $10^{-6}$).
+Consequently the code's initial box
+$[-.62,.62]^2\times[0,.651]\times[-.64,.64]^3$ covers the domain.
+
+\textbf{Lemma B.1 (rotation remainder).}
+On a box about $(p,q)$ write the perturbation as $(a,d)$ with
+$\|a\|\le P$, $\|d\|\le D$. Set $N=1+\|q\|^2$, $w=d+q\times d$ and
+$E=(2+4\|q\|+2D)D^2$. For $r=R(q)y$,
+\[
+ \|R(q+d)y-r\|\le 2D\|y\|,\quad
+ \left\|R(q+d)y-r-\frac{2}{N}w\times r\right\|\le E\|y\|.
+\]
+\textit{Proof.} The relative quaternion is $(N+q^\top d,w)/\sqrt{NN'}$
+where $N'=1+\|q+d\|^2$. Its vector part has norm at most $D$ since
+$\|w\|\le\sqrt N D$. This gives the first claim by the rotation chord formula.
+For the second, the exact change equals
+$2((N+q^\top d)w\times r+w\times(w\times r))/(NN')$.
+Use $|N+q^\top d-N'|\le(\|q\|+D)D$, $N,N'\ge1$. \hfill$\square$
+
+\textbf{Necessary affine inequalities.}
+Every anchor norm is below $.157$. Put $H=P+.314D$.
+A leg $u$ at the center changes by at most $H$ and its linearization
+has error at most $.157E$. For each inequality $f\ge0$ retain
+$f_0+Df_0(a,d)+e\ge0$ with the following upper errors.
+\begin{itemize}\setlength\itemsep{2pt}
+\item Rotation diagonal bounds use $E$. Squared lower and upper length
+bounds use $2\|u\|(.157E)+H^2$ and $2\|u\|(.157E)$ respectively.
+\item For a joint axis $m$, relax to $(m-c n)^\top u'\ge0$ for the new leg $u'$,
+where $n=\widehat u$ (or zero near zero) and $c=.57357643635<\cos55^\circ$.
+For a fixed axis use $.157 E\|m-cn\|$.
+\item If $m'=R'y$ and $u'=b\pm a\pm R't$, expand $(R'y)^\top R't=y^\top t$.
+The remaining rotation error and mixed term are bounded by
+$E(\|b\|+.157c)+2DP$ since $\|y\|=1$. The code rounds $c$ up in this error.
+\end{itemize}
+For the cosine bound one can substitute $3.14159265358979$ for $\pi$ in
+$\sin(7\pi/36)$ and truncate the alternating series after the negative term
+of degree 15. The two upward constraints can be omitted in this relaxation.
+\sect{Excluding an entire box by equilibrium}
+
+Write $\delta=(a,d)$, $|\delta_k|\le w_k$. Use any real matrix $Y$ as a left
+multiplier. The code chooses an approximate inverse at the box center.
+It bounds the residual explicitly, so the inverse need not be accurate.
+Write
+\[
+ YA=I+\sum_k C_k\delta_k+B,\quad |B_{ij}|\le b_{ij},\qquad
+ YW=f+G\delta+e,\quad |e_i|\le e_i^{\max}.
+\]
+For row $(\mu_i,\nu_i)$ of $Y$ put $y_{ij}=\nu_i+\mu_i\times b_j$.
+Then $(C_k)_{ij}=y_{ij}^\top\partial_k L_j$ and a valid bound is
+\[
+ b_{ij}=|y_{ij}^\top L_j-\mathbf 1_{i=j}|+.157E\|y_{ij}\|.
+\]
+For $G$ differentiate the first moment with normalized upper directions
+held fixed. The omitted direction changes are at most $2H/.38044$ by
+the triangle inequality and the feasible length bound. Hence one may use
+$e_i^{\max}=\|g\times\mu_i\|(.2\cdot6\cdot.157E+.1236H/.38044)$.
+Here and below unperturbed quantities refer to the box center.
+
+\textbf{Lemma C.1 (force enclosure).}
+At threshold $t$ initialize $|s_j|\le M_j=t/\max(.38044,\|L_j\|-H)$.
+For current intervals $|s_j-z_j|\le r_j$ define
+\[
+ \ell_i=f_i+(G\delta)_i-\sum_k(C_k z)_i\delta_k,\quad
+ \eta_i=e_i^{\max}+\sum_j b_{ij}M_j+
+ \sum_{j,k}r_j |(C_k)_{ij}|w_k .
+\]
+Then $|s_i-\ell_i|\le\eta_i$.
+Indeed, substitute $s=z+(s-z)$ in the perturbation term of $YAs=YW$
+and apply the triangle inequality. Intersecting successive enclosures
+preserves every feasible force. This argument needs no assumption on rank.
+
+For $d_i=\|L_i\|$, the reciprocal length at a feasible point is bounded above by
+\[
+ d_i^{-1}-d_i^{-2}Dd_i[\delta]+
+ d_i^{-2}(.157E+H^2/.38044).
+\]
+This follows from the exact reciprocal expansion and the supporting
+hyperplane of the norm. Multiply by $t$ and require the result to dominate
+both $\pm\ell_i-\eta_i$. Repeat for both loads in a joint test.
+
+\textbf{Replay.} Run \texttt{sh run.sh}. Each affine row is maximized on a box
+and contracted one coordinate at a time using the maxima of the other terms.
+Surviving boxes are bisected. Any survivor at depth 145 prevents exclusion.
+Arithmetic in \texttt{interval.h} expands binary64 endpoints by one representable
+step under IEEE round-to-nearest with gradual underflow and contraction disabled.
+The feasible checks instead use scaled integers. The computation depends on
+the supplied code and arithmetic assumptions and has not been formally verified.
+
+
+\sect{Verification protocol and reproducibility}
+\begin{alg}{Threshold exclusion with a three-valued outcome}
+\item Specify the load or load interval and a threshold function. Test a pose independently by interval arithmetic. A verified feasible witness below threshold gives an upper bound. Failure to verify a witness leaves the test open.
+\item Cover the initial box from Appendix B. For each box bound the rotation and geometric rows, then derive preconditioned force rows as in Appendix C. In a two-load test share the pose coordinates and enclose separate forces.
+\item For a necessary affine inequality $\alpha+\sum_i a_ix_i\ge0$, compute an upper bound $U$ on the left side. Discard if $U<0$. Otherwise isolate $a_jx_j$ using upper bounds for the remaining terms, with outward rounding. Contract and repeat.
+\item Split surviving boxes. Only an empty list of survivors proves exclusion. A depth limit or numerical ambiguity with any surviving box gives an inconclusive result.
+\end{alg}
+The logical basis is induction on subdivision. Each contraction preserves all feasible points and the children cover the parent. To justify strict lower bounds for an infimum, take a sequence with bounded peak tending down to the threshold. On the closed kinematic relaxation, positions and rotations range over a compact set, lengths are bounded away from zero and the scaled forces are bounded. A convergent subsequence would solve the relaxed equations at the excluded threshold, even if the limiting matrix became singular. This also handles joint tests.
+
+\sub{Two reproducible witnesses}
+For the 5 kg pose and the common regret witness respectively, the triples are position and Cayley vector. Use the printed geometry of Appendix A.
+{\small\begin{align*}
+ p_5&=(.2660500106949,-.1226588044173,.3351026721334),\\
+ q_5&=(.0000114585453,-.0035430444695,.0057661734077),\\
+ p_R&=(.2651557829849,-.1245854510241,.3352232800941),\\
+ q_R&=(.0000028318248,-.0011857315009,.0019314521236).
+\end{align*}}
+The integer interval script also contains the individual endpoint and 7 kg witnesses. Control searches above known values leave unresolved leaves, as expected. Such controls can expose errors but cannot establish correctness of an implementation.
+
+\sub{Replaying the study}
+The archive includes a manifest, the standalone article source, the interval programs, optimizer inputs, checks and trajectory data. Use the frozen poses for replication. A fresh local search can take another branch. Computer-assisted statements assume the code, compiler and numerical conventions of Appendix C. No formal proof assistant verified these computations.
+\clearpage
+\section{Guide to the algorithms and data}
+\begin{tabular}{@{}p{.19\linewidth}p{.34\linewidth}p{.39\linewidth}@{}}\toprule
+Method & Use & Evidence in this study\\\midrule
+1. Reduced pose & Optimize internal frames for a specified target & Numerical discovery followed by separate witness verification.\\[5pt]
+2. Smooth lift & Track a target within the explicit optimal region & Analytic guarantee for the limiting correction. 672 diagnostic evaluations.\\[5pt]
+3. Layered graph & Resolve path alternatives with a secondary cost & Algorithmic result. No completeness or continuous-space benchmark claimed.\\[5pt]
+4. Cell validation & Bound violations between samples & Analytic perturbation lemma and floating-point reach diagnostic.\\[5pt]
+5. Large bends & Discover floor reaches and alternating walks & Local solutions with dense checks.\\[5pt]
+6. Rail gait & Move a periodically supported straight chain & Uniform analytic bound and nodal simulations.\\[5pt]
+7. Design search & Choose a taper with a peak allowance & Complete grid enumeration for the given traces.\\[5pt]
+8. Exclusion & Bound a compressed two-stage instance & Computer-assisted interval proof conditional on the stated implementation.\\\bottomrule
+\end{tabular}
+
+\sub{Signals in the film}
+Frames are sampled at 24 Hz. The first 13 seconds show two alternating steps. The next 14 seconds show four horizontal cycles. The last 14 seconds show the same stroke sequence on a vertical rail. Green indicates an active attachment, blue leg barrels indicate compression and orange barrels indicate tension. The displayed reactions are vertical components, in newtons. Frame times are for playback and do not give a physically permissible speed.
+
+\begin{thebibliography}{9}\small
+\bibitem{beach} B. Beach, W. Chapin, S. Chapin, R. Hildebrand and E. Komendera.
+\href{https://doi.org/10.3389/fmech.2023.1225828}{Force-controlled pose optimization and trajectory planning for chained Stewart platforms}. Frontiers in Mechanical Engineering 9, 1225828 (2023).
+\bibitem{chapin} W. D. Chapin. \href{https://vtechworks.lib.vt.edu/server/api/core/bitstreams/76ef817d-3662-4100-a34e-35d71bc3a079/content}{Methods for Kinematic Analysis and Optimization of over-actuated Serial and Parallel Structures}. Master's thesis, Virginia Tech, December 2022.
+\bibitem{csa} Canadian Space Agency. \href{https://www.asc-csa.gc.ca/eng/iss/canadarm2/about.asp}{About Canadarm2}. Technical overview of the two latching end effectors.
+\bibitem{gravity} \href{https://doi.org/10.1016/j.mechmachtheory.2004.05.019}{Gravity-balancing of spatial robotic manipulators}. Mechanism and Machine Theory 39(12), 1331--1344 (2004).
+\end{thebibliography}
+\end{document}

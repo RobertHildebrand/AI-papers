@@ -1,0 +1,114 @@
+kg 0 peak bounds in N (bottom, upper global, upper M17) [348.761, 122.766, 156.523]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [356.741, 124.129, 158.638]
+kg 5 peak bounds in N (bottom, upper global, upper M17) [417.228, 209.912, 268.271]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [363.856, 129.716, 160.474]
+kg 10 peak bounds in N (bottom, upper global, upper M17) [485.106, 309.005, 382.275]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [358.627, 125.464, 159.066]
+kg 10 peak bounds in N (bottom, upper global, upper M17) [494.972, 298.875, 378.923]
+kg 0, threshold 348760 mN
+nodes 544762, unresolved 0, EXCLUDED
+
+real	0m3.025s
+user	0m19.263s
+sys	0m0.054s
+kg 0, threshold 348761 mN
+nodes 526118, unresolved 1, INCONCLUSIVE
+kg 5, threshold 417227 mN
+nodes 549984, unresolved 0, EXCLUDED
+
+real	0m2.775s
+user	0m19.334s
+sys	0m0.049s
+kg 5, threshold 417228 mN
+nodes 538975, unresolved 1, INCONCLUSIVE
+kg 10, threshold 485105 mN
+nodes 540730, unresolved 0, EXCLUDED
+
+real	0m2.817s
+user	0m19.228s
+sys	0m0.063s
+kg 10, threshold 485106 mN
+nodes 518582, unresolved 1, INCONCLUSIVE
+kg 0, threshold 358626 mN
+and kg 10, threshold 494971 mN
+nodes 573780, unresolved 0, EXCLUDED
+
+real	0m4.170s
+user	0m28.809s
+sys	0m0.079s
+kg 0, threshold 358627 mN
+and kg 10, threshold 494972 mN
+nodes 556895, unresolved 1, INCONCLUSIVE
+Checks passed
+kg 0 peak bounds in N (bottom, upper global, upper M17) [348.76084, 122.76521, 156.5228]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [356.74003, 124.1281, 158.63781]
+kg 5 peak bounds in N (bottom, upper global, upper M17) [417.22788, 209.91116, 268.27002]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [363.85596, 129.71549, 160.47326]
+kg 10 peak bounds in N (bottom, upper global, upper M17) [485.10546, 309.00434, 382.27457]
+kg 7 peak bounds in N (bottom, upper global, upper M17) [443.82974, 247.86302, 313.32612]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [358.62679, 125.46315, 159.06602]
+kg 5 peak bounds in N (bottom, upper global, upper M17) [419.20609, 212.16885, 268.99416]
+kg 10 peak bounds in N (bottom, upper global, upper M17) [494.97141, 298.87455, 378.9223]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [348.76084, 122.76521, 156.5228]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [356.74003, 124.1281, 158.63781]
+kg 5 peak bounds in N (bottom, upper global, upper M17) [417.22788, 209.91116, 268.27002]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [363.85596, 129.71549, 160.47326]
+kg 10 peak bounds in N (bottom, upper global, upper M17) [485.10546, 309.00434, 382.27457]
+kg 7 peak bounds in N (bottom, upper global, upper M17) [443.82974, 247.86302, 313.32612]
+kg 0 peak bounds in N (bottom, upper global, upper M17) [358.62679, 125.46315, 159.06602]
+kg 5 peak bounds in N (bottom, upper global, upper M17) [419.20609, 212.16885, 268.99416]
+kg 10 peak bounds in N (bottom, upper global, upper M17) [494.97141, 298.87455, 378.9223]
+Bottom spacing 0.6081120046
+3 5 lower, upper 74.91029 74.91158
+4 5 lower, upper 102.26597 102.26771
+8 5 lower, upper 211.68866 211.69226
+16 5 lower, upper 430.53404 430.54137
+32 5 lower, upper 868.2248 868.23957
+33 5 lower, upper 895.58047 895.5957
+Continuous peak bounds 2048 [102.26969, 97.64242, 95.4026, 88.8392]
+Top-only endpoint 122.48280 to 122.48281 N
+kg 5, threshold 41722700 units of 1e-5 N
+nodes 549950, unresolved 0, EXCLUDED
+
+real	0m3.045s
+user	0m19.563s
+sys	0m0.065s
+kg 0, threshold 35862676 units of 1e-5 N
+and kg 10, threshold 49497138 units of 1e-5 N
+nodes 595928, unresolved 0, EXCLUDED
+
+real	0m4.351s
+user	0m30.032s
+sys	0m0.125s
+endpoint thresholds in units of 1e-5 N: 34876081 46993000
+nodes 1510054, unresolved 0, EXCLUDED
+
+real	0m9.840s
+user	1m5.698s
+sys	0m0.272s
+endpoint thresholds in units of 1e-5 N: 33358000 48510544
+nodes 1554596, unresolved 0, EXCLUDED
+
+real	0m9.902s
+user	1m7.716s
+sys	0m0.207s
+kg 0, threshold 35862679 units of 1e-5 N
+and kg 10, threshold 49497141 units of 1e-5 N
+nodes 562754, unresolved 1, INCONCLUSIVE
+endpoint thresholds in units of 1e-5 N: 34876084 46993000
+survivor mass 1.54094014339e-09 x 0.2654258249 -0.1216438472 0.3368308193
+nodes 1458483, unresolved 1, INCONCLUSIVE
+endpoint thresholds in units of 1e-5 N: 33358000 48510546
+survivor mass 9.99999999993 x 0.2630908616 -0.128971656 0.3352825094
+nodes 1474238, unresolved 1, INCONCLUSIVE
+Checks passed
+First moment residual before compensation <= 0.030778507614586524
+Parallel stage bound 97.51495004997768
+Parallel stage bound 97.81335565785966
+Tilted stage bound 97.50404947803551
+Boundary checks 672 maxima by stage and max iterations [102.26602051  96.57337488  93.10587088  80.24433714   5.        ]
+Example plate centers in meters [[ 0.00000000e+00  0.00000000e+00  0.00000000e+00]
+ [ 0.00000000e+00  0.00000000e+00  6.08112043e-01]
+ [-1.12000000e-02 -0.00000000e+00  1.14138604e+00]
+ [-4.47864368e-02 -2.69229648e-07  1.67466004e+00]
+ [ 7.00000000e-02  0.00000000e+00  2.20293404e+00]]
