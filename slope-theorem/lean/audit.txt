@@ -1,0 +1,67 @@
+def Slope.Valid : {V : Type} → [inst : NormedAddCommGroup V] → AddSubgroup V → V → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] L b f => (∀ (x : V), 0 ≤ f x) ∧ ∀ (l : List V), l.sum - b ∈ L → 1 ≤ Slope.cost f l
+def Slope.MinimalValid : {V : Type} → [inst : NormedAddCommGroup V] → AddSubgroup V → V → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] L b f =>
+  Slope.Valid L b f ∧ ∀ (u : V → ℝ), Slope.Valid L b u → (∀ (x : V), u x ≤ f x) → u = f
+def Slope.Genuine : {V : Type} → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] π => ∀ (v : V), (∀ (x : V) (t : ℝ), π (x + t • v) = π x) → v = 0
+def Slope.Facet : {V : Type} → [inst : NormedAddCommGroup V] → AddSubgroup V → V → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] L b f =>
+  Slope.Valid L b f ∧
+    ∀ (u : V → ℝ), Slope.Valid L b u → (∀ (l : List V), Slope.Tight L b f l → Slope.Tight L b u l) → u = f
+def Slope.Extreme : {V : Type} → [inst : NormedAddCommGroup V] → AddSubgroup V → V → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] L b π =>
+  Slope.Valid L b π ∧
+    ∀ (u v : V → ℝ), Slope.Valid L b u → Slope.Valid L b v → (∀ (x : V), π x = (u x + v x) / 2) → u = π ∧ v = π
+Slope.kPlusOne {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {k : ℕ} {ι : Type}
+  (L : AddSubgroup V) (b : V) (π : V → ℝ) (dim : Module.finrank ℝ V = k) (m : Slope.MinimalValid L b π)
+  (gen : Slope.Genuine π) (C : ι → Set V) (g : ι → V →ₗ[ℝ] ℝ) (c : ι → ℝ) (cover : ∀ (x : V), ∃ i, x ∈ C i)
+  (lf : LocallyFinite C) (closed : ∀ (i : ι), IsClosed (C i)) (cv : ∀ (i : ι), Convex ℝ (C i))
+  (full : ∀ (i : ι), (interior (C i)).Nonempty) (aff : ∀ (i : ι), ∀ x ∈ C i, π x = (g i) x + c i)
+  (finite : (Set.range g).Finite) (few : (Set.range g).ncard ≤ k + 1) :
+  (Set.range g).ncard = k + 1 ∧ Slope.Facet L b π ∧ Slope.Extreme L b π
+'Slope.kPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Slope.Pieces {k : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (π : V → ℝ) (g : Slope.Forms V k) :
+  Prop
+number of parameters: 6
+fields:
+  Slope.Pieces.realized : ∀ (i : Slope.Idx k), ∃ x, ∀ᶠ (h : V) in nhds 0, π (x + h) = π x + (g i) h
+  Slope.Pieces.cover : ∀ (x : V),
+      ∀ᶠ (y : V) in nhds x,
+        ∃ i s c, IsOpen s ∧ Convex ℝ s ∧ x ∈ closure s ∧ y ∈ closure s ∧ ∀ z ∈ closure s, π z = (g i) z + c
+constructor:
+  Slope.Pieces.mk {k : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {π : V → ℝ} {g : Slope.Forms V k}
+    (realized : ∀ (i : Slope.Idx k), ∃ x, ∀ᶠ (h : V) in nhds 0, π (x + h) = π x + (g i) h)
+    (cover :
+      ∀ (x : V),
+        ∀ᶠ (y : V) in nhds x,
+          ∃ i s c, IsOpen s ∧ Convex ℝ s ∧ x ∈ closure s ∧ y ∈ closure s ∧ ∀ z ∈ closure s, π z = (g i) z + c) :
+    Slope.Pieces π g
+def Slope.Exposed : {k : ℕ} →
+  {V : Type} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → Slope.Forms V k → Prop :=
+fun {k} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] g =>
+  ∀ (i : Slope.Idx k), ∃ x, ∀ (j : Slope.Idx k), j ≠ i → (g j) x < (g i) x
+def Slope.PolySupport : {V : Type} → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → (V → ℝ) → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] f => ∃ n a, ∀ (x : V), ∃ i, Slope.Wins a i x ∧ f x = (a i) x
+def Slope.Indecomposable : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → {k : ℕ} → Slope.Forms V k → Prop :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] {k} g =>
+  ∀ (f h : V → ℝ),
+    Slope.PolySupport f →
+      Slope.PolySupport h →
+        (∀ (x : V) (i : Slope.Idx k), Slope.Wins g i x → f x + h x = (g i) x) →
+          ∃ c a, 0 ≤ c ∧ ∀ (x : V) (i : Slope.Idx k), Slope.Wins g i x → f x = c * (g i) x + a x
+Slope.indecomposable_facet {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ} {g : Slope.Forms V k}
+  [FiniteDimensional ℝ V] {L : AddSubgroup V} {b : V} {π : V → ℝ} (m : Slope.MinimalValid L b π) (p : Slope.Pieces π g)
+  (ex : Slope.Exposed g) (ind : Slope.Indecomposable g) : Slope.Facet L b π ∧ Slope.Extreme L b π
+'Slope.indecomposable_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Slope.lattice : (k : ℕ) → AddSubgroup (Slope.Space k) :=
+fun k => { carrier := {x | ∀ (i : Fin k), ∃ z, x i = ↑z}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+Slope.integerLattice {k : ℕ} {ι : Type} (b : Slope.Space k) (π : Slope.Space k → ℝ)
+  (m : Slope.MinimalValid (Slope.lattice k) b π) (gen : Slope.Genuine π) (C : ι → Set (Slope.Space k))
+  (g : ι → Slope.Space k →ₗ[ℝ] ℝ) (c : ι → ℝ) (cover : ∀ (x : Slope.Space k), ∃ i, x ∈ C i) (lf : LocallyFinite C)
+  (closed : ∀ (i : ι), IsClosed (C i)) (cv : ∀ (i : ι), Convex ℝ (C i)) (full : ∀ (i : ι), (interior (C i)).Nonempty)
+  (aff : ∀ (i : ι), ∀ x ∈ C i, π x = (g i) x + c i) (finite : (Set.range g).Finite)
+  (few : (Set.range g).ncard ≤ k + 1) :
+  (Set.range g).ncard = k + 1 ∧ Slope.Facet (Slope.lattice k) b π ∧ Slope.Extreme (Slope.lattice k) b π
+'Slope.integerLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
