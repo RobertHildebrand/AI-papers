@@ -1,0 +1,8 @@
+'Slices.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.split' depends on axioms: [propext, Classical.choice, Quot.sound]
