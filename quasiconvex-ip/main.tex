@@ -84,7 +84,7 @@ The unit cubes centered at the points of $mV$ have disjoint interiors and lie in
 \end{proof}
 
 \begin{proposition}\label{round}
-Let $K$ be given by strict quasiconvex polynomial inequalities in dimension $k$ and suppose $K\subseteq E=a+Q^{1/2}\B_k$ for rational $a$ and rational positive definite $Q$. One can certify emptiness, produce a shallow cut at normalized depth at most $1/(k+1)$, or find a rational nonsingular $B$ with
+Let $K$ be given by strict quasiconvex polynomial inequalities in dimension $k$ and suppose $K\subseteq E=a+Q^{1/2}\B_k$ for rational $a$ and rational positive definite $Q$. One can certify emptiness, produce a shallow cut at normalized depth at most $1/(2(k+1))$, or find a rational nonsingular $B$ with
 \[
  a+B\B_k\subseteq K\subseteq a+\beta B\B_k,\qquad \beta=16(k+1).
 \]
@@ -138,27 +138,46 @@ At a node let $H=p+U$ be the affine slice, $p$ its point nearest zero, $k=\dim U
 \]
 Use $x=p+Tu$. The coordinate body lies in $(R+1)\B_k$ and contains a ball of radius $\eta=\rho/2$ if an integer solution exists. An integer representative $z\in H$ gives the coordinate coset $b+\Lambda$ by applying the left inverse $T^+=(T^TT)^{-1}T^T$ to $z-p$ and $D$, respectively. At the root take $z=0$.
 
-\paragraph{Rounding and stopping.}
-Apply the rational shallow-cut ellipsoid algorithm \cite{gls,hk} with Proposition~\ref{round}, stopping at a rounding or at volume below $(\eta/k)^k$. The latter precludes an integer solution since $\eta\B_k$ contains a cube of side $2\eta/k$. Equivalently one may use the closure of the body, since every cut is closed. At a rounding discard the node if
-$\beta^2 BB^T-\eta^2 I$ is not positive semidefinite. The width in a least-axis direction justifies this test. In dimension one ordinary interval bisection with the shallow cuts suffices. In dimension zero test the sole point directly.
-
-\paragraph{Why the slice descriptions stay short.}
-In ambient space the normal from Proposition~\ref{branch} is $v=(T^+)^Tw\in U$. It is primitive in the dual of $D$ relative to $U$, since $v^TTu=w^Tu$, and
+\begin{lemma}[Rational shallow cuts]\label{precision}
+Start from $S\B_k$, $S\ge1$, and let $0<\eta\le1$ be rational. Given rational cuts of normalized depth at most $1/(2(k+1))$, one can maintain enclosing ellipsoids until some semiaxis is shorter than $\eta$ in $O(k^2\log(2S/\eta))$ cuts. Stored precision is polynomial in $k$ and the bit lengths of $S,\eta$, independently of the cut coefficients. Work per update is polynomial also in the current cut length.
+\end{lemma}
+\begin{proof}
+For $k=1$ retain the appropriate five eighths of the interval. For $k\ge2$ test $Q\succeq\eta^2 I$ before every query. In unit ball coordinates rotate the cut to $u_1\le\alpha=1/(2k)$. Put $t=1/(2(k+1))$. Use center $-te_1$, axial radius $1-t$ and squared transverse radius $b=1+3/(4(k^2-1))$. Indeed,
 \[
- \norm v\le\norm w\le \beta k/(2\eta).
+ (u_1+t)^2/(1-t)^2+(1-u_1^2)/b
 \]
-The child lattice $D'=D\cap v^\perp$ satisfies the exact identity
+is convex in $u_1$ and equals one at $-1$ and $\alpha$. The log volume ratio is at most $-t+(k-1)(b-1)/2=-1/(8(k+1))$.
+
+In original coordinates put $q=Qc/\sqrt{c^TQc}$ for cut normal $c$. The ideal center and shape are $a'=a-tq$ and $P=bQ+((1-t)^2-b)qq^T$. Thus $P$ is rational and $P\succeq(\eta^2/4)I$. Set $\epsilon=1/(100k(k+1))$. Approximate $a'$ by a dyadic vector within Euclidean error $\epsilon\eta/2$ by square-root bisection. Round the entries of $P$ symmetrically to a dyadic mesh $\delta\le\epsilon\eta^2/(8k)$, taking the largest such power of two, then add $k\delta I$. The resulting matrix $F$ satisfies
+\[
+ P\preceq F\preceq P+2k\delta I\preceq(1+\epsilon)P.
+\]
+Store $(1+\epsilon)^2F$ as the new shape. The center error has $P^{-1}$-norm at most $\epsilon$, so containment survives. The log volume penalty is at most $3k\epsilon/2$, leaving a decrease of at least $1/(10(k+1))$. Compare with the volume of $\eta\B_k$ to obtain the iteration bound. The largest eigenvalue grows by at most a factor two per step and the center moves by at most its previous square root plus one. Hence integer parts have polynomial length too. Use a fixed dyadic center mesh at most $\epsilon\eta/(4k)$, rounding an approximation computed to that same absolute accuracy per entry.
+\end{proof}
+
+\begin{lemma}[Short descriptions of successive slices]\label{short}
+Start with $\Z^n$. At a node $H=z+U$ with integer $z$ write $D=U\cap\Z^n$, where $U$ is rational. Suppose branching uses a primitive $v\in D^*$ relative to $U$ and integer levels $v^T(x-z)=j$. Assume an enclosing set in $H$ contains a relative ball of radius $\eta$ and has width at most $W$ along $v$. Keep only children meeting $S\B_n$. Put $C=\max\{1,W/(2\eta)\}$. At depth $h$,
+\[
+ \det D\le C^h,\qquad
+ \max_i\norm{A_i}\le 2^{k(k-1)/4} C^h=:J,
+ \qquad \norm z\le S+kJ,
+\]
+for a suitable basis $A$ of rank $k=n-h$ and choice of representative. Every retained child label satisfies $|j|\le C(2S+kJ)$ with this choice.
+\end{lemma}
+\begin{proof}
+Width gives $\norm v\le C$. Primitivity gives $d_0\in D$ with $v^Td_0=1$. Appending $d_0$ to a basis of $D'=D\cap v^\perp$ gives a basis of $D$ with height $1/\norm v$. Thus
 \begin{equation}\label{det}
  \det D'=\norm v\det D.
 \end{equation}
-Indeed, primitivity gives $d_0\in D$ with $v^Td_0=1$. Appending $d_0$ to a basis of $D'$ gives a basis of $D$ with height $1/\norm v$ above the base. This proves \eqref{det}, taking the zero-dimensional determinant as one. Starting from $\Z^n$ yields
-\[
- \log_2\det D\le n\log_2(8n(n+1)/\eta).
-\]
+Iterate from determinant one. LLL reduction \cite{lll} bounds the product of basis lengths by $2^{k(k-1)/4}\det D$. Each nonzero integer column has length at least one. For $p$ nearest zero in $H$, reduce $z-p$ modulo the basis into its fundamental parallelepiped. Since $\norm p\le S$, the representative bound follows. Evaluate $v^T(x-z)$ at a point in the child of norm at most $S$ to bound $j$.
 
-For clarity, one can implement this bound as follows. For basis matrix $A$ of $D$, the integer row $v^TA$ has gcd one. Unimodular column operations in Hermite normal form give $d_0$ and a kernel basis in polynomial time \cite{sch}. The child representative is $z+jd_0$. Reduce the kernel basis by LLL \cite{lll}. For a rank-$m$ integer lattice the product of reduced basis lengths is at most $2^{m(m-1)/4}$ times its determinant. Each length is at least one, so every column has polynomial bit length by \eqref{det}. Recompute $p$ by orthogonal projection, discard distant slices, and reduce the representative relative to $p$ into the fundamental parallelepiped of this basis by subtracting integer multiples of its columns. Its norm is at most $R+1$ plus the sum of their lengths.
+For implementation, the primitive integer row $v^TA$ has entries bounded by $CJ$. Hermite reduction \cite{sch} yields a Bezout vector and kernel basis in polynomial time, hence $d_0$ and a preliminary basis of $D'$. Start the child at $z+jd_0$, project to compute its nearest point to zero, and repeat the reductions. For rank zero use determinant one and test the unique point directly.
+\end{proof}
 
-Thus each node starts with data of bit length polynomial in $n,r,\log(1/\eta)$, independently of the previous arithmetic history. Rational projection and orthogonalization have polynomial bit complexity by the minor formulas for linear systems. The rational ellipsoid algorithm uses polynomially many iterations and polynomial precision in the dimension, outer radius bit length and logarithm of the inverse volume threshold \cite[Theorem 2.2]{hk}. At each query evaluate the original sparse polynomials at $p+Tu$ and use the chain rule. Clearing a common coordinate denominator to power $d$ bounds the evaluation lengths polynomially in the query length and input parameters. No expansion of a restricted polynomial is needed. Rational lattice inputs can be cleared of denominators before the Euclidean lattice calls.
+\paragraph{Application.}
+Use Lemma~\ref{precision} with $S=R+1$ and Proposition~\ref{round}. A failed semiaxis test rules out an integer solution. At a rounding also require $\beta^2BB^T\succeq\eta^2 I$ for the outer ellipsoid. Its image under $u\mapsto p+Tu$ contains a relative $\eta$-ball since $T$ does not contract. The normal $v=(T^+)^Tw$ is primitive on $D$ because $v^TTu=w^Tu$. Width is preserved with this normal, so Lemma~\ref{short} applies with $W=16n(n+1)$. Intersect the interval of levels with the label bound before branching, then discard children whose affine space misses $S\B_n$. This argument applies even at nodes with no feasible point.
+
+Thus each node starts with data of bit length polynomial in $n,r,\log(1/\eta)$, independently of the previous arithmetic history. Rational projection and orthogonalization have polynomial bit complexity by the minor formulas for linear systems. Lemma~\ref{precision} supplies the rational update for the shallow-cut method of \cite{gls,hk}. At each query evaluate the original sparse polynomials at $p+Tu$ and use the chain rule. Clearing a common coordinate denominator to power $d$ bounds the evaluation lengths polynomially in the query length and input parameters. No expansion of a restricted polynomial is needed. Rational lattice inputs can be cleared of denominators before the Euclidean lattice calls.
 
 \section{Optimization and running time}
 
