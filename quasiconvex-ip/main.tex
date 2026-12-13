@@ -17,7 +17,7 @@
 {\LARGE A Short Proof of the Hildebrand--K\"oppe Bound\\[4pt]
 for Quasiconvex Polynomial Integer Minimization}\par
 \medskip
-Working draft, December 11, 2026
+Working draft, December 13, 2026
 \end{center}
 \begin{abstract}
 A violated quasiconvex polynomial can have zero gradient. Testing both directions along each coordinate axis produces a nearby violated point with nonzero gradient, unless the constraint alone rules out the entire slice. Combining this observation with a grid in the Euclidean ball gives a short proof of the rounding step in the algorithm of Hildebrand and K\"oppe. We track the determinant of the lattice in each slice to control the encoding lengths throughout the recursion.
@@ -41,7 +41,12 @@ Without a supplied bound, one can find a minimizer or determine that none exists
 
 The proof follows Lenstra's recursion. In dimension $k$, testing $2^{O(k)}$ points gives concentric inner and outer ellipsoids whose radii differ by a factor $O(k)$. If the inner ellipsoid contains no lattice point, transference gives a direction of width at most $k$ for that ellipsoid. The outer ellipsoid therefore meets only $O(k^2)$ integer levels. Multiplying over all dimensions gives $(n!)^2 2^{O(n)}$.
 
-The argument below specializes the rounding to this one choice of accuracy. It does not address the full tradeoff between the number of test points and the rounding factor in \cite{hk}.
+\paragraph{What changes from the original proof.}
+The main simplification concerns a failed test point. In \cite[Theorem 5.7]{hk}, the search for a usable gradient depends on feasibility at the ellipsoid center. Lemma~\ref{local} starts at the failed point itself. On a nonconstant coordinate line, one of the two rays preserves the violation, and a derivative root count finishes the search. This removes the center test and the need to propagate constancy along parallel lines.
+
+Two further choices shorten the argument. A single rational grid replaces the general polytope approximation machinery of \cite[Section 2]{hk}. For the arithmetic, we measure the feasible neighborhood in the original space and track the lattice determinant under slicing. This explains why a long sequence of changes of basis need not compound the encoding lengths.
+
+The running-time bound is unchanged. The price of the simpler grid proof is that it supplies only the rounding factor needed here. The original paper also studies how that factor varies with the number of test points.
 
 \section{Separation near any violated point}
 
