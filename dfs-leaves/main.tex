@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.89in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{16354B}\definecolor{accent}{HTML}{006F70}\definecolor{rust}{HTML}{A84B20}
+\hypersetup{colorlinks,urlcolor=accent,pdftitle={Greedy depth-first search and graphic routing}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{accent}\sffamily GRAPH ALGORITHMS}\fancyhead[R]{\small\color{ink}\sffamily Research note \enspace / \enspace December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}AI-generated working draft \enspace $\cdot$ \enspace Pending independent review}
+\fancyfoot[R]{\small\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\heading}[1]{\par\medskip{\color{ink}\sffamily\Large\bfseries #1}\par}
+\newcommand{\subh}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\repo}[2]{\href{https://github.com/RobertHildebrand/AI-papers/blob/f240428e4e369dcf192ef6b513514bd2ba0e4d79/#1}{#2}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+{\color{ink}\sffamily\LARGE\bfseries Greedy depth-first search and graphic routing\par}
+{\small Research direction by Robert Hildebrand. Proposed proofs and text by OpenAI Codex.}
+
+We give a sharp bound on the number of leaves of a greedy search in 4-regular graphs. For graphic routing we extract a polynomial-time guarantee from earlier tour estimates and optimize the cost of restoring depot parities by a perfect matching.
+
+At each step of a depth-first search (DFS), choose an unvisited neighbor with the \emph{most} visited neighbors. Recompute the counts after returning from a child. Allow any root and any tie-breaking. How many vertices can end up without children?
+
+\begin{theorem}\label{thm}
+Let $G$ be a connected simple undirected graph with $n$ vertices, $m$ edges and maximum degree $\Delta\ge3$. Put $b=\Delta-2$ and $r=1+1/b$. The set $F$ of vertices with no DFS children satisfies
+\[
+ \boxed{\displaystyle \sum_{v\in F}b\bigl(r^{\deg(v)-1}-1\bigr)\ \le\ m-n+1.}
+\]
+In particular, for a $4$-regular graph, $|F|\le 4(n+1)/19$. Equality occurs for infinitely many orders.
+\end{theorem}
+
+\subh{The comparison behind the bound}
+For each nonroot $y$, let $i(y)$ count its adjacent strict ancestors other than its parent. These count back edges at their lower ends. We adapt the comparison of \cite{score}. Order them from shallowest ancestor to deepest.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=1cm,every node/.style={font=\small},dot/.style={draw=ink,fill=white,circle,minimum size=5.2mm,inner sep=0}]
+\draw[ink,thick] (0,0)--(5,0);
+\draw[accent,thick,dashed] (0,0) to[bend left=33] (5,0);
+\draw[rust,thick,dashed] (1.6,0) to[bend right=36] (5,0);
+\foreach \p/\name in {0/a,1.6/x,2.6/v,4/p,5/y}{\node[dot] at (\p,0) {$\name$};}
+\node[text width=8.6cm,align=left,anchor=west] at (5.7,0) {Here $p$ is the parent of $y$. When $x$ chooses $v$, the candidate $y$ already sees $a$ as well as $x$. The chosen child must therefore have $i(v)\ge1$.};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Fix $j\ge1$. Charge each back edge $xy$ in position $j+1$ or later at $y$ to the child $v$ of $x$ leading to $y$. At that decision $y$ was available and had at least $j$ visited neighbors besides $x$. So did $v$. A finished vertex cannot neighbor an unvisited vertex in DFS, so those neighbors of $v$ are ancestors. Thus $i(v)\ge j$ and $v$ is internal, since $y$ lies strictly below it. The vertex $x$ is not the root because at least one earlier ancestor exists. Its parent edge and $xv$ leave room for at most $b$ charges to $v$.
+
+Set $N_j=|\{v\ne\mathrm{root}:i(v)\ge j\}|$, $F_j=|\{v\in F:\deg(v)-1\ge j\}|$, and $S_j=\sum_{h\ge j}N_h$. Each leaf has $i(v)=\deg(v)-1$. Counting charges gives
+\[
+ S_{j+1}=\sum_{y\ne\mathrm{root}}(i(y)-j)_+\le b(N_j-F_j),
+ \qquad S_j\ge F_j+rS_{j+1}.
+\]
+Iterating yields $m-n+1=S_1\ge\sum_{j\ge1}r^{j-1}F_j$. Sum the geometric series for each leaf. In degree four its weight is $1+3/2+9/4=19/4$ and $m=2n$.
+\end{proof}
+
+\subh{Why the number 19 appears}
+In a 4-regular graph every leaf has three back edges. Put $f=|F|$. Starting with $S_3=f$, the comparison gives
+\[
+ S_2\ge f+\tfrac32f=\tfrac52 f,\qquad
+ S_1\ge f+\tfrac32\cdot\tfrac52f=\tfrac{19}4f.
+\]
+In cubic graphs this method gives $|F|\le(n+2)/6$, recovering the bound in \cite{sw} after allowing for the root. In degree four, counting back edges of leaves alone gives only $3f\le n+1$. The extra $7f/4$ comes from internal vertices that had to compete successfully against other candidates. In the construction on the next page, four leaves force exactly seven such additional back edges per block.
+
+\subh{Scope}The 4-regular bound is sharp for this rule with unrestricted ties. A different tie-breaking or an unrestricted spanning tree might have fewer leaves. If counting degree-one vertices of the tree, add one when the root has exactly one child.
+\newpage
+\heading{An infinite family attaining equality}
+\subh{Construction}
+For $k\ge1$ take $k$ blocks, each with a path $1,2,\ldots,15$ and four additional vertices $a,b,c,d$. Concatenate the paths in block order by an edge from $15$ to the next $1$. Delete vertex $1$ of the first block, so the path starts at $2$. In every block add the seven chords
+\[
+ (2,6),\ (3,8),\ (3,10),\ (4,12),\ (4,14),\ (7,10),\ (7,14).
+\]
+Add the edges specified below. Here $1'$ belongs to the following block.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Vertex & Neighbors & Boundary change\\
+\midrule
+$a$ & $1,5,9,12$ & Replace $1$ by $2$ in the first block.\\
+$b$ & $2,5,9,15$ & None\\
+$c$ & $6,11,13,15$ & None\\
+$d$ & $8,11,13,1'$ & Replace $1'$ by $15$ in the last block.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each vertex has degree four. For instance, an intermediate $1$ sees the previous $15$ and $d$, its own $a$, and $2$. The initial $2$ sees $3,6,a,b$ and the final $15$ sees $14,b,c,d$. The path and the attached vertices give a connected simple graph on $19k-1$ vertices.
+
+\begin{center}
+\begin{tikzpicture}[x=0.89cm,y=0.73cm,thick]
+\draw[ink] (2,0)--(15,0);
+\foreach \u/\v/\z in {2/6/1.5,3/8/1.7,3/10/2.2,4/12/2.8,4/14/3.4,7/10/1,7/14/1.6}{
+ \draw[accent] (\u,0) .. controls (\u,\z) and (\v,\z) .. (\v,0);}
+\foreach \u/\l/\L in {4/a/{2,5,9,12},7/b/{2,5,9,15},10/c/{6,11,13,15},13/d/{8,11,13,15}}{
+ \foreach \v in \L{\draw[rust,densely dashed,thin] (\u,-1.85)--(\v,0);}
+ \node[circle,fill=white,draw=rust,inner sep=2pt,font=\small] at (\u,-1.85) {$\l$};}
+\foreach \v in {2,...,15}{\node[circle,fill=white,draw=ink,inner sep=0pt,minimum size=5mm,font=\scriptsize] at (\v,0) {$\v$};}
+\end{tikzpicture}\par
+{\small The 18-vertex example. The path is horizontal, the seven chords lie above it, and the dashed edges join the four leaves to the path. Crossings are not vertices.}
+\end{center}
+\subh{A legal run}
+Start at the first $2$. Break ties by putting all path vertices in path order before the additional vertices, which may be ordered arbitrarily. At a path vertex, first visit any adjacent additional vertex whose other three neighbors have already been visited. It has score four and returns immediately. This happens at $12$ for $a$, at $15$ for $b,c$, and at the next $1$ for $d$ (at $15$ in the last block).
+
+To check the path continues in order, count visited neighbors \emph{besides} the current vertex. The only decisions with remaining competitors are as follows. Each entry applies after the immediate leaf visits.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Current vertex & Next path vertex's count & Largest competing count\\
+\midrule
+$1$ (when present), $2,3,4,6,8$ & 0 & 0\\
+$5,7,11$ & 1 & 1\\
+$9,13$ & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $7$ the candidates $8,10,14$ already see $3,3,4$, respectively. At $9$ the candidates $10,a,b$ each see two earlier neighbors. The table follows directly from the chord and neighbor lists and proves the traversal by induction. Every path vertex has a child, including the final $15$. Precisely the four extra vertices per block are leaves. Hence $|F|=4k=4(n+1)/19$.
+
+
+\newpage
+\heading{From a tour estimate to a polynomial algorithm}
+Two different uses of search lead to the results in this paper. The leaf bound counts comparisons made by the search itself. For routing we need the search tree to specify an optimization problem. The key question is whether we must construct all the witnesses used to bound its optimum.
+
+Let $H$ be a connected simple unweighted graph on $h\ge3$ vertices. A tour is a closed walk visiting all vertices, allowing repetitions. Write
+\[
+ L=\min\{x(E):x\ge0,\ x(\delta U)\ge2\quad
+            (\varnothing\ne U\subsetneq V)\},\qquad e=L-h .
+\]
+Here $x(A)$ is the sum on the edge set $A$ and $\delta U$ is the cut of $U$. The singleton cuts give $L\ge h$. A tour crosses each nontrivial cut at least twice, so its traversal counts are feasible. Put
+\[
+ \alpha=\frac{100643}{72629},\quad
+ U(L)=\frac{100643L-56547}{72629},\qquad
+ S(L,h)=\frac{452791L-105230e-258484}{325476}.
+\]
+\begin{theorem}[Algorithmic consequence of the three-point estimates]\label{alg}
+Given the block estimates of \cite[Sections 1--8 and 11.1]{three}, a polynomial-time algorithm returns a tour of length at most $C(L,h)=\min\{U(L),S(L,h)\}$.
+\end{theorem}
+
+\subh{Algorithm}
+Compute an optimal extreme point $x^0$ of the cut LP. Separate by a global minimum cut. One can restrict to $x_f\le2$ at optimum, since decreasing a larger coordinate to two preserves feasibility and decreases cost. Lexicographically minimize the coordinates on the optimal face to obtain a vertex. This uses polynomially many rational LP solves with polynomial bit lengths by the determinant bound on vertices of the original LP.
+
+Delete zero entries and split at articulation vertices. The support is connected by cut feasibility. At a split, a cut in one part extends by putting the other part with the shared vertex. Conversely each nontrivial cut restricts nontrivially on some part. Thus the cut polyhedron on the support is a product. Its factors inherit positivity, extremality and optimality. Traverse each bridge twice and each cycle once. For every other block do the following, reusing $L,h,e$ locally.
+
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item Find a cut-feasible vector $x$ of cost $L$ satisfying $\min\{x^0_f,1\}\le x_f\le1$. Existence follows from the capping lemma of \cite{archive} on this bridgeless block. These extra box constraints preserve polynomial-time separation.
+\item Root at a vertex of degree at least three and perform the scored search specified on the next page. Construct its DFS stars.
+\item Apply the polynomial-time StarMatch procedure of Gupta, Sohrabi and Tun\c{c}el (GST) \cite[Theorem 4.1]{gst} once to that star system. Join the resulting closed walks at their shared vertices.
+\end{enumerate}
+\subh{Why another argument is needed}
+A statement about shortest tour length alone does not specify an algorithm. We show below that the two estimates used for cancellation already hold for the objective minimized in step 3. This is the additional property used in Theorem~\ref{alg}.
+\newpage
+\heading{Which search tree and which objective?}
+\subh{The scored search}
+Here are the details of the rule in \cite{archive}, files \texttt{ScoredDFS} and \texttt{ScoredParameters}. It differs from the leaf rule. At the current vertex $u$, for each unvisited neighbor $w$ let $K$ be its component in the graph induced by unvisited vertices. Let $A$ consist of all edges from $u$ to $K$ and put
+\[
+ t=|A|-1,\quad M=\max_{f\in A}x_f,\quad q=x_{uw},\quad
+ z=\sum_{v\in\mathrm{stack}\setminus\{u\},\,wv\in E}x_{wv}.
+\]
+At a nonroot $u$ let $p$ be the weight of its parent edge. Normally the score is $q$. Only when $u$ is a nonroot, $4\le t\le25$, $p\le p_t$ and $l_t\le M\le u_t$, replace the score by $q+c_t\min\{z,1-M\}$. Use the following exact parameters.
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\toprule
+$t$ & 4 & 5 & 6 & 7 & 8 & 9--17 & 18--25\\
+\midrule
+$c_t$ & .10 & .45 & .50 & .52 & .57 & .50 & .50\\
+$u_t$ & .43 & .422 & .407 & .368 & .344 & .40 & .20\\
+$p_t$ & .09 & .09 & .09 & .09 & .09 & .12 & .12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $l_4=.36$ and, for $5\le t\le25$, use
+\[
+ l_t=\max\left\{\frac1t,\frac2{t+1}-
+ \min\left\{\frac3{50},\frac25\left(\frac2{t+1}-\frac7{100}\right)\right\}\right\}.
+\]
+Choose a maximum score, breaking ties by a fixed edge order. Recompute after every return. A DFS entering $K$ visits all of $K$ before returning to $u$. Thus $A$ becomes exactly the group of edges from $u$ into that child subtree. The scores use only component searches, stack membership and polynomial-size rational arithmetic. There are $h-1$ descents and the same number of returns.
+
+\subh{The common optimization problem}
+Each group with at least one back edge forms a star $i$ with $t_i$ back edges and one tree edge. Move its ends at $u$ to a new vertex and connect that vertex to $u$ by $c_i$. Write $E_i$ for the representatives of the star edges and $N$ for the remaining original edges. On this expanded graph let $P$ be the convex hull of edge subsets whose degrees have the same parity as the ambient degrees. By GST \cite[Theorem 4.1 and (58)]{gst}, the algorithm returns a tour of length at most
+\[
+ Z=\min_{y\in P}\Phi(y),\qquad
+ \Phi(y)=h-1+y(N)+\sum_i\max\{y_{c_i},t_i-y(E_i)\}.
+\]
+For every feasible comparison point $y$, we have $Z\le\Phi(y)$. The search tree fixes the objective before any comparison point is chosen. The cover and the matching used in the analysis never enter the algorithm.
+\newpage
+\heading{Proof of the algorithmic bound}
+\subh{Where the estimates apply}
+In \cite[Section 2]{three} the two-point calculation takes a feasible blend with weights $6225/9041$ and $2816/9041$ and bounds both arms of each maximum in $\Phi$. The three-point calculation uses a feasible blend with weights $(6225,2816,1440)/10481$ on the same expansion. It bounds the sum of the maxima before passing to tour length. Concretely, see the completed-loop certificates in \repo{graphic-tsp/lean/TSP/TwoRounding.lean}{\texttt{two\_rounding}} and \repo{graphic-tsp/lean/TSP/PhysicalThree.lean}{\texttt{physical\_three}}. In each proof the step bounding the optimal tour by the certificate can be replaced by $Z\le\Phi(y)$, by the completed-loop formula (58) of GST. Subsequent estimates only bound the certificate from above.
+
+\subh{Uniform estimate}
+Use the simultaneous cover of \cite[Sections 1 and 7]{three}. Write $H_0$ for the common matching weight there, $\gamma=41/519$ and $B_0=20720/519$. The two bounds just described give
+\begin{align*}
+ 9041 Z&\le12524 L-2816e-6966+20H_0,\\
+ 10481 Z&\le14524 L-8166+(20B_0-576)e-20\gamma H_0.
+\end{align*}
+Multiply the first by 41 and the second by 519. Both $H_0$ and $e$ cancel since $519\gamma=41$ and $519(20B_0-576)=41\cdot2816$. Division by 80 gives $Z\le U(L)$. The two comparison points may differ, but their matching weights must agree.
+
+\subh{Excess estimate}
+For the first point alone, \cite[Section 11.1]{three} bounds $H_0$ by $(1927/720)(h-4-e)$, using the disjoint matched stars and the two root back edges. Substitute into the first row and multiply by 36. Since $h=L-e$ this gives
+\[
+ 325476Z\le 36(12524L-2816e-6966)+1927(L-2e-4)
+ =325476S(L,h).
+\]
+Here one may use a separate cover on the same scored tree. Only the uniform estimate uses cancellation between two points.
+
+\subh{Gluing}
+For a cycle $Z$ may be replaced in the final two bounds by its length $h=L\ge3$. For bridges $h=L=2$ and the length is two. Write each final inequality as $a\ell\le bL-ce-f$. On a bridge replace $f$ by $f_2=2(b-a)$.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Bound & $a$ & $b$ & $c$ & $f$ & $f_2$\\
+\midrule
+$U$&72629&100643&0&56547&56028\\
+$S$&325476&452791&105230&258484&254630\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p\ge2$ blocks the local excesses sum to $e-(p-1)$. The combined saving is at least $pf_2-c(p-1)\ge2f_2-c\ge f$ in each row. This proves both estimates for the assembled tour and completes Theorem~\ref{alg}.\hfill$\square$
+\newpage
+\heading{Graphic path TSP with arbitrary endpoints}
+Given a connected simple unweighted graph $G$ and distinct vertices $s,t$, find a shortest walk starting at $s$, ending at $t$ and visiting every vertex. Let $P_{st}$ be its optimum. Equivalently, seek a connected spanning multigraph using graph edges with odd set $\{s,t\}$. The equivalence follows by taking edge multiplicities in one direction and an Euler trail in the other.
+
+\begin{theorem}[Path guarantee]\label{path}
+Under the hypotheses of Theorem~\ref{alg}, for every fixed $\eta>0$ there is a polynomial-time algorithm for graphic path TSP with approximation factor
+\[
+ \boxed{\displaystyle \frac{100643}{72629}+\eta.}
+\]
+\end{theorem}
+\begin{proof}
+Every feasible ordinary tour has cost at least the cut LP value on its input. Since $U(L)<\alpha L$, Theorem~\ref{alg} gives a polynomial-time $\alpha$-approximation for ordinary graphic TSP. A one-vertex graph takes the empty tour and a connected two-vertex graph takes a doubled edge. Parallel unit edges can be merged and loops discarded because traversals can be repeated.
+
+Traub, Vygen and Zenklusen \cite[Theorem 1 and Corollary 3]{tvz} turn a polynomial-time $\beta$-approximation for ordinary graphic TSP, $\beta>1$, into a polynomial-time $(\beta+\eta)$-approximation for graphic path TSP for every fixed $\eta>0$. Their oracle calls preserve unit lengths. All connected subinstances are therefore covered, including those that lose connectivity properties such as 4-vertex-connectivity. Apply the reduction with $\beta=\alpha$.
+\end{proof}
+
+\subh{Size of the improvement}
+With the same additive $\eta$ on both sides, the improvement is exactly the difference between the base coefficients. The first benchmark below is the path guarantee stated by GST. The second is the numerical comparison obtained by using their stronger proof-archive tour coefficient as a benchmark.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Base coefficient & Approximate value & Drop to Theorem~\ref{path}\\
+\midrule
+GST written bound $89/64$ & 1.390625000 & 0.004911304\\
+GST archive $14524/10481$ & 1.385745635 & 0.000031939\\
+Three-point bound $100643/72629$ & 1.385713696 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smaller drop is $24313/761224549$. Even taking $\eta=10^{-5}$ gives a factor below $1.385724$. The reduction supplies a theoretical polynomial-time guarantee for fixed $\eta$. Its dependence on $\eta$ may make a tiny choice impractical.
+
+\subh{What transfers}
+The denominator is $P_{st}$. The usual path subtour relaxation has integrality gap $3/2$ even on graphic instances \cite{tvz}. The theorem gives no smaller gap for that relaxation. Nor can we assume every recursive subinstance inherits a lower bound on LP excess. The next argument uses one contraction, avoids recursion and preserves a measurable excess parameter.
+\newpage
+\heading{A common lifting problem for paths and depots}\label{fig:lift}
+Let $G=(V,E)$ be connected, simple and unweighted. Let $D\ne\varnothing$ be the set of depots and $R\subseteq D$ an even-cardinality set. Seek a shortest spanning multigraph in which every component meets $D$ and the set of odd vertices is $R$. Denote its optimum by $\mathrm{OPT}_{D,R}$. Isolated depots are allowed.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item For $R=\varnothing$ each component admits a closed walk based at a depot. This is graphic multi-depot TSP.
+\item For $D=R=\{s,t\}$ the two odd vertices must be in one component by the degree sum in each component. No other component could contain a depot. This is graphic path TSP.
+\end{itemize}
+Merge $D$ into a vertex $o$ and discard loops and duplicate edges, obtaining $H$ of order $h=|V|-|D|+1$. Retain the original preimages of each edge. Assume $h\ge3$ for the formulas using $C$. For $h=1,2$ use the empty tour or a doubled edge, respectively.
+
+\subh{Lower bound}
+Any feasible solution contracts to a connected even multigraph. Every component contained a depot and all odd vertices merge into $o$. Remove loops, retaining the total multiplicity of each surviving edge. Cut feasibility gives $L(H)\le\mathrm{OPT}_{D,R}$.
+
+\subh{The choice on lifting}
+Fix an ordinary tour $W$ of $H$. Each occurrence $i$ of an edge $ow_i$ gets a separate label, even on a repeated traversal. Its endpoint may be any depot in $A_i=N_G(w_i)\cap D$. Keep every other edge. After lifting, all nondepots have even degree, and each remains connected to a depot by following a path toward $o$ up to its first depot. Only the depot parities may need repair.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,v/.style={draw=ink,circle,fill=white,minimum size=6mm,inner sep=1pt,font=\small}]
+\draw[ink,thick] (0,0)--(1.25,1)--(1.25,-1)--cycle;
+\node[v] at (0,0) {$o$}; \node[v] at (1.25,1) {$u$}; \node[v] at (1.25,-1) {$v$};
+\draw[->,thick,accent] (1.85,0)--(3.15,0) node[midway,above,font=\small]{lift};
+\draw[ink,thick] (4,1)--(5.4,1)--(5.4,-1)--(4,-1);
+\draw[accent,very thick,dashed] (4,1)--(5.4,-1);
+\node[v] at (4,1) {$s$};\node[v] at (4,-1) {$t$};
+\node[v] at (5.4,1) {$u$};\node[v] at (5.4,-1) {$v$};
+\node[anchor=west,text width=6.8cm,align=left,font=\small] at (6,0) {The solid lift is the path $s,u,v,t$. If the goal is a closed depot tour, the dashed edge $sv$ can replace $tv$. The resulting cycle $s,u,v,s$ leaves $t$ isolated. Both choices cost three.};
+\end{tikzpicture}
+\end{center}
+\subh{A first bound}
+Write $O$ for the current odd set and $B$ for the length of any tree containing $D$, possibly with intermediate vertices. Root the tree. Add each edge whose child subtree has an odd number of vertices of $O\triangle R$. At each nonroot the parity assertion follows by subtracting the child counts from the subtree count. At the root use evenness of $|O\triangle R|$. The resulting solution costs at most $|W|+B$. We next optimize the lift and repair jointly.
+\newpage
+\heading{Optimal parity repair for a fixed contracted tour}
+Use a separate label for each occurrence $i$ at $o$ and one extra label for each $v\in R$ with allowed set $\{v\}$. Write $I$ for the combined set of labels. Its size is even because both the degree of $o$ and $|R|$ are even. In a complete graph on $I$, give a pair $i,j$ the cost
+\[
+ c_{ij}=\min_{a\in A_i,\,b\in A_j}d_G(a,b).
+\]
+Let $\mu(W,R)$ be the minimum perfect matching cost, with zero cost for the empty matching. Different labels may choose the same vertex. The costs need not satisfy the triangle inequality.
+
+\begin{theorem}[Exact lifting]\label{lift}
+Among all choices of preimages for the traversals of $W$ and all multiset additions of original edges that restore the prescribed parity, the minimum final length is
+\[
+ \boxed{|W|+\mu(W,R).}
+\]
+Both a lift and its repair can be computed in polynomial time in $|G|+|W|$. In particular, $\mu(W,R)\le B$ for every tree as on the preceding page.
+\end{theorem}
+\begin{proof}
+Choose a minimum perfect matching. For each pair choose endpoints attaining $c_{ij}$ and use those choices to lift the corresponding occurrences. No label appears twice. Add a shortest path between the two chosen vertices of each pair, doing nothing for coincident endpoints. If $O$ is the odd set of the lift, the vertices receiving an odd number of labels are exactly $O\triangle R$. They are precisely the odd set of the added paths. Thus the final odd set is $R$. Every component already met a depot, and adding edges preserves that property.
+
+Conversely, fix any lift and a feasible additional multiset $J$. Place the occurrence labels at their actual endpoints and the extra labels at their prescribed depots. Pair labels at each vertex for free until at most one remains. The remaining vertices are exactly the odd vertices of $J$. In each component of $J$ with odd vertices, connect an auxiliary vertex to each odd vertex once. An Euler circuit split at the auxiliary vertex pairs those odd vertices by trails using at most the total length of $J$. Components without odd vertices can be ignored. Each trail costs at least the corresponding $c_{ij}$. Together with the free pairs this yields a perfect matching of cost at most $|J|$.
+
+Breadth-first searches supply distances and shortest paths. Enumerating endpoint pairs gives the costs. For nonempty $I$, maximize matching weight with weights $K-c_{ij}$ for $K>\max c_{ij}$ \cite{matching}. Two unmatched labels would allow a positive gain, so the optimum is perfect and minimizes cost. The tree repair is a feasible competitor, proving the last assertion.
+\end{proof}
+
+\subh{When the repair costs zero}
+Exactly when the graph joining labels with intersecting allowed sets has a perfect matching, $\mu(W,R)=0$. This follows because zero distance means equality of the two chosen depots. The theorem keeps every traversal of $W$. It makes no assertion that the best tour before lifting will also have the cheapest lift.
+\newpage
+\heading{Instance-dependent guarantees}
+\begin{theorem}[Paths and multiple depots]\label{routes}
+Run Theorem~\ref{alg} on $H$ and apply Theorem~\ref{lift} to its output $W$. For $h\ge3$ the returned length $A$ satisfies
+\[
+ \frac A{\mathrm{OPT}_{D,R}}
+ \le\frac{|W|+\mu(W,R)}{L}
+ \le\frac{C(L,h)+\mu(W,R)}L
+ \le\frac{C(L,h)+B}L .
+\]
+If $L\ge(1+\varepsilon)h$, $\varepsilon\ge0$, and $s=\varepsilon/(1+\varepsilon)$, then
+\[
+ \frac A{\mathrm{OPT}_{D,R}}
+ <\min\left\{\alpha,\frac{452791-105230s}{325476}\right\}
+ +\frac{\mu(W,R)}L .
+\]
+\end{theorem}
+\begin{proof}
+The first line follows from contraction, the length of the fixed tour, and the tree repair. The second uses $(L-h)/L\ge s$ and drops the strictly positive savings in both bounds. The tour has polynomial length since $L\le 2(h-1)$ by doubling a spanning tree.
+\end{proof}
+
+\subh{Graphic path TSP}
+There are two possible parities at the endpoints. If the lift has both odd, the cost of repair is zero. Otherwise one must add an $\{s,t\}$-join, whose minimum length is $d_G(s,t)$ by path decomposition. With two allowed depots, a single occurrence allowing both choices suffices to flip parity. The direct algorithm therefore achieves one of the two repair costs $0$ and $d_G(s,t)$. Take the shorter of its solution and the solution of Theorem~\ref{path}. For example, if $L\ge1.10h$ and $d_G(s,t)\le0.02L$, the direct ratio is below $1.381774$ with no additive approximation parameter.
+
+\subh{Graphic multi-depot TSP}
+Dahlmeier, Luqu\'e, Pabst and Vargas Koch \cite{depots} give a general $3/2$-approximation and a $4/3$ bound on subcubic instances. Taking the shorter solution retains their applicable guarantee. Even without LP excess our method beats $3/2$ whenever $\mu(W,\varnothing)/L\le3/2-\alpha$. At $L\ge1.10h$ the second coefficient is at most
+\[
+ (452791-105230/11)/325476 < 1.361774 .
+\]
+Hence $\mu(W,\varnothing)\le0.03L$ suffices for a ratio below $1.391774$. A tree with $B\le0.03L$ certifies this in advance. Finding a shortest such tree is unnecessary.
+
+\subh{A structural case independent of depot distances}
+Suppose in each component of $G-D$ there is a depot adjacent to every vertex of that component that has a depot neighbor. For $R=\varnothing$, assign every occurrence entering that component to this one depot. The cut of the component is crossed evenly by $W$, so no repair is needed. Every contracted tour thus lifts at the same cost. Together with contraction this proves equality of the two integer optima, even when different components use distant depots.
+\newpage
+\heading{Checks, limitations and sources}
+\subh{What the two arguments share}
+The leaf proof counts each skipped candidate against the child that beat it. The tour algorithm fixes a single search tree and compares its objective with several feasible points. The lifting argument keeps the allowed depot set of each traversal until the final matching. Choosing representatives too early can introduce unnecessary repair cost.
+
+\subh{A small obstruction}
+Take the path $s,u,v,t$ with depots $s,t$. Contraction gives the triangle with the three-edge tour shown on page~\pageref{fig:lift}, now without the dashed alternative. The occurrence sets are $\{s\},\{t\}$. For the path objective the two extra labels pair with them at zero cost. For closed depot walks the unique pairing costs three. The lifted length is six, whereas doubling $su$ and $vt$ costs four. Four is optimal since any nonempty closed walk in a tree doubles each edge it uses and at least two distinct edges are needed here. Thus optimizing the repair of a fixed tour can leave a gap even when that contracted tour is optimal.
+
+\subh{Reproduction}
+Run the following from the paper directory with Python 3.9 or later and assertions enabled. Both scripts use only the standard library.
+\begin{quote}\ttfamily\small
+python3 check\_leaves.py\\
+python3 check\_repair.py
+\end{quote}
+The first program constructs the graphs and checks degrees, the traversal and equality. The second checks the algebra with rational numbers and compares matching against all endpoint assignments and all subsets of repair edges. It uses six small distance graphs on three designated depots, seven nonempty allowed sets, multisets of two, four or six occurrence labels and four even targets. The $6\cdot4\cdot(28+210+924)=27{,}888$ costs agree. This tests the abstract pairing problem, including repeated sets. Its subset dynamic program is an exponential reference implementation for small tests.
+
+\subh{Scope}
+The Lean files for \cite{three} cover the earlier tour inequalities. The DFS leaf theorem, algorithmic transfer and matching argument here are mathematical proofs proposed for review. The checks do not establish novelty or supply a Lean proof of these extensions.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength\itemsep{2pt}
+\bibitem{sw} G. Salamon and G. Wiener. \href{https://doi.org/10.1016/j.ipl.2007.08.030}{On finding spanning trees with few leaves}. \emph{Information Processing Letters} 105 (2008), 164--169.
+\bibitem{score} AI-papers. \repo{scored-dfs/main.pdf}{Choosing a depth-first search for graphic TSP}, Section 4. Working draft, 2026.
+\bibitem{three} AI-papers. \repo{graphic-tsp/main.pdf}{A three-point bound for graphic TSP}. Working draft, 2026. See also the \repo{graphic-tsp/lean/README.md}{formal statements and audit instructions}.
+\bibitem{gst} S. Gupta, M. Sohrabi and L. Tun\c{c}el. \href{https://arxiv.org/abs/2611.13585v2}{Approximating graphic TSP by $b$-matchings}. arXiv:2611.13585v2, 2026.
+\bibitem{archive} M. Sohrabi et al. \href{https://github.com/Mehrdad-Sohrabi/Graphic-TSP}{Graphic TSP proof archive}. See \texttt{GeneralCapping}, \texttt{ScoredDFS} and \texttt{ScoredParameters} in \texttt{TSP/Bounds}. \repo{graphic-tsp/lean/GST-index.md}{Snapshot index}.
+\bibitem{tvz} V. Traub, J. Vygen and R. Zenklusen. \href{https://arxiv.org/abs/1907.10376}{Reducing Path TSP to TSP}. arXiv:1907.10376, 2019.
+\bibitem{matching} J. Edmonds. Maximum matching and a polyhedron with 0,1-vertices. \emph{J. Res. Nat. Bur. Standards B} 69 (1965), 125--130.
+\bibitem{depots} N. Dahlmeier, R. Luqu\'e, P. Pabst and L. Vargas Koch. \href{https://arxiv.org/abs/2610.16893}{Approximation algorithms for graphic multi-depot TSP and graphic multi-path TSP}. arXiv:2610.16893, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

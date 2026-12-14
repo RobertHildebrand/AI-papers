@@ -4,6 +4,8 @@ Research question and direction by Robert Hildebrand. OpenAI Codex wrote the dra
 
 [Paper](main.pdf) · [LaTeX with TikZ figures](main.tex) · [BibTeX](citation.bib)
 
+The companion paper [Greedy depth-first search and graphic routing](../dfs-leaves/main.pdf) develops the algorithmic argument and applications to path and multi-depot TSP. Its [checks and verification scope](../dfs-leaves/) are separate from the Lean results here.
+
 ## Reading the result
 
 For connected simple unweighted graphs with at least three vertices, the paper proves
