@@ -1,5 +1,6 @@
 const subjects = {
   "graphic-tsp": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Graph algorithms"
     ],
@@ -12,6 +13,7 @@ const subjects = {
     "aliases": "travelling traveling salesman tours Gupta DFS integrality gap subtour relaxation"
   },
   "dfs-leaves": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Graph algorithms"
     ],
@@ -24,6 +26,7 @@ const subjects = {
     "aliases": "DFS traveling travelling salesman parity repair perfect matching leaf bounds"
   },
   "scored-dfs": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Graph algorithms"
     ],
@@ -234,6 +237,7 @@ const subjects = {
     "aliases": "Gomory Johnson GJ facets cut generating functions binary complexity"
   },
   "lattice-flags": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Geometry"
     ],
@@ -284,6 +288,7 @@ const subjects = {
     ]
   },
   "quantitative-helly": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Geometry",
       "Integer programming"
@@ -297,6 +302,7 @@ const subjects = {
     "aliases": "Doignon Bell Scarf quantitative Helly theorem midpoint triples convexity"
   },
   "gradient-polytopes": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Cutting planes",
       "Geometry",
@@ -311,6 +317,7 @@ const subjects = {
     "aliases": "Gomory Johnson infinite group problem minimal valid functions piecewise linear extremality"
   },
   "slope-theorem": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Cutting planes",
       "Geometry",
@@ -325,6 +332,7 @@ const subjects = {
     "aliases": "Gomory Johnson infinite group problem k+1 piecewise linear facets"
   },
   "triangle-closure": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Cutting planes",
       "Geometry",
@@ -339,6 +347,7 @@ const subjects = {
     "aliases": "corner polyhedron two-row valid inequalities rays"
   },
   "cubic-values": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Integer programming",
       "Complexity"
@@ -352,6 +361,7 @@ const subjects = {
     "aliases": "polynomial optimization complexity nonlinear NP four variables"
   },
   "quasiconvex-ip": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Integer programming",
       "Geometry",
@@ -366,6 +376,7 @@ const subjects = {
     "aliases": "Lenstra Hildebrand Koppe polynomial integer minimization"
   },
   "reverse-convex-eth": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Complexity",
       "Integer programming"
@@ -394,6 +405,7 @@ const subjects = {
     "authors": "Robert Hildebrand, Robert Weismantel and Rico Zenklusen"
   },
   "euclidean-steinitz-ip": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Integer programming",
       "Geometry"
@@ -422,6 +434,7 @@ const subjects = {
     "authors": "Robert Hildebrand, Matthias Köppe and Luze Xu"
   },
   "determinant-packing": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [
       "Integer programming",
       "Geometry"
