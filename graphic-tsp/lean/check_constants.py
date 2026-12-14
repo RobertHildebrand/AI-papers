@@ -41,3 +41,30 @@ for n in [3,17,18,282,11075]:
     bounds=[Q(b*n-c,a) for a,b,c in [(10481,14524,8166),base[:3],fine[:3]]]
     print("L=n, Z=0",n,"floors",[v.numerator//v.denominator for v in bounds])
 print("PASS. Linear combinations, bridge savings, candidate differences and comparison thresholds.")
+
+# Excess comparisons. Keep every operation rational until the final upward rounding.
+from math import ceil
+gst, uniform = Q(14524,10481), Q(100643,72629)
+assert gst-uniform == Q(24313,761224549)
+assert 1-uniform/gst == Q(24313,1054863596)
+assert 1-uniform/Q(89,64) == Q(22829,6463981)
+assert Q(89,64)-Q(260,187)==Q(3,11968) and Q(56,187)-Q(17,64)==Q(405,11968)
+lines = [(uniform,Q(0)), (gst,Q(80,10481)), (Q(260,187),Q(56,187)),
+         (Q(452791,325476),Q(105230,325476)), (Q(3,2),Q(1))]
+for (a,b),(c,d),cut in zip(lines,lines[1:],
+        [Q(24313,5786007),Q(1134,70363),Q(48157,1403197),Q(35423,184823)]):
+    assert d>b and a<c and (c-a)/(d-b-(c-a))==cut
+a,b=lines[3]
+assert (a-Q(4,3))/(b-(a-Q(4,3)))==Q(18823,86407)
+assert [(14524*1100-8086)//10481,(89*1100-17*100-52)//64,
+        (452791*1100-105230*100-258484)//325476]==[1523,1502,1497]
+table = [(0,1385746,1385714,1500000),(5,1385746,1385708,1495025),
+         (10,1385746,1385671,1490100),(20,1385417,1384503,1480393),
+         (50,1377977,1375770,1452381),(100,1366478,1361774,1409091),
+         (150,1355979,1348995,1369566),(200,1346355,1337281,1333334),
+         (250,1337500,1326504,1300000)]
+for e,g,v,h in table:
+    s=Q(e,1000+e)
+    vals=[a-b*s for a,b in lines]
+    assert [ceil(z*10**6) for z in (min(gst,(89-17*s)/64),min(vals[:4]),vals[4])]==[g,v,h]
+print("PASS. Relative gains, excess thresholds, integer examples and all table entries.")

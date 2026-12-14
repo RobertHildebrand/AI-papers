@@ -7,6 +7,7 @@
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}GRAPHIC TSP\quad /\quad RESEARCH NOTE}
 \fancyhead[R]{\small December 2026}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{Theorem}
+\newtheorem*{excessresult}{Theorem 1A}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\rep}{\operatorname{rep}}
 \newcommand{\cost}{\operatorname{cost}}
@@ -42,33 +43,125 @@
 \smallskip
 \noindent{\small OpenAI Codex wrote this draft and developed the proposed proofs.\par}
 \smallskip
-\noindent{\small\itshape Lean verifies the unrestricted bound in Theorem 1 and the refinement for an optimal extreme point in Theorem 6.\par}
+\noindent{\small\itshape Lean verifies Theorem 1, the LP excess bound in Theorem 1A and the refinement in Theorem 6.\par}
 \smallskip
-\noindent{\small \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/GraphicBound.lean}{Lean for Theorem 1}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineBound.lean}{Lean for Theorem 6}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/README.md}{Build and audit}\par}
+\noindent{\small \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/GraphicBound.lean}{Lean for Theorem 1}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/Epsilon.lean}{Theorem 1A}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineBound.lean}{Theorem 6}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/README.md}{Build and audit}\par}
 \medskip
 
-Let $G$ be a connected simple unweighted graph on $n\ge2$ vertices. Write $\ell$ for the minimum total edge multiplicity of a connected spanning Eulerian multigraph on $G$, $L$ for the minimum of $x(E)$ subject to $x\ge0$ and $x(\delta U)\ge2$ for all nonempty proper vertex sets $U$, and $\Delta=L-n$. Gupta, Sohrabi and Tun\c{c}el (GST) report $14524/10481$ in Table 2 of \cite{gst}. We use intermediate results of their proof archive \cite{code}.
+Let $G$ be a connected simple unweighted graph on $n\ge2$ vertices.
+Write $\ell$ for the shortest closed spanning walk length and $L$ for
+the minimum of $x(E)$ subject to $x\ge0$ and $x(\delta U)\ge2$ for every
+nonempty proper vertex set $U$. Put $\Delta=L-n$. We compare the
+leading constants in upper bounds on $\ell/L$.
 
-\begin{theorem}[Lean verified]\label{main}
-For $n\ge3$ the following bound holds.
+\begin{theorem}[Unrestricted bound, Lean verified]\label{main}
+For $n\ge3$,
 \[
-\boxed{\displaystyle 72629\,\ell \ \le\ 100643\,L-56547.}
+\boxed{\displaystyle 72629\,\ell\ \le\ 100643\,L-56547.}
 \]
-The two-vertex case holds with $56028$ in place of $56547$.
+For $n=2$ the same statement holds with $56028$ in place of $56547$.
 \end{theorem}
-The leading ratio $100643/72629=1.385713695631\ldots$ improves the general GST coefficient by $24313/761224549$. For the stronger bound in Theorem~\ref{extra}, an optimal extreme point with every positive entry at least $1/20000$ gives coefficient $53709604756/38759526679=1.385713638889\ldots$. These are comparisons of LP bounds. No claim about the running time of a new implementation is made.
 
-\paragraph{The cancellation.}
-Within a positive extreme block, a single matching of DFS stars defines a nonnegative weight $H$. For
-$\gamma=41/519$ and $B=20720/519$, the two estimates we use are
-\begin{align}
-9041\ell &\le12524L-2816\Delta-6966+20H,\label{two}\\
-10481\ell &\le14524L-8166+(20B-576)\Delta-20\gamma H.\label{three}
-\end{align}
-Both $H$ and $\Delta$ cancel when adding $41$ copies of \eqref{two} and $519$ of \eqref{three}. Section 5.2 isolates an equality case with eleven source back edges. It determines both parameters and explains why direct interval subdivision stalls at this endpoint.
+\paragraph{How much does the bound improve?}
+Gupta, Sohrabi and Tun\c{c}el (GST) give two guarantees for connected
+simple graphs \cite[Table 2]{gst}. We use their proof archive \cite{code}
+and improve on the stronger uniform coefficient for \emph{every} such graph.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Result & Coefficient & Decimal & Reduction to Theorem~\ref{main}\\
+\midrule
+GST, written proof & $89/64$ & $1.390625000$ & $0.353172\%$\\
+GST, Lean proof & $14524/10481$ & $1.385745635$ & $0.002305\%$\\
+\textbf{Theorem~\ref{main}} & $\boldsymbol{100643/72629}$ & $\boldsymbol{1.385713696}$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The absolute decrease from the stronger GST coefficient is
+\[
+ \frac{14524}{10481}-\frac{100643}{72629}
+ =\frac{24313}{761224549}\approx 0.0000319393.
+\]
+Equivalently, the new coefficient is $1-24313/1054863596$ times the old
+one. This is a small uniform gain. The additive constants improve the
+connected-graph bound further (Section~11). These comparisons concern
+worst-case guarantees. They do not predict a percentage decrease in the
+length of a particular tour.
 
-\paragraph{What is verified.}
-The Lean theorem \ar{TSP.MathlibInterface.graphic\_bound} proves Theorem~\ref{main} and the strict ratio comparison. The key step is to separate the source and target by two alternative sets of linear inequalities. This proves the numerical lemma \ar{BoxRows 0} within Lean and gives an extra $1/100$ of slack in its bounded rows. Section 10 controls the exceptional case with a correction term on the original LP vector.
+\paragraph{A larger gain when the LP exceeds $n$.}
+Theorem~1A on the next page keeps the excess $\Delta$ in three other
+estimates. For example, when $L\ge1.10n$ the ratio is below $1.361774$.
+This requires no degree restriction, higher connectivity or lower bound on positive LP entries. Section~10 separately gives a refinement
+that depends on the entries of an optimal extreme point. We make no
+claim about the running time of a new implementation.
+\newpage
+\section*{How the guarantee depends on LP excess}
+A tour must enter and leave every vertex, so the singleton cut
+constraints give $L\ge n$. Theorem~\ref{main} covers equality. When we
+know a stronger lower bound on $L/n$, we can do better by keeping terms
+that cancel in the unrestricted proof.
+
+\begin{excessresult}[Lean verified]
+For the graphs of Theorem~\ref{main} with $n\ge3$, let $\epsilon\ge0$ and
+assume $L\ge(1+\epsilon)n$. Set $s=\epsilon/(1+\epsilon)$. Then
+\[
+\boxed{\displaystyle
+\frac{\ell}{L}<\min\left\{
+\frac{100643}{72629},\
+\frac{14524-80s}{10481},\
+\frac{260-56s}{187},\
+\frac{452791-105230s}{325476}
+\right\}.}
+\]
+The fourth term yields $\ell/L<4/3$ whenever
+$L\ge(1+18823/86407)n$. The simpler hypothesis $L\ge1.22n$ suffices.
+\end{excessresult}
+
+\noindent The second term gives the simple rank improvement
+\[
+ \frac{\ell}{L}<\frac{14524}{10481}
+ -\frac{80}{10481}\frac{\epsilon}{1+\epsilon}.
+\]
+It beats the first term when $\epsilon>24313/5786007\approx0.004202$.
+The next two changes of minimizing term occur at $1134/70363$ and
+$48157/1403197$. The hypothesis concerns the LP \emph{optimum}.
+A feasible vector of large cost cannot certify it.
+
+\paragraph{Comparison at the same excess.}
+GST's written bound \cite[Eq.~(57)]{gst} also improves with excess.
+Compare with the better of that coefficient and their Lean coefficient,
+$g(s)=\min\{(89-17s)/64,14524/10481\}$. For the written bound, multiply (57) by $64$.
+Each noncycle block saves $52$ and a cycle saves at least $52$.
+A bridge saves $50$. At a shared vertex we lose $17$ of these savings,
+so $p\ge2$ blocks still save $50p-17(p-1)\ge52$.
+Theorem~1A strictly improves
+$g(s)$ for every $s\ge0$ in its range. The first term beats the Lean
+coefficient, and the third beats the written one by
+\[
+ \frac{89-17s}{64}-\frac{260-56s}{187}=\frac{3+405s}{11968}>0.
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Minimum $L/n$ & GST $g(s)$ & Theorem 1A & Tree plus join & Best term in 1A\\
+\midrule
+$1.000$ & $1.385746$ & $\mathbf{1.385714}$ & $1.500000$ & First\\
+$1.005$ & $1.385746$ & $\mathbf{1.385708}$ & $1.495025$ & Second\\
+$1.010$ & $1.385746$ & $\mathbf{1.385671}$ & $1.490100$ & Second\\
+$1.020$ & $1.385417$ & $\mathbf{1.384503}$ & $1.480393$ & Third\\
+$1.050$ & $1.377977$ & $\mathbf{1.375770}$ & $1.452381$ & Fourth\\
+$1.100$ & $1.366478$ & $\mathbf{1.361774}$ & $1.409091$ & Fourth\\
+$1.150$ & $1.355979$ & $\mathbf{1.348995}$ & $1.369566$ & Fourth\\
+$1.200$ & $1.346355$ & $1.337281$ & $\mathbf{1.333334}$ & Fourth\\
+$1.250$ & $1.337500$ & $1.326504$ & $\mathbf{1.300000}$ & Fourth\\
+\bottomrule
+\end{tabular}
+\end{center}
+Coefficients are rounded up to six decimals. Bold marks the smallest
+in each row. For large excess the standard tree-plus-join bound is
+stronger. It gives $\ell/L<4/3$ already at $L\ge1.20n$
+(Section~11.1). The advantage over both comparisons occurs at smaller
+excess. See \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/Epsilon.lean}{the Lean proof of Theorem~1A}.
 \newpage
 \section*{Introduction}
 In graphic TSP the input is an undirected graph with unit edge costs.
@@ -143,6 +236,7 @@ vertex leaves the block connected.
 
 \newpage
 \section*{How the two estimates fit together}
+\begingroup\setlength{\parskip}{1pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \paragraph{From a search tree to stars.}
 Depth-first search visits an unvisited neighbor recursively before
 trying the next neighbor. In an undirected graph a nontree edge must
@@ -210,13 +304,17 @@ The middle inequality holds too, since $4+4=8$. This illustrates the
 arithmetic without assuming these weights arise from a particular DFS.}
 \end{center}
 
-\paragraph{Why reuse the matching?}
-The first estimate pays $20H$ and the second saves $20\gamma H$.
-With the same matching the combined coefficient is
-$41\cdot20-519\cdot20\gamma=0$. With different matchings a residual
-$820(H_1-H_2)$ could remain. The proof therefore fixes the projection,
-matching and charges together before estimating either tour cost.
-
+\paragraph{The cancellation.}
+Within a positive extreme block, a single matching of DFS stars defines a nonnegative weight $H$. For
+$\gamma=41/519$ and $B=20720/519$, the two estimates we use are
+\begin{align}
+9041\ell &\le12524L-2816\Delta-6966+20H,\label{two}\\
+10481\ell &\le14524L-8166+(20B-576)\Delta-20\gamma H.\label{three}
+\end{align}
+Adding $41$ copies of \eqref{two} and $519$ of \eqref{three} cancels
+both $H$ and $\Delta$. Different matchings would leave a term
+$820(H_1-H_2)$ of unknown sign. Section~5.2 explains the choice of
+parameters using an equality case with eleven source back edges.\par\endgroup
 \newpage
 \section*{1. Block data and the signed cover}
 Choose an optimal extreme point and restrict to its positive support. Split at cut vertices as in Figure~\ref{split}. At a split into graphs sharing just one vertex, the feasible set on the support is the product of the two cut polyhedra. A local cut extends by placing the other graph with the common vertex. Conversely, any nontrivial cut restricts nontrivially on at least one side. Thus restrictions are positive extreme optima. Tours concatenate and, for $p$ blocks, $\sum_i L_i=L$ and $\sum_i n_i=n+p-1$.
@@ -691,7 +789,7 @@ For perspective, one can even lose $1/10$ per positive matched link and meet thi
 For an arbitrary witness of \ar{Simultaneous}, use its admissible drops, witness flow and points in GST's \ar{GeneralPairPaymentContext}. The support and positivity hypotheses come from the block, and the projection supplies the box, tree, mass and unit-part assertions. The capacities $t$ in the context are the nonnegative differences between the maximum arm and deficit arm divided by $48$, extended by zero. They are nonnegative. The remaining fields are exactly the displayed conjunction in \ar{PhysicalThree.lean}. This is the record construction at the end of \ar{ConstructedGeneralPairContext} with the witness data retained. Thus the local arguments apply to the same cover used by the two-point estimate.
 
 \paragraph{Proof dependencies.}
-The build uses Lean 4.34.0-rc2. The audit prints the definitions and theorem types in \ar{extension.log}. The following implications run from a scalar calculation to the conclusion.
+The build uses Lean 4.34.0-rc2. The audit prints the definitions and theorem types in \ar{epsilon.log}. The following implications run from a scalar calculation to the conclusion.
 \begin{enumerate}
 \item \ar{small\_of\_boxes} passes from bounded counts to finite sums. The lemma \ar{arithmetic\_of\_small} handles $t\ge60$, the tails in $r$, unselected targets and the alternative clipped charge. In the raw test the source always faces the stronger requirement for two selected heads. When that requirement fails for the actual source, the source must be scored and selected with unselected target, and the clipped bound of Section 5.2 applies.
 \item \ar{of\_arithmetic} and \ar{from\_numeric} prove the positive local payment. The port of GST's \ar{all\_general\_pair\_payments} handles $F\le0$. These are joined by \ar{local\_of\_arithmetic}. The code allows the refund for every selected internal source. The extra refunds on nonpositive pairs are nonnegative. It also counts every marked internal target, which is allowed by the rank argument.
@@ -812,7 +910,7 @@ The GST archive \cite{code}, \ar{GeneralGluing.lean}, has a saving of $8086$ for
 For comparison with the stronger block estimate the numerator becomes $24313 L-419307$, positive exactly when $593L>10227$. This distinction matters for the real-valued comparison on small blocks. The uniform leading coefficient is strictly better in both comparisons.
 
 \paragraph{When the refinement helps.}
-The exact comparison in \ar{weighted\_comparison} is
+If every positive entry is at least $1/20000$, then $Z=0$ and the leading coefficient is $53709604756/38759526679\approx1.385713639$. The exact comparison in \ar{weighted\_comparison} is
 \[
  W(L,n,Z)<U(L)
  \iff
@@ -823,9 +921,90 @@ In particular, if $Z=0$ and $n\ge18$, the refinement is strictly stronger, inclu
 \paragraph{What changes after rounding down?}
 At $L=282$, the stronger GST block estimate rounds down to $390$ and $U$ to $389$. At $L=n=11075$ and $Z=0$, $U$ rounds down to $15346$ and $W$ to $15345$. These examples compare integer upper bounds. They make no assertion of tightness or of an observed change in the optimal tour.
 
+\paragraph{A comparison at ten percent excess.}
+At $n=1000$ and $L=1100$, the GST connected-graph guarantee rounds
+down to $1523$. Their written bound (57), which retains the excess,
+gives $1502$. Inequality (S) below gives $1497$ after rounding down.
+
 \paragraph{Formal statements.}
+The file \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/Epsilon.lean}{\ar{TSP/Epsilon.lean}} proves Theorem 1A as \ar{epsilon\_bound}. Its \ar{excess\_four\_thirds} gives the threshold.
+
 The file \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineBound.lean}{\ar{RefineBound.lean}} proves Theorem~\ref{extra} as \ar{weighted\_graphic\_bound}. The special case is \ar{separated\_graphic\_bound}. In \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/Improvement.lean}{\ar{Improvement.lean}}, \ar{weighted\_certificate} proves existence of a suitable extreme point and the minimum bound. The theorem \ar{improved\_tour\_of\_cut\_weights} proves existence of a tour at the improved unrestricted factor for any feasible cut vector, including the one-vertex case. The proof of the ratio assumes at least two vertices. No complexity assertion is included.
 
+\newpage
+\section*{11.1. Proof of Theorem 1A}
+\begingroup\setlength{\parskip}{1pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+We prove three companion inequalities for $n\ge3$.
+\begin{align*}
+ 10481\ell &\le 14524L-80\Delta-8166, \tag{R}\\
+ 187\ell &\le 260L-56\Delta-150, \tag{T}\\
+ 325476\ell &\le 452791L-105230\Delta-258484. \tag{S}
+\end{align*}
+They hold simultaneously because each bounds the minimum tour length.
+The three proofs can choose different tours.
+
+\paragraph{Rank bound (R).}
+Work first on a positive extreme block as in Section~1. Use GST's
+original pair payments in Section~7. Before applying a rank estimate,
+the resulting inequality is
+\[
+ W_0\le P-4+(1204/5)\Delta-12O+4r_0+2b .
+\]
+Indeed, each internal pair contributes at most four times its back
+count plus two for a nonpartitionable source, after the adjacency
+credit is subtracted. Each such source has projected back mass above
+one. Thus these sources qualify for the count $b$ in Lemma~\ref{rank}.
+Including additional qualifying matching endpoints only enlarges this
+upper bound. Substituting $4r_0+2b\le4n-4\Delta+2O-8$ gives
+$W_0\le P+4(n-3)+(1184/5)\Delta-10O$.
+The normalization of Section~7 now gives (R) with an additional
+$-200O$ on the right, which we may drop.
+
+\paragraph{Two-point bounds (T) and (S).}
+Choose a root of degree at least three in a noncycle block.
+Use Section~2 twice, with $(P,Q)=(90,52)$ and $(415/2,704/5)$.
+Recompute the cover for each choice. With $D=3P/2+Q$, the last display
+of the signed accounting argument simplifies to
+\[
+ D\ell\le (2P+3Q/2)L-Q\Delta-(P+Q)+H .
+\]
+To bound $H$, put $u=t+1$ for a matched source with $t$ back edges.
+Section~3 gives $2\le us+g$ with $g\ge0$, where here $s=q+o$ is the
+local star quantity. Thus $s+g\ge2/u$ and
+$F_+\le(P-Q-2P/u)_+$. For the two choices respectively this is at most
+$2u$ and $(1927/720)u$. The first test reduces to
+$2(u-9)(u-10)\ge0$. The second reduces to
+$1927u^2-48024u+298800\ge0$, which holds for integer $u$ since its
+roots are $12$ and $24900/1927\in(12,13)$.
+
+Each target supplies at least one back edge. The matched stars are
+disjoint and omit the root star, which contains at least two back
+edges. Thus $\sum u\le r_0-2\le n-4-\Delta$.
+For the last inequality, \eqref{mass} gives $e_a\le2(k-3)+2j$ when
+$j\ge1$, and $e_a=0$ otherwise. Summing yields $\Delta\le d_0+h_0$,
+so Section~6 gives $m\le2n-3-\Delta$. Substitution gives (T) and (S),
+multiplying by $36$ for (S).
+
+\paragraph{Gluing and division.}
+Cycles satisfy all three inequalities directly. For a bridge take
+$L=\ell=2$ and replace the three savings by $8086,146,254630$.
+For a row with excess coefficient $-b$ and bridge saving $c$, the
+saving on $p\ge2$ blocks is at least $pc-b(p-1)$, since the block
+excesses sum to $\Delta-(p-1)$. In each row $c>b$ and $2c-b$ covers
+the desired saving. Section~1 therefore extends each row to the whole
+graph. Divide by $L>0$, use $\Delta/L\ge\epsilon/(1+\epsilon)$ and
+drop the strictly positive savings. Combining with Theorem~\ref{main}
+gives the minimum. The fourth term is at most $4/3$ exactly when
+$86407\epsilon\ge18823$.\hfill$\square$
+
+\paragraph{Tree comparison.}
+For a spanning tree let $T$ be its odd-degree vertices. Half an optimal
+LP vector has mass at least one on every $T$-odd cut. By the
+Edmonds--Johnson $T$-join theorem \cite{ej}, a minimum $T$-join costs
+at most $L/2$. Adding it gives $\ell\le n-1+L/2$, hence
+$\ell/L<3/2-s$. This standard comparison, separate from the Lean
+theorem, beats its fourth coefficient for $\epsilon>35423/184823$.
+\par\endgroup
 \newpage
 \section*{12. Verification guide}
 The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/graphic-tsp/lean}{Lean project} includes an axiom audit, kernel replay and numerical checks. Run \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/restore.py}{\ar{restore.py}} to restore the pinned GST sources. Start with \ar{TSP/MathlibInterface/Definitions.lean}. Its public declarations agree with the GST source after the imports. They express feasibility on original graph edges with no degree equalities or upper caps.
@@ -859,5 +1038,6 @@ See \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/le
 \begin{thebibliography}{9}
 \bibitem{gst} S. Gupta, M. Sohrabi and L. Tun\c{c}el, \emph{Approximating graphic TSP by $b$-matchings}, \href{https://arxiv.org/abs/2611.13585v2}{arXiv:2611.13585v2}, Table 2, Theorem 4.1 and Appendix I.
 \bibitem{code} M. Sohrabi et al., \href{https://github.com/Mehrdad-Sohrabi/Graphic-TSP}{Graphic TSP proof archive}. File names in the body refer to \ar{TSP/Bounds} unless indicated. The accompanying index identifies the snapshot and theorem names.
+\bibitem{ej} J. Edmonds and E. L. Johnson, Matching, Euler tours and the Chinese postman, \emph{Mathematical Programming} 5 (1973), 88--124.
 \end{thebibliography}
 \end{document}

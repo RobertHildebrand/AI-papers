@@ -6,3 +6,4 @@ L=n, Z=0 18 floors [24, 24, 24]
 L=n, Z=0 282 floors [390, 389, 389]
 L=n, Z=0 11075 floors [15346, 15346, 15345]
 PASS. Linear combinations, bridge savings, candidate differences and comparison thresholds.
+PASS. Relative gains, excess thresholds, integer examples and all table entries.

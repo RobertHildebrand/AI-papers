@@ -1,0 +1,127 @@
+def TSP.MathlibInterface.cutEdges : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → Finset V → Finset ↑(TSP.MathlibInterface.Edge G) :=
+fun {V} [Fintype V] [DecidableEq V] G U => {e | ∃ u ∈ U, ∃ v ∉ U, ↑e = s(u, v)}
+def TSP.MathlibInterface.lpCost : {V : Type} →
+  [Fintype V] → (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℝ) → ℝ :=
+fun {V} [Fintype V] G x => ∑ e, x e
+def TSP.MathlibInterface.SubtourFeasible : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℝ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G x =>
+  (∀ (e : ↑(TSP.MathlibInterface.Edge G)), 0 ≤ x e) ∧
+    ∀ (U : Finset V), U.Nonempty → Uᶜ.Nonempty → 2 ≤ ∑ e ∈ TSP.MathlibInterface.cutEdges G U, x e
+def TSP.MathlibInterface.subtourLP : {V : Type} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G =>
+  sInf (TSP.MathlibInterface.lpCost G '' {x | TSP.MathlibInterface.SubtourFeasible G x})
+def TSP.MathlibInterface.supportGraph : {V : Type} →
+  (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℕ) → SimpleGraph V :=
+fun {V} G c => SimpleGraph.fromEdgeSet ((fun e => ↑e) '' {e | 0 < c e})
+def TSP.MathlibInterface.vertexDegree : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℕ) → V → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G c v => ∑ e ∈ TSP.MathlibInterface.cutEdges G {v}, c e
+def TSP.MathlibInterface.IsTour : {V : Type} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℕ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G c =>
+  (TSP.MathlibInterface.supportGraph G c).Connected ∧ ∀ (v : V), Even (TSP.MathlibInterface.vertexDegree G c v)
+def TSP.MathlibInterface.tourLength : {V : Type} →
+  [Fintype V] → (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℕ) → ℕ :=
+fun {V} [Fintype V] G c => ∑ e, c e
+def TSP.MathlibInterface.tsp : {V : Type} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G =>
+  sInf {n | ∃ c, TSP.MathlibInterface.IsTour G c ∧ TSP.MathlibInterface.tourLength G c = n}
+def TSP.MathlibInterface.tinyCost : {V : Type} →
+  [Fintype V] → (G : SimpleGraph V) → (↑(TSP.MathlibInterface.Edge G) → ℝ) → ℝ :=
+fun {V} [Fintype V] G x => ∑ e, if 0 < x e then max (1 - 20000 * x e) 0 else 0
+TSP.MathlibInterface.graphic_bound {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 2 ≤ Fintype.card V) :
+  (72629 * ↑(TSP.MathlibInterface.tsp G) ≤
+      100643 * TSP.MathlibInterface.subtourLP G - if Fintype.card V = 2 then 56028 else 56547) ∧
+    ↑(TSP.MathlibInterface.tsp G) / TSP.MathlibInterface.subtourLP G < 100643 / 72629 ∧ 100643 / 72629 < 14524 / 10481
+'TSP.MathlibInterface.graphic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.weighted_graphic_bound {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (hc : G.Connected) (hn : 3 ≤ Fintype.card V) (x : ↑(TSP.MathlibInterface.Edge G) → ℝ)
+  (hx : x ∈ Set.extremePoints ℝ {y | TSP.MathlibInterface.SubtourFeasible G y})
+  (ho : TSP.MathlibInterface.lpCost G x = TSP.MathlibInterface.subtourLP G) :
+  38759526679 * ↑(TSP.MathlibInterface.tsp G) ≤
+    53709604756 * TSP.MathlibInterface.subtourLP G - 30177094554 -
+        1461504 * (TSP.MathlibInterface.subtourLP G - ↑(Fintype.card V)) +
+      346173 * TSP.MathlibInterface.tinyCost G x
+'TSP.MathlibInterface.weighted_graphic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.separated_graphic_bound {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (hc : G.Connected) (hn : 3 ≤ Fintype.card V) (x : ↑(TSP.MathlibInterface.Edge G) → ℝ)
+  (hx : x ∈ Set.extremePoints ℝ {y | TSP.MathlibInterface.SubtourFeasible G y})
+  (ho : TSP.MathlibInterface.lpCost G x = TSP.MathlibInterface.subtourLP G)
+  (hsep : ∀ (e : ↑(TSP.MathlibInterface.Edge G)), 0 < x e → 1 / 20000 ≤ x e) :
+  38759526679 * ↑(TSP.MathlibInterface.tsp G) ≤ 53709604756 * TSP.MathlibInterface.subtourLP G - 30177094554 ∧
+    ↑(TSP.MathlibInterface.tsp G) / TSP.MathlibInterface.subtourLP G < 53709604756 / 38759526679 ∧
+      53709604756 / 38759526679 < 100643 / 72629
+'TSP.MathlibInterface.separated_graphic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.improved_tour_of_cut_weights {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (hc : G.Connected) (x : ↑(TSP.MathlibInterface.Edge G) → ℝ) (hx : ∀ (e : ↑(TSP.MathlibInterface.Edge G)), 0 ≤ x e)
+  (hcut : ∀ (U : Finset V), U.Nonempty → Uᶜ.Nonempty → 2 ≤ ∑ e ∈ TSP.MathlibInterface.cutEdges G U, x e) :
+  ∃ c, TSP.MathlibInterface.IsTour G c ∧ ↑(TSP.MathlibInterface.tourLength G c) ≤ 100643 / 72629 * ∑ e, x e
+'TSP.MathlibInterface.improved_tour_of_cut_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.strict_general_improvement {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (hc : G.Connected) (hn : 3 ≤ Fintype.card V) :
+  ↑(TSP.MathlibInterface.tsp G) ≤ (100643 * TSP.MathlibInterface.subtourLP G - 56547) / 72629 ∧
+    (100643 * TSP.MathlibInterface.subtourLP G - 56547) / 72629 <
+        (14524 * TSP.MathlibInterface.subtourLP G - 8086) / 10481 ∧
+      14524 / 10481 - 100643 / 72629 = 24313 / 761224549
+'TSP.MathlibInterface.strict_general_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.block_comparison (L : ℝ) :
+  (100643 * L - 56547) / 72629 < (14524 * L - 8166) / 10481 ↔ 10227 < 593 * L
+'TSP.MathlibInterface.block_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.weighted_comparison (L n Z : ℝ) :
+  (53709604756 * L - 30177094554 - 1461504 * (L - n) + 346173 * Z) / 38759526679 < (100643 * L - 56547) / 72629 ↔
+    25142198817 * Z < 269361 * (593 * L - 10227) + 106147574016 * (L - n)
+'TSP.MathlibInterface.weighted_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.weighted_certificate {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 3 ≤ Fintype.card V) :
+  ∃ x ∈ Set.extremePoints ℝ {y | TSP.MathlibInterface.SubtourFeasible G y},
+    TSP.MathlibInterface.lpCost G x = TSP.MathlibInterface.subtourLP G ∧
+      ↑(TSP.MathlibInterface.tsp G) ≤
+        min ((100643 * TSP.MathlibInterface.subtourLP G - 56547) / 72629)
+          ((53709604756 * TSP.MathlibInterface.subtourLP G - 30177094554 -
+                1461504 * (TSP.MathlibInterface.subtourLP G - ↑(Fintype.card V)) +
+              346173 * TSP.MathlibInterface.tinyCost G x) /
+            38759526679)
+'TSP.MathlibInterface.weighted_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.cutoff_checks :
+  390 ≤ (14524 * 282 - 8166) / 10481 ∧
+    (100643 * 282 - 56547) / 72629 < 390 ∧
+      15346 ≤ (100643 * 11075 - 56547) / 72629 ∧ (53709604756 * 11075 - 30177094554) / 38759526679 < 15346
+'TSP.MathlibInterface.cutoff_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.rank_excess_bound {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 3 ≤ Fintype.card V) :
+  10481 * ↑(TSP.MathlibInterface.tsp G) ≤
+    14524 * TSP.MathlibInterface.subtourLP G - 80 * (TSP.MathlibInterface.subtourLP G - ↑(Fintype.card V)) - 8166
+'TSP.MathlibInterface.rank_excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.balanced_tour {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 3 ≤ Fintype.card V) :
+  ∃ c,
+    TSP.MathlibInterface.IsTour G c ∧
+      187 * ↑(TSP.MathlibInterface.tourLength G c) ≤
+        260 * TSP.MathlibInterface.subtourLP G - 56 * (TSP.MathlibInterface.subtourLP G - ↑(Fintype.card V)) - 150
+'TSP.MathlibInterface.balanced_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.large_excess_bound {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 3 ≤ Fintype.card V) :
+  325476 * ↑(TSP.MathlibInterface.tsp G) ≤
+    452791 * TSP.MathlibInterface.subtourLP G - 105230 * (TSP.MathlibInterface.subtourLP G - ↑(Fintype.card V)) - 258484
+'TSP.MathlibInterface.large_excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.epsilon_bound {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 3 ≤ Fintype.card V) (ε : ℝ) (he : 0 ≤ ε) (hL : (1 + ε) * ↑(Fintype.card V) ≤ TSP.MathlibInterface.subtourLP G) :
+  have s := ε / (1 + ε);
+  ↑(TSP.MathlibInterface.tsp G) / TSP.MathlibInterface.subtourLP G <
+    min (100643 / 72629) (min ((14524 - 80 * s) / 10481) (min ((260 - 56 * s) / 187) ((452791 - 105230 * s) / 325476)))
+'TSP.MathlibInterface.epsilon_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.excess_four_thirds {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hc : G.Connected)
+  (hn : 3 ≤ Fintype.card V) (hL : (1 + 18823 / 86407) * ↑(Fintype.card V) ≤ TSP.MathlibInterface.subtourLP G) :
+  ↑(TSP.MathlibInterface.tsp G) / TSP.MathlibInterface.subtourLP G < 4 / 3
+'TSP.MathlibInterface.excess_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+TSP.MathlibInterface.relative_gst_saving :
+  1 - 100643 / 72629 / (14524 / 10481) = 24313 / 1054863596 ∧ 1 - 100643 / 72629 / (89 / 64) = 22829 / 6463981
+'TSP.MathlibInterface.relative_gst_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiler workers (no references from ordinary declarations) [TSP.Improvements20261105.AdaptiveDFS.run._unsafe_rec,
+ TSP.Chapter05.GreedySearch.run._unsafe_rec]
+AUDIT PASSED. Safe declarations 15300. Direct axioms 0. Axioms used [propext, Classical.choice, Quot.sound].
+Replaying project with 15300 constants, skipping unsafe and partial definitions
+REPLAY PASSED. 15298 safe nonpartial declarations, including #[TSP.MathlibInterface.graphic_bound, TSP.MathlibInterface.weighted_graphic_bound, TSP.MathlibInterface.separated_graphic_bound, TSP.MathlibInterface.improved_tour_of_cut_weights, TSP.MathlibInterface.strict_general_improvement, TSP.MathlibInterface.block_comparison, TSP.MathlibInterface.weighted_comparison, TSP.MathlibInterface.weighted_certificate, TSP.MathlibInterface.cutoff_checks, TSP.MathlibInterface.rank_excess_bound, TSP.MathlibInterface.balanced_tour, TSP.MathlibInterface.large_excess_bound, TSP.MathlibInterface.epsilon_bound, TSP.MathlibInterface.excess_four_thirds, TSP.MathlibInterface.relative_gst_saving].

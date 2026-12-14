@@ -39,12 +39,12 @@
 \smallskip
 \noindent{\small \href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/ScoredDFS.lean}{Lean certificates}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/check_scored.py}{Exact checks}\par}
 \medskip
-Gupta, Sohrabi and Tun\c{c}el (GST) \cite{gst} obtain a $4/3$ guarantee
-on $k$-vertex-connected graphs of maximum degree at most $k+1$.
-We improve that guarantee for every fixed $k\ge4$. Our algorithm uses
-their StarReconnectionLP. The new step is to choose a depth-first search
-(DFS) by solving a small system of linear inequalities. The same numbers
-that guide the search bound the cost of repairing its small cuts.
+Gupta, Sohrabi and Tun\c{c}el (GST) \cite[Table 2]{gst} prove a $4/3$
+guarantee for $k$-vertex-connected graphs of maximum degree at most
+$k+1$. For $k=4$ we obtain $\mathbf{69/52}$, a decrease of
+$\mathbf{1/156}$, or $0.481\%$ relative to $4/3$. For every fixed
+$k\ge4$ we improve the coefficient by choosing a depth-first search
+(DFS) for GST's StarReconnectionLP using scores from linear inequalities.
 
 \begin{theorem}\label{main}
 Let $G$ be a simple $k$-vertex-connected graph on $n$ vertices with
@@ -58,23 +58,23 @@ algorithm returning a tour of length at most
 \]
 For $k$-regular graphs one can instead take
 $q=\sigma^{k-2}/(2+\sigma^{k-2})$, with $\sigma=(k-2)/(k-1)$.
-Both choices have $q<1/3$. Hence $1+a+bq<4/3$ bounds the approximation
-ratio and the integrality gap of the graphic subtour LP.
+Both choices have $q<1/3$. The approximation ratio and the graphic
+subtour LP gap are at most $4/3-\frac{2}{3k-4}(1/3-q)$.
 \end{theorem}
 
 \noindent\textbf{Stronger finite bounds.}
 The following coefficients $1+a+bq$ use the same algorithm with
-the certificates of Section~7. The full class includes regular graphs.
+the certificates of Section~7. Gain means $4/3$ minus the full-class coefficient.
 \begin{center}
-\begin{tabular}{crr}
+\begin{tabular}{crrr}
 \toprule
-$k$ & Full class & $k$-regular only\\
+$k$ & Full class & Gain over $4/3$ & $k$-regular only\\
 \midrule
-4 & $69/52\approx1.326923$ & use GST's $9/7$\\
-5 & $8931/6754\approx1.322328$ & $220/169\approx1.301775$\\
-6 & $103756/78519\approx1.321413$ & $2371/1813\approx1.307777$\\
-7 & $269222/203711\approx1.321588$ & $134683/102663\approx1.311894$\\
-8 & $90647/68575\approx1.321867$ & $3793/2885\approx1.314731$\\
+4 & $69/52\approx1.326923$ & $0.006410$ & use GST's $9/7$\\
+5 & $8931/6754\approx1.322328$ & $0.011006$ & $220/169\approx1.301775$\\
+6 & $103756/78519\approx1.321413$ & $0.011921$ & $2371/1813\approx1.307777$\\
+7 & $269222/203711\approx1.321588$ & $0.011745$ & $134683/102663\approx1.311894$\\
+8 & $90647/68575\approx1.321867$ & $0.011467$ & $3793/2885\approx1.314731$\\
 \bottomrule
 \end{tabular}
 \end{center}

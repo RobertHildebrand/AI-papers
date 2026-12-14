@@ -1,3 +1,4 @@
+import TSP.Epsilon
 import Improvement
 import TSP.Endpoint
 import Lean
@@ -34,6 +35,18 @@ def isProjectModule (m : Lean.Name) : Bool :=
 #print axioms TSP.MathlibInterface.weighted_certificate
 #check TSP.MathlibInterface.cutoff_checks
 #print axioms TSP.MathlibInterface.cutoff_checks
+#check TSP.MathlibInterface.rank_excess_bound
+#print axioms TSP.MathlibInterface.rank_excess_bound
+#check TSP.MathlibInterface.balanced_tour
+#print axioms TSP.MathlibInterface.balanced_tour
+#check TSP.MathlibInterface.large_excess_bound
+#print axioms TSP.MathlibInterface.large_excess_bound
+#check TSP.MathlibInterface.epsilon_bound
+#print axioms TSP.MathlibInterface.epsilon_bound
+#check TSP.MathlibInterface.excess_four_thirds
+#print axioms TSP.MathlibInterface.excess_four_thirds
+#check TSP.MathlibInterface.relative_gst_saving
+#print axioms TSP.MathlibInterface.relative_gst_saving
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv

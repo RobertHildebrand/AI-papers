@@ -6,7 +6,7 @@ Research question and direction by Robert Hildebrand. OpenAI Codex wrote the dra
 
 ## Reading the result
 
-Pages 2–3 explain how degree and connectivity constrain the graph. They illustrate one DFS choice, the two three-edge cuts that require corrections and the alternating payments on paths. For k = 4 the full-class coefficient is 69/52. The earlier 9/7 guarantee for the 4-regular subclass is stronger on that subclass. The [unrestricted bound](../graphic-tsp/main.pdf) has a separate proof.
+Pages 2–3 explain how degree and connectivity constrain the graph. They illustrate one DFS choice, the two three-edge cuts that require corrections and the alternating payments on paths. For k = 4 the full-class coefficient is 69/52. This improves GST’s 4/3 by 1/156, a relative reduction of about 0.481%. Page 1 lists the gain over 4/3 for each full-class certificate. The earlier 9/7 guarantee for the 4-regular subclass is stronger on that subclass. The [unrestricted bound](../graphic-tsp/main.pdf) has a separate proof.
 
 ## Verification
 

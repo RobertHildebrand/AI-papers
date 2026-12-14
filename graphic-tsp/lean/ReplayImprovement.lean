@@ -48,14 +48,14 @@ unsafe def main : IO Unit := do
     {module := `Mathlib.Tactic},
     {module := `Mathlib.Tactic.Linarith},
     {module := `Mathlib.Topology.Order.Compact}] {} 0
-  let env ← importModules #[{module := `Improvement}, {module := `TSP.Endpoint}] {} 0
+  let env ← importModules #[{module := `TSP.Epsilon}, {module := `Improvement}, {module := `TSP.Endpoint}] {} 0
   let mut newConstants : Std.HashMap Name ConstantInfo := {}
   for (n,ci) in env.constants.toList do
     if let some i := env.getModuleIdxFor? n then
       if isProjectModule env.header.moduleNames[i.toNat]! then
         if (base.find? n).isSome then throw <| IO.userError s!"Existing declaration {n}"
         newConstants := newConstants.insert n ci
-  let goals := #[`TSP.MathlibInterface.graphic_bound, `TSP.MathlibInterface.weighted_graphic_bound, `TSP.MathlibInterface.separated_graphic_bound, `TSP.MathlibInterface.improved_tour_of_cut_weights, `TSP.MathlibInterface.strict_general_improvement, `TSP.MathlibInterface.block_comparison, `TSP.MathlibInterface.weighted_comparison, `TSP.MathlibInterface.weighted_certificate, `TSP.MathlibInterface.cutoff_checks]
+  let goals := #[`TSP.MathlibInterface.graphic_bound, `TSP.MathlibInterface.weighted_graphic_bound, `TSP.MathlibInterface.separated_graphic_bound, `TSP.MathlibInterface.improved_tour_of_cut_weights, `TSP.MathlibInterface.strict_general_improvement, `TSP.MathlibInterface.block_comparison, `TSP.MathlibInterface.weighted_comparison, `TSP.MathlibInterface.weighted_certificate, `TSP.MathlibInterface.cutoff_checks, `TSP.MathlibInterface.rank_excess_bound, `TSP.MathlibInterface.balanced_tour, `TSP.MathlibInterface.large_excess_bound, `TSP.MathlibInterface.epsilon_bound, `TSP.MathlibInterface.excess_four_thirds, `TSP.MathlibInterface.relative_gst_saving]
   for goal in goals do
     unless newConstants.contains goal do throw <| IO.userError "Missing theorem"
   IO.println s!"Replaying project with {newConstants.size} constants, skipping unsafe and partial definitions"
