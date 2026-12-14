@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{10635D}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\capb}{C}
+\newcommand{\cl}{F^+}
+\DeclareMathOperator{\conv}{conv}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Capped tangents for maximum capture\\[3pt]\large Sharp one-row bounds and a computational study of logit location}
+\author{\normalsize Research initiated and directed by Robert Hildebrand\\
+\small AI-generated research draft by OpenAI ChatGPT (GPT-6 Codex)}
+\date{\small December 13, 2026 \quad$\cdot$\quad Independent review pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+When an individual facility has an attraction larger than the load at a tangent point, the usual linearization of logit capture can substantially overprice that facility. We study an upper bound that charges it only the value of opening it alone less the tangent intercept. We derive exact separation by sorting and characterize the bound as an integral of budget-additive relaxations. On the Boolean cube, we reduce the worst ratio of the concave closure to this bound to two facilities for every increasing concave response. For the logit response we certify that the sharp constant lies in $[0.883704089132,0.883704089133)$. Joint rounding with a cardinality constraint has the smaller sharp universal factor $1-1/e$. We apply the bounds in a direct search and in mixed-integer masters. Across 621 public conditional logit instances, direct search completes all cases with retries. Under a short common target, singleton bounds win on one family and a grouped Gurobi master completes more cases on the other. In a separate comparison on the same 621 instances, adaptive search completes 600 within the short-target protocol, versus 546 with singleton pricing and 542 with fixed refinements. We also test this rule on 500 to 5,000 sites. Equal mean attractions expose a limitation of rowwise bounds and motivate a targeted exchange heuristic.
+\end{abstract}
+
+\section{Introduction}
+Suppose a firm opens $k$ facilities from $n$ candidates. Customer class $j$ has weight $w_j>0$ and attraction $a_{ij}\ge0$ for facility $i$, measured in units of the total competing attraction. Under multinomial logit choice the firm solves
+\begin{equation}\label{main}
+ \max\left\{\sum_{j=1}^m w_j h\left(\sum_{i=1}^n a_{ij}x_i\right)
+ : x\in\{0,1\}^n,\ \sum_i x_i=k\right\},\qquad h(t)=\frac{t}{1+t}.
+\end{equation}
+For example, at load one the tangent is $(1+t)/4$. A site of attraction 100 receives coefficient 25 even though its entire customer contribution is below one. A coefficient of $100/101-1/4$ suffices. The difference matters when site utilities enter exponentially and a few sites dominate a customer's choices.
+
+We ask three questions. How strong is the best inequality obtained by varying this anchor? How closely does it approximate the best possible bound with the same marginals? When is it worth computing inside a search tree? These questions involve different comparisons. Separation is an optimization over anchors at fixed $x$. Approximation compares with an optimal probability distribution. Runtime depends also on the cost of repeatedly scanning the attraction matrix.
+
+Our main theoretical contribution is the dimension reduction in Theorem~\ref{sharp}. At a separating anchor the fractional vector lies in a box intersected by one hyperplane. A vertex of this slice has at most one fractional coordinate. A direct calculation at these vertices yields a sharp bound even when that coordinate corresponds to an arbitrarily large site. This last possibility rules out a stronger estimate obtained by assuming all attractions are bounded by the anchor. We also give an exactness test in terms of subset sums, a discrete strengthening, and a simultaneous rounding result. The one-row result concerns the unconstrained cube. It does not promise an 88 percent solution for \eqref{main}.
+
+\section{Prior work and scope of the claims}
+Freire, Moreno and Yushimito~\cite{freire} already used a greedy relaxation in a specialized branch-and-bound scheme for maximum capture. Ljubi\'c and Moreno~\cite{lm} developed outer approximation and two classes of submodular cuts. Mai and Lodi~\cite{mai} grouped customers in multicut outer approximation. M\'endez-Vogel, Marianov and L\"uer-Villagra~\cite{omega} compared combinations of cuts and row generation procedures. Legault and Frejinger~\cite{lf} developed a simulation-based method and released conditional logit data, including solutions obtained by multicut outer approximation (MOA) and a greedy, gradient and exchange heuristic (GGX). The conditional problems in their workbooks are the subject of our experiments. Simulation over choice profiles solves a different representation and is outside the timing comparison.
+
+Altekin, Da\c{s}c{\i} and Karatas~\cite{conic} also studied linear and conic formulations. We do not benchmark the full range of formulations. The response in \eqref{main} is concave over a modular function. The ordinary continuous extension is central to recent algorithms for sums of such functions~\cite{lv}. Budget-additive objectives and truncated linear terms have a substantial approximation literature~\cite{srin}. Barman, Fawzi and Ferm\'e~\cite{barman} analyze concave coverage using a Poisson concavity ratio for counts. Our one-row question permits heterogeneous real attractions and optimizes the dependence among binary indicators at fixed marginals. Independent rounding and pairwise rounding are classical~\cite{pipage,ccpv}. The coverage obstruction in Section~\ref{many} is correspondingly familiar. We include these arguments to delimit the applicability of the stronger single-row result.
+
+A particularly close antecedent is Si Salem et al.~\cite{wtp}, equation (9) and Lemma 1. Their weighted threshold potentials include each function $\min\{s,\sum_i\min(a_i,s)x_i\}$ in our integral. Thus the finite piecewise linear construction is already their relaxation applied to the slope-drop decomposition. They obtain the stronger finite-support rounding factor $1-(1-1/\Delta)^\Delta$ when each term involves at most $\Delta$ sites. Their guarantee passes to the integral by the same argument. Our comparison with the best correlated distribution for a single customer is a different question. The restriction to one customer couples the truncations through a common attraction vector.
+
+We regard the capped coefficient as an elementary lifting and its integral form as a combination of known relaxations. We make no priority claim for either idea in isolation, for greedy branching, or for the $1-1/e$ factor. The specific results we propose for further scrutiny are the common threshold for separation, the contact and exactness characterization, and especially the sharp two-item formula and its logit constant. Searches covering maximum capture, logit row generation, concave-over-modular optimization, budgeted allocation and correlation gaps did not identify the latter formula. Our access to some articles, including~\cite{omega}, was limited to public previews. This is a qualified assessment of novelty.
+
+\section{A separating threshold for a single customer}
+Suppress $j$ and discard zero attractions, which do not affect the row. Let $h(0)=0$ and take $h$ increasing in the weak sense, concave, and twice continuously differentiable on $[0,\infty)$. Assume $h$ is nonzero. Write $a(S)=\sum_{i\in S}a_i$ and $F(S)=h(a(S))$. For $T\ge0$ set
+\begin{align}
+ g_T&=h'(T),\qquad B_T=h(T)-Tg_T,\nonumber\\
+ c_i(T)&=\begin{cases}g_Ta_i&a_i\le T,\\ h(a_i)-B_T&a_i>T,\end{cases}
+ &U_T(x)&=B_T+\sum_i c_i(T)x_i,\quad C(x)=\inf_{T\ge0}U_T(x).\label{cap}
+\end{align}
+We call $U_T$ a capped tangent. At $T=0$ this is the sum of singleton contributions. For logit, $B_T=h(T)^2$ and $g_T=(1-h(T))^2$.
+
+\begin{proposition}\label{valid}
+Each $U_T$ majorizes $F$ on the cube's vertices and is no larger on the cube than the ordinary tangent at $T$. With $B_T$ fixed and the small-site coefficients prescribed, each large-site coefficient is as small as validity on singletons permits. In particular
+\[
+ \cl(x)\le C(x)\le\min\left\{h(a^\top x),\ \sum_i h(a_i)x_i\right\},
+\quad
+ \cl(x)=\max_{\Pr(i\in S)=x_i}\E F(S).
+\]
+\end{proposition}
+\begin{proof}
+Concavity gives $B_T\ge0$ and $h(a_i)-B_T\le g_T a_i$. For a set containing only small sites use the tangent. Otherwise pay the intercept and one large coefficient to cover that site's entire value. Each further marginal at load at least $T$ is at most $g_T a_i$ for a small site. For a large site of size $b>T$, the marginal is at most $h(T+b)-h(T)\le h(b)+Tg_T-h(T)$ by concavity at $b$. The singleton restriction follows by evaluation. Take expectations and use anchors $a^\top x$ and zero for the bounds.
+\end{proof}
+
+\begin{theorem}[Separation]\label{sep}
+For $x\in[0,1]^n$ write $M_x(s)=\sum_i x_i\min(a_i,s)$. If $\sum_i x_i\le1$ choose $T=0$. Otherwise choose the positive solution of $M_x(T)=T$. This minimizes \eqref{cap} for every such $h$. With $\ell=\lim_{s\to\infty}h'(s)$,
+\begin{equation}\label{integral}
+ C(x)=\ell a^\top x+\int_0^\infty \min\{s,M_x(s)\}(-h''(s))\,ds .
+\end{equation}
+Sorting takes $O(n\log n)$ time and each subsequent separation for that order takes $O(n)$ arithmetic operations.
+\end{theorem}
+\begin{proof}
+The ratio $M_x(s)/s$ starts at $\sum_i x_i$, decreases strictly once a positive-mass coordinate is passed, and tends to zero. By integrating $h'(t)=\ell+\int_t^\infty -h''(s)\,ds$ we get $h(t)=\ell t+\int_0^\infty\min(t,s)(-h''(s))\,ds$. The intercept is the integral of $s(-h''(s))$ up to $T$. Integrating $\min(a_i,s)(-h''(s))$ from $T$ to infinity and adding $\ell a_i$ gives exactly $c_i(T)$ in both cases. Thus $U_T$ uses $s$ below $T$ and $M_x(s)$ above $T$, taking the smaller at every $s$ for the specified threshold. For a trial set $H=\{i:a_i>T\}$ the equation reads
+\[
+ (1-x(H))T=\sum_{i\notin H}a_i x_i,\qquad x(H)=\sum_{i\in H}x_i .
+\]
+Scan consecutive sorted intervals with cumulative masses and weighted sums, testing the crossing at interval endpoints. This also handles ties without dividing by zero.
+\end{proof}
+
+The same integral proof works for piecewise linear concave responses by placing an atom of size equal to the slope drop at each breakpoint and choosing the smaller side at a tie. Formula~\eqref{integral} explains why it is possible to separate all these budget constraints with one scalar. It also shows that allowing a different distribution for each truncation can lose information. For example take $a=(1,1)$ and $x=(1,1/2)$. The threshold is $3/2$. For logit $C=3/5$, whereas the first site is compulsory, so $\cl=(1/2+2/3)/2=7/12$.
+
+\section{Contact sets, complexity and a discrete improvement}
+\begin{proposition}\label{contact}
+Suppose $h$ is strictly concave and $T>0$. Equality at a vertex holds exactly for singletons with $a_i>T$ and for sets consisting of sites $a_i\le T$ with sum $T$. No such inequality defines a facet of the unrestricted binary hypograph. The singleton bound at zero does define a facet.
+\end{proposition}
+\begin{proof}
+For a small-only set strict tangency requires sum $T$. In the proof of Proposition~\ref{valid}, any additional positive item following a large site yields strict inequality. All tight incidence vectors lie in the hyperplane $M_x(T)=T$. Tight ordinates are determined by $U_T$, so the face has dimension at most $n-1$. The convex hull of the hypograph has dimension $n+1$ by projection and downward freedom. At zero the empty set and $n$ singletons give $n+1$ affinely independent contacts.
+\end{proof}
+
+\begin{corollary}\label{hard}
+For a positive separating $T$ let $H=\{i:a_i>T\}$ and $\rho=1-x(H)$. If $\rho>0$, then $\cl(x)=C(x)$ exactly when
+\[
+ x_{[n]\setminus H}/\rho\in
+ \conv\{\one_S:S\subseteq[n]\setminus H,\ a(S)=T\},
+\]
+where the incidence vectors use only the indicated coordinates. If $\rho=0$ equality holds. For logit and rational data the equality decision is NP-complete even for $x_i=1/2$.
+\end{corollary}
+\begin{proof}
+An attaining distribution exists by compactness. Its support must be tight, so each large singleton consumes mass $x_i$. The remaining distribution gives the displayed condition and conversely constructs an attaining distribution. When $\rho=0$, the threshold equation forces every remaining marginal to be zero. For $\sum x_i\le1$ use singletons and the empty set. For membership in NP use at most $n+1$ tight vertices from a basic probability solution. Cramer's rule gives polynomial bit length since the columns are zero-one and the right side is rational. The threshold and tightness are rationally checkable. For hardness use PARTITION on positive integers with at least three items and no item exceeding half the total (trivial cases can be decided and mapped to fixed yes or no instances). Half the total is a separating threshold. Equality requires a partition, and any partition and its complement with equal probabilities suffice.
+\end{proof}
+
+\begin{proposition}[Discrete secants]\label{sec}
+Let $L<R$ be consecutive attainable subset sums, including zero among the sums. Put $g=(h(R)-h(L))/(R-L)$ and $B=h(L)-gL$. The inequality with intercept $B$ and coefficients $g a_i$ for $a_i\le L$ and $h(a_i)-B$ for $a_i\ge R$ is valid. At any separating $T\in(L,R)$ its improvement over $C$ equals
+\[
+ (1-x(H))\big[h(T)-h(L)-g(T-L)\big].
+\]
+\end{proposition}
+\begin{proof}
+No individual size lies in the open interval. A small-only sum lies outside it, where the extended chord is an upper bound. For a large site pay its singleton value as before. Subsequent small increments have slope at most $g$. For $b\ge R$, $h(R+b)-h(R)\le h(b)+Rg-h(R)=h(b)-B$, also bounding its marginal at larger loads. The claimed difference follows by using the threshold equation in both affine expressions.
+\end{proof}
+For nonnegative integer attractions with total $W$, the attainable sums follow by starting with $\{0\}$ and adjoining a translate by each successive item to the current set. This takes $O(nW)$ Boolean operations. It is inapplicable at that cost to unscaled exponential data. The strengthening is a theoretical option and is excluded from our timing runs.
+
+\section{The sharp one-row guarantee}
+Define $\gamma(h)$ as the infimum of $\cl(x)/C(x)$ over all finite positive attraction vectors and cube points with $C(x)>0$. We can eliminate both the dimension and the distributional optimization.
+
+\begin{theorem}[Two-item reduction]\label{sharp}
+For every response as in Section 3,
+\begin{equation}\label{ratio}
+ \gamma(h)=\inf_{\substack{0\le q\le1\\A\ge T>0}}
+ \frac{q h(qT)+(1-q)h(A+qT)}
+ {q h(T)+(1-q)h(A)} .
+\end{equation}
+In particular $\gamma(h)\ge3/4$. The universal factor is sharp, even as a limit of smooth strictly concave functions.
+\end{theorem}
+\begin{proof}
+For $\sum_i x_i\le1$ the singleton distribution attains $C$. Otherwise fix a separating $T$ and the polytope
+\[
+ P_T=\{z\in[0,1]^n:\sum_i\min(a_i,T)z_i=T\}.
+\]
+On this entire polytope $C$ equals the affine function $U_T$, by Theorem~\ref{sep}, including a possible singleton mixture with total mass one. If a distribution at each vertex of $P_T$ attains at least a fraction $\gamma$ of $U_T$, mixing those distributions with coefficients from a vertex decomposition of $x$ gives the same fraction at $x$.
+
+At a vertex at most one coordinate is fractional. Otherwise a small perturbation of two fractional coordinates in both directions preserves the equation. Integral vertices attain equality. Write the fractional coordinate as $p=1-q$, let its item have size $A$, and let the compulsory items have total load $s$. None of the compulsory items can have size at least $T$, since that would use the entire right side. Thus $s=T-p\min(A,T)$. The unique distribution on the cube with these marginals has expected value
+\[
+ qh(s)+p h(s+A).
+\]
+If $A\ge T$, then $s=qT$ and \eqref{cap} gives $U_T=qh(T)+p h(A)$. This is precisely \eqref{ratio}. If $A<T$, then $U_T=h(T)$ and the expectation is $qh(T-pA)+ph(T+qA)$. Its derivative in $A$ is $pq[h'(T+qA)-h'(T-pA)]\le0$. Increasing $A$ to $T$ can only lower the ratio and gives the preceding case.
+
+Conversely, choose attractions $(qT,A)$ and marginals $(1,1-q)$ for $0<q<1$. This gives exactly the prescribed threshold and the unique distribution just described. Endpoints have ratio one. Finally $h(qT)\ge qh(T)$ and $h(A+qT)\ge h(A)\ge h(T)$, so relative loss is at most $q(1-q)$. Taking $q=1/2$, $A=T=1$ and $h(t)=\min(t,1)$ yields $3/4$. Smooth strictly concave examples approaching this are $h_d(t)=t(1+t^d)^{-1/d}$ for integers $d\ge2$, whose derivatives are $(1+t^d)^{-1-1/d}$.
+\end{proof}
+
+This proof also gives a constructive distribution. Repeatedly split a fractional pair to its two maximal feasible endpoints in $P_T$ with probabilities preserving the starting point. Each path ends after at most $n$ splits. Round the last coordinate with its own probability. An individual sample requires no enumeration of the vertices. The random set need not have fixed cardinality.
+
+\begin{theorem}[Logit constant, computer-assisted]\label{logit}
+For $h(t)=t/(1+t)$,
+\[
+             0.8837040\le\gamma(h)<0.8837041.
+\]
+\end{theorem}
+\begin{proof}
+For the upper bound take $q=49084/100000$, $T=8907/10000$ and $A=5856/1000$. Substitution gives the rational value
+\[
+ 59510086553623588327014200/67341644432151565702674473 .
+\]
+For the lower bound write $r=T/A$ and $v=A/(1+A)$, and put $a=1-v+qrv$, $b=1+qrv$, $d=1-v+rv$. Dividing the numerator and denominator of \eqref{ratio} by $v$ gives $q^2r/a+(1-q)(1+qr)/b$ and $qr/d+1-q$. Clearing positive denominators leaves the polynomial
+\[
+ P=10^6\{q^2rbd+(1-q)(1+qr)ad\}-883704\{qr+(1-q)d\}ab .
+\]
+It suffices to prove nonnegativity on the unit cube. We split at $r=1-v$. For $r\le1-v$ substitute $r\gets r(1-v)$ and divide by $(1-v)^2$. For $r\ge1-v$ substitute $v\gets1-rv$ and divide by $r^2$. Each quotient is a polynomial on a new unit cube. Nonnegative quotients suffice also at the boundary by continuity.
+
+Here are full verification details for the finite arithmetic step. For each polynomial $\sum_j p_j x^j$ of coordinate degrees $D$, initialize the tensor Bernstein coefficients
+\[
+ b_i=\sum_{j\le i}p_j\prod_{\nu=1}^3
+ \binom{i_\nu}{j_\nu}\big/\binom{D_\nu}{j_\nu}.
+\]
+The identity follows by multiplying each monomial by powers of $x_\nu+(1-x_\nu)$ and expanding. The Bernstein basis is nonnegative and sums to one. Accept a box if every coefficient is nonnegative. Otherwise bisect in coordinates $q,r,v$ cyclically, starting at $q$. Along a coefficient line of degree $D'$ the two new coefficients at index $i$ are
+\[
+ 2^{-i}\sum_{j=0}^i\binom{i}{j}b_j,\qquad
+ 2^{i-D'}\sum_{j=0}^{D'-i}\binom{D'-i}{j}b_{i+j}.
+\]
+These follow by substituting $x/2$ and $(1+x)/2$ into the Bernstein basis. The supplied \texttt{certify.py} performs exact rational arithmetic and exhausts the two trees with 39 and 116 accepted leaves. Its depth guard aborts on an unresolved box. No approximate sign decisions enter this step.
+\end{proof}
+
+\begin{corollary}[Second certificate in load coordinates]\label{newcert}
+The logit constant satisfies
+\[
+ 0.883704089132\le\gamma(h)<0.883704089133.
+\]
+\end{corollary}
+\begin{proof}
+We give a second calculation starting directly from \eqref{ratio}. For the upper bound use the exact point
+\[
+ (q,T,A)=\left(\frac{306774347}{625000000},\
+ \frac{4453510847}{5000000000},\
+ \frac{1171212111}{200000000}\right).
+\]
+The script checks the strict inequality with fractions. For the lower endpoint $g$ form
+\[
+ D=qh(qT)+(1-q)h(A+qT)-g\{qh(T)+(1-q)h(A)\}.
+\]
+Cover $0<T\le A$ with three parametrizations of $(T,A)$, respectively $(xy,x)$, $(x,1/y)$ and $(1/x,1/(xy))$ for $x,y\in(0,1]$. These correspond to both loads below one, loads straddling one, and both above one. In each case cancel common factors and use the numerator. The resulting denominator has nonnegative coefficients and is positive for interior arguments. Continuity extends the conclusion to endpoints.
+
+For each coordinate of the numerator in the order $q,x,y$, with degree $N$, replace each power $z^i$ by $z^i(1+z)^{N-i}$. This tests the unit cube on the positive orthant by $z\mapsto z/(1+z)$ followed by clearing the positive denominator. A polynomial with nonnegative coefficients passes. Otherwise subdivide cyclically, replacing each power by $z^i(2+z)^{N-i}$ in one child and $(1+2z)^i$ in the other. These transformations cover $[0,1]$ and $[1,\infty)$, respectively. The resulting polynomials have integer coefficients. The separate implementation \texttt{independent.py} accepts exactly 4, 500 and 32 leaves with maximum depths 3, 60 and 13. Thus each chart has a finite coefficient proof. Numerical root finding is only a way to locate the displayed upper witness.
+\end{proof}
+
+\section{Simultaneous rounding under a site budget}\label{many}
+Let $C_j$ denote the separately optimized cap for row $j$ and let $G(x)=\sum_j w_j C_j(x)$. There is generally no distribution that attains the separate concave closures simultaneously.
+
+\begin{theorem}\label{multi}
+If $\sum_i x_i=k$ is integral, there exists a set of size $k$ with objective at least $(1-1/e)G(x)$. The factor cannot be increased uniformly in $k$ even for logit responses and strictly positive attractions.
+\end{theorem}
+\begin{proof}
+Initially include sites independently with probabilities $x_i$. For a truncation at $s>0$ let $b_i=\min(1,a_i/s)$. For each realization $S$,
+\[
+ \min(1,a(S)/s)\ge 1-\prod_{i\in S}(1-b_i).
+\]
+Indeed the right side is at most one and at most the sum of $b_i$ over the set. Its expectation is at least $1-\exp(-\sum_i b_ix_i)$, which is at least $(1-1/e)\min(1,\sum_i b_ix_i)$. Integrate using \eqref{integral}. Linear parts are preserved in expectation. Add the weighted bounds.
+
+For the resulting independent expectation as a function of the marginals, the mixed derivative in two distinct coordinates is an expected second set difference. It is nonpositive by diminishing returns. Pure second derivatives vanish by multilinearity, so along a pairwise exchange the expectation is convex. Move to the two feasible endpoints with probabilities preserving the point. Expected value cannot decrease and at least one coordinate becomes integral. Repeat until all are integral, using integrality of $k$ at the last step. This is the standard pipage argument~\cite{pipage,ccpv}. The result is in expectation, with no need to evaluate the multilinear extension.
+
+For tightness use $n=k^2$ sites and one unit-weight row for every $k$-subset. Give its members attraction $A$ and other sites zero. At $x_i=1/k$ every row has cap $h(A)$ by the singleton distribution restricted to its support. Every feasible selection misses the same proportion
+\[
+ \frac{\binom{k^2-k}{k}}{\binom{k^2}{k}}=
+ \prod_{i=0}^{k-1}\left(1-\frac{k}{k^2-i}\right)\longrightarrow e^{-1},
+\]
+since the sum of the fractions tends to one and the sum of their squares vanishes. For fixed $k$ let $A$ tend to infinity. Hit rows tend to value one. Replacing zeros by a positive $\delta$ leaves the cap at least $h(A)$ by monotonicity of \eqref{integral} and increases missed rows by at most $h(k\delta)$. Send $\delta$ to zero before taking the limit in $k$.
+\end{proof}
+
+\section{Search and mixed-integer formulations}
+\subsection{Conditional rows and a direct upper bound}
+At a search node let $Z$ be selected, $I$ undecided and $r=k-|Z|$. For row $j$ put $s_j=\sum_{i\in Z}a_{ij}$ and $b_j=1+s_j$. The identity
+\[
+ h(s_j+v)=h(s_j)+b_j^{-1}h(v/b_j)
+\]
+reduces the remaining problem to the same form. For each row use $d_j=h(T_j)$, $f_{ij}=h(a_{ij}/b_j)$ and set
+\[
+ L=\sum_j w_j(s_j+d_j^2)/b_j,\qquad
+ g_i=\sum_j\frac{w_j}{b_j}
+ \begin{cases}
+ f_{ij}-d_j^2& f_{ij}>d_j,\\
+ (a_{ij}/b_j)(1-d_j)^2& f_{ij}\le d_j.
+ \end{cases}
+\]
+The limiting choice $d_j=1$ is valid by continuity. Sort $g_1\ge\cdots\ge g_{|I|}$ after relabeling. The bound $U=L+\sum_{i=1}^r g_i$ is the exact maximum of this linear majorant under the remaining budget. Equivalently its variable part is the Lagrangian minimum
+\[
+ \min_{\lambda\in\R}\left(r\lambda+\sum_{i\in I}\max(0,g_i-\lambda)\right).
+\]
+Every multiplier upper bounds every selection, and $\lambda=g_r$ attains equality when $r>0$. This interpretation prices the cardinality equation after linearization. It does not solve a nonlinear Lagrangian subproblem.
+
+\begin{proposition}[Conditional fixing]\label{fix}
+For $0<r<|I|$ and incumbent value $V$, force $i\le r$ in if $U-g_i+g_{r+1}\le V$. Force $i>r$ out if $U-g_r+g_i\le V$. All these decisions can be imposed together when searching for a strict improvement.
+\end{proposition}
+\begin{proof}
+The two expressions are the best linear completions respectively forbidding and requiring the indicated item. Every improving completion must satisfy each retained decision. If the decisions conflict, no improvement exists.
+\end{proof}
+
+\noindent\textbf{Algorithm 1. Direct depth-first search}
+\begin{enumerate}
+\item Construct a solution by greedy marginal insertion and up to three passes of one-site exchanges. At a node prune by the inherited bound, or evaluate the unique completion when $r=0$ or $r=|I|$.
+\item Start at $d=0$. Calculate $U$ and retain the smallest bound seen, including the inherited one. Prune if it cannot improve the incumbent. Evaluate the top $r$ sites as a feasible completion. At $r=1$ the initial singleton bound is exact.
+\item Apply Proposition~\ref{fix} with the current linear bound. If anything is fixed, restart at the reduced node. Otherwise, for refinement $t=1,2,\ldots$, with $P$ the last top $r$ sites, update
+\[
+ d_j\gets d_j+\frac{2}{t+2}\left[h\left(\sum_{i\in P}a_{ij}/b_j\right)-d_j\right].
+\]
+Repeat Step 2 without resetting $d$ until the round limit is reached.
+\item Branch on the top ranked site, exploring inclusion first and exclusion second. Both children inherit the best valid node bound.
+\end{enumerate}
+Every recursive call reduces the undecided set. The proof of correctness follows from validity of each bound, the fixing rule and exhaustive branching. No convergence of the price updates is required. A round uses $O(m|I|+|I|\log |I|)$ operations. We use six rounds including initialization for $m\le2000$ and three otherwise. The singleton variant uses one. Another variant keeps all rounds but suppresses fixing. The implementation uses double precision and prunes within $10^{-11}\sum_j w_j$. This is a numerical search without directed rounding. The price update is a heuristic for selecting valid bounds. The exact fractional separator is evaluated separately.
+
+\subsection{Masters}
+A group $D$ of customers receives a variable $0\le y_D\le\sum_{j\in D}w_j$, maximizing $\sum_D y_D$. At candidate $S$ use anchors $a_j(S)$, where $a_j(S)=\sum_{i\in S}a_{ij}$. Add $y_D\le\sum_{j\in D}w_j U_{a_j(S)}^j(x)$ for violated groups. All these cuts are tight at $S$. The ordinary tangent variant clips each unweighted slope at one, valid because the intercept and all coefficients are nonnegative and any selected clipped item already covers the row's maximum. For the mixed variant also write $F_D$ for group capture and $\Delta_i(S)=F_D(S\cup\{i\})-F_D(S)$. With $N$ the full ground set use
+\begin{align*}
+ y_D&\le F_D(S)+\sum_{i\notin S}\Delta_i(S)x_i
+ -\sum_{i\in S}\Delta_i(N\setminus\{i\})(1-x_i),\\
+ y_D&\le F_D(S)+\sum_{i\notin S}\Delta_i(\varnothing)x_i
+ -\sum_{i\in S}\Delta_i(S\setminus\{i\})(1-x_i).
+\end{align*}
+These are the two submodular bounds used in~\cite{lm}. Add sites before removing sites for the first inequality and reverse that order for the second, applying diminishing returns at each change. With exact master optimization and arithmetic the iterative procedure terminates because a fully separated selection cannot violate its own cuts again.
+
+\section{Computational protocol}
+\subsection{Data and reference solutions}
+We use all 621 rows of the MOA sheets of the two conditional MNL workbooks in the Legault--Frejinger archive~\cite{lf}. HM14 combines 800 customers, $n\in\{25,50,100\}$, $\alpha\in\{0.05,0.1,0.2\}$ and $\beta\in\{1,2,5,10\}$. NYC has 82,341 customers, 59 sites, $\alpha\in\{0.75,1,1.25\}$ and
+$\beta\in\{0.1,0.15,0.2,0.25,0.5,0.75,1,1.25,1.5,1.75,2\}$. Each matrix and scale pair is used at every budget from two through ten. Thus 69 parameterized matrices share four base files. Replicates are not independent draws.
+
+For raw candidate utilities $u_{ij}$ and incumbent utilities $v_{\ell j}$ we compute
+\[
+ a_{ij}=\exp\left(\beta u_{ij}-\log\sum_\ell\exp(\alpha\beta v_{\ell j})\right)
+\]
+using a stable log-sum-exp. The four files contain one incumbent each. We use the first complete data block as specified by the header. Two shorter HM14 files by site count have additional appended data. We verify input Git blob hashes against the archived tree. We evaluate each workbook's selected set independently, using its \texttt{solution} and \texttt{Z\_N(X\_N)} columns. A separate GGX3 column is outside this comparison. No workbook solution initializes a solver.
+
+Our reference is the original complete numerical search from the preliminary study, rechecked here. This version could stop exchanges after 18 percent of its budget. It completed 312 of 324 HM14 cases at a four-second target and 295 of 297 NYC cases at eight seconds. The remaining 14 completed on fresh attempts with a 120-second target. Summed elapsed search was 519.1 seconds including failed attempts, with largest final times 36.01 and 9.63 seconds respectively. These totals are not compared against externally reported runtimes. All short-target experiments below remove the time-dependent exchange stop. We treat a result as matching the reference if the absolute objective difference is at most $10^{-6}$. Completion means a numerical solver termination claim consistent with this check. A matching feasible set alone is insufficient. References are not formal optimality certificates.
+
+\subsection{Independent checks and fractional points}
+We compared the full search against enumeration on 400 random problems with 3 to 14 sites and 2 to 29 customers. Log attractions were uniform on symmetric intervals of radii $0.5,4,30,100$ in rotation. All values agreed within $10^{-7}$. On 200 further random rows of dimension 2 to 8 we solved the distribution LP with a column for every subset. We checked validity of sampled anchors at every vertex, separation against the sampled anchors, and both sides of $\gamma C\le F^+\le C$ using the certified lower bound. We also checked the discrete secant on 300 integer rows of dimension eight, enumerating every set. These tests supplement the proof.
+
+For each benchmark we evaluate $x_i=k/n$. Table~\ref{frac} reports the reduction $100(1-G(x)/B(x))$ for three alternative upper estimates $B$. The third takes the better of ordinary concavity and singleton pricing separately for each row. These are estimates at the same fractional vector. They need not upper bound the integer optimum until maximized over the relaxation.
+\begin{table}[ht]
+\centering
+\caption{Reduction at uniform fractional points, in percent. A strict reduction exceeds $10^{-9}$ in relative units.}\label{frac}
+\begin{tabular}{llrrr}\toprule
+Family&Comparison&Median&Maximum&Strict\\\midrule
+HM14&Ordinary concavity&53.475&94.965&324/324\\
+&Singleton&0.001&31.366&211/324\\
+&Rowwise minimum&0.001&6.277&211/324\\
+NYC&Ordinary concavity&38.136&93.511&297/297\\
+&Singleton&2.953&62.512&234/297\\
+&Rowwise minimum&0.298&5.326&234/297\\\bottomrule
+\end{tabular}
+\end{table}
+Ordinary tangency is loose on both families. Relative to the much cheaper singleton estimate, the median marginal gain is almost zero on HM14. The NYC matrix is more expensive to scan, yet offers more opportunity to repay the cost of refinement. This distinction motivates the ablations below.
+
+\subsection{Implementations and timing}
+The environment exposed nine logical CPUs on an Intel Xeon Platinum 8573C. The C++17 code uses GCC 14.2, \texttt{-O3}, native instructions and SIMD. We used Python 3.12.16, Gurobi 14.0.0, PySCIPOpt 6.3.0 with SCIP 10.0.2, and Julia 1.11.7 with Boscia 0.2.14~\cite{bos}. Each solve uses one solver thread and single-threaded BLAS. The main batch assigns shuffled matrices to eight workers, randomizing the order of six methods per instance. A separate batch uses three SCIP and five Julia workers. Other processes, including compilation and validation, overlapped portions of these runs. The one-second target is a wall-time budget, with possible overrun at node, callback or iteration boundaries. This design measures throughput under load. Single runs on shared hardware give limited timing precision.
+
+The three native methods are singleton (S), capped (C) and capped without fixing (NF). Gurobi uses Python incumbent callbacks and a common greedy-exchange start. G-C uses capped tangents with 32 contiguous HM14 groups and 20 NYC groups. G-M adds both submodular families to clipped ordinary tangents with the same groups. G-O uses clipped ordinary tangents with 800 and 20 groups, respectively. These are our implementations, inspired by~\cite{lm,mai,omega}. They do not reproduce the authors' solver settings. We use a relative MIP gap of $10^{-8}$, feasibility and integer tolerances $10^{-8}$, and separate group violations above $10^{-8}$. Preparation of the initial cuts, solver model and starting solution counts toward time. Matrix loading, utility conversion and license environment creation are excluded.
+
+SCIP uses a repeated master solve with G-C grouping. It adds all group inequalities at each new selection after freeing the transformed model. Its stopping test uses an absolute gap of $\max(10^{-7},10^{-8}|V|)$. The repeated solves give SCIP a different computational burden from lazy callbacks. Boscia minimizes negative capture with its bounded probability-simplex oracle, binary bounds and total mass $k$. It uses the ordinary differentiable relaxation with analytical gradient $-A(w_j/(1+(A^\top x)_j)^2)_j$, where $A=(a_{ij})$. We set absolute and relative gap targets to $10^{-7}$ and $10^{-8}$. One warm-up per process is excluded. Boscia receives the same start prepared outside its clock, so it has a timing advantage. Further just-in-time compilation can still affect measured times. We report its optimal termination status separately from agreement of its returned dual field with the requested tolerance.
+
+\section{Results}
+\begin{table}[ht]
+\centering\small
+\caption{One-second targets. Done counts consistent completions, hit counts matching feasible solutions including unfinished runs, and seconds sum all elapsed solve times. Boscia entries in parentheses count the subset also satisfying the returned dual gap test.}\label{mainresults}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{HM14 (324)}&\multicolumn{3}{c}{NYC (297)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method&Done&Hit&Seconds&Done&Hit&Seconds\\\midrule
+S&312&317&24.56&214&297&141.91\\
+C&293&311&52.14&228&297&139.49\\
+NF&271&302&89.76&195&297&203.22\\
+G-C&160&240&235.24&265&297&151.72\\
+G-M&179&254&188.67&246&297&183.98\\
+G-O&146&244&242.69&259&297&141.50\\
+SCIP&32&215&305.86&187&297&193.92\\
+Boscia&26 (0)&219&311.16&54 (41)&297&315.68\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{mainresults} covers 4,968 solver-instance pairs. On HM14, singleton pricing completes 19 more cases than capped pricing and takes less than half its aggregate time. Among the 108 cases with 100 sites, S, C and NF finish 96, 79 and 61. Fixing helps both families when holding rounds fixed. On NYC, C gains 14 completions over S, while G-C gains another 37 over C. All methods find reference values on all 297 NYC cases. The shared starting heuristic already attains 296 of them, compared with 212 of 324 on HM14. Most of the NYC effort goes toward proving optimality.
+
+\begin{table}[ht]
+\centering\small
+\caption{G-C elapsed time divided by C time on mutual completions. The last column counts ratios at least 100.}\label{speed}
+\begin{tabular}{lrrrr}\toprule
+Family&Sites&Mutual&Median ratio&At least $100\times$\\\midrule
+HM14&25&83&97.60&41\\
+HM14&50&49&136.92&32\\
+HM14&100&27&68.04&7\\
+HM14&All&159&100.87&80\\
+NYC&59&219&1.56&0\\\bottomrule
+\end{tabular}
+\end{table}
+The HM14 median in Table~\ref{speed} is sensitive to baseline and selection. Against G-M it falls to $38.07$ on 177 mutual completions. On NYC, C beats G-C on 186 of 219 mutual completions, yet G-C completes more overall. Excluding timeouts selects cases on which both succeed. Fixed model and callback costs also loom large for millisecond solves. There is no evidence here for a general hundredfold improvement at large binary dimension.
+
+\paragraph{Four-second sensitivity analysis.}
+We repeated the comparison on the 24 cases selected in the preliminary study. HM14 uses 100 sites, $\alpha\in\{0.05,0.2\}$ and $\beta\in\{1,10\}$. NYC uses $\alpha\in\{0.75,1.25\}$ and $\beta\in\{0.1,1.5\}$. Both use budgets 2, 6 and 10. C, G-C, SCIP and Boscia complete respectively 9, 6, 2 and 1 of the 12 HM14 cases and 11, 12, 11 and 6 of the 12 NYC cases. For Boscia zero HM14 and five NYC completions also meet the returned dual tolerance. This stricter count avoids inferring a numerical certificate from an empty-tree status with a positive stored gap. No cause for that reporting difference is assumed.
+
+\paragraph{A contradictory master bound.}
+On HM14 with 100 sites, $\alpha=0.1$, $\beta=10$, $k=6$, G-O reported a maximization upper bound of $160.37864033$ while the zero-based set $\{0,30,48,51,92,94\}$ yields $160.50615990$. We exclude that completion. Attractions range from about $10^{-177}$ to $9.6\cdot10^{16}$. Four diagnostic runs with a 12-second target reproduced the discrepancy with default presolve and NumericFocus zero. Disabling presolve or setting NumericFocus to three recovered the higher value. This shows sensitivity in our callback formulation. It does not isolate a solver defect or explain any archived result.
+
+\subsection{An audit of archived solutions}
+The search matches or improves all workbook MOA and GGX objective values. It improves 20 MOA entries and 26 GGX entries, with five strict improvements over both columns. All 20 MOA differences occur at $\alpha=0.2,\ \beta=10$. The greatest increase is 182.790234. We reevaluated these cases with 50 decimal digits from the raw utility strings. For $n=100,k=2$ we also enumerated all 4,950 pairs in extended precision. The archived pair $\{98,99\}$ yields 146.342487 while $\{12,24\}$ yields 200.909268. A single feasible witness suffices to demonstrate improvement, irrespective of the global search. The appendix gives every affected row. These findings concern the archived columns under the stated interpretation and imply no general failure of MOA.
+
+\section{An adaptive search and a controlled comparison}\label{adapt}
+The singleton bound was cheap on HM14, while the capped bound helped on NYC. We developed a variant A using both observations. Its choices depend on the current node and do not require a family label. The experiments in this section are retrospective on the original four base matrices. We evaluate a separate synthetic grid in Section~\ref{scale}.
+
+Let $L_0$ be the value of the fixed sites, $V$ the incumbent, and $P$ the sum of the $r$ largest singleton gains after conditioning. If $r=1$ or
+\[
+                 P\le 1.06\max(0,V-L_0),
+\]
+use the singleton scan alone. Otherwise allow up to eleven additional scans. At the first refinement use the incumbent load if $Z$ is empty, and otherwise use the conditional load of the top $r$ sites. Subsequent updates are as in Algorithm 1. From the second refinement onward stop refining if the remaining upper gap is at least 97 percent of the preceding recorded gap. The implementation restarts after any forced inclusion or when the excluded count exceeds $\lfloor |I|/10\rfloor$. It ignores smaller batches of exclusions when there is no forced inclusion. These thresholds are engineering choices without an optimality claim.
+
+\begin{proposition}[Reusing a price order]\label{order}
+Let the last available majorant have intercept $L$ and sorted coefficients $g_1\ge\cdots\ge g_N$ on the undecided sites. Partition the completions by the position $i$ of the first site selected. For all children with first position at least $i$ a common upper bound is
+\[
+                     L+\sum_{p=i}^{i+r-1}g_p,\qquad 1\le i\le N-r+1.
+\]
+\end{proposition}
+\begin{proof}
+Every such completion chooses $r$ sites from the suffix beginning at $i$. Its maximum linear value uses the first $r$ terms of that suffix. This maximum decreases weakly with $i$. Each completion has a unique first position.
+\end{proof}
+We visit the children in increasing order and stop once the suffix bound or the inherited bound prevents improvement. This removes the need to recompute prices for successive exclusions. The test uses the intercept and coefficients from the same round. Combining the smallest historical intercept with coefficients from a different round could invalidate it. The inherited minimum of complete upper bounds remains valid.
+
+The direct search passed a further 400 exhaustive comparisons in mode A. An initial stand-alone pass completed 307 HM14 and 297 NYC cases, reaching the reference on 318 and 297 cases, respectively. To account for different loads across batches we then reran all three direct methods together, with randomized within-instance order, seven workers and the same one-second target. Table~\ref{matched} reports this second experiment. Branching order, restart frequency and the initial anchor also change in A. The experiment estimates their joint effect.
+\begin{table}[ht]
+\centering\small
+\caption{Direct searches rerun together at a one-second target. Elapsed seconds include unfinished calls.}\label{matched}
+\begin{tabular}{llrrr}\toprule
+Family&Variant&Completed&Matched value&Sum of seconds\\\midrule
+HM14&S&314&318&21.44\\
+HM14&C&296&311&50.22\\
+HM14&A&306&317&29.03\\
+NYC&S&232&297&122.93\\
+NYC&C&246&297&117.55\\
+NYC&A&294&297&69.80\\
+\bottomrule\end{tabular}\end{table}
+
+A completes 600 of 621 cases, including 294 of 297 NYC cases. S remains the strongest of the three on HM14 by completion count. The total time across all calls falls from 144.37 seconds for S and 167.77 for C to 98.83 for A. These totals sum elapsed times over overlapping workers. They are not elapsed times for the entire batch.
+
+\section{Scaling to thousands of sites}\label{scale}
+\subsection{Design}
+We generated 18 instances with $m=128$, $n\in\{500,1500,5000\}$, and two seeds per family and size. All sites have independently generated attributes. Customer weights are uniform on $[0.5,1.5]$. Each pair of dense families uses the same base matrix for a given size and seed.
+\begin{itemize}
+\item Spatial. Draw customer and site coordinates uniformly in the unit square. Use $a_{ij}=\exp(2-18\|p_i-q_j\|_2)$ and $k=3$.
+\item Balanced. Draw entries independently and uniformly on $[0.1,1.9]$. Rescale each site so its weighted mean attraction is $1/k$, with $k=6$.
+\item Quality. Multiply each balanced site's attractions by an independent lognormal factor whose log has mean zero and standard deviation $0.8$.
+\end{itemize}
+We used NumPy's default generator with seed $900000+n+j$ for $j=1,2$. A separate seed zero served as a pilot. We made three timed passes in one process pinned to logical CPU 2, with a single solve in progress and randomized orders of both instances and solvers. We did not reserve the host against operating-system or external workloads. Matrix generation and creation of the Gurobi environment precede timing. Each call includes the initial heuristic, and the mixed-integer methods include model construction. A one-second target can be exceeded during a solver operation. Three runs on one instance measure timing variability and do not supply three independent instances.
+
+Gurobi's available license limited the size of the master. At 5,000 sites only, we first apply the exclusion test of Proposition~\ref{fix} at zero and then at the greedy-exchange incumbent's loads. We retain the incumbent and every site for which the upper bound requiring it reaches $V-10^{-7}$. No improving set is lost by successive application. We time the screening and rebuild the start on the retained sites. With 32 group variables we attempt the master for at most 1,968 remaining sites. The two quality models retained 12 and 8 sites. The second spatial model retained 494. The first spatial model retained 2,858 and both balanced models retained 5,000. These last three were omitted from Gurobi in all repetitions. All other methods ran on unreduced inputs.
+
+\begin{table}[ht]
+\centering\small
+\caption{Median elapsed seconds across six runs per cell, including timeouts. Parentheses count numerical completions. G denotes G-C. The starred cell covers three runs on just the second instance. A dash indicates no run.}\label{big}
+\begin{tabular}{lrrrrrr}\toprule
+Family & $n$ & S & C & A & G & SCIP\\\midrule
+Spatial &500&.0032 (6)&.0093 (6)&.0057 (6)&.7014 (6)&1.0015 (0)\\
+&1500&.0316 (6)&.0485 (6)&.0368 (6)&1.0059 (0)&1.0037 (0)\\
+&5000&.5660 (3)&.2174 (6)&.4373 (6)&1.0031 (0)$^*$&1.0076 (0)\\\midrule
+Quality &500&1.0004 (0)&.0032 (6)&.0016 (6)&.0821 (6)&.7190 (3)\\
+&1500&1.0003 (0)&.0117 (6)&.0046 (6)&.1500 (6)&1.8256 (0)\\
+&5000&1.0007 (0)&.0497 (6)&.0155 (6)&.0506 (6)&1.0431 (0)\\\midrule
+Balanced &500&1.0002 (0)&1.0012 (0)&1.0009 (0)&1.0043 (0)&1.0011 (0)\\
+&1500&1.0005 (0)&1.0009 (0)&1.0004 (0)&1.0096 (0)&1.0011 (0)\\
+&5000&1.0002 (0)&1.0011 (0)&1.0009 (0)&---&1.0052 (0)\\\bottomrule
+\end{tabular}
+\end{table}
+C and A each completed all 36 spatial and quality runs. A was faster by the pooled medians on quality at every size. On spatial data S had the shortest median for 500 and 1,500 sites and C led at 5,000. Dividing G-C's three-run median by A's separately for each instance gives $158.0$ and $105.3$ on the two 500-site spatial cases, $73.8$ and $25.1$ on 500-site quality, $40.2$ and $24.2$ on 1,500-site quality and $4.6$ and $2.1$ on screened 5,000-site quality. We give no time ratios for unfinished solves. The two dense families at identical sizes produce very different outcomes.
+
+\paragraph{Longer spatial comparison.}
+We extended the target to ten seconds on the three larger spatial instances for which G-C could run. In three additional passes we alternated A and G-C order by repetition and seed. All 18 solves completed. For the two 1,500-site cases the A and G-C median seconds were $(0.0464,1.578)$ and $(0.0291,4.593)$, giving ratios of $34.0$ and $157.8$ using unrounded times. On the screened 5,000-site case they were $(0.0856,1.195)$, a ratio of $14.0$. The two cases with identical dimensions show how strongly the result depends on the instance.
+
+\subsection{Why balanced sites are difficult}
+Let $W=\sum_j w_j$. In the balanced family every size-$k$ choice has the same weighted mean load, so a solver must distinguish sites by how their deviations cancel. This gives an explicit obstruction to improving the continuous bound.
+
+\begin{proposition}\label{balance}
+Suppose $\sum_j w_j a_{ij}=W/k$ for every $i$. For any $x$ in the cardinality relaxation and $t_j=(A^\top x)_j$,
+\[
+ \frac W2-\sum_j w_j h(t_j)
+     =\frac14\sum_j w_j\frac{(t_j-1)^2}{1+t_j}.
+\]
+If all $a_{ij}\le1$ and $A^\top x=\one$ has a solution in this relaxation, the optimized sum of capped bounds has maximum $W/2$. A binary choice attains this maximum exactly when all its loads equal one.
+\end{proposition}
+\begin{proof}
+The difference between $(1+t)/4$ and $h(t)$ is $(t-1)^2/[4(1+t)]$. Sum and use $\sum_jw_j t_j=W$. At a unit-load fractional point, $M_x(1)=1$ in every row since each attraction is at most one. Theorem~\ref{sep} therefore selects anchor one and gives exactly $h(1)$ per row. Ordinary concavity upper bounds the caps elsewhere. Positivity of the weights gives the equality statement.
+\end{proof}
+
+All six balanced instances had numerical unit-load witnesses. We store the fractional vectors and check the largest load residual against $10^{-7}$. The upper estimate $W/2$ itself only needs the weighted means. For rounded inputs one may instead use $(W+\sum_{i=1}^k b_{(i)})/4$ with $b_{(i)}$ the descending site totals $\sum_j w_j a_{ij}$. This removes reliance on exact equality of the totals.
+
+\paragraph{A targeted heuristic.}
+The identity suggests minimizing weighted squared deviations as a cheap way to shortlist exchanges. After removing one site let $u$ be the remaining load vector. Rank candidate additions by
+\[
+                 \sum_j w_j\{a_{ij}^2+2a_{ij}(u_j-1)\}.
+\]
+This omits only the constant term of the squared deviation. Precompute the first term per site. Keep the 32 lowest scores outside the current set plus the removed site, then choose the best of these by the actual logit objective. Keeping the removed site prevents deterioration. We use at most three sweeps in random order per random start, retaining the best solution including the greedy-exchange start. We ran three one-second searches per instance with seeds 1337 through 1339, excluding the one-time score precomputation from the stopping clock and recording total elapsed time separately. Computing the fractional witnesses is a separate diagnostic.
+
+\begin{table}[ht]
+\centering\small
+\caption{Percentage shortfall from $W/2$ on balanced data. Baseline is the best feasible value across the original runs of all tested methods. The exchange column is the median of three new runs.}\label{hardgrid}
+\begin{tabular}{rrrrr}\toprule
+$n$ & Seed index & Baseline & Exchange & Strict wins out of three\\\midrule
+500&1&0.41980&0.36673&3\\
+500&2&0.41592&0.34702&3\\
+1500&1&0.35225&0.33915&3\\
+1500&2&0.34163&0.34005&2\\
+5000&1&0.30695&0.31199&0\\
+5000&2&0.35233&0.33129&3\\\bottomrule
+\end{tabular}
+\end{table}
+The new search exceeded the previous best by more than $10^{-7}$ in 14 of 18 trials. The largest shortfall in those trials was $0.374\%$ after rounding. The bound measures worst possible loss relative to the optimum, which can be substantially smaller. No tested algorithm established optimality on the balanced cases. The improvement is exploratory because the heuristic was designed after examining these instances.
+
+\section{Conclusions}
+The most precise statement about the bound is distributional. An entire family of cap inequalities can be separated at one threshold, and two items capture the worst loss against the one-row concave closure. With many rows the common selection must reconcile incompatible distributions. The coverage example quantifies how far this can go.
+
+The adaptive variant completed all spatial and quality trials on the synthetic grid, as did the fixed capped variant. Neither settled a balanced instance. On the 5,000-site quality problems the timed, screened Gurobi comparison yields speed ratios between two and five. A general hundredfold speedup is unsupported. The most consequential limit is structural. When every site contributes the same total attraction, the fractional solution can balance the loads exactly. Better proofs of optimality will need information about which deviations can cancel in an integer selection. The squared-deviation search improves feasible solutions but leaves that question open. Future comparisons should include compiled master implementations, fresh families and larger opening budgets.
+
+\paragraph{Reproducibility and disclosure.}
+The accompanying archive contains both C++ versions, a hash-checked benchmark downloader, source for each comparator, raw logs, the rational verifier and instructions for regenerating the summaries. The manuscript, code and analysis were generated with OpenAI ChatGPT (GPT-6 Codex) under research direction from Robert Hildebrand. The second calculation is an implementation cross-check by the same AI system. Independent mathematical and computational review remains necessary before submission.
+
+\clearpage
+\appendix
+\section{Feasible improvements over archived MOA entries}
+All rows have 800 customers and $(\alpha,\beta)=(0.2,10)$. A star denotes strict improvement over both displayed workbook entries. The accompanying \texttt{differences.csv} contains the three facility sets and decimal evaluations. The site indices in the files start at zero.
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+Sites & Budget & MOA & GGX & Custom\\\midrule
+25 & 4 & 132.264318 & 296.462145 & 296.462145 \\
+25 & 5 & 294.158761 & 325.262902 & 325.262902 \\
+25 & 6 & 227.819871 & 353.551379 & 353.551379 \\
+25 & 7 & 351.709055 & 376.940651 & 376.940651 \\
+25 & 8 & 396.440785 & 396.445053 & 396.445053 \\
+50 & 5 & 235.257113 & 379.342700 & 379.342700 \\
+50 & 6 & 250.964604 & 417.729026 & 417.729026 \\
+50 & 7 & 335.266351 & 455.340656 & 455.340656 \\
+50 & 8 & 359.746727 & 489.554490 & 489.554490 \\
+50 & 9 & 392.782987 & 521.158810 & 521.158810 \\
+50 & 10 & 408.467810 & 546.891901 & 546.891901 \\
+100 & 2 & 146.342487 & 200.909268 & 200.909268 \\
+100 & 3 & 173.516035 & 274.155596 & 276.092377* \\
+100 & 4 & 187.758705 & 325.034671 & 335.297096* \\
+100 & 5 & 201.975585 & 371.463102 & 384.765819* \\
+100 & 6 & 258.311478 & 416.854859 & 426.761597* \\
+100 & 7 & 294.446272 & 468.729025 & 468.729025 \\
+100 & 8 & 350.782166 & 501.976006 & 501.976006 \\
+100 & 9 & 369.046353 & 532.141891 & 532.141891 \\
+100 & 10 & 403.259732 & 553.815604 & 554.431545* \\
+\bottomrule\end{tabular}\end{center}
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{freire} A. S. Freire, E. Moreno and W. F. Yushimito. A branch-and-bound algorithm for the maximum capture problem with random utilities. \emph{European Journal of Operational Research} 252 (2016), 204--212.
+\bibitem{lm} I. Ljubi\'c and E. Moreno. Outer approximation and submodular cuts for maximum capture facility location problems with random utilities. \emph{European Journal of Operational Research} 266 (2018), 46--56. \href{https://doi.org/10.1016/j.ejor.2017.09.023}{doi:10.1016/j.ejor.2017.09.023}.
+\bibitem{mai} T. Mai and A. Lodi. A multicut outer-approximation approach for competitive facility location under random utilities. \emph{European Journal of Operational Research} 284 (2020), 874--881.
+\bibitem{omega} G. M\'endez-Vogel, V. Marianov and A. L\"uer-Villagra. Combining state-of-the-art row generation methods for the competitive facility location problem with multinomial logit choice rule. \emph{Omega}. \href{https://doi.org/10.1016/j.omega.2025.103339}{doi:10.1016/j.omega.2025.103339}.
+\bibitem{lf} R. Legault and E. Frejinger. A model-free approach for solving choice-based competitive facility location problems using simulation and submodularity. \emph{INFORMS Journal on Computing}. \href{https://doi.org/10.1287/ijoc.2023.0280}{Article} and \href{https://doi.org/10.1287/ijoc.2023.0280.cd}{data and software}.
+\bibitem{lv} Y. Lv, G. Wang, D. Xu and R. Yang. Efficient submodular maximization for sums of concave over modular functions. \emph{ICLR}, 2026. \href{https://proceedings.iclr.cc/paper_files/paper/2026/file/eb7389b039655fc5c53b11d4a6fa11bc-Paper-Conference.pdf}{Proceedings}.
+\bibitem{srin} A. Srinivasan. Budgeted allocations in the full-information setting. \emph{APPROX}, 2008. \href{https://www.cs.umd.edu/~srin/PDF/2008/budget-conf.pdf}{Author copy}.
+\bibitem{barman} S. Barman, O. Fawzi and P. Ferm\'e. Tight approximation guarantees for concave coverage problems. \emph{STACS}, 2021. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.9}{doi:10.4230/LIPIcs.STACS.2021.9}.
+\bibitem{pipage} A. A. Ageev and M. I. Sviridenko. Pipage rounding, a new method of constructing algorithms with proven performance guarantee. \emph{Journal of Combinatorial Optimization} 8 (2004), 307--328.
+\bibitem{ccpv} G. Calinescu, C. Chekuri, M. P\'al and J. Vondr\'ak. Maximizing a monotone submodular function subject to a matroid constraint. \emph{SIAM Journal on Computing} 40 (2011), 1740--1766.
+\bibitem{bos} ZIB-IOL. \href{https://github.com/ZIB-IOL/Boscia.jl}{Boscia.jl}. See also \emph{Convex mixed-integer optimization with Frank-Wolfe methods}, \href{https://arxiv.org/abs/2208.11010}{arXiv:2208.11010}.
+\bibitem{wtp} T. Si Salem, G. \"Ozcan, I. Nikolaou, E. Terzi and S. Ioannidis. Online submodular maximization via online convex optimization. \href{https://arxiv.org/abs/2309.04339}{arXiv:2309.04339}, Section 5.2.
+\bibitem{conic} T. Altekin, A. Da\c{s}c{\i} and M. Karatas. Linear and conic reformulations for the maximum capture location problem under multinomial logit choice. \emph{Optimization Letters}. \href{https://doi.org/10.1007/s11590-020-01684-y}{doi:10.1007/s11590-020-01684-y}.
+\end{thebibliography}
+\end{document}
