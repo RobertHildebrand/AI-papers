@@ -108,3 +108,38 @@ footer .wrap{display:block}footer .wrap>a{margin-top:22px}}
 }
 @media(max-width:570px){.jump.robotics{display:block;margin:7px 0 0}}
 @media(min-width:1281px){.tabs{gap:21px}.search{min-width:230px}.search input{min-width:0}}
+
+/* Subject navigation, companion papers and the question directory */
+.tags{display:flex;gap:6px 7px;flex-wrap:wrap;margin:14px 0 0}
+.tags button{color:#284f96;background:#f0f5ff;border:1px solid #dbe6fc;border-radius:5px;font-size:13px;line-height:1.35;padding:4px 9px;text-align:left}
+.tags button:hover,.tags button:focus-visible{background:#dfeaff;color:#143e9b}
+.byline{font-size:15px;margin:-2px 0 10px;color:#213962;font-weight:550}
+.note .tags{margin:7px 0}
+.search{width:100%}.tools{flex-direction:column-reverse;align-items:stretch;padding-top:22px;gap:0}
+.tabs{height:auto;min-height:58px;justify-content:space-between;flex-wrap:wrap}
+.papercount{display:flex;gap:18px;align-items:baseline}
+#clearPapers{color:var(--blue);font-size:14px}
+#open-questions{padding:36px 0 55px}
+#open-questions>h2{max-width:850px}
+#open-questions>p{max-width:86ch}
+#open-questions .notice{font-size:14px;border-left:3px solid #7098ef;padding:5px 16px;margin:22px 0}
+.questions{padding:0;margin:15px 0;border-top:2px solid #aac1f7;list-style:none}
+.questions li{display:grid;grid-template-columns:48px 1fr 108px 70px;align-items:baseline;gap:18px;padding:21px 12px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.questions li:target{background:var(--tint)}
+.questions .qid{font:14px ui-monospace,monospace;color:#506ca7}
+.questions h3{margin-bottom:5px}
+.questions h3 a{font-weight:400;color:var(--ink)}
+.questions p,.questions .page{font-size:14px}
+.questions small{color:#385b9e}
+.questions .page{text-align:right}
+.rating{font-size:15px;letter-spacing:1px;color:#3c64bc}
+@media(max-width:960px){.tabs{justify-content:flex-start;gap:8px 18px;padding:12px 0}.tabs button{padding:4px 0}}
+@media(max-width:760px){
+ #switcher{gap:16px;justify-content:flex-start;align-items:stretch}
+ #switcher a{display:flex;gap:5px;align-items:center;line-height:1.15}
+ #switcher span{font-size:11px;padding:2px 4px}
+ .questions li{grid-template-columns:1fr auto auto;padding:17px 3px;gap:8px}
+ .questions li div{grid-column:1/-1;grid-row:2}.questions h3{font-size:20px}
+ .questions .rating,.questions .page{grid-row:1}.questions .page{grid-column:3}
+}
+@media(max-width:520px){#switcher{gap:14px;justify-content:space-between}#switcher a{font-size:13px}#switcher span{display:none}.tags button{font-size:12px}}

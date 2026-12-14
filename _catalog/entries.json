@@ -71,7 +71,7 @@
   {
     "id": "truss-assembly",
     "topic": "Robotics",
-    "title": "Robotic truss assembly",
+    "title": "Minimum crews for robotic assembly under changing structural loads",
     "credit": "Robotics · 4 papers · 5 videos",
     "summary": "Compare four ways to build the same bridge. Explore how temporary grips and changing loads determine the minimum crew.",
     "links": [
@@ -102,6 +102,10 @@
     "credit": "AI-assisted research catalogue · November 28, 2026",
     "summary": "A collection of open questions in discrete mathematics and optimization, with references and estimates of difficulty.",
     "links": [
+      [
+        "#open-questions",
+        "Browse all 174 entries →"
+      ],
       [
         "open-problems/main.pdf",
         "PDF"

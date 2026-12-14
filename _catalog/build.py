@@ -38,16 +38,16 @@ out=f'''<!doctype html>
 <main><div class="band"><div class="wrap hero"><div class="intro">
 <div class="eyebrow">Discrete mathematics &amp; optimization</div>
 <h1>AI-generated <em>papers</em></h1>
-<p>Explore the questions, key lemmas and proof ideas behind these working drafts in graph algorithms, integer programming and discrete geometry.</p>
-<div class="stats"><b>{len(catalog)}</b> entries <i></i> <b>4</b> companion notes <i></i> <b>{lean_count}</b> Lean projects</div><a class="jump" href="#results">Browse the {count} results &amp; questions →</a> <a class="jump robotics" href="#robotics">Robotics &amp; videos →</a></div>
+<p>Explore research in discrete mathematics, optimization and robotics. Search the papers by keyword or browse open questions by topic and difficulty.</p>
+<div class="stats"><b>{len(catalog)}</b> entries <i></i> <b>11</b> companion papers <i></i> <b>{lean_count}</b> Lean projects</div><a class="jump" href="#results">Browse the {count} results &amp; questions →</a> <a class="jump robotics" href="#robotics">Robotics &amp; videos →</a></div>
 <img class="solid" src="solid.svg" alt="Projection of the convex hull of the 24 signed permutations of (2, 1, 1)" width="480" height="328"></div></div>
-<div id="switcher" class="wrap"><a href="#papers">Papers</a><a href="#results">Theorems &amp; lemmas <span>{count}</span></a></div>
+<div id="switcher" class="wrap"><a href="#papers">Papers</a><a href="#results">Theorems &amp; lemmas <span>{count}</span></a><a href="#open-questions">Open questions <span>174</span></a></div>
 <section class="wrap" id="papers" aria-label="Paper catalog">
 <div class="tools"><div class="tabs" role="group" aria-label="Filter by topic">'''
-for i,name in enumerate(['All papers','Geometry','Cutting planes','Integer programming','Complexity','Graph algorithms','Robotics','Open problems']):
+for i,name in enumerate(['All papers','Geometry','Cutting planes','Integer programming','Complexity','Graph algorithms','Robotics','Applied optimization']):
  out+=f'<button type="button" aria-pressed="{str(i==0).lower()}">{name}</button>'
-out+=f'''</div><label class="search">{icon("search")}<input type="search" aria-label="Search papers and lemmas" placeholder="Search papers &amp; lemmas"></label></div>
-<div id="result" role="status"></div><div id="empty" hidden>No matching papers. <button type="button">Clear filters</button></div>
+out+=f'''</div><label class="search">{icon("search")}<input type="search" aria-label="Search papers, authors and keywords" placeholder="Search papers, authors and keywords"></label></div>
+<div class="papercount"><div id="result" role="status"></div><button id="clearPapers" hidden>Clear filters</button></div><div id="empty" hidden>No matching papers. <button type="button">Clear filters</button></div>
 <noscript>All papers are listed below. Turn on JavaScript to search or filter them.</noscript>'''
 for i,item in enumerate(catalog,1):
  if isinstance(item,dict):
@@ -84,4 +84,24 @@ for i,item in enumerate(catalog,1):
  out+=f'</div></details></article>'
 out+=f'''</section>{directory()}</main><footer><div class="wrap"><div><h3>About this collection</h3>
 <p>This collection includes AI-generated and AI-assisted working drafts. These drafts await independent review. The Astra 6.3 papers have not been carefully checked. The summaries describe the arguments in the manuscripts. Formal checks cover only the statements documented in each project.</p><a href="{base}/pulls">Contribute a correction {icon("go")}</a></div><a href="#top">Back to top ↑</a></div></footer></body></html>'''
+# Additional source fragments preserve the illustrated paper and the numbered index.
+folder = Path(__file__).parent
+article, group = (folder/'minkowski.html').read_text().split('\n<!-- results -->\n')
+if 'id="minkowski-subdivisions"' not in out:
+ import re
+ article = re.sub(r'class="number">\d+', f'class="number">{len(catalog)+1:02d}', article)
+ out=out.replace('</section><section id="results"',article+'</section><section id="results"',1)
+ out=out.replace('</section></main>',group+'</section></main>',1)
+ out=out.replace(f'<b>{len(catalog)}</b> entries',f'<b>{len(catalog)+1}</b> entries')
+ out=out.replace(f'Browse the {count} results',f'Browse the {count+4} results')
+ out=out.replace(f'lemmas <span>{count}</span>',f'lemmas <span>{count+4}</span>')
+ out=out.replace('All papers and notes</option>', 'All papers and notes</option><option value="minkowski-subdivisions">Polyhedral subdivisions closed under Minkowski addition</option>')
+import re
+from collections import Counter
+counts=Counter(re.findall(r'data-kind="([^"]+)"',out))
+for kind,n in counts.items():
+ out=re.sub(re.escape(kind)+r' \(\d+\)</option>',f'{kind} ({n})</option>',out)
+out=out.replace('</main>',(folder/'questions.html').read_text()+'</main>')
+assert out.count('id="question-') == 174
+assert 'id="minkowski-subdivisions"' in out
 Path('index.html').write_text(out+'\n')
