@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{sea}{RGB}{0,83,88}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\hypersetup{pdftitle={Sharp Graver bounds and arithmetic neighborhoods for integer programming},pdfauthor={Robert Hildebrand (research direction), Astra 6.3 (AI generation)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\color{sea}\bfseries INTEGER PROGRAMMING \quad / \quad RESEARCH DRAFT \quad / \quad DECEMBER 13, 2026}\par
+\vspace{14pt}
+{\LARGE\bfseries Sharp Graver bounds and arithmetic neighborhoods for integer programming\par}
+\vspace{9pt}
+{\large Robert Hildebrand \quad $\cdot$ \quad Research direction}\par
+{\large Astra 6.3 \quad $\cdot$ \quad AI generation}
+\end{center}
+\noindent\rule{\linewidth}{0.5pt}
+{\small Robert Hildebrand used Astra 6.3 to investigate these questions, develop candidate proofs, formalize results in Lean, implement algorithms, run experiments and prepare this manuscript. Hildebrand directed the investigation and selected the questions and follow-up tests. Astra 6.3 generated the text, proofs and code. This exploratory draft has not been carefully checked by a human or peer reviewed.\par}
+\noindent\rule{\linewidth}{0.5pt}
+\begin{abstract}
+How many classes must change together to improve a feasible multiple-choice assignment with a single resource equality? For a prescribed set of $s\ge 3$ possible nonzero change magnitudes, the smallest universal radius equals the maximum one-row Graver length. Its ratio to the longest two-column circuit has supremum $s-2$. A construction with distinct primes establishes sharpness while controlling circuits across every orthant. We give a counting proof of the classical upper estimate, a Lean formalization of the one-row bounds, and consequences for block-structured programs.
+
+We test two uses of this arithmetic. A short circuit search inside SCIP reaches the reference optimum on 16 of 21 equality instances in a two-second comparison, versus 12 for the baseline. A separate formulation with integer counts and continuous assignment variables solves all 21 instances in a supplied-start screen. The more expensive radius search struggles from random starts. On 26 public capacity knapsacks, balanced circuit moves leave the number of attained optima unchanged. We report where the structure helps and where it limits the search.
+\end{abstract}
+\begin{center}\small
+\href{https://github.com/RobertHildebrand/AI-papers/tree/main/graver-circuit/lean}{Lean proofs}\quad$\cdot$\quad
+\href{https://github.com/RobertHildebrand/AI-papers/tree/main/graver-circuit/experiments}{Equality experiments}\quad$\cdot$\quad
+\href{https://github.com/RobertHildebrand/AI-papers/tree/main/graver-circuit/scip_run}{SCIP implementation}
+\end{center}
+\newpage
+\section{From balanced exchanges to a research question}
+A planner chooses one alternative in each of many classes and must meet a resource target exactly. Suppose three available switches add 10 units apiece and two other switches remove 15 units apiece. Taken together they preserve the total. If each switch occurs in a distinct class and the sum of the five profit changes is positive, the planner can improve the assignment. An algorithm looking only for two switches of opposite equal weights can miss this improvement.
+
+The gcd predicts the smallest balanced combination of any two magnitudes. With several magnitudes a different obstruction arises. The identity $2+3=5$ has no balanced proper part. If the only switches are $+2,+3,-5$, an improving assignment may require all three even though no two magnitudes can balance using the available copies. One must distinguish the length of a circuit from the existence of a circuit at the current assignment.
+
+\subsection{Three questions}
+\begin{enumerate}
+\item How well does the longest gcd-reduced pair relation predict the longest indecomposable relation? Sections~\ref{compare}--\ref{construction} give the sharp factor and a family approaching it.
+\item What does the relation length control? Section~\ref{blocks} treats local moves coupled by a small system of equations. Section~\ref{radius} identifies the exact universal improvement radius and derives finite search and screening rules.
+\item What is worth computing? Section~\ref{counts} exploits repeated resource types directly. Sections~\ref{screen} and~\ref{plugin} separate optimization with a supplied feasible assignment from a solver callback that must wait for an incumbent.
+\end{enumerate}
+The first question arose from the norm and proximity approach to block-structured integer programming of Eisenbrand, Hunkenschr\"oder and Klein \cite{EHK}. A bound on the number of local moves matters because dynamic programs search combinations of these moves. A coefficient bound can miss common divisors shared by some pairs even when the entire row has gcd one. Our arguments retain the actual projected magnitudes.
+
+\subsection{Notation and related algorithms}
+Vectors are integral unless a relaxation is specified. Write $u\sqsubseteq v$ when $u_iv_i\ge0$ and $|u_i|\le |v_i|$ in every coordinate. This is conformal domination. Write $\mathcal G(F)$ for the conformally minimal nonzero elements of $\ker_{\Z}F$. For a matrix with nontrivial kernel put $G(F)=\max_{g\in\mathcal G(F)}\|g\|_1$. Finiteness follows by applying Dickson's lemma in each orthant. By induction on length, every integer kernel vector splits into a conformal sum of Graver elements. If a vector fails minimality, subtract a nonzero proper dominated kernel vector and apply induction to the two smaller summands.
+
+Local branching restricts the number of changed binary decisions \cite{FL}. Altmanov\'a, Knop and Kouteck\'y \cite{AKK} test norm-limited augmentation and study the cost of searching increasingly large neighborhoods. For multiple-choice knapsack, Pisinger \cite{Pis} develops a core algorithm. Pawlewicz \cite[Section 6.2]{Paw} groups changes by signed weight and retains profitable representatives using proximity to a greedy solution. We use the same replacement argument for an improving step at an arbitrary feasible assignment under equality. The sharp radius concerns the number of changes that may be necessary in this setting. The empirical question is whether an inexpensive subset of these steps suffices in practice.
+\section{The one-row comparison}\label{compare}
+Let $A=(a_1,\ldots,a_s)$ with distinct positive integer entries. Here and below length means $\ell_1$ norm. A nonzero integer kernel vector $g$ is a Graver element if the only kernel vectors in the coordinate box between $0$ and $g$ are its endpoints. A circuit is a primitive integer kernel vector of inclusion-minimal support. Let $G(A)$ and $C(A)$ be their respective maximum lengths. In one row every pair of coordinates supports a circuit. Writing $d_{ij}=\gcd(a_i,a_j)$, its nonzero coordinates are $a_j/d_{ij}$ and $-a_i/d_{ij}$, up to sign. Hence
+\[
+ C(A)=\max_{i<j}\frac{a_i+a_j}{d_{ij}}.
+\]
+Each such circuit is a Graver element, since every integral relation on the same two entries is an integral multiple of the circuit.
+
+\begin{theorem}\label{main}
+For $s=3$, every row satisfies $G(A)=C(A)$. For every $s\ge4$,
+\[
+ G(A)<(s-2)C(A),\qquad
+ \sup_{A\text{ with }s\text{ distinct positive entries}}\frac{G(A)}{C(A)}=s-2.
+\]
+\end{theorem}
+In particular the sharp four-entry factor is $2$. Integrality gives the computable upper bound $2C(A)-1$ at four entries. This controls a move length when such a row describes the possible projected moves in an augmentation algorithm. A running-time improvement for a block-structured program would additionally require a bound on the cost of finding and lifting the move.
+
+\section{A counting proof of the upper bound}\label{upper}
+After fixing an orthant, absorb its signs into the row and write $x=|g|$. Thus $x$ is a nonzero nonnegative integral solution of one signed equation, and every integral solution $0\le y\le x$ is $0$ or $x$. The primitive rays in this orthant are the opposite-sign pair relations. The cone has dimension at most $s-1$.
+For dimension at least three, the height theorem of Ewald and Wessels and its strict form in Liu, Trotter and Ziegler bound the coefficient sum in an independent ray representation by strictly less than the dimension minus one \cite{EW,LTZ}. Since the norm is additive in an orthant, multiplying the height bound by $C(A)$ bounds the length. The arithmetic argument below includes dimension two and gives the proof used in the formalization.
+
+In this proof we use $a_i$ for multiplicities in a ray representation, reserving $A$ for the original row. Suppose $\|x\|_1>C=C(A)$. Select two opposite signed coordinates on its support, take their primitive nonnegative pair relation $r$, and subtract the largest rational multiple of $r$ preserving nonnegativity. At least one coordinate disappears. Every nonzero remainder is balanced and has at least two coordinates. The final subtraction removes at least two coordinates. Thus at most $\ell\le |\operatorname{supp}x|-1$ pair relations are needed. Fix those rays and choose the smallest positive integer $m$ admitting a representation
+\[
+ mx=\sum_{i=1}^{\ell}a_i r_i,\qquad a_i\in\N_0 .
+\]
+Clearing denominators ensures existence. If $a_i\ge m$, then $0<r_i\le x$ and primitivity forces $x=r_i$, contradicting the assumed length. Thus $0\le a_i<m$ and $m\ge2$.
+
+For each $t=2,\ldots,m-1$, at least one residue $b_i=t a_i\bmod m$ exceeds $a_i$. Indeed the integral vector
+\[
+ y=tx-\sum_i\lfloor ta_i/m\rfloor r_i=\frac{1}{m}\sum_i b_i r_i
+\]
+is nonnegative and balanced. If every $b_i\le a_i$, then $y\le x$. For $y=0$ the displayed equation gives a representation with denominator $t$, and for $y=x$ it gives one with denominator $t-1$. Both violate minimality.
+
+For a fixed $i$, put $a=a_i$. In the $m$ steps from $0$ to $ma$, the quotient upon division by $m$ increases exactly $a$ times, by one each time. On an increase the new residue is less than $a$. The first step also gives no residue exceeding $a$ and has no increase. At most $m-a-1$ steps can therefore witness an excess. Counting the $m-2$ required excesses gives
+\[
+ \sum_i a_i\le (\ell-1)m-(\ell-2).
+\]
+One ray cannot represent a primitive vector longer than $C$. For $\ell=2$ the right side equals $m$, giving $\|x\|_1\le C$ again. For $\ell\ge3$, norm additivity gives $\|x\|_1<(\ell-1)C\le(s-2)C$. This proves both upper bounds.
+
+\section{A family approaching the bound}\label{construction}
+Fix $k=s-2\ge2$ and choose $k$ distinct primes $p$ in a set $S$. Put
+\[
+ M=\prod_{p\in S}p,\quad T=M+1,\quad u_p=M/p,\quad U=\sum_{p\in S}u_p.
+\]
+Use the $k+2$ entries
+\[
+ M,\qquad b_0=T(M+U),\qquad b_p=T^2 u_p\quad(p\in S).
+\]
+Take the primes large enough that $U\le M$, possible because $U/M=\sum_p 1/p$. Then $M<b_0<b_p$ since $u_p\ge2$, and the $b_p$ are pairwise distinct. The identity
+\[
+ b_0+\sum_{p\in S}(p-1)b_p=hM,\qquad h=T(1+kT-U)
+\]
+follows from $p u_p=M$ and $T=M+1$. In a subidentity let $e\in\{0,1\}$ count $b_0$ and $0\le x_p<p$ count $b_p$. Modulo $p$ the left side becomes $(e+x_p)u_p$, since $T\equiv1$ and $p$ divides every other $u_q$. The right side vanishes. Thus $e=0$ forces every $x_p=0$, and $e=1$ forces every $x_p=p-1$. The number of copies of $M$ is then determined. The identity is primitive and $G(A)\ge h$.
+
+It remains essential to control circuits that use two entries on the \emph{same} side of the identity. Put $B=b_0+M$. We obtain the following estimates by cancelling the indicated common divisor.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Pair & Common divisor & Upper bound on circuit length\\\midrule
+$M,b_0$ & $1$ & $B$\\
+$M,b_p$ & $u_p$ & $p+T^2$\\
+$b_0,b_p$ & $T$ & $M+U+Tu_p$\\
+$b_p,b_q$ & $T^2$ & $u_p+u_q$\\\bottomrule
+\end{tabular}
+\end{center}
+All four bounds are at most $B$. For the second use $p\le M$ and $T=M+1\le M+U$. For the third use $u_p\le M$ and $U\le TU$. For the fourth use $u_p,u_q\le M$. Consequently
+\[
+ \frac{G(A)}{C(A)}\ge\frac hB
+ =\frac{1/T+k-U/T}{(M+U)/T+M/T^2}\longrightarrow k
+\]
+as the smallest prime tends to infinity with $k$ fixed. This proves Theorem~\ref{main}. For a concrete four-entry example take $S=\{5,7\}$. The identity $1692+4(9072)+6(6480)=2196(35)$ has length $2207$. The pair $(35,1692)$ attains $B=1727$ since its entries are coprime, giving $G/C\ge2207/1727>7/6$.
+
+\subsection{An exact case with many magnitudes}
+\begin{proposition}
+If $a_1\mid a_2\mid\cdots\mid a_s$ with $s\ge2$ and strictly increasing entries, then $G(A)=C(A)=1+a_s/a_1$.
+\end{proposition}
+\begin{proof}
+Take the largest participating magnitude $b$, say on the left. The right side has total at least $b$ and consists of smaller magnitudes. It has a submultiset of sum $b$. Indeed, process the available denominations in decreasing order, using as many copies as will fit in the remaining target. The residual target at each stage is a multiple of the denomination under consideration. If it stays positive we have consumed every available copy of that denomination. A final positive residual would contradict the total available. Primitivity forces the resulting subidentity to be the entire identity. Its length is at most $1+b/a_1$, attained by the extreme pair for $b=a_s$.
+\end{proof}
+
+\section{Local Graver moves and coupling equations}\label{blocks}
+Let $x=(x^1,\ldots,x^n)$ have block equations $B_i x^i=b^i$, bounds $\ell^i\le x^i\le u^i$, and global equations $\sum_i D_i x^i=b^0$. Write $F$ for the combined equality matrix. A local move $v\in\mathcal G(B_i)$ has projection $D_i v$. Choose one representative from each opposite pair of nonzero projections and put them in the columns of $P$. Keep distinct collinear magnitudes distinct. Let $L$ bound all local Graver lengths.
+
+\begin{proposition}\label{projection}
+Set $H=\max\{2,G(P)\}$ with $G(P)=0$ for a trivial kernel. Every global Graver element decomposes into at most $H$ conformal local Graver moves. In particular $G(F)\le LH$, and at most $H$ blocks are changed.
+\end{proposition}
+\begin{proof}
+Decompose each block of a global Graver element conformally. Its projected summands sum to zero. A proper nonempty zero-sum subsequence would lift to a nonzero conformal kernel vector strictly dominated by the original one. Nonzero and strict follow because the selected and omitted local sums have additive lengths in the common orthant. Hence a zero projection occurs only as a singleton and an opposite pair only as the full sequence. Otherwise combine identical projections, recording multiplicities with the sign of the chosen representative. The resulting vector belongs to $\mathcal G(P)$, since any smaller conformal relation selects a proper zero-sum subsequence. Length in the projected multiplicities counts the local moves.
+\end{proof}
+
+\subsection{Projected nullity}
+Let $d=\dim\ker_{\mathbb R}P$ and $C(P)$ be the largest norm among primitive support-minimal kernel vectors. For $d=1,2$ one has $G(P)=C(P)$. For $d\ge3$ one has
+\[
+ G(P)\le (d-1)C(P)-1.
+\]
+To see this, intersect the kernel with the orthant of the chosen Graver element. Its extreme rays correspond to circuits. In fact a nonzero orthant vector admitting a smaller-support dependence can be perturbed in both directions along that dependence. Conversely a support-minimal dependence spans a one-dimensional kernel on its support and thus an extreme ray. Starting at a rational orthant point, subtract a maximal positive multiple of a primitive ray supported on its support. This gives a rational point on a proper face. Repeating uses at most $d$ rays, since every step lowers the face dimension. The residue proof in Section~\ref{upper} applies with that ray count. The reverse inequality for $d\le2$ follows from circuit primitivity. For $d=s-1$ the one-row family proves that no smaller universal coefficient of $C(P)$ works, even for a single coupling equation.
+
+For one global row take $P$ to be the list of distinct positive projected magnitudes. In a multiple-choice block the local moves are differences of unit vectors. Their length is two and their projections are differences of option weights. In a general block one needs a procedure to find feasible combinations of local moves. Proposition~\ref{projection} gives a search radius, with the cost of computing the projected set and lifting the moves still to be accounted for.
+
+\section{The exact improvement radius}\label{radius}
+Let class $i$ have finite option set $J_i$. We consider
+\begin{equation}\label{mck}
+\max\left\{\sum_{i,j}p_{ij}x_{ij}:
+\sum_{i,j}a_{ij}x_{ij}=B,\quad
+\sum_{j\in J_i}x_{ij}=1\ (\forall i),\quad x_{ij}\in\{0,1\}\right\}.
+\end{equation}
+Given a feasible assignment $z=(z_i)$, switching class $i$ to $j$ has signed change $\delta_{ij}=a_{ij}-a_{iz_i}$ and gain $q_{ij}=p_{ij}-p_{iz_i}$. Let $A(z)$ collect distinct nonzero absolute changes. The distance between assignments is the number of changed classes, half the $\ell_1$ distance of their indicator vectors. A strict improvement has positive total gain.
+
+\begin{theorem}\label{universal}
+For a finite set $A$ of at least two positive integers, the least integer $R(A)$ such that every suboptimal feasible $z$ with $A(z)\subseteq A$ admits an improvement within $R(A)$ classes, over all instances of~\eqref{mck}, is $G(A)$.
+\end{theorem}
+\begin{proof}
+Take a better assignment. Partition its changes into inclusion-minimal nonempty zero-sum multisets by removing a minimal one and recursing. These are disjoint in their class indices. At least one has positive gain. Zero changes and cancelling equal magnitudes give lengths one and two. All other minimal multisets encode Graver elements by the argument of Proposition~\ref{projection}. Since $C(A)\ge3$, the claimed upper bound follows.
+
+For the lower bound take a longest Graver element $g$. For each signed occurrence $d$ in its identity make one binary class with weights $\max(0,-d)$ and $\max(0,d)$ and profits zero and one, respectively. Set the target to the sum of the first weights and start at all first options. A feasible change selects a zero-sum subset. Only the empty and full subsets are possible by primitivity. All $\|g\|_1$ changes together improve the objective. This realizes the lower bound even with nonnegative weights and binary profits.
+\end{proof}
+Thus $\sup_{|A|=s}R(A)/C(A)=s-2$ for $s\ge3$. The distinction between an improving neighbor and a globally optimal neighbor matters. With many disjoint classes of opposite unit switches all earning one, a pair improves immediately but the optimum can require every class. For a singleton magnitude two changes suffice and can be necessary. If $A$ is empty one change suffices.
+
+\subsection{Computing the search bound}
+Write $a_1<\cdots<a_s$ for $A(z)$, $g_0=\gcd(A(z))$, and $D=a_s/g_0$. For $s\ge2$ use
+\[
+ R=\min\left\{n,\frac{a_s+a_{s-1}}{g_0},
+ \begin{cases}C(A(z))&s=2,3,\\(s-2)C(A(z))-1&s\ge4.\end{cases}\right\}.
+\]
+For the middle bound divide changes by $g_0$ and consider a minimal nontrivial zero sum without opposite copies. Let the positive and negative maxima in absolute value be $P$ and $Q$. Start positive and add a term of the sign opposite the current partial sum. Such a term exists whenever needed by balance. The partial sums from the initial zero up to the penultimate step are distinct by minimality and lie in $[1-Q,P]$. Thus the length is at most $P+Q$. The maxima are distinct. The exceptional opposite pair already has length two.
+
+For $A=\{101\cdot103,101\cdot107,103\cdot107\}$ the generic bound is $21828$ while the exact radius is $210$. The gcd of all three entries is one. At $n=1200$ the generic bound truncates to $1200$. The size of the resulting restricted problem also depends on the supply of exchanges per type.
+
+\subsection{Screening and exact dynamic programming}
+First accept profitable zero changes or remove all nonprofitable zero changes. For a fixed signed change $\delta$, retain the most profitable option from each class, then the $R$ best remaining classes. If a step of length at most $R$ uses a discarded option, at most $R-1$ other classes can block the retained list. Substitution preserves weight, does not reduce gain, and decreases the number of discarded options used. Iteration proves the screening rule, including ties. There are at most $2sR$ retained changes. The rule preserves a best step within the chosen radius. Its proof follows the candidate-pruning principle of \cite{Paw}.
+
+Here is one explicit bound for finding an improving step. Group the retained changes by class and start a table $f(0,0)=0$ with all other entries $-\infty$. From the old table for each class form
+\[
+ f_{\rm new}(t,b)=\max\{f(t,b),\max_j[f(t-1,b-\delta_{ij}/g_0)+q_{ij}]\}.
+\]
+Use only retained choices, $0\le t\le R$ and $|b|\le RD$. Out-of-range entries have value $-\infty$. Induction on classes proves the recurrence. Every admissible prefix stays in the table. A positive value at balance zero yields an improvement. Otherwise Theorem~\ref{universal} certifies global optimality if the full bound was used.
+
+For $N$ input options and $K\le 2sR$ retained changes the value calculation uses $O(KR^2D)$ operations and $O(R^2D)$ working storage with rolling layers, besides the input and retained lists. Preprocessing by sorting uses $O(N\log N)$ comparisons and $O(s^2)$ gcd computations. Backtracking can store the layers or recompute them. This is a bound per search. The dependence on $D$ and the number of augmentations preclude inferring a general subcubic algorithm from this bound. The implementation solves the screened binary model with a MIP solver.
+
+\subsection{Weighted restrictions on primitive steps}
+For nonnegative weights $w_a$ on the magnitudes put
+\[
+ C_w=\max_{a\ne b\in A}\frac{b w_a+a w_b}{\gcd(a,b)}.
+\]
+If $w$ is nonzero and integral, the ray argument bounds the weighted length of a Graver element by $C_w$ for $s=2,3$ and $(s-2)C_w-1$ for $s\ge4$. Indeed an element of weighted length exceeding $C_w$ cannot equal any dominated circuit. The same denominator and carry count then apply because weighted length is additive on the orthant. An opposite equal pair has weight $2w_a$, so take the maximum of the preceding upper bound and $2\max_a w_a$ for the step model. Unit coordinate weights give caps for individual signed pools, where a cancelling pair uses just one of each sign. For $s\ge4$ each sign cap is
+\[
+ (s-2)\max_{b\ne a} b/\gcd(a,b)-1.
+\]
+These restrictions retain a primitive improvement if one exists. A nonprimitive best step could be excluded. The implementation chooses weights by maximizing weighted fractional counts subject to all pair weights being at most one, then scales and rounds them and recomputes the right-hand side with integer arithmetic. It attempts up to four rounds of separation for moderate alphabets.
+
+\section{Compressing the assignment by resource counts}\label{counts}
+Here the types are the normalized option weights themselves. Unlike the change magnitudes, they are independent of the incumbent. This distinction permits a single exact formulation.
+Subtract each class minimum weight and adjust the right-hand side to $B$. Let $A$ be the distinct positive residual weights, $a_{ij}$ the residual weight of choice $j$ in class $i$, and $p_{ij}$ its profit. Solve
+\[
+\begin{aligned}
+\max\ &\sum_{ij}p_{ij}x_{ij}\\
+\text{subject to } &\sum_j x_{ij}=1 &&\forall i,\\
+&\sum_{ij:a_{ij}=a}x_{ij}=h_a &&\forall a\in A,\\
+&\sum_{a\in A}a h_a=B,\quad h_a\in\mathbb Z_{\ge0},\quad x_{ij}\ge0.
+\end{aligned}
+\]
+For integral counts the zero-weight count is $n-\sum h_a$. The remaining assignment problem sends one unit from each class to a weight node along available option arcs. The node balances are integral, so a min-cost flow optimum can be chosen integral, including when options with the same weight have different profits. Fixing the optimal counts and solving by simplex recovers an integral optimum if the MIP solver returns fractional assignment arcs.
+
+\textbf{Additional arithmetic reduction.} Let $h^0$ be the starting counts. For at least two types put $g=\gcd(A)$ and $m_a=\gcd(A\setminus\{a\})/g$. The balance equation gives
+\[
+ a(h_a-h^0_a)=-\sum_{b\ne a} b(h_b-h^0_b).
+\]
+Thus $m_a$ divides $h_a-h^0_a$, since $a/g$ and $m_a$ are coprime. Substitute $h_a=r_a+m_a t_a$, where $r_a=h^0_a\bmod m_a$ and $t_a$ is a nonnegative integer. Divide the remaining row by $\gcd_a(a m_a)$. One positive type has a fixed count and needs no congruence. For the large menu the moduli are $107,103,101$ respectively, so all three products $a m_a$ equal $1113121$.
+
+
+The residues can also be computed directly. Feasibility requires $g\mid B$. Modulo $m_a>1$ the equation gives $h_a\equiv (a/g)^{-1}(B/g)$ because $a/g$ is a unit. Set $r_a=0$ when $m_a=1$. These conditions are necessary. Assignment feasibility still has to be enforced.
+
+\subsection{Relation to the circuit formula}
+In the special case $a m_a=L$ for every type, the moduli are pairwise coprime. Indeed a prime dividing two moduli would divide every normalized coefficient, contrary to their gcd being one. Therefore $\gcd(a,b)=L/(m_a m_b)$ for distinct types and the circuit length is $m_a+m_b$. More strongly, any homogeneous integer relation has coordinates $m_a z_a$ with $\sum_a z_a=0$. Pair positive and negative units of $z$ to split the relation conformally into circuits. Thus every Graver element of the count row is a circuit in this case, even with arbitrarily many types. The routing of these counts to classes is a separate source of constraints.
+
+\subsection{An exact binary algorithm}
+For a binary class start with the lighter choice. Selecting the heavier choice adds weight $a$ and profit $p$. Sort the profit differences within each type in descending order. At any fixed count the best choice is a prefix. Take the mandatory $r_a$ entries, then group the remainder into consecutive chunks of $m_a$ entries, ignoring any incomplete tail. The chunk profits are nonincreasing within a type.
+
+If all $a m_a$ equal $L$, select exactly $(B-\sum a r_a)/L$ chunks. A heap merging the lists in descending order selects an optimal prefix in each list, including when some required profits are negative. The certificate checks feasibility, prefix profit, and that the least valuable selected discretionary chunk is at least as valuable as the best available next chunk. By monotonicity no redistribution improves the objective. Sorting and merging cost $O(n\log n)$ time and linear memory.
+
+
+To justify the incomplete-tail rule, the number of heavier choices of type $a$ is congruent to $r_a$ modulo $m_a$. After prefix sorting, a selection extending into the final incomplete group would have the wrong residue. Equal-weight options can be resolved by profit before forming the lists. The $O(n\log n)$ bound counts comparisons and arithmetic after the moduli are available. For many types their gcds can be computed by prefix and suffix scans. When the scaled weights differ, one can use a knapsack DP on whole chunks. If a DP chooses a later chunk over an earlier one of the same type, replacing it by that earlier chunk preserves feasibility and weakly improves profit.
+
+\subsection{Multiple resources}
+For resource vectors one can still group by identical vectors and use the assignment proof unchanged. For columns $v_a$ and starting counts $h^0$, let $\Lambda_{-a}=\sum_{b\ne a}\mathbb Z v_b$. Every feasible vector of counts satisfies
+\[
+ (h_a-h_a^0)v_a\in\Lambda_{-a}.
+\]
+This follows by subtracting the two resource equations. If the order of the coset of $v_a$ in $\mathbb Z^r/\Lambda_{-a}$ is finite, the order divides $h_a-h_a^0$. Infinite order fixes the count. Joint lattice conditions can be stronger than the individual congruences. The experiments below use a single resource.
+
+\section{Optimization from supplied assignments}\label{screen}
+\textbf{Design.} Each instance has $n$ classes. Each class chooses exactly one option, profits are independent uniform integers from 0 through 9999, and the required total weight is that of a uniformly sampled assignment. Every menu includes zero. Each row below uses seeds 20, 21 and 22. Positive weights are sampled uniformly without replacement within each class.
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Family & Classes & Choices & Positive menu pool\\
+\midrule
+three &1200&2&15, 21, 35\\
+four &1200&2&105, 165, 231, 385\\
+large &1200&2&10403, 10807, 11021\\
+ordinary &1200&2&11, 17, 23, 37\\
+mixed &400&3&15, 21, 35\\
+multi &400&3&10403, 10807, 11021\\
+wide &400&5&10 through 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The screening runs used concurrent family processes. Software included Python 3.12.16, HiGHS 1.16.1, PySCIPOpt 6.3.0 and SciPy 1.17.0. Data generation is excluded. These results cover structured equality instances. Section~\ref{plugin} also evaluates a separate binary capacity benchmark.
+
+\subsection{Random feasible starts}
+Each solver with a starting-solution interface receives the sampled assignment. Direct models use binary indicators and a class equality per group. The count formulations use HiGHS. The array DP computes an objective from scratch. The neighborhood methods alternate quick moves and restricted MIP solves until they prove there is no improving step or run out of time.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Random feasible start & Found optimum & Proved optimum & Median seconds\\
+\midrule
+Direct HiGHS &9/21&9/21&2.005\\
+Direct SCIP &12/21&12/21&0.857\\
+Array dynamic program &15/21&15/21&0.038\\
+Arithmetic radius &3/21&1/21&2.006\\
+Radius, caps and weighted cuts &2/21&0/21&2.006\\
+Integer counts &21/21&21/21&0.231\\
+Integer counts with congruences &21/21&21/21&0.198\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two-second budget was soft. Medians include unsuccessful runs. The array DP computes the objective only. Its six failures occurred on the two families with very large capacities. A proof here means a solver optimality status or a completed exact algorithm. All available certified objective values agreed. MIP results use numerical tolerances.
+
+
+The generic radius, signed caps alone with the arithmetic radius, and the adaptive schedule were also run on the 18 cases excluding \texttt{multi}. They reached four, two and three optima respectively, with no certificates within the budget. Reaching the reference value is measured after the run. It does not inform the stopping rule.
+
+\subsection{Scale and verification}
+\textbf{Three-choice scaling experiment.} Each cell reports the median time in seconds over three seeds, with the number certified in parentheses. Solvers ran sequentially with a three-second budget on the multi family.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Classes & HiGHS & SCIP & Counts & Counts with congruences\\
+\midrule
+400 &3.005 (0)&0.302 (2)&0.020 (3)&0.017 (3)\\
+1200 &3.009 (0)&3.047 (0)&0.209 (3)&0.142 (3)\\
+2400 &3.016 (0)&3.098 (0)&0.853 (3)&0.360 (3)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 400 classes the transformed right-hand side was zero, fixing all three counts. At 1200 it was six. At 2400 the experiments also required choosing how to allocate multiple units. For 400 and 1200 classes we enumerated possible count triples using the same congruences and independently optimized assignments with SciPy. At 2400 the two HiGHS count formulations agreed. The ordinary and wide pools have trivial moduli. In those pools the congruence substitution leaves the row unchanged.
+\par\textbf{Binary checks.} All nine 100,000-class runs on three, four and large passed the integer certificate. Median solve times were 0.174, 0.177 and 0.157 seconds respectively, excluding generation and verification. The implementation falls back to a bounded-work DP for unequal chunk weights. Its guard stopped all three ordinary cases. The general count formulation remains applicable.
+
+
+\subsection{Recovering deliberately perturbed optima}
+Two disjoint adverse swaps perturbed each optimum. Under one second, the arithmetic radius recovered 20 of 21 optima and proved 13, versus 20 and 12 for the generic radius and 11 and 9 for direct HiGHS. Adaptive radii recovered all 21 and proved 10. Adding caps and weighted separation gave 20 and 13. No weighted cut was generated in these recovery runs. The arithmetic radius reduced the median peak variable count from 336 to 72 on three and from 1200 to 280 on four in the random-start screen. The extra rounds often outweighed this saving. All five exchange variants and both count variants passed 90 small independent DP tests.
+
+The adaptive schedule tests radii $4,16,R$, clipped at $R$ with duplicates removed. Only the largest radius certifies a failure to improve. The warm-start test favors small changes by design. Preparing these starting points was outside the measured budget. A separate experiment below lets SCIP decide which incumbents become available.
+
+\section{Primal improvement inside SCIP}\label{plugin}
+The plugin uses PySCIPOpt 6.3.0 with SCIP 10.0.2. It considers at most three improving incumbent states per solve, with a cumulative time check before each call. It validates objective and balance in the original variables and submits improved candidates through SCIP's solution checker. The value of every final feasible solution was recomputed from its selected alternatives. We changed one scheduling frequency at a time for the built-in controls. Eligibility filters still apply, and these experiments compare configurations of the complete solver. We did not instrument the internal acceptance decisions of the built-in heuristics.
+
+
+All equality instances use the generators in Section~\ref{screen}. The sampled solution sets the target and is then discarded. We compare the standard solver with frequency changes to local branching, relaxation induced neighborhood search (RINS) and adaptive large neighborhood search (ALNS). The plugins run on top of the standard portfolio. Each radius callback may use up to four preliminary quick moves. The counts callback tries the binary algorithm where applicable and otherwise uses the count formulation. Every callback returns a candidate to the main solver, which retains responsibility for proving optimality.
+\subsection{A controlled test of the exchange}
+For each class with current choice $j$, switching to $t$ changes weight by $d=a_{it}-a_{ij}$ and earns $p_{it}-p_{ij}$. Keep the best alternative per class and signed change. For $d>0$ and $-e<0$ let $g=\gcd(d,e)$. A balanced circuit uses $e/g$ increases of size $d$ and $d/g$ decreases of size $e$. Sort each pool by gain. Test the leading entries of the required sizes and skip a proposal if two entries share a class. Also test equal-magnitude cancellations and zero-weight improvements. Take a profitable proposal, rebuild the pools and repeat up to six times. For more than 100 signed changes the implementation limits the search to equal magnitudes and zero changes. Conflict screening can miss profitable circuits.
+
+We evaluated both the equal-magnitude and expanded searches on exactly the same first SCIP incumbent in a separate run. Fifteen of 21 instances yielded a callback with an incumbent. Adding unequal-magnitude circuits won ten comparisons, tied five and lost none. On example \texttt{mixed-20}, the starting profit was 2,723,378. Equal-weight swaps reached 2,785,573 and the circuit search reached 2,867,601, only 511 below the reference optimum. This test measures profit after a fixed number of allowed moves. Circuit search does more work per move.
+
+\subsection{One-second full solves on 21 equality cases}
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+SCIP configuration & Feasible & Hit & Proved & Improved & Direct hit\\\midrule
+Standard &16&11&11&--&--\\
+Local branching frequency 1&16&11&11&--&--\\
+RINS frequency 1&16&11&11&--&--\\
+ALNS frequency 1&17&11&11&--&--\\
+Generic radius &16&13&10&16&7\\
+Arithmetic radius &16&12&10&16&7\\
+Integer counts &16&15&13&12&10\\
+Circuit exchanges &16&15&13&16&5\\\bottomrule
+\end{tabular}
+\end{center}
+Hit means the final solution matched the reference objective. Proved means SCIP terminated with optimal status. Improved counts cases with at least one accepted plugin improvement. Direct hit counts cases in which the plugin itself submitted an optimal improvement. For example, the circuit configuration finished with 15 optima and the plugin directly supplied five. All four plugin configurations saw the same first objective values on the 16 cases with an incumbent. Circuit exchanges consumed 19 ms per solve on average across all 21 cases, including zeros. The radius-based MIPs averaged about 134 ms each. The initial screen used concurrent workers, with one SCIP thread per solve.
+
+\subsection{A check with longer runs}
+We ran all 21 equality cases sequentially with a two-second limit, alternating which configuration ran first. Each configuration found 17 feasible solutions. The circuit configuration reached 16 reference optima and proved 14, versus 12 and 12 for standard SCIP. Final profit improved on five cases and fell on none. The plugin directly submitted five optima. Median wall time rose from 0.528 to 0.567 seconds. Thus the gain concerns solution quality within the budget. Four cases still had no incumbent to improve.
+
+\subsection{Public capacity knapsacks}
+The \href{https://github.com/likr/kplib}{KPLIB} experiment uses the original 1,000-item binary capacity instances with range label R01000 and files s000 and s001 from each of 13 families. An independent integer DP computed each optimum, indexing by profit for the similar-weight family and capacity elsewhere. The model permits unused capacity. Balanced exchanges preserve current slack. We therefore also tested a separate core heuristic. It uses the fractional knapsack break price, chooses up to 48 selected and 48 unselected items by reduced profit, fixes the others and solves the residual capacity DP with traceback. A size guard skips oversized cores. This comparison tests a capacity-specific heuristic and cannot establish sharpness of an equality bound.
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+One second, presolve off & Hit & Proved & Improved & Direct hit\\\midrule
+Standard heuristic portfolio &21&16&--&--\\
+Local branching frequency 1&21&17&--&--\\
+RINS frequency 1&20&16&--&--\\
+ALNS frequency 1&21&17&--&--\\
+Circuit plugin &21&17&14&0\\
+Core DP plugin &23&17&22&9\\\bottomrule
+\end{tabular}
+\end{center}
+We disabled presolving for all six configurations in this diagnostic because an early pilot often ended before node processing. All baseline cases in the table processed one node. The circuit plugin mainly used equal-weight pairs on the large alphabets. Core DP beat the baseline on three final objectives and lost one. Its median solve time was 0.581 seconds versus 0.431 seconds for the baseline.
+
+With normal presolve restored on the 13 s000 files, standard SCIP and the core configuration returned identical objective values on every instance and each proved five optima. The plugin ran on just two instances. The time limit was soft. In this follow-up, one solve took 21.6 seconds and 22 of the 26 solves processed no nodes. The presolve-off results therefore give limited evidence about performance under normal settings.
+
+\subsection{Interpretation}
+A circuit move can improve an incumbent even when equal-weight swaps fail. The direct comparison provides the clearest evidence for this claim. The full-solver results depend on timing and on whether SCIP finds a feasible solution. In particular, the arithmetic radius did not outperform the generic radius in the equality screen. The experiment provides no general speedup claim for unrestricted MIP.
+
+
+\section{Evidence, scope and open questions}
+\subsection{Prior work on the sharp constant}
+The upper estimate belongs to classical Hilbert-basis theory \cite{EW,LTZ}. General cones already exhibit sharp height. An example for height measures coefficients of rays in a chosen cone. The denominator here is the longest circuit over \emph{all} orthants of a positive row. Both the one-row realization and the all-pairs estimate matter for transferring sharpness.
+
+Nairn gives circuit coverage for a family of homogeneous codimension-two matrices \cite{Nairn}. Tatakis and Thoma exhibit graph configurations with Graver degrees growing exponentially relative to true circuit degrees \cite{TT}. Their matrices have growing rank. The present comparison fixes rank one and uses ordinary circuit length.
+
+Diaconis, Graham and Sturmfels study primitive partition identities, including bounds in terms of determinants \cite{DGS}. Kuhlmann, Oertel and Wengiel give circuit-based bounds in the equivalent language of Davenport constants \cite{KOW}. The residues in our construction give the usual cross-number lower-bound sequence in a direct sum of cyclic groups: take $p-1$ copies of each factor generator and one copy of the sum of the generators \cite{GG}. The two scales $T$ and $T^2$ lift this sequence to integer coefficients with the required pairwise common divisors. We found no explicit prior statement of sharpness for the globally normalized one-row ratio in these sources. Priority for this restricted sharpness statement remains unconfirmed.
+
+
+The implementation uses standard transportation integrality and elementary congruences. The timings alone cannot establish priority for these reductions. The screening argument has the direct precedent in \cite{Paw}, and bounded local augmentation has the precedent in \cite{AKK}. Our main mathematical claim is the exact worst-case factor for one positive row with a global circuit denominator and its interpretation as the price of a universal improvement radius.
+
+\subsection{Formal and computational checks}
+The accompanying Lean 4 project checks the upper inequalities for arbitrary signed nonzero entries using orthant coordinates, and the lower construction for every $k\ge2$ and precision denominator $n\ge1$. In particular it checks row cardinality, balance, the subidentity dichotomy, every circuit estimate, and $nkB\le nh+B$. These last two inequalities certify a ratio at least $k-1/n$. The real supremum notation summarizes these finite inequalities. The project uses mathlib and ordinary Lean kernel checking. The companion instructions identify the theorem names and the pinned software versions.
+
+
+The files in the companion directory \texttt{lean/} target Lean 4.19.0. The upper proof in \texttt{Height.lean} constructs a sparse decomposition and proves the carry count. The statements \texttt{three\_upper} and \texttt{strict\_upper} quantify over signed rows. \texttt{SharpRow.lean} checks the prime construction, and \texttt{Proofs.lean} gives \texttt{pair\_primitive} and \texttt{sharp\_ratio}. The latter uses the actual maximum pair length and the full identity length. The reported dependencies are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The radius characterization, block corollary, weighted inequalities, algorithms and experiments have written arguments or computational checks outside that formalization.
+
+The archive contains the two experiments in \texttt{experiments/} and \texttt{scip\_run/}. Run \texttt{python summary.py} and \texttt{python audit.py} in their respective directories for the archived consistency checks. The supplied scripts reconstruct the synthetic instances and identify the KPLIB revision. The comparisons share underlying instances, so counts across protocols should not be added as independent observations. No test compares against a specialized third-party multiple-choice solver.
+
+\subsection{Where the evidence points}
+The sharp radius describes the worst case of exact improvement. The short circuit search can terminate at a suboptimal assignment, yet it often improves the first feasible assignment quickly. Its simplest unresolved implementation issue is the loss of profitable proposals to class conflicts. For a fixed signed pair and prescribed multiplicities, this conflict can be resolved exactly by a small transportation problem. Send one unit from each available class to either sign or to an unused category, demand the prescribed signed counts, and maximize total gain. Integrality gives the best compatible circuit of that type. Whether its extra cost pays off across many pairs remains open.
+
+A second question is whether the count congruences can reduce the cost of an exact neighborhood on less repetitive instances. A third is how to exploit slack in inequalities. Preserving all incumbent resource totals can exclude an immediate improvement when unused capacity is valuable. Larger tests with varied incumbent quality, seeds and time horizons would help distinguish gains from the arithmetic from changes in solver scheduling.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{EHK} F. Eisenbrand, C. Hunkenschr\"oder and K.-M. Klein, \href{https://doi.org/10.4230/LIPIcs.ICALP.2018.49}{Faster algorithms for integer programs with block structure}, ICALP, 2018, article 49.
+\bibitem{FL} M. Fischetti and A. Lodi, Local branching, \emph{Mathematical Programming} 98 (2003), 23--47.
+\bibitem{AKK} K. Altmanov\'a, D. Knop and M. Kouteck\'y, \href{https://doi.org/10.4230/LIPIcs.SEA.2018.10}{Evaluating and tuning $n$-fold integer programming}, SEA, 2018, article 10.
+\bibitem{Pis} D. Pisinger, \href{https://www.sciencedirect.com/science/article/pii/037722179500015I}{A minimal algorithm for the multiple-choice knapsack problem}, \emph{European Journal of Operational Research} 83 (1995), 394--410.
+\bibitem{Paw} J. Pawlewicz, \href{https://doi.org/10.4230/LIPIcs.ESA.2026.29}{Multiple-choice knapsack with small items}, ESA, 2026, article 29.
+\bibitem{EW} G. Ewald and U. Wessels, On the ampleness of invertible sheaves in complete projective toric varieties, \emph{Results Math.} 19 (1991), 275--278.
+\bibitem{LTZ} J. Liu, L. E. Trotter, Jr., and G. M. Ziegler, \href{https://www.mi.fu-berlin.de/math/groups/discgeom/ziegler/Preprintfiles/024PREPRINT.pdf}{On the height of the minimal Hilbert basis}, \emph{Results Math.} 23 (1993), 374--376.
+\bibitem{Nairn} K. A. Nairn, \href{https://emis.de/ft/11402}{On the Graver complexity of codimension 2 matrices}, \emph{Beitr. Algebra Geom.} 50 (2009), 521--531.
+\bibitem{TT} C. Tatakis and A. Thoma, \href{https://arxiv.org/abs/1306.3305}{Graver degrees are not polynomially bounded by true circuit degrees}, arXiv:1306.3305, 2013.
+\bibitem{DGS} P. Diaconis, R. L. Graham, and B. Sturmfels, \href{https://fanchung.ucsd.edu/ron/papers/96_02_primitive_partition.pdf}{Primitive partition identities}, in \emph{Combinatorics: Paul Erd\H{o}s is Eighty}, vol.~2, 1996.
+\bibitem{GG} W. Gao and A. Geroldinger, \href{https://imsc.uni-graz.at/geroldinger/55-zero-sum-problems-survey.pdf}{Zero-sum problems in finite abelian groups: a survey}, \emph{Expo. Math.} 24 (2006), 337--369.
+\bibitem{KOW} S. Kuhlmann, T. Oertel, and N. Wengiel, \href{https://arxiv.org/abs/2611.14140}{Davenport constants of high-dimensional integer sets}, arXiv:2611.14140, 2026.
+\end{thebibliography}
+\end{document}

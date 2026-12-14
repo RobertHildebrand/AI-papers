@@ -1,0 +1,157 @@
+name,method,value,status,elapsed,nodes,calls,accepted,gain,overhead,log,dual,truth,proven,hit,active,improved,first,directhit,win,loss
+00Uncorrelated/n01000/R01000/s000.kp,circuit,400804,timelimit,1.037977,1,3,1,5144,0.047488,"[[1, 243269, 248413, 1], [1, 400797, 400797, 0], [1, 400804, 400804, 0]]",400817.1894798704,400811,False,False,True,True,243269.0,False,False,False
+00Uncorrelated/n01000/R01000/s000.kp,rins,400804,timelimit,1.056996,1,0,0,0,0.0,[],400817.1449773144,400811,False,False,False,False,,False,False,False
+00Uncorrelated/n01000/R01000/s000.kp,localbranching,400804,timelimit,1.007706,1,0,0,0,0.0,[],400817.1449773144,400811,False,False,False,False,,False,False,False
+00Uncorrelated/n01000/R01000/s000.kp,default,400804,timelimit,1.02895,1,0,0,0,0.0,[],400816.9258442058,400811,False,False,False,False,,False,False,False
+00Uncorrelated/n01000/R01000/s000.kp,core,400811,timelimit,1.018746,1,2,2,40987,0.020304,"[[1, 243269, 284242, 1], [1, 400797, 400811, 1]]",400816.9368008156,400811,False,True,True,True,243269.0,True,True,False
+00Uncorrelated/n01000/R01000/s000.kp,alns,400804,timelimit,1.02633,1,0,0,0,0.0,[],400817.1449773144,400811,False,False,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s001.kp,default,279824,optimal,0.765979,1,0,0,0,0.0,[],279824.0,279824,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s001.kp,rins,279824,optimal,0.723881,1,0,0,0,0.0,[],279824.0,279824,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s001.kp,alns,279824,optimal,0.779836,1,0,0,0,0.0,[],279824.0,279824,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s001.kp,core,279824,optimal,0.710544,1,2,2,8294,0.015909,"[[1, 253695, 261984, 1], [1, 279819, 279824, 1]]",279824.0,279824,True,True,True,True,253695.0,True,False,False
+01WeaklyCorrelated/n01000/R01000/s001.kp,circuit,279824,optimal,0.828239,1,2,1,1009,0.073709,"[[1, 253695, 254704, 1], [1, 279819, 279819, 0]]",279824.0,279824,True,True,True,True,253695.0,False,False,False
+01WeaklyCorrelated/n01000/R01000/s001.kp,localbranching,279824,optimal,0.70337,1,0,0,0,0.0,[],279824.0,279824,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,rins,263977,optimal,0.047348,1,0,0,0,0.0,[],263977.0,263977,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,core,263977,optimal,0.059648,1,2,2,4102,0.014071,"[[1, 248676, 252777, 1], [1, 263976, 263977, 1]]",263977.0,263977,True,True,True,True,248676.0,True,False,False
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,localbranching,263977,optimal,0.108914,1,0,0,0,0.0,[],263977.0,263977,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,alns,263977,optimal,0.046791,1,0,0,0,0.0,[],263977.0,263977,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,default,263977,optimal,0.050028,1,0,0,0,0.0,[],263977.0,263977,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,circuit,263977,optimal,0.04951,1,2,0,0,0.005928,"[[1, 248676, 248676, 0], [1, 263976, 263976, 0]]",263977.0,263977,True,True,True,False,248676.0,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s001.kp,core,324576,timelimit,1.053213,1,1,1,4528,0.045657,"[[1, 302722, 307250, 1]]",324610.91291750944,324609,False,False,True,True,302722.0,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s001.kp,default,324576,timelimit,1.010011,1,0,0,0,0.0,[],324610.91291750944,324609,False,False,False,False,,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s001.kp,localbranching,324602,timelimit,1.063879,1,0,0,0,0.0,[],324610.4989750082,324609,False,False,False,False,,False,True,False
+04AlmostStronglyCorrelated/n01000/R01000/s001.kp,rins,324602,timelimit,1.027763,1,0,0,0,0.0,[],324610.4989750082,324609,False,False,False,False,,False,True,False
+04AlmostStronglyCorrelated/n01000/R01000/s001.kp,circuit,324602,timelimit,1.044442,1,1,1,24,0.015479,"[[1, 302722, 302746, 1]]",324610.4989750082,324609,False,False,True,True,302722.0,False,True,False
+04AlmostStronglyCorrelated/n01000/R01000/s001.kp,alns,324602,timelimit,1.000246,1,0,0,0,0.0,[],324610.4989750082,324609,False,False,False,False,,False,True,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,core,371246,optimal,0.033734,1,1,0,0,0.002197,"[[1, 238147, 238147, 0]]",371246.0,371246,True,True,True,False,238147.0,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,localbranching,371246,optimal,0.019063,1,0,0,0,0.0,[],371246.0,371246,True,True,False,False,,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,default,371246,optimal,0.024018,1,0,0,0,0.0,[],371246.0,371246,True,True,False,False,,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,circuit,371246,optimal,0.032587,1,1,1,5751,0.01195,"[[1, 238147, 243898, 1]]",371246.0,371246,True,True,True,True,238147.0,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,rins,371246,optimal,0.021631,1,0,0,0,0.0,[],371246.0,371246,True,True,False,False,,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,alns,371246,optimal,0.033148,1,0,0,0,0.0,[],371246.0,371246,True,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s001.kp,core,232145,timelimit,1.00931,1,2,1,33134,0.012885,"[[1, 128635, 161769, 1], [1, 232145, 232145, 0]]",232149.34782608692,232145,False,True,True,True,128635.0,False,False,False
+07SpannerUncorrelated/n01000/R01000/s001.kp,rins,232145,timelimit,1.007629,1,0,0,0,0.0,[],232149.34782608692,232145,False,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s001.kp,alns,232145,timelimit,1.001314,1,0,0,0,0.0,[],232149.34782608692,232145,False,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s001.kp,circuit,232145,timelimit,1.007582,1,2,1,60006,0.021926,"[[1, 128635, 188641, 1], [1, 232145, 232145, 0]]",232149.34782608692,232145,False,True,True,True,128635.0,False,False,False
+07SpannerUncorrelated/n01000/R01000/s001.kp,default,232145,timelimit,1.02449,1,0,0,0,0.0,[],232149.34782608692,232145,False,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s001.kp,localbranching,232145,timelimit,1.008068,1,0,0,0,0.0,[],232149.34782608692,232145,False,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,rins,488704,optimal,0.672404,1,0,0,0,0.0,[],488704.0,488704,True,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,circuit,488704,optimal,0.486364,1,1,1,8600,0.024438,"[[1, 474904, 483504, 1]]",488704.0,488704,True,True,True,True,474904.0,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,core,488704,optimal,0.451174,1,1,1,3200,0.01819,"[[1, 474904, 478104, 1]]",488704.0,488704,True,True,True,True,474904.0,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,alns,488704,optimal,0.425208,1,0,0,0,0.0,[],488704.0,488704,True,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,default,488704,optimal,0.428962,1,0,0,0,0.0,[],488704.0,488704,True,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,localbranching,488704,optimal,0.678176,1,0,0,0,0.0,[],488704.0,488704,True,True,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s001.kp,default,409204,timelimit,1.002203,1,0,0,0,0.0,[],409488.2162162162,409472,False,False,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s001.kp,core,409204,timelimit,1.035246,1,1,1,11100,0.012554,"[[1, 355872, 366972, 1]]",409488.2162162162,409472,False,False,True,True,355872.0,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s001.kp,rins,409204,timelimit,1.000883,1,0,0,0,0.0,[],409488.2162162162,409472,False,False,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s001.kp,circuit,409204,timelimit,1.030981,1,1,0,0,0.004341,"[[1, 355872, 355872, 0]]",409488.2162162162,409472,False,False,True,False,355872.0,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s001.kp,alns,409204,timelimit,1.001728,1,0,0,0,0.0,[],409488.2162162162,409472,False,False,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s001.kp,localbranching,409362,timelimit,1.074851,1,0,0,0,0.0,[],409488.2162162162,409472,False,False,False,False,,False,True,False
+12Circle/n01000/R01000/s000.kp,circuit,5182856,optimal,0.027988,1,1,0,0,0.004617,"[[1, 5182724, 5182724, 0]]",5182856.0,5182856,True,True,True,False,5182724.0,False,False,False
+12Circle/n01000/R01000/s000.kp,rins,5182856,optimal,0.019397,1,0,0,0,0.0,[],5182856.0,5182856,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s000.kp,default,5182856,optimal,0.01887,1,0,0,0,0.0,[],5182856.0,5182856,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s000.kp,localbranching,5182856,optimal,0.019509,1,0,0,0,0.0,[],5182856.0,5182856,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s000.kp,alns,5182856,optimal,0.016318,1,0,0,0,0.0,[],5182856.0,5182856,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s000.kp,core,5182856,optimal,0.022843,1,1,1,39,0.00525,"[[1, 5182724, 5182763, 1]]",5182856.0,5182856,True,True,True,True,5182724.0,False,False,False
+00Uncorrelated/n01000/R01000/s001.kp,rins,418462,timelimit,1.039968,1,0,0,0,0.0,[],418482.66057633056,418472,False,False,False,False,,False,False,False
+00Uncorrelated/n01000/R01000/s001.kp,alns,418462,timelimit,1.026047,1,0,0,0,0.0,[],418482.66057633056,418472,False,False,False,False,,False,False,False
+00Uncorrelated/n01000/R01000/s001.kp,core,418472,timelimit,1.013656,1,2,2,41304,0.018183,"[[1, 269856, 311150, 1], [1, 418462, 418472, 1]]",418482.66057633056,418472,False,True,True,True,269856.0,True,True,False
+00Uncorrelated/n01000/R01000/s001.kp,default,418462,timelimit,1.025707,1,0,0,0,0.0,[],418482.66057633056,418472,False,False,False,False,,False,False,False
+00Uncorrelated/n01000/R01000/s001.kp,circuit,418462,timelimit,1.02504,1,2,1,4812,0.024515,"[[1, 269856, 274668, 1], [1, 418462, 418462, 0]]",418482.66057633056,418472,False,False,True,True,269856.0,False,False,False
+00Uncorrelated/n01000/R01000/s001.kp,localbranching,418462,timelimit,1.028806,1,0,0,0,0.0,[],418482.66057633056,418472,False,False,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s000.kp,alns,316372,optimal,0.407832,1,0,0,0,0.0,[],316372.0,316372,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s000.kp,core,316372,optimal,0.374495,1,1,1,4384,0.016513,"[[1, 292572, 296956, 1]]",316372.0,316372,True,True,True,True,292572.0,False,False,False
+02StronglyCorrelated/n01000/R01000/s000.kp,circuit,316372,optimal,0.436234,1,1,0,0,0.006355,"[[1, 292572, 292572, 0]]",316372.0,316372,True,True,True,False,292572.0,False,False,False
+02StronglyCorrelated/n01000/R01000/s000.kp,default,316372,optimal,0.432297,1,0,0,0,0.0,[],316372.0,316372,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s000.kp,rins,316372,optimal,0.392052,1,0,0,0,0.0,[],316372.0,316372,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s000.kp,localbranching,316372,optimal,0.363682,1,0,0,0,0.0,[],316372.0,316372,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s001.kp,circuit,272282,optimal,0.217817,1,2,0,0,0.00673,"[[1, 257582, 257582, 0], [1, 272278, 272278, 0]]",272282.0,272282,True,True,True,False,257582.0,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s001.kp,default,272282,optimal,0.198604,1,0,0,0,0.0,[],272282.0,272282,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s001.kp,core,272282,optimal,0.228195,1,2,2,4033,0.020074,"[[1, 257582, 261611, 1], [1, 272278, 272282, 1]]",272282.0,272282,True,True,True,True,257582.0,True,False,False
+03InverseStronglyCorrelated/n01000/R01000/s001.kp,alns,272282,optimal,0.213329,1,0,0,0,0.0,[],272282.0,272282,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s001.kp,localbranching,272282,optimal,0.200861,1,0,0,0,0.0,[],272282.0,272282,True,True,False,False,,False,False,False
+03InverseStronglyCorrelated/n01000/R01000/s001.kp,rins,272282,optimal,0.209463,1,0,0,0,0.0,[],272282.0,272282,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s000.kp,rins,245972,optimal,0.016453,1,0,0,0,0.0,[],245972.0,245972,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s000.kp,core,245972,optimal,0.025448,1,1,0,0,0.007855,"[[1, 245972, 245972, 0]]",245972.0,245972,True,True,True,False,245972.0,False,False,False
+05SubsetSum/n01000/R01000/s000.kp,localbranching,245972,optimal,0.034469,1,0,0,0,0.0,[],245972.0,245972,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s000.kp,alns,245972,optimal,0.017008,1,0,0,0,0.0,[],245972.0,245972,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s000.kp,default,245972,optimal,0.018458,1,0,0,0,0.0,[],245972.0,245972,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s000.kp,circuit,245972,optimal,0.019255,1,1,0,0,0.002928,"[[1, 245972, 245972, 0]]",245972.0,245972,True,True,True,False,245972.0,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s001.kp,alns,379545,optimal,0.020618,1,0,0,0,0.0,[],379545.0,379545,True,True,False,False,,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s001.kp,default,379545,optimal,0.023579,1,0,0,0,0.0,[],379545.0,379545,True,True,False,False,,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s001.kp,circuit,379545,optimal,0.028761,1,1,1,5602,0.010436,"[[1, 263517, 269119, 1]]",379545.0,379545,True,True,True,True,263517.0,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s001.kp,localbranching,379545,optimal,0.023737,1,0,0,0,0.0,[],379545.0,379545,True,True,False,False,,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s001.kp,core,379545,optimal,0.022987,1,1,0,0,0.001926,"[[1, 263517, 263517, 0]]",379545.0,379545,True,True,True,False,263517.0,False,False,False
+06UncorrelatedWithSimilarWeights/n01000/R01000/s001.kp,rins,379545,optimal,0.019219,1,0,0,0,0.0,[],379545.0,379545,True,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,default,196050,timelimit,1.54997,1,0,0,0,0.0,[],196080.59210526315,196050,False,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,core,196050,timelimit,1.000896,1,1,1,7086,0.008949,"[[1, 164176, 171262, 1]]",196080.59210526315,196050,False,True,True,True,164176.0,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,localbranching,196050,optimal,0.522107,1,0,0,0,0.0,[],196050.0,196050,True,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,circuit,196050,optimal,0.711731,1,1,1,19755,0.013589,"[[1, 164176, 183931, 1]]",196050.0,196050,True,True,True,True,164176.0,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,alns,196050,optimal,0.605282,1,0,0,0,0.0,[],196050.0,196050,True,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,rins,196050,optimal,0.537744,1,0,0,0,0.0,[],196050.0,196050,True,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s001.kp,localbranching,504878,timelimit,1.320058,1,0,0,0,0.0,[],504949.2597402597,504878,False,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s001.kp,alns,504878,timelimit,1.000774,1,0,0,0,0.0,[],504949.2597402597,504878,False,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s001.kp,rins,504878,timelimit,1.465088,1,0,0,0,0.0,[],504949.2597402597,504878,False,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s001.kp,circuit,504878,timelimit,1.2459,1,1,1,13000,0.006205,"[[1, 390801, 403801, 1]]",504949.2597402597,504878,False,True,True,True,390801.0,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s001.kp,default,504878,timelimit,1.11159,1,0,0,0,0.0,[],504949.2597402597,504878,False,True,False,False,,False,False,False
+09SpannerStronglyCorrelated/n01000/R01000/s001.kp,core,504878,timelimit,1.200609,1,1,1,39000,0.010125,"[[1, 390801, 429801, 1]]",504949.2597402597,504878,False,True,True,True,390801.0,False,False,False
+11ProfitCeiling/n01000/R01000/s000.kp,alns,245877,optimal,0.194438,1,0,0,0,0.0,[],245877.0,245877,True,True,False,False,,False,False,False
+11ProfitCeiling/n01000/R01000/s000.kp,circuit,245877,optimal,0.172985,1,2,0,0,0.007171,"[[1, 245529, 245529, 0], [1, 245874, 245874, 0]]",245877.0,245877,True,True,True,False,245529.0,False,False,False
+11ProfitCeiling/n01000/R01000/s000.kp,rins,245877,optimal,0.172551,1,0,0,0,0.0,[],245877.0,245877,True,True,False,False,,False,False,False
+11ProfitCeiling/n01000/R01000/s000.kp,default,245877,optimal,0.17159,1,0,0,0,0.0,[],245877.0,245877,True,True,False,False,,False,False,False
+11ProfitCeiling/n01000/R01000/s000.kp,core,245877,optimal,0.169438,1,2,2,99,0.014036,"[[1, 245529, 245625, 1], [1, 245874, 245877, 1]]",245877.0,245877,True,True,True,True,245529.0,True,False,False
+11ProfitCeiling/n01000/R01000/s000.kp,localbranching,245877,optimal,0.16467,1,0,0,0,0.0,[],245877.0,245877,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s001.kp,circuit,5368399,optimal,0.090264,1,1,0,0,0.00342,"[[1, 5368257, 5368257, 0]]",5368399.0,5368399,True,True,True,False,5368257.0,False,False,False
+12Circle/n01000/R01000/s001.kp,rins,5368399,optimal,0.094097,1,0,0,0,0.0,[],5368399.0,5368399,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s001.kp,core,5368399,optimal,0.962195,1,2,2,41,0.025619,"[[1, 5368257, 5368297, 1], [1, 5368398, 5368399, 1]]",5368399.0,5368399,True,True,True,True,5368257.0,True,False,False
+12Circle/n01000/R01000/s001.kp,localbranching,5368399,optimal,0.091819,1,0,0,0,0.0,[],5368399.0,5368399,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s001.kp,default,5368399,optimal,0.0844,1,0,0,0,0.0,[],5368399.0,5368399,True,True,False,False,,False,False,False
+12Circle/n01000/R01000/s001.kp,alns,5368399,optimal,0.09456,1,0,0,0,0.0,[],5368399.0,5368399,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s000.kp,rins,273052,optimal,0.226689,1,0,0,0,0.0,[],273052.0,273052,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s000.kp,alns,273052,optimal,0.174637,1,0,0,0,0.0,[],273052.0,273052,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s000.kp,localbranching,273052,optimal,0.156664,1,0,0,0,0.0,[],273052.0,273052,True,True,False,False,,False,False,False
+01WeaklyCorrelated/n01000/R01000/s000.kp,circuit,273052,optimal,0.153871,1,1,1,1010,0.008483,"[[1, 249038, 250048, 1]]",273052.0,273052,True,True,True,True,249038.0,False,False,False
+01WeaklyCorrelated/n01000/R01000/s000.kp,core,273052,optimal,0.207307,1,1,1,8157,0.006291,"[[1, 249038, 257195, 1]]",273052.0,273052,True,True,True,True,249038.0,False,False,False
+01WeaklyCorrelated/n01000/R01000/s000.kp,default,273052,optimal,0.202203,1,0,0,0,0.0,[],273052.0,273052,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s001.kp,localbranching,324577,optimal,0.294594,1,0,0,0,0.0,[],324577.0,324577,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s001.kp,default,324577,optimal,0.310499,1,0,0,0,0.0,[],324577.0,324577,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s001.kp,alns,324577,optimal,0.297868,1,0,0,0,0.0,[],324577.0,324577,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s001.kp,core,324577,optimal,0.312597,1,2,2,4779,0.015846,"[[1, 301277, 305877, 1], [1, 324398, 324577, 1]]",324577.0,324577,True,True,True,True,301277.0,True,False,False
+02StronglyCorrelated/n01000/R01000/s001.kp,rins,324577,optimal,0.302054,1,0,0,0,0.0,[],324577.0,324577,True,True,False,False,,False,False,False
+02StronglyCorrelated/n01000/R01000/s001.kp,circuit,324577,optimal,0.311906,1,2,0,0,0.00366,"[[1, 301277, 301277, 0], [1, 324398, 324398, 0]]",324577.0,324577,True,True,True,False,301277.0,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,core,316415,optimal,0.994036,1,2,2,4511,0.016779,"[[1, 296291, 300798, 1], [1, 316411, 316415, 1]]",316415.0,316415,True,True,True,True,296291.0,True,True,False
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,circuit,316411,timelimit,1.000384,1,2,1,24,0.011893,"[[1, 296291, 296315, 1], [1, 316411, 316411, 0]]",316415.3181818182,316415,False,False,True,True,296291.0,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,default,316411,timelimit,1.000989,1,0,0,0,0.0,[],316415.3181818182,316415,False,False,False,False,,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,alns,316411,timelimit,1.004777,1,0,0,0,0.0,[],316415.3181818182,316415,False,False,False,False,,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,rins,316411,timelimit,1.044858,1,0,0,0,0.0,[],316415.3552631579,316415,False,False,False,False,,False,False,False
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,localbranching,316411,timelimit,1.051072,1,0,0,0,0.0,[],316415.44990520633,316415,False,False,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s001.kp,rins,254777,optimal,0.018357,1,0,0,0,0.0,[],254777.0,254777,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s001.kp,default,254777,optimal,0.017089,1,0,0,0,0.0,[],254777.0,254777,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s001.kp,localbranching,254777,optimal,0.017411,1,0,0,0,0.0,[],254777.0,254777,True,True,False,False,,False,False,False
+05SubsetSum/n01000/R01000/s001.kp,core,254777,optimal,0.101382,1,1,0,0,0.085525,"[[1, 254777, 254777, 0]]",254777.0,254777,True,True,True,False,254777.0,False,False,False
+05SubsetSum/n01000/R01000/s001.kp,circuit,254777,optimal,0.02426,1,1,0,0,0.003259,"[[1, 254777, 254777, 0]]",254777.0,254777,True,True,True,False,254777.0,False,False,False
+05SubsetSum/n01000/R01000/s001.kp,alns,254777,optimal,0.019516,1,0,0,0,0.0,[],254777.0,254777,True,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s000.kp,core,228616,timelimit,2.817317,1,1,1,10076,0.005773,"[[1, 200088, 210164, 1]]",228654.0,228624,False,False,True,True,200088.0,False,False,True
+07SpannerUncorrelated/n01000/R01000/s000.kp,rins,228616,timelimit,1.100646,1,0,0,0,0.0,[],228654.0,228624,False,False,False,False,,False,False,True
+07SpannerUncorrelated/n01000/R01000/s000.kp,alns,228624,optimal,0.776993,1,0,0,0,0.0,[],228624.0,228624,True,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s000.kp,localbranching,228624,optimal,0.873146,1,0,0,0,0.0,[],228624.0,228624,True,True,False,False,,False,False,False
+07SpannerUncorrelated/n01000/R01000/s000.kp,circuit,228624,optimal,0.495078,1,1,1,5016,0.004719,"[[1, 200088, 205104, 1]]",228624.0,228624,True,True,True,True,200088.0,False,False,False
+07SpannerUncorrelated/n01000/R01000/s000.kp,default,228624,optimal,0.465064,1,0,0,0,0.0,[],228624.0,228624,True,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s001.kp,default,277084,timelimit,1.166968,1,0,0,0,0.0,[],277102.51948051946,277084,False,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s001.kp,core,277084,optimal,0.976127,1,1,1,36076,0.007393,"[[1, 174622, 210698, 1]]",277084.0,277084,True,True,True,True,174622.0,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s001.kp,localbranching,277084,timelimit,1.699708,1,0,0,0,0.0,[],277102.51948051946,277084,False,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s001.kp,rins,277084,timelimit,1.196136,1,0,0,0,0.0,[],277102.51948051946,277084,False,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s001.kp,alns,277084,timelimit,1.072351,1,0,0,0,0.0,[],277102.51948051946,277084,False,True,False,False,,False,False,False
+08SpannerWeaklyCorrelated/n01000/R01000/s001.kp,circuit,277084,timelimit,1.213161,1,1,1,6070,0.00685,"[[1, 174622, 180692, 1]]",277102.51948051946,277084,False,True,True,True,174622.0,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,circuit,399170,timelimit,1.04712,1,1,0,0,0.004529,"[[1, 347570, 347570, 0]]",399176.0070671378,399170,False,True,True,False,347570.0,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,default,399170,timelimit,1.044015,1,0,0,0,0.0,[],399176.0070671378,399170,False,True,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,alns,399170,timelimit,1.068075,1,0,0,0,0.0,[],399176.0070671378,399170,False,True,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,rins,399170,timelimit,1.016043,1,0,0,0,0.0,[],399176.0070671378,399170,False,True,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,localbranching,399170,timelimit,1.028915,1,0,0,0,0.0,[],399176.0070671378,399170,False,True,False,False,,False,False,False
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,core,399170,timelimit,1.050284,1,1,1,11200,0.015026,"[[1, 347570, 358770, 1]]",399176.0070671378,399170,False,True,True,True,347570.0,False,False,False
+11ProfitCeiling/n01000/R01000/s001.kp,alns,254682,optimal,0.180584,1,0,0,0,0.0,[],254682.0,254682,True,True,False,False,,False,False,False
+11ProfitCeiling/n01000/R01000/s001.kp,localbranching,254682,optimal,0.178034,1,0,0,0,0.0,[],254682.0,254682,True,True,False,False,,False,False,False
+11ProfitCeiling/n01000/R01000/s001.kp,core,254682,optimal,0.176528,1,1,1,96,0.005269,"[[1, 254304, 254400, 1]]",254682.0,254682,True,True,True,True,254304.0,False,False,False
+11ProfitCeiling/n01000/R01000/s001.kp,circuit,254682,optimal,0.17476,1,1,0,0,0.003702,"[[1, 254304, 254304, 0]]",254682.0,254682,True,True,True,False,254304.0,False,False,False
+11ProfitCeiling/n01000/R01000/s001.kp,default,254682,optimal,0.164183,1,0,0,0,0.0,[],254682.0,254682,True,True,False,False,,False,False,False
+11ProfitCeiling/n01000/R01000/s001.kp,rins,254682,optimal,0.185736,1,0,0,0,0.0,[],254682.0,254682,True,True,False,False,,False,False,False

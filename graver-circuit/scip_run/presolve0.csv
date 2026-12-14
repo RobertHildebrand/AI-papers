@@ -1,0 +1,27 @@
+name,method,value,status,elapsed,nodes,calls,accepted,gain,overhead,log,dual
+00Uncorrelated/n01000/R01000/s000.kp,default,0,timelimit,21.585699,0,0,0,0,0,[],1e+20
+00Uncorrelated/n01000/R01000/s000.kp,core,0,timelimit,2.241732,0,0,0,0,0.0,[],1e+20
+01WeaklyCorrelated/n01000/R01000/s000.kp,core,0,timelimit,2.293714,0,0,0,0,0.0,[],1e+20
+01WeaklyCorrelated/n01000/R01000/s000.kp,default,0,timelimit,2.580476,0,0,0,0,0,[],1e+20
+02StronglyCorrelated/n01000/R01000/s000.kp,default,0,timelimit,3.152869,0,0,0,0,0,[],1e+20
+02StronglyCorrelated/n01000/R01000/s000.kp,core,0,timelimit,2.657508,0,0,0,0,0.0,[],1e+20
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,core,263977,optimal,0.365889,1,2,2,4161,0.017298,"[[1, 247417, 251577, 1], [1, 263976, 263977, 1]]",263977.0
+03InverseStronglyCorrelated/n01000/R01000/s000.kp,default,263977,optimal,0.439279,1,0,0,0,0,[],263977.0
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,default,0,timelimit,3.108474,0,0,0,0,0,[],1e+20
+04AlmostStronglyCorrelated/n01000/R01000/s000.kp,core,0,timelimit,2.646781,0,0,0,0,0.0,[],1e+20
+05SubsetSum/n01000/R01000/s000.kp,core,0,timelimit,2.509874,0,0,0,0,0.0,[],245972.0
+05SubsetSum/n01000/R01000/s000.kp,default,0,timelimit,1.849906,0,0,0,0,0,[],245972.0
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,default,371246,optimal,0.140587,1,0,0,0,0,[],371246.0
+06UncorrelatedWithSimilarWeights/n01000/R01000/s000.kp,core,371246,optimal,0.149456,1,1,0,0,0.003256,"[[1, 238147, 238147, 0]]",371246.0
+07SpannerUncorrelated/n01000/R01000/s000.kp,core,228624,optimal,0.668678,0,0,0,0,0.0,[],228624.0
+07SpannerUncorrelated/n01000/R01000/s000.kp,default,228624,optimal,0.716094,0,0,0,0,0,[],228624.0
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,default,196050,optimal,0.403971,0,0,0,0,0,[],196050.0
+08SpannerWeaklyCorrelated/n01000/R01000/s000.kp,core,196050,optimal,0.39302,0,0,0,0,0.0,[],196050.0
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,core,488704,optimal,0.459274,0,0,0,0,0.0,[],488704.0
+09SpannerStronglyCorrelated/n01000/R01000/s000.kp,default,488704,optimal,0.515318,0,0,0,0,0,[],488704.0
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,default,0,timelimit,3.541258,0,0,0,0,0,[],1e+20
+10MultipleStronglyCorrelated/n01000/R01000/s000.kp,core,0,timelimit,2.496872,0,0,0,0,0.0,[],1e+20
+11ProfitCeiling/n01000/R01000/s000.kp,core,0,timelimit,2.042269,0,0,0,0,0.0,[],1e+20
+11ProfitCeiling/n01000/R01000/s000.kp,default,0,timelimit,3.13667,0,0,0,0,0,[],1e+20
+12Circle/n01000/R01000/s000.kp,default,0,timelimit,1.753072,0,0,0,0,0,[],1e+20
+12Circle/n01000/R01000/s000.kp,core,0,timelimit,2.045348,0,0,0,0,0.0,[],1e+20

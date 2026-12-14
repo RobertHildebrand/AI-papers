@@ -1,0 +1,46 @@
+random
+            runs  proven  found    median  cuts
+method                                         
+adaptive      18       0      3  2.004390  52.0
+caps          18       0      2  2.004391   0.0
+congruence    21      21     21  0.198446   0.0
+counts        21      21     21  0.230513   0.0
+cuts          21       0      2  2.005977  50.0
+generic       18       0      4  2.005470   0.0
+highs         21       9      9  2.005305   0.0
+numpy_dp      21      15     15  0.037630   0.0
+prefix        12       0      0  0.001877   0.0
+radius        21       1      3  2.005849   0.0
+scip          21      12     12  0.857008   0.0
+stride        12       9      9  0.002394   0.0
+near
+          runs  proven  found    median  cuts
+method                                       
+adaptive    21      10     21  1.001801   0.0
+caps        21      13     20  0.554125   0.0
+cuts        21      13     20  0.799799   0.0
+generic     21      12     20  0.845027   0.0
+highs       21       9     11  1.004600   0.0
+radius      21      13     20  0.310470   0.0
+                 proven    median
+n    method                      
+400  congruence       3  0.017375
+     counts           3  0.019767
+     highs            0  3.005197
+     scip             2  0.301699
+1200 congruence       3  0.142073
+     counts           3  0.208613
+     highs            0  3.008788
+     scip             0  3.047050
+2400 congruence       3  0.360419
+     counts           3  0.852563
+     highs            0  3.016215
+     scip             0  3.098053
+n       family
+1200    four      0.001213
+        large     0.001758
+        three     0.001135
+100000  four      0.176660
+        large     0.157197
+        three     0.174191
+Name: seconds, dtype: float64

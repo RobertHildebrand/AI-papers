@@ -1,0 +1,169 @@
+name,method,value,status,elapsed,nodes,calls,accepted,gain,overhead,log,dual,truth,proven,hit,active,improved,first,directhit,win,loss
+three-20,circuit,7778500.0,optimal,0.413549,1,1,1,452,0.006028,"[[1, 7778048, 7778500, 1]]",7778500.0,7778500,True,True,True,True,7778048.0,True,False,False
+three-20,localbranching,7778500.0,optimal,0.42797,1,0,0,0,0.0,[],7778500.0,7778500,True,True,False,False,,False,False,False
+three-20,generic,7778500.0,optimal,0.353634,1,1,1,452,0.064579,"[[1, 7778048, 7778500, 1]]",7778500.0,7778500,True,True,True,True,7778048.0,True,False,False
+three-20,rins,7778500.0,optimal,0.422688,1,0,0,0,0.0,[],7778500.0,7778500,True,True,False,False,,False,False,False
+three-20,default,7778500.0,optimal,0.351065,1,0,0,0,0.0,[],7778500.0,7778500,True,True,False,False,,False,False,False
+three-20,alns,7778500.0,optimal,0.403609,1,0,0,0,0.0,[],7778500.0,7778500,True,True,False,False,,False,False,False
+three-20,counts,7778500.0,optimal,0.312859,1,1,1,452,0.006548,"[[1, 7778048, 7778500, 1]]",7778500.0,7778500,True,True,True,True,7778048.0,True,False,False
+three-20,radius,7778500.0,optimal,0.309714,1,1,1,452,0.046633,"[[1, 7778048, 7778500, 1]]",7778500.0,7778500,True,True,True,True,7778048.0,True,False,False
+four-20,default,7809788.0,timelimit,1.001998,1,0,0,0,0.0,[],7812633.216413778,7812163,False,False,False,False,,False,False,False
+four-20,generic,7812163.0,timelimit,1.001357,1,2,2,441139,0.330081,"[[1, 5946209, 6384973, 1], [1, 7809788, 7812163, 1]]",7812634.221166097,7812163,False,True,True,True,5946209.0,True,True,False
+four-20,counts,7812163.0,timelimit,1.000559,30,1,1,1865954,0.009437,"[[1, 5946209, 7812163, 1]]",7812507.513064133,7812163,False,True,True,True,5946209.0,True,True,False
+four-20,rins,7809788.0,timelimit,1.00161,1,0,0,0,0.0,[],7812640.977867001,7812163,False,False,False,False,,False,False,False
+four-20,localbranching,7809788.0,timelimit,1.001866,1,0,0,0,0.0,[],7812633.216413778,7812163,False,False,False,False,,False,False,False
+four-20,radius,7812163.0,timelimit,1.00095,1,2,2,441139,0.253432,"[[1, 5946209, 6384973, 1], [1, 7809788, 7812163, 1]]",7812624.829083454,7812163,False,True,True,True,5946209.0,True,True,False
+four-20,circuit,7812163.0,timelimit,1.000857,1,2,2,582572,0.020049,"[[1, 5946209, 6526406, 1], [1, 7809788, 7812163, 1]]",7812621.897392468,7812163,False,True,True,True,5946209.0,True,True,False
+four-20,alns,7809788.0,timelimit,1.002856,1,0,0,0,0.0,[],7812629.357882954,7812163,False,False,False,False,,False,False,False
+large-20,generic,,timelimit,1.000801,15,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,counts,,timelimit,1.000517,11,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,radius,,timelimit,1.000718,11,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,circuit,,timelimit,1.000274,10,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,default,,timelimit,1.000146,10,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,rins,,timelimit,1.000474,10,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,alns,,timelimit,1.011959,3,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+large-20,localbranching,,timelimit,1.00088,11,0,0,0,0.0,[],7778025.445664781,7776141,False,False,False,False,,False,False,False
+ordinary-20,alns,7812661.0,optimal,0.212751,1,0,0,0,0.0,[],7812661.0,7812661,True,True,False,False,,False,False,False
+ordinary-20,radius,7812661.0,optimal,0.345358,1,1,1,394,0.136283,"[[1, 7812267, 7812661, 1]]",7812661.0,7812661,True,True,True,True,7812267.0,True,False,False
+ordinary-20,default,7812661.0,optimal,0.206858,1,0,0,0,0.0,[],7812661.0,7812661,True,True,False,False,,False,False,False
+ordinary-20,localbranching,7812661.0,optimal,0.241502,1,0,0,0,0.0,[],7812661.0,7812661,True,True,False,False,,False,False,False
+ordinary-20,generic,7812661.0,optimal,0.328812,1,1,1,394,0.129879,"[[1, 7812267, 7812661, 1]]",7812661.0,7812661,True,True,True,True,7812267.0,True,False,False
+ordinary-20,rins,7812661.0,optimal,0.206728,1,0,0,0,0.0,[],7812661.0,7812661,True,True,False,False,,False,False,False
+ordinary-20,circuit,7812661.0,optimal,0.229693,1,1,1,256,0.024328,"[[1, 7812267, 7812523, 1]]",7812661.0,7812661,True,True,True,True,7812267.0,False,False,False
+ordinary-20,counts,7812661.0,optimal,0.344273,1,1,0,0,0.130929,"[[1, 7812267, 7812267, 0]]",7812661.0,7812661,True,True,True,False,7812267.0,False,False,False
+mixed-20,alns,2723378.0,timelimit,1.001375,1,0,0,0,0.0,[],2871181.684981685,2871112,False,False,False,False,,False,False,False
+mixed-20,localbranching,2723378.0,timelimit,1.002064,1,0,0,0,0.0,[],2871181.684981685,2871112,False,False,False,False,,False,False,False
+mixed-20,default,2723378.0,timelimit,1.001778,1,0,0,0,0.0,[],2871181.684981685,2871112,False,False,False,False,,False,False,False
+mixed-20,radius,2857800.0,timelimit,1.001592,1,1,1,134422,0.12711,"[[1, 2723378, 2857800, 1]]",2871187.2434007707,2871112,False,False,True,True,2723378.0,False,True,False
+mixed-20,circuit,2867601.0,timelimit,1.001209,1,1,1,144223,0.012299,"[[1, 2723378, 2867601, 1]]",2871146.4693877557,2871112,False,False,True,True,2723378.0,False,True,False
+mixed-20,generic,2857800.0,timelimit,1.001523,1,1,1,134422,0.127745,"[[1, 2723378, 2857800, 1]]",2871182.1090792427,2871112,False,False,True,True,2723378.0,False,True,False
+mixed-20,rins,2723378.0,timelimit,1.002304,1,0,0,0,0.0,[],2871181.684981685,2871112,False,False,False,False,,False,False,False
+mixed-20,counts,2871112.0,optimal,0.829516,1,1,1,147734,0.069585,"[[1, 2723378, 2871112, 1]]",2871112.0,2871112,True,True,True,True,2723378.0,True,True,False
+multi-20,counts,,timelimit,1.002191,1,0,0,0,0.0,[],2868812.2030360177,2868239,False,False,False,False,,False,False,False
+multi-20,rins,,timelimit,1.002309,1,0,0,0,0.0,[],2868812.2030360177,2868239,False,False,False,False,,False,False,False
+multi-20,generic,,timelimit,1.00307,1,0,0,0,0.0,[],2868812.2030360177,2868239,False,False,False,False,,False,False,False
+multi-20,localbranching,,timelimit,1.001906,1,0,0,0,0.0,[],2868812.2030360177,2868239,False,False,False,False,,False,False,False
+multi-20,radius,,timelimit,1.00255,1,0,0,0,0.0,[],2868812.2030360177,2868239,False,False,False,False,,False,False,False
+multi-20,circuit,,timelimit,1.001181,1,0,0,0,0.0,[],2868812.2030360177,2868239,False,False,False,False,,False,False,False
+multi-20,default,,timelimit,1.000664,4,0,0,0,0.0,[],2868792.4797628373,2868239,False,False,False,False,,False,False,False
+multi-20,alns,,timelimit,1.004077,1,0,0,0,0.0,[],2868806.67342425,2868239,False,False,False,False,,False,False,False
+wide-20,localbranching,3315861.0,optimal,0.357061,1,0,0,0,0.0,[],3315861.0,3315861,True,True,False,False,,False,False,False
+wide-20,circuit,3315861.0,optimal,0.407991,1,1,1,213753,0.035777,"[[1, 2987608, 3201361, 1]]",3315861.0,3315861,True,True,True,True,2987608.0,False,False,False
+wide-20,radius,3315861.0,optimal,0.592638,1,1,1,175142,0.161835,"[[1, 2987608, 3162750, 1]]",3315861.0,3315861,True,True,True,True,2987608.0,False,False,False
+wide-20,counts,3315861.0,optimal,0.508114,1,1,0,0,0.129956,"[[1, 2987608, 2987608, 0]]",3315861.0,3315861,True,True,True,False,2987608.0,False,False,False
+wide-20,alns,3315861.0,optimal,0.373861,1,0,0,0,0.0,[],3315861.0,3315861,True,True,False,False,,False,False,False
+wide-20,generic,3315861.0,optimal,0.489385,1,1,1,175142,0.130525,"[[1, 2987608, 3162750, 1]]",3315861.0,3315861,True,True,True,True,2987608.0,False,False,False
+wide-20,default,3315861.0,optimal,0.356466,1,0,0,0,0.0,[],3315861.0,3315861,True,True,False,False,,False,False,False
+wide-20,rins,3315861.0,optimal,0.364718,1,0,0,0,0.0,[],3315861.0,3315861,True,True,False,False,,False,False,False
+three-21,alns,7959487.0,optimal,0.278706,1,0,0,0,0.0,[],7959487.0,7959487,True,True,False,False,,False,False,False
+three-21,radius,7959487.0,optimal,0.174036,1,1,1,3023,0.03083,"[[1, 7956464, 7959487, 1]]",7959487.0,7959487,True,True,True,True,7956464.0,True,False,False
+three-21,localbranching,7959487.0,optimal,0.153684,1,0,0,0,0.0,[],7959487.0,7959487,True,True,False,False,,False,False,False
+three-21,generic,7959487.0,optimal,0.234974,1,1,1,3023,0.076417,"[[1, 7956464, 7959487, 1]]",7959487.0,7959487,True,True,True,True,7956464.0,True,False,False
+three-21,counts,7959487.0,optimal,0.149905,1,1,1,3023,0.004739,"[[1, 7956464, 7959487, 1]]",7959487.0,7959487,True,True,True,True,7956464.0,True,False,False
+three-21,default,7959487.0,optimal,0.13348,1,0,0,0,0.0,[],7959487.0,7959487,True,True,False,False,,False,False,False
+three-21,circuit,7959487.0,optimal,0.145531,1,1,1,3023,0.0132,"[[1, 7956464, 7959487, 1]]",7959487.0,7959487,True,True,True,True,7956464.0,True,False,False
+three-21,rins,7959487.0,optimal,0.127827,1,0,0,0,0.0,[],7959487.0,7959487,True,True,False,False,,False,False,False
+four-21,localbranching,,timelimit,1.000848,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,radius,,timelimit,1.000607,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,generic,,timelimit,1.015798,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,circuit,,timelimit,1.000586,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,counts,,timelimit,1.002166,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,default,,timelimit,1.00056,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,rins,,timelimit,1.001398,46,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,False,False
+four-21,alns,7870976.0,timelimit,1.015759,3,0,0,0,0.0,[],7948290.963636364,7948106,False,False,False,False,,False,True,False
+large-21,radius,,timelimit,1.00037,15,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,counts,,timelimit,1.000891,15,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,rins,,timelimit,1.001185,15,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,circuit,,timelimit,1.000056,12,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,default,,timelimit,1.000541,11,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,alns,,timelimit,1.013049,3,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,localbranching,,timelimit,1.000816,11,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+large-21,generic,,timelimit,1.000328,15,0,0,0,0.0,[],7959486.722323669,7955796,False,False,False,False,,False,False,False
+ordinary-21,rins,7948029.0,timelimit,1.001907,1,0,0,0,0.0,[],7948213.854994435,7948197,False,False,False,False,,False,False,False
+ordinary-21,localbranching,7948029.0,timelimit,1.00139,1,0,0,0,0.0,[],7948213.624096385,7948197,False,False,False,False,,False,False,False
+ordinary-21,generic,7948197.0,timelimit,1.123853,1,3,1,233,0.390871,"[[1, 7947901, 7948134, 1], [1, 7948139, 7948139, 0], [1, 7948197, 7948197, 0]]",7948238.9306266,7948197,False,True,True,True,7947901.0,False,True,False
+ordinary-21,counts,7948029.0,timelimit,1.001275,1,2,0,0,0.266397,"[[1, 7947901, 7947901, 0], [1, 7948029, 7948029, 0]]",7948238.827699374,7948197,False,False,True,False,7947901.0,False,False,False
+ordinary-21,circuit,7948197.0,optimal,0.902491,1,2,1,238,0.034272,"[[1, 7947901, 7948139, 1], [1, 7948197, 7948197, 0]]",7948197.0,7948197,True,True,True,True,7947901.0,False,True,False
+ordinary-21,radius,7948139.0,timelimit,1.001035,1,2,1,233,0.38879,"[[1, 7947901, 7948134, 1], [1, 7948139, 7948139, 0]]",7948239.796970914,7948197,False,False,True,True,7947901.0,False,True,False
+ordinary-21,alns,7948029.0,timelimit,1.001191,1,0,0,0,0.0,[],7948213.624096385,7948197,False,False,False,False,,False,False,False
+ordinary-21,default,7948029.0,timelimit,1.001421,1,0,0,0,0.0,[],7948213.439965695,7948197,False,False,False,False,,False,False,False
+mixed-21,alns,2993055.0,optimal,0.383624,1,0,0,0,0.0,[],2993055.0,2993055,True,True,False,False,,False,False,False
+mixed-21,default,2993055.0,optimal,0.372559,1,0,0,0,0.0,[],2993055.0,2993055,True,True,False,False,,False,False,False
+mixed-21,radius,2993055.0,optimal,0.244916,1,1,1,196500,0.124566,"[[1, 2796555, 2993055, 1]]",2993055.0,2993055,True,True,True,True,2796555.0,True,False,False
+mixed-21,counts,2993055.0,optimal,0.166711,1,1,1,196500,0.043879,"[[1, 2796555, 2993055, 1]]",2993055.0,2993055,True,True,True,True,2796555.0,True,False,False
+mixed-21,localbranching,2993055.0,optimal,0.416477,1,0,0,0,0.0,[],2993055.0,2993055,True,True,False,False,,False,False,False
+mixed-21,generic,2993055.0,optimal,0.252014,1,1,1,196500,0.123603,"[[1, 2796555, 2993055, 1]]",2993055.0,2993055,True,True,True,True,2796555.0,True,False,False
+mixed-21,rins,2993055.0,optimal,0.404589,1,0,0,0,0.0,[],2993055.0,2993055,True,True,False,False,,False,False,False
+mixed-21,circuit,2993055.0,optimal,0.144897,1,1,1,194870,0.012953,"[[1, 2796555, 2991425, 1]]",2993055.0,2993055,True,True,True,True,2796555.0,False,False,False
+multi-21,circuit,2985162.0,optimal,0.095974,1,1,1,68772,0.011043,"[[1, 2791183, 2859955, 1]]",2985162.0,2985162,True,True,True,True,2791183.0,False,False,False
+multi-21,localbranching,2985162.0,optimal,0.087149,1,0,0,0,0.0,[],2985162.0,2985162,True,True,False,False,,False,False,False
+multi-21,default,2985162.0,optimal,0.14489,1,0,0,0,0.0,[],2985162.0,2985162,True,True,False,False,,False,False,False
+multi-21,counts,2985162.0,optimal,0.108773,1,1,1,193979,0.032975,"[[1, 2791183, 2985162, 1]]",2985162.0,2985162,True,True,True,True,2791183.0,True,False,False
+multi-21,rins,2985162.0,optimal,0.074201,1,0,0,0,0.0,[],2985162.0,2985162,True,True,False,False,,False,False,False
+multi-21,radius,2985162.0,optimal,0.209949,1,1,1,49340,0.129456,"[[1, 2791183, 2840523, 1]]",2985162.0,2985162,True,True,True,True,2791183.0,False,False,False
+multi-21,alns,2985162.0,optimal,0.078149,1,0,0,0,0.0,[],2985162.0,2985162,True,True,False,False,,False,False,False
+multi-21,generic,2985162.0,optimal,0.20744,1,1,1,49340,0.131095,"[[1, 2791183, 2840523, 1]]",2985162.0,2985162,True,True,True,True,2791183.0,False,False,False
+wide-21,generic,3303986.0,optimal,0.816549,1,3,1,176449,0.39851,"[[1, 2967953, 3144402, 1], [1, 3303960, 3303960, 0], [1, 3303976, 3303976, 0]]",3303986.0,3303986,True,True,True,True,2967953.0,False,False,False
+wide-21,rins,3303986.0,optimal,0.41542,1,0,0,0,0.0,[],3303986.0,3303986,True,True,False,False,,False,False,False
+wide-21,alns,3303986.0,optimal,0.404956,1,0,0,0,0.0,[],3303986.0,3303986,True,True,False,False,,False,False,False
+wide-21,localbranching,3303986.0,optimal,0.402403,1,0,0,0,0.0,[],3303986.0,3303986,True,True,False,False,,False,False,False
+wide-21,counts,3303986.0,optimal,0.816695,1,3,1,335622,0.37757,"[[1, 2967953, 3303575, 1], [1, 3303960, 3303960, 0], [1, 3303982, 3303982, 0]]",3303986.0,3303986,True,True,True,True,2967953.0,False,False,False
+wide-21,circuit,3303986.0,optimal,0.468424,1,3,1,238639,0.038813,"[[1, 2967953, 3206592, 1], [1, 3303960, 3303960, 0], [1, 3303976, 3303976, 0]]",3303986.0,3303986,True,True,True,True,2967953.0,False,False,False
+wide-21,radius,3303986.0,optimal,0.861707,1,3,1,176449,0.396968,"[[1, 2967953, 3144402, 1], [1, 3303960, 3303960, 0], [1, 3303976, 3303976, 0]]",3303986.0,3303986,True,True,True,True,2967953.0,False,False,False
+wide-21,default,3303986.0,optimal,0.468582,1,0,0,0,0.0,[],3303986.0,3303986,True,True,False,False,,False,False,False
+three-22,generic,8092976.0,timelimit,1.00068,12,1,1,2612,0.126703,"[[11, 8090364, 8092976, 1]]",8093146.909371782,8093029,False,False,True,True,8090364.0,False,True,False
+three-22,alns,8091905.0,timelimit,1.000812,30,0,0,0,0.0,[],8093141.214285715,8093029,False,False,False,False,,False,False,True
+three-22,circuit,8093029.0,optimal,0.880211,63,1,1,2665,0.0377,"[[11, 8090364, 8093029, 1]]",8093029.0,8093029,True,True,True,True,8090364.0,True,True,False
+three-22,localbranching,8091950.0,timelimit,1.000669,49,0,0,0,0.0,[],8093141.214285715,8093029,False,False,False,False,,False,False,False
+three-22,rins,8091950.0,timelimit,1.000808,36,0,0,0,0.0,[],8093141.214285715,8093029,False,False,False,False,,False,False,False
+three-22,radius,8092976.0,timelimit,1.001337,133,1,1,2612,0.126025,"[[11, 8090364, 8092976, 1]]",8093138.155844156,8093029,False,False,True,True,8090364.0,False,True,False
+three-22,counts,8093029.0,optimal,0.748672,63,1,1,2665,0.008702,"[[11, 8090364, 8093029, 1]]",8093029.0,8093029,True,True,True,True,8090364.0,True,True,False
+three-22,default,8091950.0,timelimit,1.003238,64,0,0,0,0.0,[],8093141.214285715,8093029,False,False,False,False,,False,False,False
+four-22,radius,8016999.0,timelimit,1.004961,1,1,1,1544,0.125904,"[[1, 8015455, 8016999, 1]]",8017954.397260274,8016999,False,True,True,True,8015455.0,True,True,False
+four-22,alns,8015455.0,timelimit,1.002671,1,0,0,0,0.0,[],8017960.760479042,8016999,False,False,False,False,,False,False,False
+four-22,localbranching,8015455.0,timelimit,1.002174,1,0,0,0,0.0,[],8017960.760479042,8016999,False,False,False,False,,False,False,False
+four-22,default,8015455.0,timelimit,1.002586,1,0,0,0,0.0,[],8017960.760479042,8016999,False,False,False,False,,False,False,False
+four-22,counts,8016999.0,timelimit,1.000851,1,1,1,1544,0.008281,"[[1, 8015455, 8016999, 1]]",8017950.558643691,8016999,False,True,True,True,8015455.0,True,True,False
+four-22,rins,8015455.0,timelimit,1.001825,1,0,0,0,0.0,[],8017946.325654226,8016999,False,False,False,False,,False,False,False
+four-22,generic,8016999.0,timelimit,1.001354,1,1,1,1544,0.1316,"[[1, 8015455, 8016999, 1]]",8017950.558643691,8016999,False,True,True,True,8015455.0,True,True,False
+four-22,circuit,8016999.0,timelimit,1.004919,1,1,1,1544,0.012442,"[[1, 8015455, 8016999, 1]]",8017947.984834436,8016999,False,True,True,True,8015455.0,True,True,False
+large-22,generic,,timelimit,1.000299,11,0,0,0,0.0,[],8093236.894690766,8086243,False,False,False,False,,False,False,False
+large-22,default,,timelimit,1.000572,10,0,0,0,0.0,[],8093242.493758478,8086243,False,False,False,False,,False,False,False
+large-22,radius,,timelimit,1.000637,14,0,0,0,0.0,[],8093236.894690766,8086243,False,False,False,False,,False,False,False
+large-22,circuit,,timelimit,1.002746,14,0,0,0,0.0,[],8093236.894690766,8086243,False,False,False,False,,False,False,False
+large-22,localbranching,,timelimit,1.001384,10,0,0,0,0.0,[],8093242.493758478,8086243,False,False,False,False,,False,False,False
+large-22,counts,,timelimit,1.000474,14,0,0,0,0.0,[],8093236.894690766,8086243,False,False,False,False,,False,False,False
+large-22,rins,,timelimit,1.000176,14,0,0,0,0.0,[],8093236.894690766,8086243,False,False,False,False,,False,False,False
+large-22,alns,,timelimit,1.000784,6,0,0,0,0.0,[],8093242.493758478,8086243,False,False,False,False,,False,False,False
+ordinary-22,localbranching,8018009.0,optimal,0.473531,1,0,0,0,0.0,[],8018009.0,8018009,True,True,False,False,,False,False,False
+ordinary-22,default,8018009.0,optimal,0.46407,1,0,0,0,0.0,[],8018009.0,8018009,True,True,False,False,,False,False,False
+ordinary-22,rins,8018009.0,optimal,0.457243,1,0,0,0,0.0,[],8018009.0,8018009,True,True,False,False,,False,False,False
+ordinary-22,generic,8018009.0,optimal,0.564989,1,1,1,109,0.125295,"[[1, 8017900, 8018009, 1]]",8018009.0,8018009,True,True,True,True,8017900.0,True,False,False
+ordinary-22,alns,8018009.0,optimal,0.454179,1,0,0,0,0.0,[],8018009.0,8018009,True,True,False,False,,False,False,False
+ordinary-22,circuit,8018009.0,optimal,0.502911,1,2,1,91,0.083637,"[[1, 8017900, 8017991, 1], [1, 8017997, 8017997, 0]]",8018009.0,8018009,True,True,True,True,8017900.0,False,False,False
+ordinary-22,radius,8018009.0,optimal,0.534919,1,1,1,109,0.124882,"[[1, 8017900, 8018009, 1]]",8018009.0,8018009,True,True,True,True,8017900.0,True,False,False
+ordinary-22,counts,8018009.0,optimal,0.704999,1,2,0,0,0.252565,"[[1, 8017900, 8017900, 0], [1, 8017997, 8017997, 0]]",8018009.0,8018009,True,True,True,False,8017900.0,False,False,False
+mixed-22,default,2990287.0,optimal,0.559177,1,0,0,0,0.0,[],2990287.0,2990287,True,True,False,False,,False,False,False
+mixed-22,rins,2990287.0,optimal,0.65297,1,0,0,0,0.0,[],2990287.0,2990287,True,True,False,False,,False,False,False
+mixed-22,alns,2990287.0,optimal,0.606207,1,0,0,0,0.0,[],2990287.0,2990287,True,True,False,False,,False,False,False
+mixed-22,counts,2990287.0,optimal,0.505505,1,1,1,182340,0.085644,"[[1, 2807947, 2990287, 1]]",2990287.0,2990287,True,True,True,True,2807947.0,True,False,False
+mixed-22,radius,2990281.0,timelimit,1.096928,1,2,2,177318,0.253654,"[[1, 2807947, 2985029, 1], [1, 2990045, 2990281, 1]]",2990379.0,2990287,False,False,True,True,2807947.0,False,False,True
+mixed-22,generic,2990045.0,timelimit,1.000293,0,1,1,177082,0.1293,"[[1, 2807947, 2985029, 1]]",2990379.0,2990287,False,False,True,True,2807947.0,False,False,True
+mixed-22,circuit,2990287.0,optimal,0.873589,389,3,2,181860,0.013773,"[[1, 2807947, 2989750, 1], [8, 2990205, 2990262, 1], [255, 2990287, 2990287, 0]]",2990287.0,2990287,True,True,True,True,2807947.0,False,False,False
+mixed-22,localbranching,2990287.0,optimal,0.658868,1,0,0,0,0.0,[],2990287.0,2990287,True,True,False,False,,False,False,False
+multi-22,alns,2989372.0,optimal,0.515814,1,0,0,0,0.0,[],2989372.0,2989372,True,True,False,False,,False,False,False
+multi-22,localbranching,2989372.0,optimal,0.489927,1,0,0,0,0.0,[],2989372.0,2989372,True,True,False,False,,False,False,False
+multi-22,default,2989372.0,optimal,0.318814,1,0,0,0,0.0,[],2989372.0,2989372,True,True,False,False,,False,False,False
+multi-22,circuit,2989372.0,optimal,0.334157,1,1,1,820,0.005207,"[[1, 2988546, 2989366, 1]]",2989372.0,2989372,True,True,True,True,2988546.0,False,False,False
+multi-22,generic,2989372.0,optimal,0.474943,1,1,1,820,0.127129,"[[1, 2988546, 2989366, 1]]",2989372.0,2989372,True,True,True,True,2988546.0,False,False,False
+multi-22,rins,2989372.0,optimal,0.33679,1,0,0,0,0.0,[],2989372.0,2989372,True,True,False,False,,False,False,False
+multi-22,counts,2989372.0,optimal,0.340263,1,1,1,826,0.02288,"[[1, 2988546, 2989372, 1]]",2989372.0,2989372,True,True,True,True,2988546.0,True,False,False
+multi-22,radius,2989372.0,optimal,0.657758,1,1,1,820,0.137177,"[[1, 2988546, 2989366, 1]]",2989372.0,2989372,True,True,True,True,2988546.0,False,False,False
+wide-22,localbranching,3356223.0,optimal,0.620369,1,0,0,0,0.0,[],3356223.0,3356223,True,True,False,False,,False,False,False
+wide-22,circuit,3356223.0,optimal,0.933498,1,2,1,222592,0.045192,"[[1, 3028350, 3250942, 1], [1, 3356213, 3356213, 0]]",3356223.0,3356223,True,True,True,True,3028350.0,False,False,False
+wide-22,alns,3356223.0,optimal,0.675856,1,0,0,0,0.0,[],3356223.0,3356223,True,True,False,False,,False,False,False
+wide-22,radius,3356223.0,optimal,0.857282,1,2,1,187782,0.258485,"[[1, 3028350, 3216132, 1], [1, 3356213, 3356213, 0]]",3356223.0,3356223,True,True,True,True,3028350.0,False,False,False
+wide-22,default,3356223.0,optimal,0.684877,1,0,0,0,0.0,[],3356223.0,3356223,True,True,False,False,,False,False,False
+wide-22,generic,3356223.0,optimal,0.889243,1,2,1,187782,0.271764,"[[1, 3028350, 3216132, 1], [1, 3356213, 3356213, 0]]",3356223.0,3356223,True,True,True,True,3028350.0,False,False,False
+wide-22,counts,3356223.0,optimal,0.678329,1,2,1,327781,0.257094,"[[1, 3028350, 3356131, 1], [1, 3356169, 3356169, 0]]",3356223.0,3356223,True,True,True,True,3028350.0,False,False,False
+wide-22,rins,3356223.0,optimal,0.689389,1,0,0,0,0.0,[],3356223.0,3356223,True,True,False,False,,False,False,False

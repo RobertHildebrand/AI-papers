@@ -1,0 +1,31 @@
+eq
+                feasible  hit  proved  called  improved  directhit  wins  losses   seconds      cost
+method                                                                                              
+alns                  17   11      11       0         0          0     1       1  0.675856  0.000000
+circuit               16   15      13      16        16          5     5       0  0.880211  0.019367
+counts                16   15      13      16        12         10     4       0  0.748672  0.081294
+default               16   11      11       0         0          0     0       0  0.684877  0.000000
+generic               16   13      10      16        16          7     5       1  1.000293  0.134052
+localbranching        16   11      11       0         0          0     0       0  0.658868  0.000000
+radius                16   12      10      16        16          7     5       1  1.000370  0.134382
+rins                  16   11      11       0         0          0     0       0  0.689389  0.000000
+kp
+                feasible  hit  proved  called  improved  directhit  wins  losses   seconds      cost
+method                                                                                              
+alns                  26   21      17       0         0          0     1       0  0.416520  0.000000
+circuit               26   21      17      26        14          0     1       0  0.461299  0.013012
+core                  26   23      17      26        22          9     3       1  0.580859  0.016469
+default               26   21      16       0         0          0     0       0  0.430629  0.000000
+localbranching        26   21      17       0         0          0     2       0  0.442894  0.000000
+rins                  26   20      16       0         0          0     1       1  0.464898  0.000000
+presolve
+         feasible  hit  proved  called  improved  directhit  wins  losses   seconds      cost
+method                                                                                       
+core           13    5       5       2         1          1     0       0  2.045348  0.001581
+default        13    5       5       0         0          0     0       0  1.849906  0.000000
+paired 15 wins 10 losses 0
+repeat
+         feasible  hit  proved  called  improved  directhit  wins  losses   seconds      cost
+method                                                                                       
+circuit        17   16      14      17        17          5     5       0  0.566574  0.015565
+default        17   12      12       0         0          0     0       0  0.527547  0.000000
