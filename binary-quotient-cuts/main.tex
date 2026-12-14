@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{155867}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tagline}[1]{{\small\color{ink} FINITE GROUPS IN INTEGER PROGRAMMING \hfill #1}\par}
+\begin{document}
+\tagline{13 DECEMBER 2026}
+{\huge\bfseries A hierarchy of binary quotient group cuts}\par
+{\small AI-generated mathematical note. Partial bounds, with no claim of publication priority.}
+
+\head{1 \quad Definition and scope}
+Take $G=\F_2^m$, $0\ne b\in G$, labels $g_1,\ldots,g_n\in G$ and weights $w_i\ge0$. A feasible integer vector $z\ge0$ satisfies $\sum_i g_i z_i=b$ in $G$. For a surjection $P:G\to\F_2^k$ with $Pb\ne0$, let $\pi$ be nonnegative and subadditive, $\pi(0)=0$ and $\pi(Pb)=1$. Each such pair gives a valid cut
+\[
+ \sum_i\pi(Pg_i)z_i\ge1
+\]
+by repeated subadditivity. At a fractional point $w$ write $L_k$ for the minimum left side over such pairs. We measure the ratio of normalized left sides, not an objective gap for a particular MIP. Since a larger quotient can project onto a smaller one,
+\[
+ L_1=H_*\ \ge L_2\ge\cdots\ge L_m=L,\qquad
+ R(m,k)=\sup_{L>0}L_k/L.
+\]
+Here $H_*$ is the minimum weight outside a subgroup avoiding $b$. Every such subgroup lies in a hyperplane avoiding $b$. We may equivalently allow rank at most $k$. Optima exist since truncation of lengths at 1 preserves feasibility.
+
+\textbf{An exact optimization formulation.} For fixed $P$, minimize $w^\top c$ over $c\ge0$ with $\sum_{i\in S}c_i\ge1$ whenever $P\sum_{i\in S}g_i=Pb$. Indeed each quotient length gives such a cover. Conversely on the span of projected labels the minimum cost of a representing subset is subadditive by symmetric difference. Truncate at 1, and set the length outside that span to 1. This has value 1 at $Pb$ and each label costs at most $c_i$. The covering LP can therefore be replaced by the subadditivity LP with $2^k$ variables and at most $4^k$ ordered subadditivity inequalities. Optimizing over projections is a separate combinatorial problem.
+
+\textbf{Main results.} For all sufficiently large $m$, simultaneously for $1\le k\le m$,
+\[
+ \boxed{\displaystyle
+ \max\left\{1,\frac{0.082874112\,m}{k+1}\right\}
+ \le R(m,k)\le 1+\frac{m-k}{2}.}
+\]
+With $n=O(m)$ a second upper bound is $O((m/k)\log(2m/k))$. Matching bounds for arbitrary growing $k$ remain open in this note.
+\newpage
+\tagline{EXACT RESULTS}
+\head{2 \quad The first three levels coincide}
+\textbf{Theorem 1.} $L_1=L_2=L_3$ whenever $m\ge3$.
+
+\textit{Proof.} It suffices to dominate any admissible length in dimension 3 by a convex combination of functionals viewed as zero-one costs. Write the target as $b$ and choose a complement with nonzero elements $x_1,x_2,x_3=x_1+x_2$. Let $a_i=\pi(x_i)$, $d_i=\pi(b+x_i)$, truncating at 1. Put $l_i=1-d_i$, so $0\le l_i\le a_i$. We need marginals $y_i\in[l_i,a_i]$ realizable as a distribution on $000,110,101,011$.
+
+Subadditivity gives $l_i\le a_j+a_h$ for distinct $i,j,h$, and $\sum l_i\le2$ since the three $b+x_i$ sum to $b$. If $l$ satisfies the triangle inequalities take $y=l$. Otherwise one entry, say $l_1$, exceeds $l_2+l_3$. Keep $y_1=l_1$ and increase the other two within their intervals until they sum to $l_1$. This is possible by the first bound. Then $y$ satisfies all triangles and $\sum y_i\le2$. Assign mass $(y_i+y_j-y_h)/2$ to the pair $ij$, and the remaining mass $1-\sum y_i/2$ to $000$. Each pattern extends to a functional taking $b$ to 1. Its expected costs at $x_i,b+x_i$ are $y_i,1-y_i$. Both are dominated as required. Pulling back and averaging proves the claim. \hfill$\square$
+
+\head{3 \quad Every subsequent step can help}
+\textbf{Theorem 2.} For $m\ge3$, set $M=2^{m-1}$, $G=\F_2\times\F_2^{m-1}$, $b=(1,0)$, and take all unit-weight labels $(1,v)$ with $v\ne0$. Then
+\[
+ L_k=\min\left\{\frac M2-1,\ \frac{M+2^{m-k+1}}3-1\right\}.
+\]
+In particular $L_3>L_4>\cdots>L_m$ when $m\ge4$.
+
+\textit{Proof.} First include the missing label $b$, which adds exactly 1 to the cost. If the kernel contains a vector with first coordinate 1, the full affine slice maps uniformly onto the quotient. Pairing $y$ with $y+Pb$ shows the average cost is at least $1/2$, attained by a functional. Such a kernel exists for $k<m$.
+
+Otherwise first coordinate descends to the quotient. The slice maps with multiplicity $2^{m-k}$ onto the odd slice. For $k\ge3$ the target costs 1 and the other $2^{k-1}-1$ points average at least $1/3$, since triples indexed by $v,w,v+w$ for distinct nonzero indices sum to the target and each point occurs equally often.
+\newpage
+\tagline{GENERAL BOUNDS}
+Assign 0 at zero, 1 at the target, $1/3$ on other odd elements and $2/3$ on nonzero even elements. This is subadditive since a pair summing to the target has cost at least 1, and all other nontrivial pairs cost at least $2/3$. For $k=1,2$ the target multiplicity alone costs at least $M/2$. Subtracting 1 finishes the proof. \hfill$\square$
+
+\head{4 \quad Contracting short labels}
+\textbf{Theorem 3.} $L_k\le(1+(m-k)/2)L$.
+
+\textit{Proof.} Write $d=m-k$ and $t=1/(d+2)$. Take an optimal full length $\pi$ and let $V$ be spanned by labels of length strictly below $t$. If $\dim V\ge d$, choose $d$ independent such labels spanning $K$. Every $h\in K$ costs at most $dt$. The quotient length
+\[
+ \rho(x+K)=\min_{h\in K}\pi(x+h)
+\]
+is subadditive by adding minimizers. Its value at $b+K$ is at least $1-dt=2t$ by the triangle inequality. Normalizing gives cost at most $L/(2t)$.
+
+Otherwise every vector in $V$ costs at most $dt$, so $b\notin V$. Pick a uniformly random functional vanishing on $V$ and taking $b$ to 1. Labels in $V$ pay zero. Labels in $b+V$ pay 1 and have length at least $2t$. Any other label pays with probability $1/2$ by linear independence modulo $V$, and has length at least $t$. The expected cost is at most $L/(2t)$. \hfill$\square$
+
+\head{5 \quad A single family hard at all levels}
+\textbf{Theorem 4.} For large $m$, $16m$ unit-weight labels suffice for $L_k/L>0.082874112m/(k+1)$ for all $k$.
+
+\textit{Proof.} Apply Theorem 3 with ambient dimension $k$ and output dimension 1 to an optimal $k$-quotient. Composing gives $L_1\le(k+1)L_k/2$. It therefore suffices to exhibit $L_1/L>0.041437056m$.
+
+Choose $A$ uniformly in $\F_2^{m\times n}$ for $n=16m$, with columns the labels, and fix $b\ne0$. Put $\alpha=0.00732,\ \beta=0.3538$. For binary entropy $h$ we have $h(\alpha)<1/16$ and $h(\beta)<15/16$. A ball of relative radius $x<1/2$ has size at most $2^{nh(x)}$ by expanding $(1+x/(1-x))^n$ and bounding the first $\lfloor nx\rfloor+1$ terms from below.
+\newpage
+\tagline{SPARSE SUPPORT AND LIMITS}
+For any fixed nonzero $v$, $Av$ is uniform, and for any fixed nonzero $u$, $u^\top A$ is uniform. A union bound gives failure probability at most
+\[
+ 2^{nh(\alpha)-m}+2^{m+nh(\beta)-n}=o(1)
+\]
+for the simultaneous statements that every solution of $Av=b$ has weight greater than $\alpha n$ and every nonzero row combination has weight greater than $\beta n$. The second implies full rank and $L_1>\beta n$. The minimum Hamming weight of a representation of a syndrome is subadditive. Normalizing at $b$ gives $L\le1/\alpha$. This proves the claim. \hfill$\square$
+
+\head{6 \quad Fewer labels give a better guarantee}
+\textbf{Theorem 5.} If $\sum_{i=0}^{s-1}\binom ni<2^k$ for an integer $s\ge1$, then
+\[
+ L_k/L\le 1+m/s \qquad (L>0).
+\]
+
+\textit{Proof.} Set $t=1/(m+s)$ and let $V$ be spanned by labels of optimal length below $t$. Every $v\in V$ costs at most $mt<1$, so $b\notin V$. In $G/V$, no sum of fewer than $s$ labels of total length less than $st$ can equal $b+V$, since this would yield a representation of length below $st+mt=1$.
+
+Choose a uniformly random linear map from $G/V$ to $\F_2^k$. For each subset of fewer than $s$ outside labels of total length less than $st$, its difference from $b+V$ maps to zero with probability $2^{-k}$. A union bound avoids all such collisions simultaneously, including the empty subset. Every projected representation now costs at least $st$ in original lengths. Indeed one may discard labels in $V$, and $s$ remaining labels already cost at least $st$. Scale the original costs by $1/(st)$ and use the covering formulation on page 1. The map can have rank below $k$, which is allowed. \hfill$\square$
+
+For $n\ge k$, take $s=1+\lfloor k/(4\log_2(2en/k))\rfloor$. Writing $a=\log_2(2en/k)>2$, for $j=s-1>0$ the binomial sum is at most $(en/j)^j$. Its base-two logarithm is at most $k(a+\log_2(2a))/(4a)<k$ by monotonicity. For $j=0$ the sum is 1. If $n<k$ the label span itself can be preserved whenever $L>0$. Consequently $n=O(m)$ gives the stated logarithmic bound. For $k=\Omega(m)$ on this sparse class, the ratio is bounded. For fixed $k$ the general ratio is $\Theta(m)$.
+\newpage
+\tagline{REFORMULATION AND PRIOR WORK}
+\head{7 \quad What a matching upper bound would require}
+On the full label set $G$ let $\mathcal P_k$ consist of rank-at-most-$k$ pullbacks of normalized lengths truncated at 1. These are finite unions of compact polytopes. The following condition is equivalent to $R(m,k)\le C$ for $C\ge1$.
+
+\emph{For every $\pi\in\mathcal P_m$, there is a distribution on $\mathcal P_k$ such that $\mathbb E[\rho(x)]\le C\pi(x)$ simultaneously for every $x\in G$.}
+
+Indeed such a distribution gives the weighted bound by averaging at the optimum. Conversely, if $C\pi$ lies outside $\operatorname{conv}(\mathcal P_k)+\mathbb R_+^G$, separation from this closed convex set yields a nonnegative vector $w$ with $Cw^\top\pi< L_k(w)$. Nonnegativity follows from the recession cone. This contradicts the ratio bound since $L_m(w)\le w^\top\pi$. If $L_m(w)=0$, the positive-weight labels span a subspace avoiding $b$ by subadditivity, giving $L_1(w)=0$ as well. Duplicate labels can always be merged.
+
+A stronger sufficient condition is a single kernel $K$ of codimension at most $k$ with $\pi(b+h)\ge1/C$ for every $h\in K$. The quotient minimum in Theorem 3 then works. Conversely a single pointwise dominated pullback forces exactly this condition because it costs 1 on $b+K$. Equivalently, $K$ must avoid $b+\{x:\pi(x)<1/C\}$. This stronger problem need not be solved to prove the ratio bound. The distribution formulation explains why a failure of a single projection would be insufficient to establish a lower bound.
+
+\head{8 \quad Literature and status}
+Homomorphic lifting is established in the group-cut literature. See J. Ar\'aoz, L. Evans, R. E. Gomory and E. L. Johnson, \href{https://pages.stern.nyu.edu/~rgomory/academic_papers/86_cyclic.pdf}{Cyclic group and knapsack facets} (2003), Theorem 3.3, for cyclic groups. The present hierarchy optimizes across binary quotients of bounded dimension.
+
+The minimal covering sets on page 1 are the port at the distinguished column $Pb$ in the binary matrix $[Pg_1,\ldots,Pg_n,Pb]$. See G. Cornu\'ejols and B. Guenin, \href{https://doi.org/10.1137/S0895480100371389}{Ideal binary clutters, connectivity, and a conjecture of Seymour} (2002), Propositions 2.10--2.11. The triples in the four-dimensional example are the lines of the classical Fano plane. The coding argument uses standard random linear code estimates. I did not locate the joint $m,k$ approximation problem or the full level formula in these sources. This is a limited literature check, not a priority claim.
+
+\textbf{Verification.} The companion script enumerates admissible kernels for $3\le m\le6$ and checks the displayed candidate lengths and costs by exact arithmetic. The analytic averaging argument supplies the lower bounds. The entropy comparisons are checked with integers.
+\end{document}
