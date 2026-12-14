@@ -1,0 +1,703 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{174D57}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}GRAPHIC TSP\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\small December 2026}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\parskip}{3pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{sea}{HTML}{08756D}
+\definecolor{rust}{HTML}{A34118}
+\definecolor{plum}{HTML}{63439D}
+\tikzset{
+ dotv/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=6.4mm,font=\small,line width=.8pt},
+ auxv/.style={rectangle,rounded corners=1.4pt,draw=plum,fill=white,inner sep=2pt,minimum size=6mm,font=\small},
+ treee/.style={draw=sea,line width=1.35pt},
+ backe/.style={draw=rust,line width=1pt,dashed},
+ conn/.style={draw=plum,line width=1.45pt},
+ cutset/.style={draw=ink,densely dotted,fill=sea!7,rounded corners=5pt,line width=1pt},
+ panel/.style={font=\small\sffamily\bfseries,text=ink},
+ smalltxt/.style={font=\small,text=ink}}
+\newcommand{\figcap}[2]{\refstepcounter{figure}\label{#1}\par\smallskip
+\noindent\begin{minipage}{.98\linewidth}\small\textbf{\color{ink}Figure \thefigure.} #2\end{minipage}\par}
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Choosing a depth-first search for graphic TSP\par}
+\medskip
+\noindent{\color{ink}Research question and direction by \textbf{Robert Hildebrand}\par}
+\smallskip
+\noindent{\small OpenAI Codex wrote this draft and developed the proposed proofs.\par}
+\smallskip
+\noindent{\small\itshape Lean checks the nine finite certificates. The graph arguments and the general formula have not been formalized or independently reviewed.\par}
+\smallskip
+\noindent{\small \href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/ScoredDFS.lean}{Lean certificates}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/check_scored.py}{Exact checks}\par}
+\medskip
+Gupta, Sohrabi and Tun\c{c}el (GST) \cite{gst} obtain a $4/3$ guarantee
+on $k$-vertex-connected graphs of maximum degree at most $k+1$.
+We improve that guarantee for every fixed $k\ge4$. Our algorithm uses
+their StarReconnectionLP. The new step is to choose a depth-first search
+(DFS) by solving a small system of linear inequalities. The same numbers
+that guide the search bound the cost of repairing its small cuts.
+
+\begin{theorem}\label{main}
+Let $G$ be a simple $k$-vertex-connected graph on $n$ vertices with
+$\Delta(G)\le k+1$, where $k\ge4$. Put $d=k-2$,
+$a=d/(3k-4)$ and $b=2/(3k-4)$. There is a deterministic polynomial-time
+algorithm returning a tour of length at most
+\[
+ n+(a+bq)(n-2),\qquad
+ q=\frac{2+X}{2k+4+X},\quad
+ X=(k-1+\rho)\rho^{k-3},\quad \rho=\frac{k-1}{k}.
+\]
+For $k$-regular graphs one can instead take
+$q=\sigma^{k-2}/(2+\sigma^{k-2})$, with $\sigma=(k-2)/(k-1)$.
+Both choices have $q<1/3$. Hence $1+a+bq<4/3$ bounds the approximation
+ratio and the integrality gap of the graphic subtour LP.
+\end{theorem}
+
+\noindent\textbf{Stronger finite bounds.}
+The following coefficients $1+a+bq$ use the same algorithm with
+the certificates of Section~7. The full class includes regular graphs.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$k$ & Full class & $k$-regular only\\
+\midrule
+4 & $69/52\approx1.326923$ & use GST's $9/7$\\
+5 & $8931/6754\approx1.322328$ & $220/169\approx1.301775$\\
+6 & $103756/78519\approx1.321413$ & $2371/1813\approx1.307777$\\
+7 & $269222/203711\approx1.321588$ & $134683/102663\approx1.311894$\\
+8 & $90647/68575\approx1.321867$ & $3793/2885\approx1.314731$\\
+\bottomrule
+\end{tabular}
+\end{center}
+GST's Table 2 reports $4/3$ on the full class and a Lean-verified
+$9/7$ on the 4-regular subclass. We make no improvement to that $9/7$
+or to unrestricted graphic TSP. Our coefficients tend to $4/3$ as
+$k$ grows. For large degrees there are also randomized guarantees
+tending to one \cite{frs}.
+
+Section~8 also weakens the connectivity hypothesis.
+\paragraph{How the search works.}
+At $k=4$ the scores for candidates of degree four are $(2,-3,0,0)$
+and those for degree five are $(4,-2,-3,0,0)$. Index each list from
+zero by the number of already visited neighbors other than the current
+vertex. Choose a candidate of minimum score. Section~4 explains why
+a comparison made now can be charged to a back edge discovered later.
+
+\newpage
+\section*{Introduction}
+How much can the choice of a search tree change a tour bound? A DFS can
+choose any unvisited neighbor at each step. Later, a proof based on
+that tree may have to pay extra for several adjacent edges. We give a
+rule for making the choice while the search is running. Its analysis
+uses the neighbors that were available but passed over.
+
+\paragraph{Tours and the lower bound.}
+A tour is a closed walk visiting every vertex of an undirected graph.
+Every traversal costs one, including repeated traversals. Equivalently,
+we choose copies of edges to form a connected spanning multigraph of
+even degrees and follow an Euler circuit. Write $\ell$ for the shortest
+tour length. For $U\subseteq V$, $\delta U$ consists of edges with just
+one end in $U$. Write $z(F)=\sum_{f\in F}z_f$. A tour must enter and
+leave every nonempty proper set. Thus the cut relaxation gives
+\[
+ n\ \le\ L:=\min\{z(E):z\ge0,\ z(\delta U)\ge2
+ \text{ for }\varnothing\ne U\subsetneq V\}\ \le\ \ell .
+\]
+The first inequality follows by adding the singleton cuts and dividing
+by two. An algorithm with cost at most $\alpha n$ therefore bounds both
+its ratio to $\ell$ and the integrality gap $\ell/L$ by $\alpha$.
+
+\paragraph{Where the hypotheses enter.}
+A simple graph has no loops or parallel edges. It is $k$-vertex-connected
+if it has more than $k$ vertices and deleting fewer than $k$ leaves it
+connected. Deleting all neighbors of a vertex of degree below $k$ would
+isolate it. Hence our degree cap leaves just two possible degrees, $k$
+and $k+1$. Connectivity also matters after deleting a vertex, when we
+bound cuts through a connector in Section~2.
+
+\paragraph{The budget for corrections.}
+There are $n-2$ tree edges other than the root edge. Each costs a base
+amount $a$ beyond the initial $n$. Section~3 adds $b$ for each of $m$
+exceptional branches and $P$ selected positions along paths. By
+\eqref{target} the central question is how to prove
+\[
+ m+P\le q(n-2)\qquad\text{with}\qquad q<1/3.
+\]
+Since $3a+b=1$, each decrease of $q$ below $1/3$ improves the leading
+coefficient by $b(1/3-q)$. Section~4 converts comparisons made during
+the search into a bound on this count. Sections~5--7 give scores that
+make the bound work.
+
+
+\paragraph{What does a correction buy?}
+GST's StarReconnectionLP is a linear program that bounds the cost of
+joining pieces of a walk into a tour. It works on an expanded graph.
+For a tree edge $uv$ going from parent to child, collect the edges
+from $u$ to the subtree rooted at $v$. When this group has more than
+one edge, move its ends at $u$ to a new vertex and join that vertex to
+$u$ by a connector. This separates the choice of how to reconnect the
+group from the other groups at $u$.
+
+The LP uses a vector $y$ to enforce parity. At a vertex with only two
+incident edges, an integral parity choice takes both or neither.
+Consequently their fractional values must agree. On a three-edge cut
+with an odd total degree on one side, every parity choice uses at
+least one crossing edge. The LP requires their values to sum to at
+least one. Figure~\ref{cuts} shows where the base value $a$ falls short.
+
+\newpage
+\section*{Two local pictures}
+A depth-first search (DFS) follows an unvisited neighbor recursively
+and returns only when none remains. The discovery edges form a rooted
+tree. In an undirected graph every other edge joins a descendant to
+an ancestor. Indeed, the earlier endpoint could not have finished while
+the other was unvisited. We call these edges \emph{back edges}.
+
+\begin{center}
+\begin{tikzpicture}
+\node[panel] at (0,1.85) {(a) A choice at $x$};
+\foreach \v/\a in {r/150,x/90,v/30,w/-30,z/-90,y/-150}
+  \node[dotv] (\v) at (\a:1.23) {$\v$};
+\foreach \i/\j in {r/v,r/w,r/z,r/y,x/z,x/y,v/w,v/y,w/z,w/y,z/y}
+ \draw[black!45] (\i)--(\j);
+\draw[treee] (r)--(x);\draw[treee,-{Stealth}] (x)--(v);
+\begin{scope}[shift={(3.1,-.1)}]
+\node[panel] at (3.3,1.95) {(b) The resulting search tree};
+\foreach \v [count=\j from 0] in {r,x,v,w,z,y}
+  \node[dotv] (t\v) at (1.32*\j,0) {$\v$};
+\foreach \i/\j in {r/x,x/v,v/w,w/z,z/y}
+  \draw[treee,-{Stealth}] (t\i)--(t\j);
+\draw[backe] (tx) to[bend left=29] node[above,font=\small] {$xy$} (ty);
+\draw[backe] (tr) to[bend right=24] node[below,font=\small] {$ry$} (ty);
+\end{scope}
+\end{tikzpicture}
+\figcap{choice}{Delete $xw$ and $vz$ from $K_6$. Every remaining set of
+at least three vertices induces a connected graph, since a missing pair
+has every third vertex as a common neighbor. Thus $k=4$ works. The
+tree on the right shows only the two back edges used in the comparison.}
+\end{center}
+
+Use the scores on the first page with ties resolved in the order
+$x,v,w,z,y$. At $r$, degree four beats degree five. At $x$ each
+candidate has one other visited neighbor, $r$. Vertices $v,z$ score
+$-3$ and $y$ scores $-2$. Choosing $v$ gives the comparison
+$26W_4(1)\le26W_5(1)$ for the back edge $xy$. The factor 26 clears the
+denominators of Section~7. The earlier edge $ry$ explains the index one
+on the right. Lemma~\ref{scores} adds one such comparison per back edge.
+
+\begin{center}
+\begin{tikzpicture}
+\node[panel] at (0,1.48) {(a) A single vertex ($U$)};
+\draw[cutset] (-.63,-.46) rectangle (.63,.46);
+\node[dotv] (u) at (0,0) {$u$};
+\node[dotv] (p) at (-2,0) {$p$};
+\node[auxv] (i) at (2,.68) {$z_i$};
+\node[dotv] (h) at (2,-.68) {$h$};
+\draw[treee] (p)--(u) (u)--(h);
+\draw[conn] (u)--(i) node[midway,above,font=\small] {$+b$};
+\begin{scope}[shift={(7.05,0)}]
+\node[panel] at (0,1.48) {(b) A triangle ($D$)};
+\draw[cutset] (-1.33,-.96) rectangle (1.33,1);
+\node[auxv] (z) at (0,.59) {$z_{pu}$};
+\node[dotv] (a) at (-.78,-.46) {$u$};
+\node[dotv] (w) at (.78,-.46) {$w$};
+\node[dotv] (b) at (-2.45,.59) {$p$};
+\node[auxv] (c) at (-2.45,-.46) {$z_i$};
+\node[auxv] (d) at (2.45,-.46) {$z_j$};
+\draw[treee] (z)--(a) (a)--(w);
+\draw[backe] (z)--(w);
+\draw[conn] (b)--(z) (w)--(d) (a)--(c) node[midway,above,font=\small] {$+b$};
+\end{scope}
+\end{tikzpicture}
+\figcap{cuts}{Local views after the expansion of Section~1. Squares
+are auxiliary vertices, purple edges are connectors and the dashed edge
+represents $pw$. Each shaded set has three edges leaving it.
+Increasing the indicated connector from $a$ to $a+b$ brings the cut
+sum from $3a$ to one. Panel (a) shows one possible second child edge.}
+\end{center}
+
+\paragraph{Why one payment can cover two constraints.}
+For some consecutive tree edges the cost bound requires
+$x_i+x_j\ge1$ with $x_i,x_j\in\{0,1\}$. Section~3 shows that these
+requirements form disjoint paths. On each path select every second
+position, starting at position two.
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\val in {1/0,2/1,3/0,4/1,5/0}{
+\ifnum\val=1
+\node[dotv,fill=sea,text=white] (n\i) at (2.12*\i,0) {$\val$};
+\else
+\node[dotv] (n\i) at (2.12*\i,0) {$\val$};
+\fi
+\node[smalltxt] at (2.12*\i,.6) {$x_{\i}$};}
+\foreach \i/\j in {1/2,3/4}\draw[treee,-{Stealth}] (n\i)--(n\j);
+\foreach \i/\j in {2/3,4/5}\draw[ink,dashed,-{Stealth}] (n\i)--(n\j);
+\end{tikzpicture}
+\figcap{paths}{Each arrow requires at least one selected endpoint.
+The two solid arrows are disjoint, so at least two payments are needed.
+Selecting positions two and four also covers the dashed arrows.}
+\end{center}
+
+\newpage
+\section*{1. The expanded tree and its costs}
+For now fix any DFS tree rooted at $r$. Its unique root edge is $e_0$ since
+$G-r$ is connected. Use $I=E(T)\setminus\{e_0\}$, $M=|I|=n-2$,
+where $T$ denotes the tree. For a downward tree edge
+$i=uv$, let $B_i$ be the back edges from the subtree of $v$ to $u$ and
+$t_i=|B_i|$. If $t_i>0$, the star consists of $i$ and $B_i$.
+Use GST's loopless graph. Move the $u$ ends of these edges to a new vertex
+$z_i$, attach the connector $uz_i$, and contract the root connector.
+We call $u$ and its new vertices the vertices with label $u$. The
+contracted root has label $r$. The expanded tree consists of the tree
+edge representatives and the uncontracted connectors.
+
+For $i\in I$ let $p_i$ be its connector if $t_i>0$ and its tree edge
+otherwise. Call these edges paid. Write $s_i$ for the tree representative
+of each star, including the root star. An odd join is an edge set whose degree at each vertex has the same parity as the expanded graph's degree there. Its complement has even degrees. Write $y$ for a point in the convex hull of the incidence vectors of these joins.
+The root connector, when restored, has value one. This is valid since
+it is a pendant edge, forced into every odd-degree join. By GST,
+Theorem 4.1 and equation (6), for a feasible $y$ with the root term
+equal to one, the tour bound is
+\begin{equation}\label{obj}
+ n+\sum_{i\in I:t_i=0}y_{p_i}
+ +\sum_{i\in I:t_i>0}\max\{y_{p_i},\ t_i b-y_{s_i}\},
+\end{equation}
+where we give every back edge value $1-b$. The root term is indeed one
+whenever $y_{s_{e_0}}\ge a$, since $t_{e_0}\le k$ and $kb-a\le1$.
+
+Choose $0\le x_i\le1$ and set $y_{p_i}=a+bx_i$. Call a nonroot original
+vertex \emph{thin} if it has one child and no back edge to an ancestor.
+Its degree in the expanded graph is two, since all its $\deg_G(v)-2$
+back edges from descendants are in its unique outgoing star. For every
+star $i=uv$ set
+\[
+y_{s_i}=\begin{cases}
+ y_{p_j} & v\text{ thin, with unique child edge }j,\\
+ a+b & \text{otherwise}.
+\end{cases}
+\]
+If a thin vertex has an incoming nonstar edge $i$, we also need $x_i=x_j$.
+Our assignments impose this equality by setting both weights to zero.
+
+\paragraph{The cost condition.}
+Since $db=2a$, stars with $t_i\le d$ cost just $y_{p_i}$. If $i\in I$ and $t_i=d+1$,
+the same holds unless $v$ is thin, in which case we need $x_i+x_j\ge1$.
+Thus under these conditions \eqref{obj} is
+\begin{equation}\label{pay}
+ n+aM+b\sum_{i\in I}x_i.
+\end{equation}
+\paragraph{Notation for counting.}
+Write $j(u)$ for the number of children of $u$ and $o(u)$ for its
+number of back edges to ancestors. Call $u$ high if $\deg_G(u)=k+1$.
+For every nonroot $u$, we have
+\begin{equation}\label{count}
+ \sum_{i\text{ out of }u}t_i=\deg_G(u)-1-j(u)-o(u).
+\end{equation}
+In particular, $t_i\le d+1$ for $i\in I$, and equality forces the
+parent to be high and thin.
+\newpage
+\section*{2. Which cuts need corrections?}
+For a cut $C$ and an odd subset $D\subseteq C$, the required blossom
+inequality is
+\[
+ y(D)+\sum_{f\in C\setminus D}(1-y_f)\ge1.
+\]
+We use $a\ge1/4$, $b\le a$, $3a+b=1$ and $(k-1)b=1-a$.
+All tree values are in $[a,a+b]$, with $a+b=1-2a\le1/2$.
+A nonempty cut crosses at least one expanded tree edge.
+
+\paragraph{One edge in $D$.}
+We must bound its complement by the sum of the other complements.
+If it is a back edge this is immediate from a crossing tree edge.
+If the cut has exactly one tree edge, it has at least $k-1$ back edges.
+For a tree representative this follows from $k$-edge-connectivity of
+the original graph by considering the child subtree. For a connector
+at $u$ use the cut of the child subtree in $G-u$, which has edge
+connectivity at least $k-1$ and still contains the root outside the subtree.
+Thus $(k-1)b$ suffices. With two tree edges and a back edge, the tree
+complements differ by at most $b$. With at least three tree edges,
+two other complements sum to at least $4a\ge1$. A cut consisting
+of two tree edges requires equality of their values.
+
+\paragraph{At least three edges in $D$.}
+Five terms suffice since $5a>1$. For three terms, a back edge in $D$
+contributes $1-b$, and any extra edge of $C\setminus D$ contributes at
+least $b$. Thus only a cut of exactly three tree edges needs attention.
+Its three values must sum to at least one.
+
+\begin{lemma}\label{small}
+Assume the equalities at thin vertices. It suffices to ensure a sum
+of at least one on the following triples of paid edges.
+\begin{enumerate}
+\item A nonroot vertex $u$ has two children, no back edge to an ancestor,
+and an incoming nonstar edge. Take that edge and the two outgoing paid edges.
+\item Three connectors surround a triangle $z_{pu},u,w$, where $p,u,w$
+are successive vertices on a downward path and $B_{pu}=\{pw\}$.
+Here $u$ has two children, no back edge to an ancestor, and $uw$ is a
+nonstar edge. The vertex $w$ has one child and one back edge to an
+ancestor. The connectors belong to $pu$, the other child edge of $u$,
+and the child edge of $w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider a cut of two or three tree edges. Let $s$ be the number of
+crossing connectors. Delete their center labels from $G$ and delete
+the original edges of the other crossing edges. The graph stays
+connected, since at most $s$ vertices and at most $3-s$ edges were
+deleted and $k\ge4$. All surviving labels therefore lie on the same
+shore, as no connector of any surviving label crosses. On the opposite
+shore $X$ every label is a deleted center.
+
+If $X$ contains a thin original vertex, its unique connector crosses.
+Its incoming edge is either internal or also crossing. In the latter
+case removing the vertex leaves an empty shore or a cut of size at most
+one, and a one-edge cut is impossible by the fundamental cut argument.
+In the former case move the vertex out of $X$. This exchanges two equal
+values and removes its label from $X$. All remaining labels in $X$
+are still centers of crossing connectors. Repeat. This also handles the
+case of a cut isolating a thin vertex, which already has equal values.
+
+Group the remaining vertices of $X$ into pieces, one per component
+of the internal connector edges, including isolated vertices. Each
+piece touches a crossing connector, so their number $m$ is at most
+$s\le3$. Each piece has boundary degree at least three. Indeed a lone
+auxiliary vertex has degree $t_i+2$, and an original vertex has
+degree one plus its children and its back edges to ancestors.
+A leaf has degree at least four. A piece joining an original vertex
+to any auxiliary vertex by an internal connector has degree at least
+four, since adjoining it adds $t_i\ge1$. Between two pieces there
+is at most one edge by simplicity of $G$, since internal connectors
+are already grouped. Hence
+\[
+ |\delta(X)|\ge 3m-2\binom m2.
+\]
+For $m=1,2,3$ this gives $3,4,3$. Only a singleton of degree three
+or a triangle of degree-three vertices remains.
+
+A singleton auxiliary vertex has a crossing back edge. An original
+singleton with only tree edges on its boundary has two children and
+no back edge to an ancestor. If its incoming edge is a star
+representative, it has value $a+b$ and the sum is at least $3a+b$.
+Otherwise this is case 1.
+
+For a triangle all three boundary edges are connectors.
+The three labels are distinct and pairwise adjacent in $G$, hence
+totally ordered by ancestry. At the top label the triangle vertex
+must be auxiliary, since an original nonroot vertex would have its
+parent edge crossing and the contracted root has degree at least four. Both downward
+edges at this auxiliary vertex are internal, one to the child $u$
+and one to a deeper descendant $w$. Their lower ends are original
+vertices. Thus $uw$ is a nonstar tree edge, since the upper end of
+a back edge would be auxiliary. The remaining connector
+at $u$ leads to its other child group, and the remaining connector at
+$w$ to its only child group. This gives case 2.
+\end{proof}
+
+\section*{3. Paying for the corrections}
+Call the patterns in Figure~\ref{cuts} and Lemma~\ref{small} $U$ and $D$, respectively.
+Each is indexed by its branch $u$. At most one occurs at each $u$,
+since the incoming edge distinguishes the cases and the unique back
+edge in case $D$ determines $w$. For every such branch set $x_i=1$ on
+one outgoing star at $u$. There is one by \eqref{count}, since
+$\deg_G(u)-3\ge1$. This gives the required sum by $3a+b=1$.
+Let $m$ count all these branches.
+
+For the cost condition add an arc $i\to j$ if $i\in I$ has $t_i=d+1$
+and its child is thin with outgoing index $j$. The arcs form disjoint
+directed paths since there is at most one predecessor and one successor,
+and depth increases. As in Figure~\ref{paths}, on each path set $x_i=1$ at positions $2,4,\ldots$,
+counting from one. These indices cover every arc. Their number $P$
+equals the size of the matching consisting of arcs from positions
+$1,3,\ldots$ to the following positions. Each selected index is a star
+out of a thin vertex with an incoming star. Set all remaining $x_i=0$.
+No prescribed zero was changed. Thus
+\begin{equation}\label{target}
+ \ell\le n+a(n-2)+b(m+P).
+\end{equation}
+The matching pairs thin vertices $x,v$ with $x$ high and $v$ its child.
+A $D$ pattern pairs $u,w$ with $w$ having one child and one back edge
+to an ancestor. These pairs and the single $U$ branches are disjoint.
+Each contributes one unit to $m+P$. We call them marked blocks and
+take all remaining nonroot vertices as unmarked singletons.
+
+\newpage
+\section*{4. Scores and back edges}
+Let $\mathcal G=\{k,k+1\}$ in the full class or $\{k\}$ for the regular
+bound. Write $T_*=\max\mathcal G-2$. For $g\in\mathcal G$ assign scores
+$W_g(0),\ldots,W_g(g-2)$ and put $W_g(g-1)=0$. Define
+\[
+ S_g(i)=\sum_{\ell=0}^{i-1} W_g(\ell),\qquad S_g(0)=0 .
+\]
+When the DFS at $x$ has unvisited neighbors, choose one of minimum
+$W_g(i)$, where $g$ is the candidate's degree and $i$ counts its visited
+neighbors other than $x$. Break ties in a fixed order and recompute
+after every return. For a nonroot vertex $v$ write $g_v=\deg_G(v)$,
+$i_v=o(v)$ and $t(v)=t_{pv}$ for its parent $p$.
+
+\begin{lemma}\label{scores}
+The resulting DFS satisfies
+\[
+ \sum_{v\ne r} t(v)W_{g_v}(i_v)\ \le\
+ \sum_{v\ne r} S_{g_v}(i_v).
+\]
+\end{lemma}
+\begin{proof}
+Consider a back edge $xy$ with $x$ the ancestor, as in Figure~\ref{choice}. Let $v$ be the child
+of $x$ on the tree path to $y$. When $x$ chose $v$, the vertex $y$
+was still a candidate. The visited neighbors of $v$ other than $x$
+are precisely its $i_v$ earlier ancestors adjacent by back edges.
+A finished vertex cannot have an unvisited neighbor in DFS.
+If $xy$ is the $(j+1)$st back edge of $y$ in order from shallowest
+to deepest ancestor, then $y$ had exactly $j$ visited neighbors other
+than $x$. Consequently $W_{g_v}(i_v)\le W_{g_y}(j)$. Sum over all back
+edges, including those to the root.
+\end{proof}
+
+\paragraph{The local inequalities.}
+Use a convex sequence $A_0,\ldots,A_{T_*}$, meaning that
+$2A_t\le A_{t-1}+A_{t+1}$ at interior indices. For brevity put
+$B_g(i,t)=A_t+tW_g(i)$. Suppose the following inequalities hold
+for every $g,h\in\mathcal G$ and $0\le t\le T_*$. The second line
+uses $0\le i\le g-2$ and $1\le j\le g-1-i$.
+\begin{align}
+ S_g(g-1)&\le q+A_0, \tag{L}\label{leaf}\\
+ S_g(i)+(j-1)A_0+A_{g-1-i-j}&\le q+B_g(i,t), \tag{N}\label{normal}\\
+ 1+A_{g-3}&\le q, \tag{U}\label{U}\\
+ 1+A_{g-3}+A_{h-3}+W_h(0)&\le 2q+B_g(0,1),\tag{D}\label{D}\\
+ 1+A_{g-2}&\le 2q+T_*W_g(0)+B_{k+1}(0,t),\tag{P}\label{P}\\
+ A_{g-2}&\le (h-1)W_g(0),\tag{R}\label{R}\\
+ 1+A_{g-2}&\le q+T_*W_g(0)+(h-1)W_{k+1}(0).\tag{RP}\label{RP}
+\end{align}
+Omit \eqref{P} and \eqref{RP} in the regular case. All constraints are
+linear in $q,A,W$, so one may minimize $q$ before constructing the DFS.
+
+\newpage
+\section*{5. Why the local inequalities suffice}
+\begin{lemma}\label{account}
+Every feasible choice of $q,A,W$ gives $m+P\le q(n-2)$.
+\end{lemma}
+\begin{proof}
+Give a nonroot vertex $v$ the quantity
+\[
+ E(v)=S_{g_v}(i_v)-t(v)W_{g_v}(i_v).
+\]
+For a block $C$ from Section~3 let $\mu(C)$ be one if it is marked
+and zero otherwise. Let $\partial^+ C$ be the tree edges from $C$ to
+children outside $C$. If $e$ enters the block from its parent, we claim
+\begin{equation}\label{block}
+ \mu(C)+\sum_{v\in C}E(v)+\sum_{f\in\partial^+C} A_{t_f}
+ \ \le\ q|C|+A_{t_e}.
+\end{equation}
+For the block containing the root's child replace the right side by
+$q(|C|-1)$. Thus $A_{t_{e_0}}$ is never needed.
+
+\paragraph{Ordinary vertices.}
+A leaf has $t(v)=0$ by simplicity, so \eqref{leaf} applies.
+For a nonleaf of degree $g$ with $i$ back edges to ancestors and $j$
+children, the outgoing $t_f$ sum to $s=g-1-i-j$. Convexity gives
+$\sum_f A_{t_f}\le(j-1)A_0+A_s$ by repeatedly moving one unit from
+a smaller positive entry to a larger one. This proves the claim by
+\eqref{normal}.
+
+\paragraph{Branches.}
+At a $U$ branch the incoming $t$ and $i$ are zero. The two outgoing
+indices sum to $g-3$. The upper bound $A_0+A_{g-3}$ gives \eqref{block}
+by \eqref{U}. For a $D$ pair let $g,h$ be the degrees of $u,w$.
+The incoming $t$ is one and the internal edge $uw$ has $t=0$.
+The two outgoing indices are $g-3,h-3$. The sum of the two $E$ terms
+is $W_h(0)-W_g(0)$, which gives exactly \eqref{D}.
+
+\paragraph{Consecutive stars and the root.}
+For a matched pair $x,v$ the two degrees are $k+1,g$, and both have
+$i=0$. The internal index is $T_*=k-1$ and the outgoing index is
+$g-2$, giving \eqref{P}. Finally, the root's child is thin since
+deleting it and the root leaves a connected graph. It has no earlier
+neighbor other than the root. Its incoming index is $h-1$ for root
+degree $h$. It is either an ordinary singleton or the upper vertex
+of a matched pair. The two modified bounds are \eqref{R} and \eqref{RP}.
+
+Sum \eqref{block} with the root modification. Every boundary potential
+cancels. The sum of the $E(v)$ is nonnegative by Lemma~\ref{scores}.
+The blocks contain $n-1$ vertices altogether and the root modification
+subtracts one more $q$. This proves the claim.
+\end{proof}
+
+\newpage
+\section*{6. A formula for every degree}
+For the full class take $q$ from Theorem~\ref{main} and write
+$T_*=k-1$, $r_0=T_* /(T_*+1)=\rho$. For the regular case take its
+regular $q$, $T_*=k-2$ and $r_0=\sigma$. Put $c=(1-q)/2$ and take
+\[
+ A_0=-c,\quad A_t=-2c\quad(1\le t\le T_*),\qquad
+ W_g(i)=\begin{cases}
+ q-c r_0^{g-3} & i=0,\\
+ -c r_0^{g-3-i}/(T_*+1) & 1\le i\le g-3,\\
+ 0 & i\ge g-2 .
+ \end{cases}
+\]
+For the full class, $X\le(k-1+\rho)\rho<k-1$ implies $q<1/3$.
+Moreover $q/c=(2+X)/(k+1)> \rho^{k-3}$, since
+$2>(2-\rho)\rho^{k-3}$. Hence $0<W_k(0)\le W_{k+1}(0)<q<c$.
+In the regular case $\sigma^{k-2}<1$ gives $q<1/3$ and
+$W_k(0)=-q/T_*$.
+
+\paragraph{Leaves and ordinary vertices.}
+The sequence $A$ is convex. Telescoping gives
+\[
+ S_g(i)=q-c r_0^{g-2-i}\quad(1\le i\le g-2),\qquad S_g(g-1)=q-c.
+\]
+This proves \eqref{leaf}. In \eqref{normal}, for $i\le g-3$ the outgoing
+sum $(j-1)A_0+A_{g-1-i-j}$ is at most $-2c$, since either $j\ge2$
+or the single index is positive. For $1\le i\le g-3$ we have
+$S_g(i)-q=T_*W_g(i)\le tW_g(i)$. For $i=0$ use
+$-q\le tW_g(0)$ in either class. When $i=g-2$ the sole outgoing index
+is zero and $S_g(i)-q=-c$, which again suffices.
+
+\paragraph{Branches and matched pairs.}
+Equation \eqref{U} is tight. Equation \eqref{D} reduces to
+$W_h(0)-W_g(0)\le q$. In the full class,
+\[
+ T_*W_k(0)+W_{k+1}(0)=kq-cX=1-2q .
+\]
+For all $t$, $B_{k+1}(0,t)\ge-2c+W_{k+1}(0)$ because
+$0<W_{k+1}(0)<c$. These facts give \eqref{P}.
+The full-class root bounds follow from $1-2c=q$ and the positive
+initial scores. In the regular case \eqref{R} follows from
+$(k-1)q/(k-2)\le 1-q$ for $k\ge4$ and $q<1/3$.
+
+Combining Lemma~\ref{account} with \eqref{target} proves the tour bound.
+The subtour LP has value at least $n$ by its singleton cuts. Since
+$3a+b=1$, the coefficient is strictly below $4/3$. The explicit
+scores have polynomial bit length. The DFS and all repairs take
+polynomial time, and GST Theorem~4.1 supplies the integral tour.
+This completes the proof of Theorem~\ref{main}.
+
+\newpage
+\section*{7. Small-degree certificates and checks}
+For the full class at $k=4$ the entire certificate, scaled by 26, is
+\[
+ 26q=8,\quad 26A=(-9,-18,-18,-15),\qquad
+ 26W_4=(2,-3,0),\quad 26W_5=(4,-2,-3,0).
+\]
+The final unused score $W_g(g-1)=0$ is implicit. For example, in
+\eqref{P} the minimum of $26B_5(0,t)$ is $-14$, attained at $t=1$.
+The two possible left sides after scaling are $8$ and $11$, and the
+corresponding minimum right sides are $8$ and $14$. Substitution in
+\eqref{target} gives $n+(17/52)(n-2)$.
+
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$k$ & $q$ for the full class & $q$ for the regular case\\
+\midrule
+4 & $4/13$ & ---\\
+5 & $335/1228$ & $27/169$\\
+6 & $2803/11217$ & $40/259$\\
+7 & $2798/11983$ & $1825/12078$\\
+8 & $2999/13715$ & $85/577$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete integer arrays are in both accompanying files. They were
+found by linear programming. Their validity requires only integer
+arithmetic. The certificates are feasible solutions and we make no
+claim of optimality for the inequalities or the algorithm.
+
+\paragraph{Scope of formal verification.}
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/ScoredDFS.lean}{\texttt{ScoredDFS.lean}} checks the reported ratios, array sizes, convexity, $0\le q<1/3$ and
+\eqref{leaf}--\eqref{RP} for the nine certificates by kernel evaluation
+in Lean 4.34.0-rc2. Each proof reports only \texttt{propext} and
+\texttt{Quot.sound}. Run \texttt{lean ScoredDFS.lean} with that version.
+The relation of the checks to the graph, the general formula and GST's
+theorem are outside this formalization.
+
+\paragraph{Computational checks.}
+Run \texttt{python3 check\_scored.py} with Python 3.10 or later.
+The script checks the finite certificates, both formulas through $k=100$,
+and the score and correction sums on 3,500 random instances.
+It separately checks all 2,873,723 cuts of 133 expanded graphs, and
+52,386 cuts crossing at most three tree edges in six additional examples.
+The latter include each marked block type at $k=4$ and $k=5$.
+For these two cut tests it first verifies vertex connectivity.
+For every cut a two-state dynamic program minimizes the blossom
+left side over odd subsets by tracking the best even and odd totals.
+For the example in
+Section~8 it exhaustively checks the connectivity assumptions and
+all 1,048,575 cuts in the expanded graph. These finite tests supplement
+the proof.
+
+
+
+\newpage
+\section*{8. A weaker connectivity assumption}
+\begin{theorem}\label{weak}
+The full-class and regular bounds proved here continue to hold when
+$G$ is simple and 4-vertex-connected, all degrees belong to the prescribed
+set $\mathcal G$, and $G-v$ is $(k-1)$-edge-connected for every vertex $v$.
+\end{theorem}
+
+\begin{proof}
+First $G$ is $k$-edge-connected. A singleton shore has at least $k$
+incident edges. If both shores contain at least two vertices, remove
+an endpoint of a crossing edge. The cut loses at least one edge and
+still has at least $k-1$ edges.
+
+Section~2 uses $k$-edge-connectivity for fundamental cuts of tree
+representatives and $(k-1)$-edge-connectivity of $G-v$ for connectors.
+For Lemma~\ref{small} delete $s'$ distinct centers of crossing connectors,
+where $s'\le s\le3$. By 4-vertex-connectivity the remaining graph is
+at least $(4-s')$-vertex-connected, hence also $(4-s')$-edge-connected.
+It stays connected after deleting at most $3-s$ more edges. The rest of
+the argument only uses the degree conditions and connectivity after
+deleting one or two vertices. Thus the same proof applies.
+\end{proof}
+
+\paragraph{A strict enlargement at $k=5$.}
+Take two copies of $K_6$. In each, distinguish four vertices and
+delete a perfect matching on those four. Join the two sets of
+distinguished vertices by an alternating eight-cycle. The distinguished
+vertices now have degree six and the others degree five. Removing one
+side's four distinguished vertices disconnects the graph. Removing any
+three vertices keeps each side connected and leaves at least two edges
+of the eight-cycle. Thus vertex connectivity is exactly four.
+
+After deleting any one vertex, the two sides are complete graphs of
+orders five and six with a matching removed. At least six edges still
+run between them. Within either side, any cut with at least two vertices
+on both shores has size at least $2(5-2)-2=4$, by taking the smaller
+shore and accounting for at most one missing edge per vertex.
+Every internal singleton cut has size at least three. Therefore a cut
+of size below four would have to split just one side, isolating one
+vertex there. If this vertex is alone on its shore, its remaining
+degree is at least four. If the other side is on its shore, at least
+$6-2=4$ edges of the eight-cycle cross. Both alternatives are impossible.
+
+\paragraph{Reproducing the optimization.}
+To fit scores for the full class at $k=5$, install NumPy and SciPy and run
+\begin{center}\texttt{python3 check\_scored.py --fit 5 1}\end{center}
+Change the last argument to \texttt{0} for regular graphs.
+The routine solves the score LP, reconstructs or rounds the coefficients,
+and checks all inequalities with integers before returning a bound.
+Different optimal arrays may give the same coefficient. The default
+test run uses only the Python standard library.
+\small
+\begin{thebibliography}{9}
+\bibitem{gst} S. Gupta, M. Sohrabi and L. Tun\c{c}el.
+\emph{Approximating graphic TSP by $b$-matchings}.
+\href{https://arxiv.org/abs/2611.13585v2}{arXiv:2611.13585v2},
+3 December 2026. See Theorem 4.1, Table 2 and Appendices G and H.
+\bibitem{frs} U. Feige, R. Ravi and M. Singh.
+\href{https://www2.isye.gatech.edu/\string~msingh94/publications/tsp-regular.pdf}{\emph{Short tours through large linear forests}}.
+See Theorem 2.
+\end{thebibliography}
+\end{document}

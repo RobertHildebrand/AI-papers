@@ -1,0 +1,4 @@
+GST/GraphicTSP_Mathlib_Proofs/TSP/MathlibInterface/Definitions.lean 8dceaedf8cb7178aa8e5dc964a06392176a48c9de205241f62b55607f3fa30b2
+CheckedTSP/TSP/MathlibInterface/Definitions.lean c563e9e3954ebf968ec730d41211bec3471c12d2641031058fdb3f9448ed9f2f
+SHA256 excluding import lines for both files 3bb4f65143e41d9598611e55432b1776d7c692d8d1ad247f1bb451c11fbbb28e
+PASS. All public definitions identical after removal of import lines.

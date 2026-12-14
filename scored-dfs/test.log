@@ -1,0 +1,15 @@
+k, mixed (4, 1) coefficient 69/52
+k, mixed (5, 0) coefficient 220/169
+k, mixed (5, 1) coefficient 8931/6754
+k, mixed (6, 0) coefficient 2371/1813
+k, mixed (6, 1) coefficient 103756/78519
+k, mixed (7, 0) coefficient 134683/102663
+k, mixed (7, 1) coefficient 269222/203711
+k, mixed (8, 0) coefficient 3793/2885
+k, mixed (8, 1) coefficient 90647/68575
+General formulas checked through k=100
+Certified connectivity and exhaustive cuts: {'pairs': 133, 'path payments': 0, 'cut checks': 2873723, 'tested instances': 133}
+Counting only, without connectivity assumption beyond a single root child: {'pairs': 3500, 'path payments': 421, 'U': 30, 'single stem': 17}
+Targeted cuts with up to three expanded tree edges: {'pairs': 6, 'path payments': 2, 'cut checks': 52386, 'tested instances': 6, 'single stem': 1, 'U': 2, 'D': 2}
+Section 8: vertex connectivity 4, edge connectivities after deletion [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+Section 8 checks: {'pairs': 1, 'path payments': 0, 'cut checks': 1048575, 'tested instances': 1}

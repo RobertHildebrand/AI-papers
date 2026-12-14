@@ -1,0 +1,863 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{174D57}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}GRAPHIC TSP\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\small December 2026}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\parskip}{2pt}
+\newcommand{\ar}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ga}{\gamma}
+\newcommand{\bg}{\mathcal B}
+\newcommand{\Ma}{\mathcal M}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{sea}{HTML}{08756D}
+\definecolor{rust}{HTML}{A34118}
+\definecolor{plum}{HTML}{63439D}
+\tikzset{
+ dotv/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=6.4mm,font=\small,line width=.8pt},
+ auxv/.style={rectangle,rounded corners=1.4pt,draw=plum,fill=white,inner sep=2pt,minimum size=6mm,font=\small},
+ treee/.style={draw=sea,line width=1.35pt},
+ backe/.style={draw=rust,line width=1pt,dashed},
+ conn/.style={draw=plum,line width=1.45pt},
+ cutset/.style={draw=ink,densely dotted,fill=sea!7,rounded corners=5pt,line width=1pt},
+ panel/.style={font=\small\sffamily\bfseries,text=ink},
+ smalltxt/.style={font=\small,text=ink}}
+\newcommand{\figcap}[2]{\refstepcounter{figure}\label{#1}\par\smallskip
+\noindent\begin{minipage}{.98\linewidth}\small\textbf{\color{ink}Figure \thefigure.} #2\end{minipage}\par}
+\begin{document}
+
+\noindent{\color{ink}\LARGE\bfseries A three-point bound for graphic TSP\par}
+\medskip
+\noindent{\color{ink}Research question and direction by \textbf{Robert Hildebrand}\par}
+\smallskip
+\noindent{\small OpenAI Codex wrote this draft and developed the proposed proofs.\par}
+\smallskip
+\noindent{\small\itshape Lean verifies the unrestricted bound in Theorem 1 and the refinement for an optimal extreme point in Theorem 6.\par}
+\smallskip
+\noindent{\small \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/GraphicBound.lean}{Lean for Theorem 1}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineBound.lean}{Lean for Theorem 6}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/README.md}{Build and audit}\par}
+\medskip
+
+Let $G$ be a connected simple unweighted graph on $n\ge2$ vertices. Write $\ell$ for the minimum total edge multiplicity of a connected spanning Eulerian multigraph on $G$, $L$ for the minimum of $x(E)$ subject to $x\ge0$ and $x(\delta U)\ge2$ for all nonempty proper vertex sets $U$, and $\Delta=L-n$. Gupta, Sohrabi and Tun\c{c}el (GST) report $14524/10481$ in Table 2 of \cite{gst}. We use intermediate results of their proof archive \cite{code}.
+
+\begin{theorem}[Lean verified]\label{main}
+For $n\ge3$ the following bound holds.
+\[
+\boxed{\displaystyle 72629\,\ell \ \le\ 100643\,L-56547.}
+\]
+The two-vertex case holds with $56028$ in place of $56547$.
+\end{theorem}
+The leading ratio $100643/72629=1.385713695631\ldots$ improves the general GST coefficient by $24313/761224549$. For the stronger bound in Theorem~\ref{extra}, an optimal extreme point with every positive entry at least $1/20000$ gives coefficient $53709604756/38759526679=1.385713638889\ldots$. These are comparisons of LP bounds. No claim about the running time of a new implementation is made.
+
+\paragraph{The cancellation.}
+Within a positive extreme block, a single matching of DFS stars defines a nonnegative weight $H$. For
+$\gamma=41/519$ and $B=20720/519$, the two estimates we use are
+\begin{align}
+9041\ell &\le12524L-2816\Delta-6966+20H,\label{two}\\
+10481\ell &\le14524L-8166+(20B-576)\Delta-20\gamma H.\label{three}
+\end{align}
+Both $H$ and $\Delta$ cancel when adding $41$ copies of \eqref{two} and $519$ of \eqref{three}. Section 5.2 isolates an equality case with eleven source back edges. It determines both parameters and explains why direct interval subdivision stalls at this endpoint.
+
+\paragraph{What is verified.}
+The Lean theorem \ar{TSP.MathlibInterface.graphic\_bound} proves Theorem~\ref{main} and the strict ratio comparison. The key step is to separate the source and target by two alternative sets of linear inequalities. This proves the numerical lemma \ar{BoxRows 0} within Lean and gives an extra $1/100$ of slack in its bounded rows. Section 10 controls the exceptional case with a correction term on the original LP vector.
+\newpage
+\section*{Introduction}
+In graphic TSP the input is an undirected graph with unit edge costs.
+A tour is a closed walk that visits every vertex. A repeated edge counts
+once per traversal. A walk gives a connected spanning multigraph of even
+degrees by retaining its edge copies. Conversely, following an Euler
+circuit in such a multigraph gives a tour of the same length. This
+formulation allows a graph to have a short tour even when no cycle
+visits every vertex exactly once.
+
+\paragraph{The relaxation.}
+For $U\subset V$, the cut $\delta U$ contains all edges with exactly one
+end in $U$, and $x(F)=\sum_{f\in F}x_f$. A tour crosses each nontrivial
+cut at least twice. The cut LP on page one keeps these inequalities and
+allows nonnegative real edge multiplicities. It imposes neither degree
+equalities nor upper bounds. For example, a bridge needs weight at least
+two. Adding the singleton inequalities gives
+\[
+  2x(E)=\sum_{v\in V}x(\delta\{v\})\ge2n,
+  \qquad n\le L\le\ell .
+\]
+Thus $\Delta=L-n$ is nonnegative. It measures half the total degree
+above two at an optimum. Bounding $\ell/L$ uniformly bounds the
+integrality gap, the supremum of this quotient over all instances.
+
+\begin{center}
+\begin{tikzpicture}
+\node[panel] at (0,1.85) {(a) One graph};
+\draw[cutset] (-2.52,-1.43) rectangle (-1.08,1.43);
+\node[dotv] (a) at (-1.8,.9) {$a$};
+\node[dotv] (b) at (-1.8,-.9) {$b$};
+\node[dotv,fill=plum!12] (r) at (0,0) {$r$};
+\node[dotv] (c) at (1.8,.9) {$c$};
+\node[dotv] (d) at (1.8,-.9) {$d$};
+\foreach \i/\j in {a/b,c/d,c/r,d/r}\draw[treee] (\i)--(\j);
+\draw[backe] (a)--(r) (b)--(r);
+\node[smalltxt] at (0,-1.86) {$n=5,\quad L=6,\quad\Delta=1$};
+\draw[-{Stealth},ink,line width=1pt] (2.65,0)--(3.6,0);
+\begin{scope}[shift={(7,0)}]
+\node[panel] at (0,1.85) {(b) Two blocks};
+\foreach \i/\x/\y in {a/-2.45/.9,b/-2.45/-.9,c/2.45/.9,d/2.45/-.9}
+\node[dotv] (t\i) at (\x,\y) {$\i$};
+\node[dotv,fill=plum!12] (r1) at (-.65,0) {$r$};
+\node[dotv,fill=plum!12] (r2) at (.65,0) {$r$};
+\foreach \i/\j in {ta/tb,tb/r1,r1/ta,tc/td,td/r2,r2/tc}
+\draw[treee,-{Stealth}] (\i)--(\j);
+\node[smalltxt] at (0,-1.86) {$n_i=3,\quad L_i=3,\quad\Delta_i=0$};
+\end{scope}
+\end{tikzpicture}
+\figcap{split}{The two dashed edges form $\delta\{a,b\}$. The same
+cut separates $r$ from the other vertices of the left triangle when
+viewed in that block. Identifying the two copies of $r$ lets the two
+directed circuits be traversed in succession.}
+\end{center}
+
+\paragraph{Why work one block at a time?}
+Deleting a \emph{cut vertex} disconnects the graph. In
+Figure~\ref{split}, the constraints for $\{a\}$, $\{b\}$ and $\{a,b\}$
+count each edge of the left triangle twice, so its mass is at least
+three. The right triangle gives another three. Unit weights attain this
+bound, as does the tour $r,a,b,r,c,d,r$. When we split at $r$, edge mass
+adds but we count $r$ twice. Hence
+$\Delta_1+\Delta_2=\Delta-1$. This is why the additive constants in
+the block estimates matter.
+
+An \emph{extreme point} cannot be written as a strict convex combination
+of two distinct feasible vectors. We start from an optimal extreme point
+$x^0$ and use its \emph{support}, the edges of positive weight.
+Section~1 applies the splitting argument to this support. The later
+cap at one is local to a 2-connected block, where deletion of any one
+vertex leaves the block connected.
+
+\newpage
+\section*{How the two estimates fit together}
+\paragraph{From a search tree to stars.}
+Depth-first search visits an unvisited neighbor recursively before
+trying the next neighbor. In an undirected graph a nontree edge must
+join a descendant to an ancestor, since otherwise the earlier endpoint
+would have finished with a neighbor still unvisited. Group the tree
+edge $uv$ directed away from the root with all such back edges from
+the subtree below $v$ to $u$. If the group contains a back edge,
+call it a \emph{star}. The expansion separates its edges from the other
+edges incident with $u$.
+
+\begin{center}
+\begin{tikzpicture}
+\node[panel] at (0,1.7) {(a) Original star};
+\node[panel] at (7.1,1.7) {(b) Expanded star};
+\foreach \v/\x in {p/-2.45,u/-1.05,v/.55,w/2.1}
+\node[dotv] (\v) at (\x,0) {$\v$};
+\foreach \i/\j in {p/u,u/v,v/w}\draw[treee,-{Stealth}] (\i)--(\j);
+\draw[backe] (u) to[bend left=40] (w);
+\foreach \v/\x in {p/4.0,u/5.4,v/8.6,w/10}
+\node[dotv] (t\v) at (\x,0) {$\v$};
+\node[auxv] (z) at (7,0) {$z_i$};
+\draw[conn] (tu)--(z) node[midway,below,font=\small] {$c_i$};
+\foreach \i/\j in {tp/tu,z/tv,tv/tw}\draw[treee,-{Stealth}] (\i)--(\j);
+\draw[backe] (z) to[bend left=40] (tw);
+\end{tikzpicture}
+\figcap{expand}{The star $i$ contains $uv$ and the dashed back edge $uw$.
+Both ends formerly at $u$ move to the square $z_i$. The connector
+$uz_i$ is new. The edge $pu$ stays at $u$. Only edges relevant to this
+operation are shown.}
+\end{center}
+
+\paragraph{Three kinds of vectors.}
+The capped optimum $x$ assigns weights to the original edges.
+The projection $x'$ keeps the tree weights and reduces some back weights
+for the estimates. The points mixed in Sections~2 and 3 are instead
+vectors $y$ on the expansion. Each is a fractional combination of edge
+sets having the same degree parity as the expanded graph. GST's
+StarReconnectionLP charges the larger of two costs at each star
+in \eqref{tour}. Mixing feasible vectors before taking these maxima
+can lower the sum. The two-point and three-point estimates use different
+mixtures.
+
+\paragraph{Links and charges.}
+A link joins consecutive stars satisfying the conditions in Section~1.
+A matching selects links with no shared star. A signed cover assigns a
+number to each star so the two endpoint numbers together cover the
+required amount on every link. Some numbers may be negative, subject
+to lower bounds. The following illustration sets these lower bounds
+and the additional terms $Q(o_i-h_i)$ to zero.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \v/\x/\c in {A/0/1,B/3/4,C/6/4,D/9/1}{
+\node[dotv] (\v) at (\x,0) {$\v$};
+\node[smalltxt] at (\x,-.68) {$\c$};}
+\draw[treee,-{Stealth}] (A)--(B) node[midway,above] {$5$};
+\draw[ink,dashed,-{Stealth}] (B)--(C) node[midway,above] {$8$};
+\draw[treee,-{Stealth}] (C)--(D) node[midway,above] {$5$};
+\node[smalltxt,anchor=east] at (-.55,.17) {link weights};
+\node[smalltxt,anchor=east] at (-.55,-.68) {charges};
+\end{tikzpicture}
+\figcap{match}{An abstract example of the cover inequalities. The two
+solid links give $H=5+5=10$. Their endpoint sums equal their weights.
+The middle inequality holds too, since $4+4=8$. This illustrates the
+arithmetic without assuming these weights arise from a particular DFS.}
+\end{center}
+
+\paragraph{Why reuse the matching?}
+The first estimate pays $20H$ and the second saves $20\gamma H$.
+With the same matching the combined coefficient is
+$41\cdot20-519\cdot20\gamma=0$. With different matchings a residual
+$820(H_1-H_2)$ could remain. The proof therefore fixes the projection,
+matching and charges together before estimating either tour cost.
+
+\newpage
+\section*{1. Block data and the signed cover}
+Choose an optimal extreme point and restrict to its positive support. Split at cut vertices as in Figure~\ref{split}. At a split into graphs sharing just one vertex, the feasible set on the support is the product of the two cut polyhedra. A local cut extends by placing the other graph with the common vertex. Conversely, any nontrivial cut restricts nontrivially on at least one side. Thus restrictions are positive extreme optima. Tours concatenate and, for $p$ blocks, $\sum_i L_i=L$ and $\sum_i n_i=n+p-1$.
+
+Fix a 2-connected block, reusing $n,L,\Delta$ locally. Write $m$ for its edge count, $x^0$ for its positive extreme optimum, and $d_y(v)=y(\delta v)$. Use the capped optimum $x$ of \cite{code}, \texttt{GeneralCapping}, with
+$\min\{x^0_f,1\}\le x_f\le1$.
+The DFS here is GST's scored DFS, which chooses a unit tree edge whenever the corresponding child group contains a unit edge. A group for tree edge $uv$ consists of $uv$ and all back edges from the subtree of $v$ to $u$. A group with a back edge is a star. Let
+\[
+ O=\sum_{S\text{ star}}(x(S)-2)_+,\qquad r_0=m-n+1,
+ \qquad (z)_+=\max\{z,0\}.
+\]
+Here $r_0$ is the number of back edges. A vertex is partitionable if its incident edges can be partitioned into two sets each of $x^0$-mass one.
+
+For a cycle use the cycle tour directly. Otherwise choose a root of degree at least three. Use the construction in the final paragraph of this section. File names refer to \ar{TSP/Bounds} of \cite{code} unless otherwise indicated. This fixes a projection $0\le x'\le x$ preserving tree values and a witness from \ar{FixedProjectedCover}. For star $i=(u,v)$ use
+\[
+ q_i=x_{uv},\quad a_i=x(\text{backs of }i),\quad
+ w_i=q_i+a_i,\quad t_i=\#\text{backs of }i,\quad \eta_u=d_x(u)-2.
+\]
+Let $o_i$ be the upward back mass from $v$ to its ancestors, $s_i=q_i+o_i$. The nonroot excess and preliminary increase are $e_i=(a_i-1-\eta_u)_+$ and $h_i=\min(e_i,o_i)$. In particular $e_i\le1-q_i$. Set $h_i=0$ at the root. A main star satisfies $w_i>1+\eta_u$. There is at most one per center. A link $i\to j$ has $i$ nonroot, $e_i>0$, $s_i<1$, and $v$ with unique child $w$, so $j=(v,w)$ is main. Call $j$ an override target even without $e_i>0$ when the incoming tree edge and upward backs have sum $s_i<1$ and $v$ has one child. The projected back mass $a'_i$ satisfies $(a'_i-1)_+=e_i$ off the root and $q_j+a'_j=2-s_i$ at override targets, by \ar{ProjectedExcessLinks} and \ar{Fixed\allowbreak Projection\allowbreak Recipe}.
+
+Put $P=415/2$, $Q=704/5$, $D=3P/2+Q=9041/20$. As illustrated in Figure~\ref{match}, the witness consists of a matching $\Ma$ of links and signed numbers $c_i$. Write $F_i=P(e_i-o_i)-Q$ and $H=\sum_{i\in\Ma}(F_i)_+$, indexing a matched link by its source. From \ar{ProjectedCoverFloors} and \ar{FixedProjectedCover},
+\[
+ c_i+c_j\ge F_i+Q(o_i-h_i)\quad(i\to j),\qquad
+ c_i+c_j=F_i\quad(i\in\Ma),\qquad \sum_i c_i\le H.
+\]
+The lower bound for $c_i$ is zero except at even tree-degree nonroot centers. There it is $-Q(q_i+h_i)$ if $e_i>0$, and $-Q(1-s_k)$ at an override target of $k$ with $e_i=0$. All other floors are zero. Stars outside the matching endpoints take their floors. Groups without backs and the root give zero. In particular $c_j\ge -Q(1-s_i)$ on every link, since $q_j+h_j\le q_j+e_j=1-s_i$ when $e_j>0$.
+
+
+\paragraph{One choice of witnesses.}
+In GST's \ar{ConstructedGeneralPairContext} retain the projection budget as well as the partition property when invoking \ar{exists\_fixed\_projection}. The budget is the discarded fourth property. Construct the guarded points and take the cover they return. The two-point proof accepts any such cover. Thus no equality between matchings computed by different procedures is needed.
+\newpage
+\section*{2. The two-point estimate with signed charges}
+As in Figure~\ref{expand}, for each star $S=(u,v)$ redirect the $u$ ends of its edges to a fresh vertex $z_S$ and add a connector $c_S=uz_S$. We identify original edges with their representatives. GST's Theorem 4.1 and (58) give a polynomial-time tour of length at most
+\begin{equation}\label{tour}
+ n-1+y(N)+\sum_S\max\{y_{c_S},\ t_S-y(S)\}
+\end{equation}
+for any vector $y$ on this loopless expansion in the unit box satisfying, for all cuts $C$ and odd subsets $D\subseteq C$,
+\begin{equation}\label{blossom}
+ y(D)+\sum_{f\in C\setminus D}(1-y_f)\ge1.
+\end{equation}
+These inequalities describe the convex hull of edge sets with degree parity equal to the ambient degrees. At a partial expansion, any such vector lifts to a further expansion. Decompose into integral sets and choose each new connector to give its new vertex the required parity. The old center then has correct parity as well \cite[Lemma I.4]{gst}. The root connector is forced to one by parity at the original root.
+In these formulas $N$ is the set of tree edges with no star. We write $c_S$ in edge subscripts for the connector, distinct from the signed number $c_i$ above. Set
+\[
+ \tau_i=(1-\max\{0,2-w_i,w_i-\eta_u\})_+,\qquad
+ \zeta_i=\max\{\tau_i,(a_i-1)_+-e_i\}.
+\]
+For the first feasible point $Y$, set $d_i=e_i$ off the root except on links, and set $d_{\rm root}=0$. On a link $i\to j$ take
+\[
+ d_i=\min\{e_i,\ o_i+(c_j+Q(1-s_i))/P\}.
+\]
+The receiver floor ensures $0\le d_i\le e_i$. GST Lemmas I.2--I.3 apply because $d_i\le\min\{(a_i-1)_+,1-q_i\}$, and the cut proofs use the DFS ancestor property independently of greedy edge comparisons. The tree entries are $1/3+2d_i/3$ ($1/3$ on $N$), back entries are $1-2x_f/3$, and nonroot connectors satisfy
+\[
+ Y_{c_j}\le 1/3+(2/3)\max\{\tau_j,(d_i-o_i)_+\}.
+\]
+Only a center with one child and an incoming nonroot star $i$ has the second term. If positive it gives a link since $d_i\le1-q_i$.
+
+\paragraph{Second point $Z$.}
+Take tree entries $q_i/2+h_i$, values $x_f/2$ on $N$ and $1-x_f/2$ on backs. All nonroot connectors will have $Z_{c_i}\le w_i/2$. We give the feasibility argument because increases here include positive stars without a link.
+First expand only nonroot main stars. At such a center $u$ write $m_u=2+\eta_u-w_S<1$ for the ordinary mass left on its original vertex. Give the connector $m_u/2$ when the original tree degree is even, and $1-m_u/2$ when odd. Both values are at most $w_S/2$, and a link target has connector value $s_i/2$ for incoming link $i$. All coordinates lie in the unit interval.
+
+Call the new vertex at a split center its proxy and let an unsplit vertex be its own proxy. Either contribution of an ordinary edge to \eqref{blossom} is at least $x_f/2$, since $h_S\le1-q_S$. Either contribution of a connector is at least $m_u/2$. If a cut separates proxies, move each original vertex to the side of its proxy. Ordinary crossing half-mass increases by at most the sum of $m_u/2$ over crossing connectors. The resulting ordinary cut has mass at least two in $x$, proving \eqref{blossom}.
+
+Otherwise the shore $X$ away from the proxies consists only of split originals. Start with $D_0$ containing all crossing ordinary tree edges and exactly the crossing connectors with even original tree degree. This has even cardinality, since each original in $X$ retains its tree degree minus one ordinary tree edges and internal edges count twice.
+
+The value for $D_0$ is $M_X+\sum h_f$, with the sum over crossing ordinary edges (zero except on raised trees). Here $M_X$ is the mass of distinct ordinary edges touching $X$, counted once. Indeed the connector half-masses plus the crossing ordinary half-masses give this identity. A crossing raised tree goes from a proxy to its child $v\in X$. Its $x_f+h_f\le q_S+o_S\le m_v$ since the parent and upward backs stay at the original vertex. Thus $M_X$ dominates every crossing $x_f+h_f$ and every crossing $m_u$.
+
+Any odd $D$ toggles at least one membership relative to $D_0$. The change on an ordinary edge is $1-x_f-2h_f$, and on a connector it is $1-m_u$. Allocate each toggled ordinary edge its own $h_f$ from the initial sum. Each change after this allocation is nonnegative and any one of them plus $M_X$ is at least one. This proves feasibility on the partial expansion.
+
+Lift to the remaining stars. At each newly split auxiliary singleton take $D$ consisting of just the tree edge. Then \eqref{blossom} bounds the connector by the tree value plus the sum of the back complements, which is $w_S/2$ for these unraised stars. This completes the proof.
+
+\paragraph{Signed accounting.}
+Mix $W=(1-\lambda)Y+\lambda Z$, $\lambda=Q/D$. Subtract the baseline $B_i=(1-\lambda)/3+\lambda w_i/2$ from both arms of \eqref{tour}. For the deficit arm,
+\[
+ D(t_i-W(i)-B_i)=P(a_i-1-d_i)-Q(q_i+h_i)\le P\zeta_i+c_i.
+\]
+If $d_i<e_i$, substitute its link formula and use $c_i+c_j\ge F_i+Q(o_i-h_i)$. Otherwise use the floor, observing $q_i\ge1-s_k$ at an override target of $k$ with $e_i=0$.
+
+For a main star, $\tau_i=0$. At even tree degree the reduction in the second connector relative to $w_i/2$ is $w_i-1-\eta_u/2$. This is at least $q_i+h_i$ when $e_i>0$, and at least $1-s_k$ at an override target of $k$. Thus the connector arm after scaling is also at most $P\zeta_i+c_i$ whenever there is no positive incoming term. For a positive incoming term at $j$, the center has tree degree two. The scaled connector excess is at most
+\[
+ P(d_i-o_i)-Q(1-s_i)\le c_j
+\]
+by the definition of $d_i$. This is where negative cover values are essential.
+
+At each nonroot center, $\sum_i\zeta_i\le\eta_u$. Each summand is at most $\eta_u$, and each positive one is at most $w_i-1$. For two or more positive terms use disjointness and total mass $2+\eta_u$. At the root the connector is one and the deficit is at most $1+(P/D+\lambda/2)\eta_{\rm root}$ by $w_{\rm root}=2+\eta_{\rm root}$. The $n-2$ remaining groups, including individual edges in $N$, have mass $L-2-\eta_{\rm root}$. Therefore
+\[
+ \ell\le n+(n-2)(1-\lambda)/3+\lambda(L-2)/2+2P\Delta/D+H/D,
+\]
+which is \eqref{two}.
+
+
+\newpage
+\paragraph{Why the three-point witness is compatible.}
+Use GST's \ar{ProjectedGuardedPQZConstruction}. Denote the first and guarded second points there by $A,R$ and its last point by $Z_3$. These differ from the points used above. On the same expansion take
+\[
+  Y_3=(6225 A+2816 R+1440 Z_3)/10481.
+\]
+Write $U_i,V_i$ for the two scaled arms of the first two points as defined by \ar{pqConnectorArm} and \ar{pqDeficitArm}. With the integer head variable $\nu_i$ and gated dual value $D_0$ from the construction, put
+\[
+ j_i=\max(U_i,V_i)-\nu_i(\max(U_i,V_i)-V_i)-P\zeta_i^{\rm fix},
+ \qquad W_0=48D_0+\sum_i j_i-Q\sum_{i\in\mathcal U}m_i .
+\]
+Here $\zeta_i^{\rm fix}$ is GST's fixed projection charge and $\mathcal U$ is the union of the projected zero and positive terminal guard sets. The variables $m_i$ are their simultaneous savings. These formulas are \ar{guardedNormalizedHeadCost} and the left side of \ar{CanonicalGlobalBudgetOfPairs}. The construction bounds the sum of the mixed maxima after normalization by the sum of joint terms plus $48D_0$. Its nonremovable saving counts the intersection of the two sets twice. Nonnegativity on the union permits dropping the duplicate. The proof of \ar{physical\_three} keeps $W_0$ symbolic until Section 7.
+\section*{3. Which pairs can contribute to $H$?}
+For a matched link $i\to j$ suppress the source subscript, let $g=1-q-e$, $s=q+o$, and write $t=t_i$, $r=t_j\ge1$. The actual maximum $M$ of the source group in $x$ satisfies $q\le M\le s$, by the scored or greedy comparison. The projected back mass is $1+e=2-q-g\le tM$. Thus
+\[
+ F=P(1-s-g)-Q>0\quad\Longrightarrow\quad
+ s+g<1-Q/P<13/40,\qquad t\ge6.
+\]
+Indeed $2\le(t+1)s+g$. The tree edge entering the source center has value at most $g$, by subtracting the source group from its degree. Hence the source is never \ar{HSourceFrozen} for $F>0$, by \ar{MatchedHGain} and \ar{PairIncomingBudget}. Put $\ga=41/519$. We retain $\ga F$ from every such pair.
+
+\paragraph{The accounting partition.}
+By \ar{Matching\allowbreak Star\allowbreak Pair\allowbreak Owners} matched links give disjoint star pairs. In \ar{Remaining\allowbreak Matching\allowbreak Partition} a pair is internal unless its source belongs to the allocated leaves or selected high-$q$ groups. The latter cannot contain a positive-weight source. The owner is unmatched, its successor has incoming weight at least $1/2$, and any third member is a matched target (\ar{Selected\allowbreak High\allowbreak QFamily\allowbreak Ownership}, \ar{HighQGroupOwnership}).
+
+Consider the union in \ar{AllocatedLeafHeads}. The back counts of \ar{paidLeafHeads} are discarded as a nonnegative sum in \ar{Global\allowbreak Role\allowbreak Weight\allowbreak Budget}. Restore them to pay $\ga F\le 66.7\cdot41/519<6<4t$ for sources there. The $K$-pairs have an unmatched receiver and cannot contain a matching source, by \ar{KOriginOwnership}. A source in a component union determines an element of \ar{matchingPairsAt} for that component by \ar{MatchingLeafFamilies}, excluding the no-pair case.
+
+\newpage
+\paragraph{The remaining leaf cases.}
+Let $J$ be the sum of the two guarded normalized head costs, before the component charges. For a nonfrozen source, \ar{Projected\allowbreak Nonfrozen\allowbreak Pair\allowbreak Cost} and the bound of each joint term by the maximum of its two arms give $J\le F+60g$. Since $s\ge(2-g)/(t+1)$ and $Pt/(t+1)\ge84$,
+\[
+ F+84g\le P-Q-415/(t+1).
+\]
+For $v=t+1$ we have
+\[
+ 4v+(1+\ga)415/v\ge2\sqrt{1660(1+\ga)}>(1+\ga)(P-Q)+61/5.
+\]
+Using $g\ge0$ gives
+\begin{equation}\label{leaf}
+ J+24g+61/5+\ga F\le4(t+1)\le4(t+r).
+\end{equation}
+This strengthens \ar{Projected\allowbreak Nonfrozen\allowbreak Pair\allowbreak Surplus} only where $F>0$. All other pairs retain the original estimates.
+
+\paragraph{Checking propagation of \eqref{leaf}.}
+In the files below replace the pair cost $J$ by $J+\ga(F)_+$ in the indicated local estimate, leaving the original integer back counts unchanged. Each subsequent sum has coefficient one on the pair cost.
+\begin{itemize}
+\item For multiple pairs, \ar{Projected\allowbreak Matching\allowbreak Pair\allowbreak Half\allowbreak Leaf} uses $J+12\le4(t+r)$, then \ar{Projected\allowbreak Matching\allowbreak Pair\allowbreak Family\allowbreak Cost} sums and \ar{Projected\allowbreak Multiple\allowbreak Pair\allowbreak Leaf\allowbreak Cost} uses at least two pairs per component.
+\item For a sole pair, \ar{Projected\allowbreak Sole\allowbreak Pair\allowbreak Leaf\allowbreak Cost} uses $24g$ to pay the entry shortfall. In \ar{Projected\allowbreak Large\allowbreak Remaining\allowbreak Leaf\allowbreak Cost} the other heads have nonpositive total cost and at least three other backs provide 12 more units.
+\item In \ar{Enlarged\allowbreak One\allowbreak Extra\allowbreak Back\allowbreak Leaf\allowbreak Cost} and \ar{Enlarged\allowbreak Two\allowbreak Back\allowbreak Single\allowbreak Head\allowbreak Leaf\allowbreak Cost}, the scalar steps in \ar{OneExtraBackScalar} and \ar{TwoBackScalar} take $J+24g+61/5\le4(t+r)$ as input. The other-head bounds use $24g+16$ and $24g+96/5$ plus separately accounted errors. The same substitution applies to the direct sum in \ar{TwoOneBackLeafCost}. The counts one and two here refer to backs outside the pair.
+\end{itemize}
+The component families sum these bounds in the derivation of \ar{Canonical\allowbreak Extended\allowbreak Remaining\allowbreak Root\allowbreak Matching\allowbreak Budget}. Equivalently, assign each such leaf pair a deduction $\ga(F)_+$ from its final allowance of four times its back count. The components, residual transfers, guard charges and incidence counts do not depend on these numerical deductions.
+
+\paragraph{Why the extra term enters only once.}
+Write $T$ for the component entry coverage, $X$ for the sum of the costs of heads outside the pair, $h$ for their back count and $\varepsilon$ for the error allowed by the corresponding leaf lemma. In the one-extra and two-extra cases the required inequality follows by adding
+\[
+ J+\gamma F+24g+61/5\le4(t+r),\qquad
+ X+24(2-T)\le24g+4h+61/5+\varepsilon .
+\]
+For the two one-back heads use $\max(T,1)$ in place of $T$ as in the original lemma, where $18\le 8+61/5$. The second inequality is independent of $J$. In the sole-pair case $2-T\le g$ and $X=0$. For a large leaf use $X\le0$, $4h\ge12$ and the flat charge $24$. For multiple pairs, two charges of $12$ cover the flat charge. This explains why the strengthened local bound survives family summation without modifying the coverage error or the allocation of guards.
+\newpage
+\section*{4. Internal pairs}
+Let $i_0,j_0\in\{0,1\}$ be the selected-head indicators of the two stars. Write $b_i$ for the original nonpartitionability label (one for nonpartitionable), $z=q_j$, $a=a'_j=2-s-z$. Let $C_{ij}$ be the left-hand side of the pair inequality in \ar{General\allowbreak Pair\allowbreak Payment\allowbreak Interface}, namely the two current selected head costs minus 24 times the target's retained residual plus 24 times the source's incoming debt. Use $b'_j=1$ if $a>1$ and the target center is nonpartitionable, and zero otherwise. Let $\sigma_i$ be the decrease in the source incidence charge defined in Section 5. It is zero on unselected sources. We claim, when $F>0$,
+\begin{equation}\label{pair}
+ C_{ij}-\sigma_i+\ga F\le 4(t+r)+2(b_i+b'_j)+
+ \frac{162}{19}\,\mathbf{1}_{\{i_0=j_0=1,\ r\ge3\}}.
+\end{equation}
+For $F\le0$ use \ar{General\allowbreak All\allowbreak Pair\allowbreak Payments}. The $t\ge3$ credit condition is automatic for $F>0$.
+
+\paragraph{Reduction to scalar quantities.}
+Use \ar{GeneralPairLocalData} for the debt bound $g$, the selection bits and the target mass identity. We have
+\[
+ C_{ij}-\sigma_i\le F+24g+S+T.
+\]
+For $i_0=0$ take $S=60g$ by the nonfrozen force bound. For $i_0=1$ take $S=24e+I_i-\sigma_i$ by \ar{CanonicalHeadLoad}, where $I$ is the refined incidence charge. With $j_0=0$ use $T=0$ by \ar{Selected\allowbreak Source\allowbreak Any\allowbreak Target\allowbreak Cost} or the nonfrozen bound when neither head is selected.
+
+For $j_0=1$ take $T=0$ if $r=1$ by \ar{Count\allowbreak One\allowbreak Canonical\allowbreak Load}. For every $r$ the target contribution can be bounded by 56, and the selected source contribution can also be bounded by 56 (\ar{ScoredUniformNetLoad}). These bounds follow by dropping a nonnegative retained residual and any target gain. For $r\ge2$ the sharper option is
+\begin{align*}
+ T&=24(a-1)+I_j-24\beta-G,\\
+ \beta&=\begin{cases}
+ \max\{\min(z,1-z),\min(u,a/2)\},&a>1,\\
+ 0,&a\le1,
+ \end{cases}\\
+ G&=\mathbf{1}_{\{z\ge13/40\}}\pos{Q(1-g)+P(z-1)-(24\min(z,1-z)-4)_+
+      -48z\,\mathbf{1}_{\{a\le1\}}}.
+\end{align*}
+Here $u$ is the outgoing back mass at the target child capped at one minus the target group maximum if scored, and zero if greedy. For $a>1$ use \ar{Selected\allowbreak Positive\allowbreak Target\allowbreak Net\allowbreak Pair\allowbreak Cost} and the coupon definition in \ar{Projected\allowbreak Outgoing\allowbreak Coupon}. For $a\le1$ use \ar{Selected\allowbreak Guarded\allowbreak Target\allowbreak Pair\allowbreak Cost} and the uncouponed load. The second affine expression inside each of the two GST gain maxima simplifies to the displayed expression using $a=2-s-z$, $s=q+o$, $e=1-q-g$. The whole nonnegative gain is at least $G$. We use both formulas on their respective sides of $a=1$, allowing both closed boxes to contain the boundary.
+
+\paragraph{Scored and greedy bounds.}
+For $4\le k\le25$, write $c_k,l_k,h_k,p_k$ for the coefficient, lower gate, upper gate and incoming threshold of \ar{ScoredParameters}. In order for $k=4,5,6,7,8,9$--$17,18$--$25$, the two lists are
+\[
+ c_k=(.10,.45,.50,.52,.57,.50,.50),\quad
+ h_k=(.430,.422,.407,.368,.344,.400,.200).
+\]
+Also $p_k=.09$ through eight and $.12$ thereafter, $l_4=.36$, and otherwise
+$l_k=\max\{1/k,2/(k+1)-.06,6/(5(k+1))+.028\}$.
+Scoring is possible only for these counts. At a scored source $l_t\le M\le h_t$ and $M\le q+c_t o$. A greedy source has $M=q$ and, if $t\le25$, $q\le l_t$ or $q\ge h_t$ or $g\ge p_t$ by \ar{Actual\allowbreak Greedy\allowbreak Gate\allowbreak Complement}. At a scored target, the maximum $N'$ lies in $[l_r,h_r]$, $q\le p_r$ and $z\le N'\le\min(z+c_r u,1-u)$ by \ar{Scored\allowbreak Successor\allowbreak Packing} and the winning benchmark. A greedy target has $N'=z$. In either case $a\le rN'$.
+
+If $t$ is even and $b_i=0$, then $1-g\le t M/2$. Indeed the projection respects two unit-capacity parts at a partitionable source by the context's \ar{hparts}. At least one part contains at most $t/2$ of the $t+1$ group edges, and the other has mass at most one (\ar{Good\allowbreak Partition\allowbreak Mass\allowbreak Bound}). For odd $t$ drop the nonnegative label payment.
+
+\paragraph{A second label.}
+Write $N'$ for the target maximum. If $r$ is even and $a>1$, partitionability at the target implies $z+a\le1+(r/2)N'$ by the very same \ar{hparts} property, now used at the target. Thus
+\[
+ 1-s>(r/2)N'\quad\Longrightarrow\quad b'_j=1
+ \qquad (a>1,\ r\text{ even}).
+\]
+The source and target are distinct main stars. Section 6 bounds the cost of marking them simultaneously. The partition argument in Section 5.1 also applies to odd $r$ when four backs have positive ramp.
+
+\section*{5. A stronger charge for a single selected head}
+In GST notation keep the original critical set $C$, consisting of scored heads whose clipped incidence is at most the noncritical charge, and keep the original raw set $R$, consisting of members of $C$ in components with at least two selected heads. Let $I_i$ denote the original refined charge, $I_i^0$ the raw critical charge, $a'_i$ the projected back mass and $B=20720/519$. Make a deduction only for selected sources of internal pairs with $F_i>0$ which are in $C\setminus R$. Set
+\[
+ \sigma_i=I_i-\max\{I_i^0,-B(2-a'_i)\}
+ \quad\text{on this set},\qquad \sigma_i=0\quad\text{elsewhere}.
+\]
+Here $I_i=\max\{I_i^0,-(124/5)(2-a'_i)\}$ on the specified set, so $\sigma_i\ge0$. No selector, flow, critical set or matching is recomputed.
+
+\begin{lemma}\label{single}
+In the conclusion of \ar{GlobalRefinedIncidence} one may add
+$ (B-124/5)\Delta-\sum_i\sigma_i$ to the right side.
+\end{lemma}
+\begin{proof}
+Write $D_r$ for GST's outgoing deficit of a component $r$ and $L_i=a_i-a'_i\ge0$ for its head's projection loss. Within each internal component replace $I_i$ by $I_i-\sigma_i$ and $(124/5)D_r$ by $BD_r$. Where no deduction occurs this only increases the right side. Otherwise the selected heads form a singleton $\{i\}$, by the definition of $R$.
+
+If the component has an empty child, use the first, nonexceptional branch of \ar{Canonical\allowbreak Uniform\allowbreak Incidence}. The branch bounds the left side using the raw critical charge. The reduced charge still dominates it, and $D_r\ge0$. If there are no empty children, the left side is $24(1+0-1)=0$. The incidence-edge count is zero because a singleton center has no internal edges in a simple graph. The shortfall inequality in \ar{Gated\allowbreak Outgoing\allowbreak Coverage} gives $2-a'_i\le L_i+D_r$. Indeed canonical pruning forces at least two outgoing cuts. Their total coverage is at most $a_i$, and the deficit covers the remainder. Consequently
+\[
+ I_i-\sigma_i+48L_i+BD_r
+ \ge -B(2-a'_i)+48L_i+BD_r\ge(48-B)L_i\ge0.
+\]
+Apply \ar{canonical\_dual\_incidence\_sum} with charge $I-\sigma$. By \ar{GatedComponentSums} every selected head belongs to exactly one internal component. By the outgoing-deficit subset bound used in \ar{GlobalRefinedIncidence}, $\sum_r D_r\le\Delta$. The excess coefficient increases by $B-124/5$, proving the assertion.
+\end{proof}
+Only the global inequality is modified. In all later GST expressions keep the original $I$ and carry the deduction as a separate summand until the internal pairs are summed. Thus every unchanged bound still has its original input.
+
+\paragraph{Formal version.}
+In \ar{SharperIncidence.lean} we first lower the floor on all of $C\setminus R$. The lemma \ar{sharp\_discount} proves that the new charge is at most the old one whenever $a'_i\le 2$. Restoring the old charges away from the specified set can only increase the upper bound.
+
+\subsection*{5.1. Incidence bounds for individual stars}
+Let a head have $k$ backs of projected values $b_f$ with total in $[A_0,A]$, each at most $M_0$. Set $R_\mu(b)=((1+2\mu)b-\mu)_+$. Let $R_\mu[A,M_0]$ denote the sum of this ramp on $\lfloor A/M_0\rfloor$ entries equal to $M_0$ and the remaining entry $A\bmod M_0$, with value zero if $M_0=0$. This dominates the true sum by convexity and monotonicity. Transferring mass between two interior entries toward the larger one until one reaches an endpoint does not decrease the sum. Increasing the total mass can only increase this bound.
+
+By \ar{Critical\allowbreak Incidence\allowbreak Combination}, \ar{OldParentIncidence} and \ar{Refined\allowbreak Incidence\allowbreak Charge}, either incidence is bounded by
+{\small\[
+ \max\left\{24\min(k-1,R_{1/2}[A,M_0]),\,
+ \frac{360\min(k-1,R_{9/20}[A,M_0]-1/10)+96\min(k-1,100A/57-1)}{19}\right\}.
+\]}
+Use this for the target and for greedy sources. For a scored source let $U$ be an upper bound on $q+c_t o$. An upper bound for the raw incidence is
+\[
+ I_{\rm raw}^{+}=\frac{\sum_f f_U(b_f)-132}{19},\quad
+ f_U(b)=360R_{9/20}(b)+96\min\left(\frac{U-b}{c_t(1-h_t)},\frac{100b}{57}\right).
+\]
+This follows by replacing the winning benchmark by $U$ in each back payment. For a selected scored source of a positive internal pair,
+\[
+ I_i-\sigma_i\le
+ \begin{cases}
+ I_{\rm raw}^{+},&j_0=1,\\
+ \max\{I_{\rm raw}^{+},-(20720/519)(2-A)\},&j_0=0 .
+ \end{cases}
+\]
+Indeed both selected heads lie in the same component by \ar{BothSelectedRawIncidence}, so a critical source then belongs to $R$. For a critical source outside $R$ use the new deduction. A scored head outside $C$ has noncritical charge strictly below its original clipped charge. Since the former is nonnegative and the floor is nonpositive, the raw bound applies to that head too.
+
+\paragraph{A three-point envelope.}
+The switch in $f_U$ occurs at $b_0=57U/(57+100c_t(1-h_t))$. On each side the function is convex. Its graph is thus below the upper boundary of the triangle through the graph points at $0,b_0,U$. Let $L_{ab}$ be the secant line through the points at $a,b$. That upper boundary is the concave function
+\[
+ \max\{L_{0U},\min(L_{0b_0},L_{b_0U})\}.
+\]
+Indeed it is either the long chord or the two short chords, according to which lies higher at $b_0$. Apply Jensen at the average back mass, multiply by $t$, and maximize each line separately on $[A_0/t,A/t]$. This gives an alternative bound to the count argument in Section 9. This step keeps track of the tradeoff between a large ramp and a large payment on the same edge.
+
+
+\paragraph{Refinement for a partitionable target.}
+When $a>1$, and $b'_j=0$, the target tree and backs fit in two parts of projected mass at most one. If $z_0$ is a lower bound on the tree edge and $N$ bounds the value of every back, then the ramp sum is at most
+\[
+ \max_{i,j\ge0,\ i+j\le r}
+ \left\{(1+2\mu)\min\{A,\min(iN,1-z_0)+\min(jN,1)\}-(i+j)\mu\right\}
+\]
+over integer $i,j$. Count only backs with positive ramp in each part, placing the tree edge in the first. Their combined mass has all the displayed upper bounds, which proves the claim. The lemma \ar{part\_ramp\_small} checks this step in Lean. Let $I_{\rm part}$ be the resulting incidence upper bound, using this formula for both ramps. If $I$ was the ordinary upper bound, replace $I$ by $\max(I-2,I_{\rm part})$ when bounding incidence less the target payment $2b'_j$. The two branches are exhaustive and this rule is never combined with a second use of the same label.
+
+\subsection*{5.2. An exact endpoint from the clipped charge}
+Suppose the source is scored and selected, and its partner is unselected. It suffices to check the raw and clipped alternatives separately. Section 9 proves the raw test. For the clipped term, use $2-a'_i=q+g$. After paying for $v=t+1$ backs, the amount still to cover is at most
+\[
+ (1+\ga)(P-Q)+24-4v-
+  \big[(1+\ga)P(q+o+g)+24q+B(q+g)\big].
+\]
+By the winning benchmark, $2\le vq+(57/100)t o+g$. Put $K=(1+\ga)P+24+B$. The square bracket is at least $2K/v$, since $(57/100)K\le(1+\ga)P$ and $K/v\le(1+\ga)P+B$ for $v\ge2$. Now
+\[
+ 4v^2-\big[(1+\ga)(P-Q)+24\big]v+2K
+ =\frac4{519}(v-12)(519v-6224)\ge0.
+\]
+The last inequality holds for every positive integer $v$. The adjacent real root is just below $12$. This is the graph lemma \ar{clipped\_graph}.
+
+\paragraph{Sharpness of this local test.}
+Set $q=s=1/6$, $g=0$, $t=11$ and let the eleven projected backs all be $1/6$. In the closed relaxation with unselected target, one target back and zero label, the clipped branch forces
+\[
+ (1+\ga)\,1927/60+20-B/6\le48 .
+\]
+The final sign constraint requires $20B-576\le2816\ga$. Together they imply $\ga\le41/519$. Both bind at our choice. This is a limiting row of the relaxation. We make no assertion that a graph realizes it. The improvement over the earlier choice $3/38$ is small, but the exact row locates the obstruction within this test.
+\newpage
+\subsection*{5.3. Separating the source and target}
+For $F>0$ we have $0\le q\le s$, $g\ge0$ and $s+g<1-Q/P<161/500$. Consider first the source with the raw charge in the scored selected case, treating its clipped alternative separately as in Section 5.2. Use $I$ for the incidence in this test, $b=b_i$ and $c=b'_j$. After setting aside the cost of one target back, the remaining allowance is
+\[
+ U_0=4(t+1)+2b-(1+\gamma)F-
+ \begin{cases}84g&i_0=0,\\24(1-q)+I&i_0=1.\end{cases}
+\]
+Define $H_* = U_0-1/100+(162/19)i_0$. This local quantity is distinct from the matching weight $H$.
+
+\paragraph{Source inequalities.}
+The lemma \ar{source\_allowance} proves one of the following alternatives.
+\begin{align*}
+ \text{A}\qquad&H_*\ge 35/4+141g,\qquad H_*\ge86/5-52s+141g,\\
+ \text{B}\qquad&g\ge9/100,\qquad H_*\ge22-50s,\qquad H_*\ge141g.
+\end{align*}
+In either case $q\le9/100$ implies $H_*\ge30-50s$. Both alternatives imply
+\[
+ H_*\ge141g,\qquad H_*\ge27/2-30s,\qquad H_*\ge35/4>162/19.
+\]
+For example, in A the first line dominates $27/2-30s$ for $s\ge19/120$ by its first inequality and for smaller $s$ by its second. In B use $20s\le20(161/500)<17/2$. In particular $U_0\ge1/100$ without using any joint selection credit.
+
+\paragraph{Target inequalities.}
+Unselected targets and $r=1$ need only $U_0\ge0$. A selected target with $r=2$ satisfies $T\le4$, so here too there is no need for the joint credit. For $3\le r\le15$, \ar{reserve\_target} proves
+\[
+ T\le H_*+4(r-1)+2c.
+\]
+Together these tests imply \eqref{pair} with $1/100$ to spare on the raw rows. Section 9 gives the linear inequalities used on both sides. At $r\ge16$ simply use $T\le56\le4(r-1)$. For $t\ge60$, even without using the new inequalities, the uniform head bounds give
+\[
+ (1+\gamma)(P-Q)+24(1-Q/P)+112+1/100 <4\cdot61.
+\]
+This also covers an unselected source since $60g<56$. The only test where we have not reserved the additional $1/100$ is the separate clipped alternative.
+\newpage
+\section*{6. Rank and the LP excess}
+Let $B$ be any subset of the nonroot, nonpartitionable centers $u$ with a star whose back edges have $x$-mass strictly greater than $d_x(u)-1$. Write $b=|B|$. For each $u\in B$, the mass outside those back edges is strictly below one. Thus its tree edge has value below one. Unit priority excludes any unit edge among those backs. It follows that $x^0_f\le x_f<1$ on all incident edges, and the total $x^0$-mass toward ancestors is below one. In particular,
+\begin{equation}\label{over}
+ d_{x^0}(u)-2\le 1+O_u,\qquad O_u=\sum_{S\text{ centered at }u}(x(S)-2)_+,
+\end{equation}
+since $d_{x^0}(u)\le d_x(u)<1+x(S)$ for the indicated star.
+
+\begin{lemma}\label{rank}
+Under these hypotheses,
+\[
+ 2r_0+b+2\Delta-O+4\le 2n.
+\]
+\end{lemma}
+GST's original rank estimate uses the number of vertices with $d_{x^0}(u)>2$ in place of $2\Delta-O$. The two estimates may be used together by taking the larger term. The distinction between $x^0$ and $x$ matters even though their objectives agree.
+
+Use a laminar spanning family of tight cuts for $x^0$, oriented away from a root. This is the tight-cut uncrossing theorem used in \cite{code}, Chapter 10, \texttt{exists\_laminar\_tight\_span\_extension}. Add all singleton cuts, including the complement of the root as the top shore. Represent the inclusion tree by attaching the root as a leaf at the top. Each internal node has degree $k\ge3$. Each internal edge is tight. Only leaf edges for vertices with $d_{x^0}>2$ are slack. If $h_0$ counts those leaves and $d_0=\sum_{a\text{ internal}}(k_a-3)$, the tree has $2n-3-d_0$ edges. Hence
+\[
+ m\le 2n-3-d_0-h_0.
+\]
+Indeed the tight rows have full column rank by extremality and positivity. In particular, no edge column vanishes and no two are equal. A graph edge has ones exactly on the tight tree edges along its leaf-to-leaf path.
+
+Fix an internal node of degree $k$. Among its adjacent leaves let $j$ count the slack leaves, $t$ the tight leaves in $B$, and $s$ the slack leaves in $B$. Put $b_a=t+s$. Write $e_a$ for the sum of $d_{x^0}(v)-2$ on the adjacent leaves and $o_a$ for the sum of $O_v$ on them.
+
+\paragraph{Counting marked leaves.}
+We have $b_a\le k-2$. Otherwise $k-1$ marked leaves form a shore separated by the one remaining tree edge. If this edge is slack, it leads to a single leaf, so the whole tree is a star. In a star at least the DFS root and a deepest DFS vertex are unmarked, the latter because all its edges go to ancestors. If the remaining edge is tight, the shore $U$ of marked leaves has cut mass two. A deepest vertex $v$ in $U$ sends mass at least $d_{x^0}(v)/2\ge1$ into $U$, by applying the cut constraint to $U\setminus\{v\}$. These neighbors are ancestors, a contradiction. For $k=3$ and $j=0$ there are no marked leaves. The three incident cuts have mass two each, so each pair of the three branches exchanges exactly one unit, giving a partition at any adjacent leaf.
+
+\paragraph{Counting mass.}
+Two adjacent slack leaves at this node cannot be joined by a graph edge, since its column would vanish. From a fixed tight leaf there is at most one edge to the adjacent slack leaves, since all such columns would coincide. For a marked tight leaf this takes less than one unit. In the sum of the $k-j$ incident tight cut masses, each edge from a slack leaf at this node is counted once. Each marked tight leaf has at least one unit left on edges avoiding those slack leaves, counted at its own cut. Consequently
+\begin{equation}\label{mass}
+ 2j+e_a+t\le 2(k-j).
+\end{equation}
+
+\paragraph{Local inequality.}
+We claim
+\[
+ e_a\le 2(k-3)+2j-b_a+o_a.
+\]
+If $j=0$, use $e_a=0$ and the marked-leaf count, including the trivalent case. For $j\ge2$ or $j=1,s=0$, subtract the upper bound on $e_a$ in \eqref{mass} from the right side. The difference is $6j-6-s+o_a\ge0$. In the remaining case $j=s=1$, use \eqref{over} to get $e_a\le1+o_a$, and $2(k-3)+2-b_a\ge k-2\ge1$. Summing gives $2\Delta\le2d_0+2h_0-b+O$. Substituting the rank bound proves Lemma~\ref{rank}.\hfill$\square$
+
+
+\section*{7. Closing the two inequalities}
+On every internal pair mark the source center if $b_i=1$, regardless of the sign of $F_i$. On positive-weight internal pairs also mark the target center if $b'_j=1$. Each marked star has $a'_i>1$, hence $e_i>0$ and $a_i>d_x(u)-1$. These stars are distinct by the matching. Two of them cannot have the same center since both would have group mass exceeding $1+\eta_u$ and together at most $2+\eta_u$. Let $b$ be their count. Let $W_0$ be the left side of \ar{canonical\_global\_budget\_of\_pair\_payments} in \ar{Canonical\allowbreak Global\allowbreak Budget\allowbreak Of\allowbreak Pairs}. Before the rank inequality, the strengthened sum is
+\begin{equation}\label{ledger}
+ W_0\le P-4+(216+B)\Delta-12O+4r_0+2b-\ga H .
+\end{equation}
+Carry $(B-124/5)\Delta-\sum_i\sigma_i$ from Lemma~\ref{single} through the sum in \ar{Canonical\allowbreak Extended\allowbreak Remaining\allowbreak Root\allowbreak Matching\allowbreak Budget} with the leaf deductions of Section 3. This changes $1204/5$ to $216+B$. Group $-\sigma_i$ with $C_{ij}$ at the corresponding internal pair. Insert \eqref{pair} for positive internal pairs and the original inequality otherwise. The credit indicators are covered by the incidence subtraction by \ar{Matching\allowbreak Adjacency\allowbreak Credit}. Use \ar{GlobalRoleBackBudget}, keeping the unused paid-leaf counts as in Section 3. Drop the nonpositive final guard term. This gives \eqref{ledger} in place of the sum just before GST's use of \ar{hbad}. Each positive matching weight occurs exactly once.
+
+Lemma~\ref{rank} now yields
+\[
+ W_0\le P+4(n-3)+(216+B-4)\Delta-10O-\ga H.
+\]
+By \ar{Physical\allowbreak Role\allowbreak Normalization}, the value $A_3$ of \ar{physicalRoleValue} satisfies $A_3\le W_0-P+415\Delta$, restoring $P$ times the sum of projection charges, which sum to at most $2\Delta$. Use \ar{Physical\allowbreak PQZAccounting} with the same feasible points and guard as \ar{Physical\allowbreak Tour\allowbreak Of\allowbreak Role\allowbreak Budget}, writing $D_3=10481/30$. This gives
+\[
+ D_3\ell\le(4D_3/3+Q/9)n+Q\Delta/3-2(P+Q+48)/3+2A_3/3.
+\]
+Substitution proves \eqref{three}, even with an additional $-200O$ on its right. With the original incidence coefficient and original pair payments, the same rank argument gives $10481\ell\le14524L-8166-80\Delta$.
+
+\paragraph{Combination and gluing.}
+Add $41$ times \eqref{two} to $519$ times \eqref{three}. The two cancellations are exact since $519\gamma=41$ and $519(20B-576)=41\cdot2816$. Dividing by $80$ gives the claimed constants. A cycle satisfies the same inequality by taking its unit tour. A bridge has $L=\ell=2$ and equality with constant $56028$. For $p\ge2$ blocks the total saving is at least $56028p\ge56547$. Restriction to an optimal support and gluing therefore prove the claimed bound using the preceding component estimates.\hfill$\square$
+\newpage
+\subsection*{7.1. How the deductions pass through the archive}
+The following table identifies the intermediate statements of \cite{code}. It is meant to make the change auditable without editing hundreds of lemmas. Let $E=(B-124/5)\Delta-\sum_i\sigma_i$, let $H_L$ be the sum of positive weights on allocated leaf pairs excluding the discarded paid-leaf counts, and let $H_P$ be the corresponding sum on paid leaves. The internal sum is $H_I=H-H_L-H_P$. The selected high-$q$ groups cannot contribute.
+
+{\small
+\begin{center}
+\begin{tabular}{@{}p{.58\linewidth}p{.36\linewidth}@{}}
+\toprule
+File in \ar{TSP/Bounds} & Change to right side\\
+\midrule
+\ar{GlobalRefinedIncidence} & $+E$ at $24$ times dual value\\
+\ar{GlobalRefinedCost} & $+E$ at $48$ times dual value\\
+\ar{CanonicalClippedLeafCouponCost} & $+E$\\
+\ar{CanonicalProjectedAllLeafCost} & $+E-\ga H_L$\\
+\ar{CanonicalProjectedAllLeafSharedBudget} & $+E-\ga H_L$\\
+\ar{CanonicalNoUnpaidLeafBudget} & $+E-\ga H_L$\\
+\ar{CanonicalActualSelectedLeafBudget} & $+E-\ga H_L$\\
+\ar{CanonicalExtendedUnmatchedBoundaryBudget} & $+E-\ga H_L$\\
+\ar{CanonicalExtendedRemainingMatchingBudget} & $+E-\ga H_L$\\
+\ar{CanonicalExtendedRemainingRootMatchingBudget} & $+E-\ga H_L$\\
+\ar{CanonicalGlobalBudgetOfPairs}, before rank & $+(B-124/5)\Delta-\ga H+2\sum b'_j$\\
+\bottomrule
+\end{tabular}
+\end{center}}
+In the last row sum $b'_j$ only over positive internal pairs. The original $2\sum b_i$ is already present. The second row adds the selected-mass identity to the first row, so the dual coefficient doubles while $E$ occurs just once. The leaf step sums the separate estimates for multiple, large, sole, one-extra and both two-extra families. Subsequent steps bound the projection losses, eliminate the remaining leaf count, rewrite the selected costs, pay the high-$q$ and unmatched groups, and separate internal pairs from root heads. Each step keeps the same left coefficient of 48 and uses the previous inequality once.
+
+More explicitly, summing \eqref{pair} over the positive internal pairs and using GST on the remaining ones bounds the internal sum of $C_{ij}$ by its old allowance plus
+\[
+  \sum_i\sigma_i+2\sum b'_j-\ga H_I.
+\]
+The first term cancels the entire deduction in $E$. The unused paid-leaf counts give $-\ga H_P$ as shown in Section 3. This proves the last row, including the coefficient of $H$. 
+\newpage
+\section*{8. The component estimate in Lean}
+The proof uses the following more detailed form of the last sum. It allows an audit of the component argument independently of the tour and rank parts of the proof.
+
+Fix the data in Section 1. In the code, \ar{Simultaneous} is the conjunction in GST's \ar{exists\_current\_\allowbreak projected\_\allowbreak guarded\_PQZ}, with its witnesses exposed. Take $J$ to be the sources of \ar{internalMatchingPairs}. Set $p_i=t_i+t_j$, where $j$ is the matched target, and let $c_{ij}$ denote the GST adjacency indicator, requiring two selected heads with both back counts at least three. Let $u_i=C_{ij}-\sigma_i-(162/19)c_{ij}$ and $\widehat b_i$ be the number of endpoints with projected back mass above one and nonpartitionable center. Then \ar{Paid} requires
+\begin{align*}
+ W_0 &\le P-4+(216+B)\Delta-12O+4\left(r_0-\sum_{i\in J}p_i\right)\\
+     &\hspace{14mm}{}-\gamma\sum_{i\in\Ma\setminus J}(F_i)_++\sum_{i\in J}u_i,\\
+ u_i+\gamma(F_i)_+&\le4p_i+2\widehat b_i\qquad (i\in J).
+\end{align*}
+The pair inequality is \eqref{pair} when $F_i>0$. Otherwise $\sigma_i=0$, the source contributes the original label by \ar{GeneralPairLocalData}, and GST's \ar{all\_general\_pair\_payments} applies. The target flag, if present in that case, only enlarges the allowance.
+
+\paragraph{Checking the first line before using rank.}
+In the penultimate row of Section 7.1 let $R_*$ be the total number of backs charged outside internal pairs, excluding paid-leaf heads. Let $N_*$ count incidence edges, and let $M_*$ be the sum of the unused guards. The inequality before the final substitutions reads
+\begin{align*}
+ W_0&\le P-4+(1204/5)\Delta-12O+4R_*+\sum_{i\in J} C_{ij}\\
+   &\quad{}-(162/19)N_*-QM_*+E-\gamma H_L.
+\end{align*}
+Here $M_*\ge0$ by the union guard bounds. The adjacency theorem gives $N_*\ge\sum c_{ij}$. The disjoint family identity of \ar{GlobalRoleWeightBudget} with its paid term retained gives
+\[
+ R_*+\sum_{i\in J} p_i+\sum_{k\in\mathrm{paidLeafHeads}}t_k\le r_0 .
+\]
+Section 3 gives $\gamma H_P\le4\sum_{k\in\mathrm{paidLeafHeads}} t_k$. Substitute these three bounds and use $H_L+H_P=\sum_{i\in\Ma\setminus J}(F_i)_+$. This yields exactly the first inequality in \ar{Paid}. There is no ratio or tour hypothesis in this input.
+
+\newpage
+\subsection*{8.1. A test using the whole matching}
+One may express the component conclusion using the whole matching. This also gives a quantitative result with no component-payment assumption. Put
+\begin{align*}
+ b_{\rm all}&=\sum_{i\in\Ma}\widehat b_i,\\
+ A&=P-4+(216+B)\Delta-12O+4r_0+2b_{\rm all}-\gamma H,\\
+ S&=2n-(2r_0+b_{\rm all}+2\Delta-O+4),\qquad R=H-\sum_i c_i .
+\end{align*}
+Both $S$ and $R$ are nonnegative, by Lemma~\ref{rank} on all matched pairs and the signed cover identity, respectively.
+
+\begin{lemma}[Whole matching]
+For fixed data, \ar{Paid} holds if and only if $W_0\le A$.
+\end{lemma}
+\begin{proof}
+Sum the pair inequalities in Section 8, cancel the back counts, and use $\sum_{i\in J}\widehat b_i\le b_{\rm all}$. Conversely, choose $J=\Ma$ and $u_i=4p_i+2\widehat b_i-\gamma(F_i)_+$. All the pair inequalities are equalities, and the remaining condition is $W_0\le A$. This is \ar{paid\_iff}.
+\end{proof}
+
+\begin{theorem}[Quantitative block bound]
+For the block data of Sections 1 and 2 there is a simultaneous witness for which
+\[
+ 72629\ell\le100643L-56547+\frac{519}{4}\rho,\qquad
+ \rho=W_0-A-2S-10O-\gamma R .
+\]
+\end{theorem}
+\begin{proof}
+Expansion cancels all labels and back counts, giving
+\[
+ \rho=W_0-\left(P+4(n-3)+(212+B)\Delta-\gamma(H-R)\right).
+\]
+Retain $H-R$ instead of $H$ in the signed estimate \eqref{two}. Substitute this identity for $W_0$ in the physical three-point inequality of Section 7. The weighted sum cancels $H-R$ and $\Delta$ and leaves $519\cdot20\rho/80$. The Lean theorem \ar{quantitative} carries out this argument without \ar{RoleEstimate}.
+\end{proof}
+
+In particular, it suffices to cover a positive excess $W_0-A$ by $2S+10O+\gamma R$. A counterexample to the affine bound on such a block would have to violate this weaker test for every witness giving the physical and signed bounds. A violation of the test by itself does not disprove the tour bound.
+
+\paragraph{How much slack is enough to improve on GST?}
+If $\rho\le \theta L$ uniformly on these blocks for $\theta\ge0$, the same gluing gives leading coefficient $(100643+519\theta/4)/72629$. It is below the GST value precisely when
+\[
+ \theta < \frac{4\cdot24313}{519\cdot10481}=0.01787839\ldots .
+\]
+In particular, allowing $\rho\le L/60$ gives $8051613/5810320=1.3857434702\ldots$. Lean checks this implication for connected simple graphs in \ar{robust\_of\_residual}. The hypothesis \ar{RelaxedEstimate} uses the same quantifiers as \ar{RoleEstimate} with that one residual test in place of \ar{Paid}. Theorem \ar{robust\_of\_boxes} derives this version from \ar{BoxRows (1/60)}.
+
+For perspective, one can even lose $1/10$ per positive matched link and meet this tolerance. Each such link uses at least seven backs, with disjoint endpoints. Hence their number is at most $r_0/7\le L/7$ by the rank bound $m\le 2n-3$ and $n\le L$. A loss of $L/70$ is below the permitted $L/60$.
+\newpage
+\section*{9. Reproduction and scope}
+\paragraph{Constructing the context.}
+For an arbitrary witness of \ar{Simultaneous}, use its admissible drops, witness flow and points in GST's \ar{GeneralPairPaymentContext}. The support and positivity hypotheses come from the block, and the projection supplies the box, tree, mass and unit-part assertions. The capacities $t$ in the context are the nonnegative differences between the maximum arm and deficit arm divided by $48$, extended by zero. They are nonnegative. The remaining fields are exactly the displayed conjunction in \ar{PhysicalThree.lean}. This is the record construction at the end of \ar{ConstructedGeneralPairContext} with the witness data retained. Thus the local arguments apply to the same cover used by the two-point estimate.
+
+\paragraph{Proof dependencies.}
+The build uses Lean 4.34.0-rc2. The audit prints the definitions and theorem types in \ar{extension.log}. The following implications run from a scalar calculation to the conclusion.
+\begin{enumerate}
+\item \ar{small\_of\_boxes} passes from bounded counts to finite sums. The lemma \ar{arithmetic\_of\_small} handles $t\ge60$, the tails in $r$, unselected targets and the alternative clipped charge. In the raw test the source always faces the stronger requirement for two selected heads. When that requirement fails for the actual source, the source must be scored and selected with unselected target, and the clipped bound of Section 5.2 applies.
+\item \ar{of\_arithmetic} and \ar{from\_numeric} prove the positive local payment. The port of GST's \ar{all\_general\_pair\_payments} handles $F\le0$. These are joined by \ar{local\_of\_arithmetic}. The code allows the refund for every selected internal source. The extra refunds on nonpositive pairs are nonnegative. It also counts every marked internal target, which is allowed by the rank argument.
+\item The \ar{Gain} modules, \ar{FeePartition}, \ar{FeeCover}, \ar{Charges} and \ar{budget\_from\_internal} implement the sums of Sections 3 and 7. Theorems \ar{assemble}, \ar{exact\_roles} and \ar{roles\_of\_boxes} yield \ar{RoleEstimate}. This gives the intermediate implication \ar{sharp\_of\_boxes}.
+\end{enumerate}
+Finally \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/BoxProof.lean}{\ar{TSP/BoxProof.lean}} proves \ar{box\_margin} and then \ar{boxes} by dropping the margin. The file \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/GraphicBound.lean}{\ar{TSP/GraphicBound.lean}} applies the implication to this proof. The result has only the graph assumptions of Theorem~\ref{main}.
+
+\paragraph{Verification record.}
+The project audit found no added axioms. The final theorem uses \ar{propext}, \ar{Classical.choice} and \ar{Quot.sound}. Its public graph and optimization definitions are in \ar{TSP/MathlibInterface/Definitions.lean}. The code uses the original edges of the simple graph. The LP imposes nonnegativity and the cut inequalities only. Integer multiplicities with connected support and even degrees represent tours. The graph has no degree bound and $L=n$ is permitted.
+
+\newpage
+\subsection*{9.1. The source inequalities in Lean}
+This section describes the case splits for the proof of Section 5.3. All decimals denote exact rationals. The Lean proofs fix the indicated counts or bound them by the indicated endpoints and then use linear arithmetic. Put $A=2-q-g$, $U=q+c_t(s-q)$, $p=100/57$. Always $A\le tU$ and $U\le s\le161/500$.
+
+\paragraph{Unselected source.}
+Substitute $F=667/10-(415/2)(s+g)$ in $H_*$. For $t\ge26$ the count term alone suffices with the sign constraints. For $6\le t\le25$ use $A\le ts$ to establish A. For the additional inequality when $q\le.09$, keep $A\le t(q+.57(s-q))$ through eight and $A\le t(q+(s-q)/2)$ thereafter. See \ar{Unchosen}.
+
+\paragraph{Selected greedy source.}
+Here $A\le tq$. When $t\ge18$ and $q\ge1/5$, use $I\le28$. Indeed $q\le.322$ and $A\le1.8$, so either ramp sum is at most $.92$ by its slope from zero to $.322$. Substituting this bound in Section 5.1 gives the claim. In the remaining cases with $t\le25$, \ar{greedy\_gate} gives
+\[
+ (t\ge24\ \text{and}\ g\ge.07)\qquad\text{or}\qquad g\ge p_t .
+\]
+This follows for each count from $A\le tq$, $q+g\le.322$ and the gate alternatives of Section 4. In both remaining cases, as well as for $t\ge26$ outside the first case, $q\le.232$. Both ramps vanish and $19I\le96p A-132$. The incoming threshold case yields B and the other cases yield A. The same bounds prove the supplement for $q\le.09$ (\ar{GreedyAllowance}, \ar{GreedyReserve}).
+
+\paragraph{Selected scored source.}
+Let $d=1/(c_t(1-h_t))\le4$ and $X=19I+132$. Count $n$ backs on the positive branch of the $9/20$ ramp, of mass $w$. Then $0\le w\le\min(nU,A)$. Taking one of the two upper bounds on each class of payments in Section 5.1 gives
+\begin{align*}
+ X&\le684w-162n+96\min\{d(tU-A),pA,d(nU-w)+p(A-w)\},\\
+ X&\le96pA+5t.
+\end{align*}
+For the second inequality use the third term of the minimum and $684-96d-96p\ge0$. Substituting $w\le nU$ leaves at most $n((684-96p)U-162)\le5t$ beyond $96pA$. If $n\ge9$, then $684w\le1368<162n$, and the displayed bounds still hold on replacing $(n,w)$ by $(0,0)$. This is \ar{prices} in \ar{PriceCuts}.
+
+\newpage
+For each $6\le t\le10$, use $0\le n\le\min(8,t)$ in the preceding inequalities. For $t=6,10$ also split into $b\ge1$ or $1-g\le(t/2)U$. For $11\le t\le25$ we have $d\le10/3$. Since $684w-162n\le n(684U-162)$, there is a $k\in\{0,t\}$ with
+\[
+ X\le k(684U-162)+\min\{320(tU-A),96pA\}.
+\]
+Keep $X\le96pA+5t$ as well. For each count the resulting linear systems imply A and the supplement. The proofs are \ar{X6} through \ar{X10}, then \ar{X11}, \ar{X16}, \ar{X21}, joined in \ar{ScoreReserve}.
+
+\subsection*{9.2. The target inequalities in Lean}
+Write $y=z$, $N=N'$, $J=I_j$ and $a=2-s-y$. If $a\le1$, then $y\ge1-s$. The two ramp sums are at most $3/2$ and $29/20$, so $J\le36$. With $G\ge159.5y-74.7-140.8g$ this gives $T\le4$. For $a>1$ and $r=2$ use $N=y$, $3y\ge2-s$, $J\le24$ and $\beta\ge1-y$. Substitute both branches of the force term of $G$ to get $T\le4$.
+
+\paragraph{Counting the positive ramps.}
+For $a>1$ and $r\ge3$ it suffices to consider the two upper bounds $J\le24R_{1/2}$ or $19J\le360R_{9/20}+96pa-132$, where the ramps now denote sums. For the applicable $\mu$, some $0\le n\le r$ satisfies
+\[
+ R_\mu\le\min\{(1+2\mu)a-n\mu,\ n((1+2\mu)N-\mu)\}.
+\]
+A positive sum requires $n\le8$ since $a\le2$. For $n\le3$ use three times the positive part of the per-edge bound. For $n=4$, $N=y$ and $c<1$, retain the additional inequality $R_\mu\le(1+2\mu)(1+y)-4\mu$. Indeed Section 5.1 has $i+j=4$. If $i\le1$ the active mass is at most $y+1$. Otherwise $j\le2$ gives at most $(1-y)+2y$. The other counts range from five to eight. See \ar{Reserves} and \ar{TargetCuts}.
+
+\paragraph{Greedy target.}
+With $N=y\le1/2$, use $\beta\ge y$, $a\le ry$ and $G\ge\max(0,183.5y-62.7-140.8g)$. Apply A or B in each of the ramp cases (\ar{YStrong}, \ar{YHigh}). With $y\ge1/2$, use $\beta\ge1-y$, $G\ge207.5y-74.7-140.8g$ and $H_*\ge141g$ (\ar{big\_tree}). These linear comparisons give the target inequality.
+
+\paragraph{Scored target.}
+We have $\beta\ge y$ and either $N\le y+c_r\beta$ or $N\le s$ and $2\beta\ge a$. Indeed if the outgoing mass after capping exceeds $\beta$, then $\beta\ge a/2$ and $1-N>\beta$, giving $N< (s+y)/2$ and hence $N<s$ since $y\le N$. For $r=4,5,6$--$8,9$--$15$ use respectively the upper bounds
+\[
+ (c_r,N)\le(.10,.430),\quad(.45,.422),\quad(.57,.407),\quad(.50,.400).
+\]
+For four also use $N\ge.36$ and $a\le4N$. Through eight, $q\le.09$ implies $H_*\ge30-50s$. Thereafter use $H_*\ge27/2-30s$. The files \ar{YS4}, \ar{YS5}, \ar{YS6} and \ar{YS9} check both incidence alternatives, using just $G\ge0$. The files \ar{Target} and \ar{Recv} assemble the cases.
+\newpage
+\section*{10. A further bound from small LP entries}
+Let $x^0$ be any optimal extreme point and define
+\[
+ Z(x^0)=\sum_{f:\,x_f^0>0}(1-20000 x_f^0)_+.
+\]
+Zero entries are excluded. This quantity depends only on the original solution, so it can be evaluated before constructing the DFS.
+
+\begin{theorem}[Lean verified, with a correction for small entries]\label{extra}
+For $n\ge3$ we also have
+\[
+ 38759526679\,\ell\le53709604756\,L-30177094554-1461504\,\Delta+346173\,Z(x^0).
+\]
+If all positive entries are at least $1/20000$, the leading coefficient becomes \[53709604756/38759526679=1.385713638889\ldots.\]
+\end{theorem}
+\noindent\textit{Proof.} Increase $\gamma$ by $\lambda=1/6670$, keeping $B$ fixed. On a positive pair $\lambda F\le1/100$ since $F\le667/10$. For a paid leaf the unused allowance in Section 3 exceeds this amount. In the other contributing leaf cases one may use the stronger multiplier directly. With $\gamma'=\gamma+\lambda$, the required discriminant test is
+\[
+ (61/5+(1+\gamma')(P-Q))^2<6640(1+\gamma').
+\]
+Indeed put $v=t+1$. From $v(F+84g)\le(667/10)v-415$ and $g\ge0$, it suffices that
+$4v^2-(61/5+(1+\gamma')\,667/10)v+415(1+\gamma')\ge0$. The test above gives this for all $v$. This proves the leaf estimate when $F>0$. The other branch uses the original estimate with zero fee.
+
+For internal pairs, \ar{box\_margin} proves both tests of Section 5.3 after reserving $1/100$. This covers the raw and greedy tests, including unselected sources. For $r\ge16$ use the strengthened first test and $56\le4(r-1)$. For $t\ge60$ the strict tail estimate of Section 5.3 has more than $1/100$ to spare. The clipped alternative still needs separate treatment.
+
+For $6\le t\le25$ put $D=t(q+57o/100)+q+g-2\ge0$. The slack in the clipped estimate of Section 5.2 is at least
+\[
+ 50o+100g+10D+\tfrac3{10}\mathbf1_{\{t\ne11\}} .
+\]
+This follows by substituting $q=(2+D-57to/100-g)/(t+1)$ and comparing coefficients for the twenty integer counts. See \ar{clipped\_stability}. For $t=11$, the packing inequality gives $s+g\ge1/6$ and $F\le1927/60$. Hence $\lambda F<1/200$.
+\par
+
+\newpage
+\noindent\textit{Proof of Theorem~\ref{extra}, continued.}
+Let $f$ be the tree edge entering this source center. Section 3 gives $g\ge x_f\ge\min(x_f^0,1)$. Consequently
+\[
+ \lambda F\le 100g+\tfrac1{200}(1-20000x_f^0)_+ .
+\]
+The only possible loss thus comes from a small positive edge. The entering edges are distinct. Indeed positive sources are main stars with different centers, and each nonroot center has its own entering tree edge. Their total additional cost is at most $Z(x^0)/200$. The nonpositive pairs require no change.
+
+Repeat the linear sums in Section 7, replacing $\gamma$ by $\gamma+\lambda$ and adding $Z(x^0)/200$ in \eqref{ledger}. The coefficient of $W_0$ in the scaled inequality \eqref{three} is $20$. Hence the second estimate becomes
+\[
+ 10481\ell\le14524L-8166+(20B-576)\Delta-20(\gamma+\lambda)H+Z(x^0)/10.
+\]
+Add $273989$ copies of \eqref{two} to $3461730$ copies of this estimate. Since $273989/3461730=\gamma+\lambda$, the matching weights cancel. The coefficient of $\Delta$ becomes $-1461504$. Retain this term. A cycle satisfies the bound directly. A bridge has $\Delta=0$ and contributes saving $2(53709604756-38759526679)=29900156154$.
+
+When restricting $x^0$ to its positive support, the LP value, extremality and $Z$ are preserved. At an articulation, the two restrictions are optimal extreme points of the two pieces by \ar{articulation\_optimal\_extreme\_restrictions}. Their LP values and $Z$ terms add exactly. Their vertex counts add to $n+1$, so $\Delta_1+\Delta_2=\Delta-1$. Even two bridge savings satisfy
+\[
+ 2\cdot29900156154\ge30177094554+1461504.
+\]
+The additional $1461504$ pays for the shared vertex. Gluing the two tours proves the stated bound by induction on the sum of the vertex and edge counts.\hfill$\square$
+\newpage
+\section*{11. Comparing the bounds}
+Let $U(L)=(100643L-56547)/72629$ and let $W(L,n,Z)$ be the upper bound on $\ell$ in Theorem~\ref{extra}, after division by $38759526679$. For every connected simple graph with $n\ge3$, the minimum of the two bounds is valid for any optimal extreme vector. It is safe to use $U(L)$ without examining that vector.
+
+\paragraph{Unrestricted comparison.}
+The GST archive \cite{code}, \ar{GeneralGluing.lean}, has a saving of $8086$ for connected graphs and $8166$ in the positive block estimate, both before division by $10481$. Exact subtraction gives
+\[
+ \frac{14524 L-8086}{10481}-U(L)=\frac{24313 L+5391013}{761224549}>0.
+\]
+For comparison with the stronger block estimate the numerator becomes $24313 L-419307$, positive exactly when $593L>10227$. This distinction matters for the real-valued comparison on small blocks. The uniform leading coefficient is strictly better in both comparisons.
+
+\paragraph{When the refinement helps.}
+The exact comparison in \ar{weighted\_comparison} is
+\[
+ W(L,n,Z)<U(L)
+ \iff
+ 25142198817 Z<269361(593L-10227)+106147574016\Delta .
+\]
+In particular, if $Z=0$ and $n\ge18$, the refinement is strictly stronger, including when $L=n$. Even with some tiny positive entries, the LP excess can offset their cost. The zero entries of $x^0$ contribute nothing throughout.
+
+\paragraph{What changes after rounding down?}
+At $L=282$, the stronger GST block estimate rounds down to $390$ and $U$ to $389$. At $L=n=11075$ and $Z=0$, $U$ rounds down to $15346$ and $W$ to $15345$. These examples compare integer upper bounds. They make no assertion of tightness or of an observed change in the optimal tour.
+
+\paragraph{Formal statements.}
+The file \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineBound.lean}{\ar{RefineBound.lean}} proves Theorem~\ref{extra} as \ar{weighted\_graphic\_bound}. The special case is \ar{separated\_graphic\_bound}. In \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/Improvement.lean}{\ar{Improvement.lean}}, \ar{weighted\_certificate} proves existence of a suitable extreme point and the minimum bound. The theorem \ar{improved\_tour\_of\_cut\_weights} proves existence of a tour at the improved unrestricted factor for any feasible cut vector, including the one-vertex case. The proof of the ratio assumes at least two vertices. No complexity assertion is included.
+
+\newpage
+\section*{12. Verification guide}
+The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/graphic-tsp/lean}{Lean project} includes an axiom audit, kernel replay and numerical checks. Run \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/restore.py}{\ar{restore.py}} to restore the pinned GST sources. Start with \ar{TSP/MathlibInterface/Definitions.lean}. Its public declarations agree with the GST source after the imports. They express feasibility on original graph edges with no degree equalities or upper caps.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.31\linewidth}p{.62\linewidth}@{}}
+\toprule
+Source file & Role in the proof\\
+\midrule
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/GraphicBound.lean}{\ar{TSP/GraphicBound.lean}} & Unrestricted theorem and comparison of leading coefficients.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/TSP/BoxProof.lean}{\ar{TSP/BoxProof.lean}} & Numerical estimates with the additional $1/100$ margin on the bounded rows.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/WeightedPairs.lean}{\ar{WeightedPairs.lean}} & Internal pairs, the eleven-back exception and injectivity of the entering edges.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineLeaf.lean}{\ar{RefineLeaf.lean}} & Leaf families with $\gamma'=273989/3461730$.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineLedger.lean}{\ar{RefineLedger.lean}} & Combination of leaf estimates and coverage of matching fees.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineCosts.lean}{\ar{RefineCosts.lean}} & Charge for internal pairs, role sums and the simultaneous three-point estimate.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineGlue.lean}{\ar{RefineGlue.lean}} & Restriction to support and gluing at articulation vertices with the same original vector.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/RefineBound.lean}{\ar{RefineBound.lean}} & Weighted bound on blocks and transfer to Mathlib graphs.\\
+\href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/Improvement.lean}{\ar{Improvement.lean}} & Comparison formulas, integer examples and the minimum of the two bounds.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Checks and scope.}
+The proofs are written for Lean 4.34.0-rc2. The audit checks the declarations in the original project and the refinement, rejects new axioms, and permits only \ar{propext}, \ar{Classical.choice} and \ar{Quot.sound} as axiom dependencies. The replay rechecks nonpartial project declarations against external imports. Two compiler-generated recursion workers are excluded. The audit checks their absence from the bodies and types of ordinary declarations. The verification establishes the formal statements. The exposition and the correspondence to the intended problem remain open to human review.
+
+\paragraph{Reproduction.}
+See \href{https://github.com/RobertHildebrand/AI-papers/blob/main/graphic-tsp/lean/README.md}{\ar{README.md}} for commands and versions. The program \ar{check\_constants.py} independently checks the two linear combinations and the finite comparisons with rational arithmetic. None of the formal proofs uses its output.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{gst} S. Gupta, M. Sohrabi and L. Tun\c{c}el, \emph{Approximating graphic TSP by $b$-matchings}, \href{https://arxiv.org/abs/2611.13585v2}{arXiv:2611.13585v2}, Table 2, Theorem 4.1 and Appendix I.
+\bibitem{code} M. Sohrabi et al., \href{https://github.com/Mehrdad-Sohrabi/Graphic-TSP}{Graphic TSP proof archive}. File names in the body refer to \ar{TSP/Bounds} unless indicated. The accompanying index identifies the snapshot and theorem names.
+\end{thebibliography}
+\end{document}

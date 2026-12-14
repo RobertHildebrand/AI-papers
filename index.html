@@ -17,6 +17,22 @@ aside{background:#e4efeb;padding:1rem 1.3rem;margin:1.5rem 0 2rem}
 <h1>AI-generated papers</h1>
 <p>Robert Hildebrand’s collection of AI-generated and AI-assisted drafts in discrete mathematics and optimization.</p>
 <aside>These are exploratory drafts. The Astra 6.3 papers have not been carefully checked. Each Lean project documents the scope of its formal proofs.</aside>
+<article id="graphic-tsp"><small>Robert Hildebrand · OpenAI Codex · December 13, 2026</small>
+<h2>A three-point bound for graphic TSP</h2>
+<p>The unrestricted bound improves the leading coefficient from 14524/10481 to 100643/72629. Lean verifies the general theorem and a refinement for optimal extreme points.</p>
+<a href="graphic-tsp/main.pdf">PDF</a>
+<a href="graphic-tsp/main.tex">LaTeX</a>
+<a href="https://github.com/RobertHildebrand/AI-papers/tree/main/graphic-tsp/lean">Lean proofs</a>
+<a href="graphic-tsp/citation.bib">BibTeX</a>
+<a href="https://github.com/RobertHildebrand/AI-papers/tree/main/graphic-tsp">Files and checks</a></article>
+<article id="scored-dfs"><small>Robert Hildebrand · OpenAI Codex · December 13, 2026</small>
+<h2>Choosing a depth-first search for graphic TSP</h2>
+<p>For every fixed k ≥ 4, the proposed DFS rule gives a coefficient below 4/3 on k-vertex-connected simple graphs of maximum degree at most k+1. Lean checks nine finite certificates. The graph proof and general formula remain unformalized.</p>
+<a href="scored-dfs/main.pdf">PDF</a>
+<a href="scored-dfs/main.tex">LaTeX</a>
+<a href="https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/ScoredDFS.lean">Lean certificates</a>
+<a href="scored-dfs/citation.bib">BibTeX</a>
+<a href="https://github.com/RobertHildebrand/AI-papers/tree/main/scored-dfs">Files and checks</a></article>
 <article id="quadratic-free"><small>Robert Hildebrand · Astra 6.3 · December 13, 2026</small>
 <h2>Null contacts and maximal quadratic-free sets</h2>
 <p>A valid null normal can be added to a quadratic-free cone. This gives a short proof of the homogeneous characterization and leads to a contact test for finite unions. For prescribed directions on the circle, requiring every row to be a facet makes the planar test easier. With integer angular gaps, it drops from weakly NP-complete to a linear-time alternation test.</p>
