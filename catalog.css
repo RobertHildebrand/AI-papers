@@ -143,3 +143,5 @@ footer .wrap{display:block}footer .wrap>a{margin-top:22px}}
  .questions .rating,.questions .page{grid-row:1}.questions .page{grid-column:3}
 }
 @media(max-width:520px){#switcher{gap:14px;justify-content:space-between}#switcher a{font-size:13px}#switcher span{display:none}.tags button{font-size:12px}}
+
+#open-questions{scroll-margin-top:74px}

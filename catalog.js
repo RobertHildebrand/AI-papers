@@ -507,8 +507,16 @@ const articles = [...document.querySelectorAll('article')]
 const tabs = [...document.querySelectorAll('.tabs button')]
 const search = document.querySelector('input')
 const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-‐‑–—]/g,' ')
+// Separate adjacent fields so a title ending in 'ts' and a date starting
+// with 'Posed' cannot create a spurious match for 'TSP'.
+function searchableText(el){
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+  const parts=[]
+  while(walker.nextNode()) parts.push(walker.currentNode.nodeValue)
+  return parts.join(' ')
+}
 articles.forEach(describe)
-const texts = articles.map(el => normalize([el.textContent,el.id,subjects[el.id]?.aliases,...(subjects[el.id]?.topics||[])].join(' ')))
+const texts = articles.map(el => normalize([searchableText(el),el.id,subjects[el.id]?.aliases,...(subjects[el.id]?.topics||[])].join(' ')))
 let selected = 0
 function filter() {
   const terms = normalize(search.value.trim()).split(/\s+/)
@@ -519,7 +527,7 @@ function filter() {
     if (!el.hidden) {
       count++
       const details=el.querySelector('details')
-      if(details && search.value.trim() && [...details.querySelectorAll('.note')].some(note=>terms.every(t=>normalize(note.textContent).includes(t))))details.open=true
+      if(details && search.value.trim() && [...details.querySelectorAll('.note')].some(note=>terms.every(t=>normalize(searchableText(note)).includes(t))))details.open=true
     }
   })
   document.querySelector('#empty').hidden = count>0
@@ -533,7 +541,7 @@ document.querySelector('#empty button').addEventListener('click',()=>{reset();se
 const byId = id => document.getElementById(id)
 const groups = [...document.querySelectorAll('.group')]
 const query = byId('query'), project = byId('project'), kind = byId('kind')
-const rows = groups.map(g=>[g,[...g.querySelectorAll('.claim')].map(el=>[el,normalize(g.querySelector('h2').textContent+' '+el.textContent)])])
+const rows = groups.map(g=>[g,[...g.querySelectorAll('.claim')].map(el=>[el,normalize(g.querySelector('h2').textContent+' '+searchableText(el))])])
 function filterClaims(){
   const terms = normalize(query.value.trim()).split(/\s+/)
   let n=0
@@ -557,7 +565,7 @@ byId('reset').onclick=()=>{clearClaims();query.focus()}
 byId('clearPapers').onclick=()=>{reset();search.focus()}
 const qs=byId('qsearch'), area=byId('qarea'), rating=byId('qrating')
 const questions=[...document.querySelectorAll('.questions li')].map(li=>
-  [li,li.querySelector('small').textContent,normalize(li.querySelector('div').textContent)])
+  [li,li.querySelector('small').textContent,normalize(searchableText(li.querySelector('div')))])
 function filterQuestions(){
   const q=normalize(qs.value.trim())
   const number=/^#?\d+$/.test(q) ? Number(q.replace('#','')) : null
