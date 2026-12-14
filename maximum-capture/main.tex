@@ -1,6 +1,12 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\usepackage{tikz}
+\definecolor{slate}{HTML}{3F5267}
+\definecolor{amber}{HTML}{A64616}
+\definecolor{ice}{HTML}{DFF3EE}
+\definecolor{sand}{HTML}{FCEADE}
+\definecolor{mist}{HTML}{EFF2F5}
 \definecolor{ink}{HTML}{10635D}
 \hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink}
 \newtheorem{theorem}{Theorem}
@@ -16,11 +22,11 @@
 \title{\bfseries Capped tangents for maximum capture\\[3pt]\large Sharp one-row bounds and a computational study of logit location}
 \author{\normalsize Research initiated and directed by Robert Hildebrand\\
 \small AI-generated research draft by OpenAI ChatGPT (GPT-6 Codex)}
-\date{\small December 13, 2026 \quad$\cdot$\quad Independent review pending}
+\date{\small Revised December 14, 2026 \quad$\cdot$\quad Independent review pending}
 \begin{document}
 \maketitle
 \begin{abstract}
-When an individual facility has an attraction larger than the load at a tangent point, the usual linearization of logit capture can substantially overprice that facility. We study an upper bound that charges it only the value of opening it alone less the tangent intercept. We derive exact separation by sorting and characterize the bound as an integral of budget-additive relaxations. On the Boolean cube, we reduce the worst ratio of the concave closure to this bound to two facilities for every increasing concave response. For the logit response we certify that the sharp constant lies in $[0.883704089132,0.883704089133)$. Joint rounding with a cardinality constraint has the smaller sharp universal factor $1-1/e$. We apply the bounds in a direct search and in mixed-integer masters. Across 621 public conditional logit instances, direct search completes all cases with retries. Under a short common target, singleton bounds win on one family and a grouped Gurobi master completes more cases on the other. In a separate comparison on the same 621 instances, adaptive search completes 600 within the short-target protocol, versus 546 with singleton pricing and 542 with fixed refinements. We also test this rule on 500 to 5,000 sites. Equal mean attractions expose a limitation of rowwise bounds and motivate a targeted exchange heuristic.
+We study the choice of a fixed number of stores, products or projects when each group benefits from their combined attraction with diminishing returns. When an individual facility has an attraction larger than the load at a tangent point, the usual linearization of logit capture can substantially overprice that facility. We study an upper bound that charges it only the value of opening it alone less the tangent intercept. We derive exact separation by sorting and characterize the bound as an integral of budget-additive relaxations. On the Boolean cube, we reduce the worst ratio of the concave closure to this bound to two facilities for every increasing concave response. For the logit response we certify that the sharp constant lies in $[0.883704089132,0.883704089133)$. Joint rounding with a cardinality constraint has the smaller sharp universal factor $1-1/e$. We apply the bounds in a direct search and in mixed-integer masters. Across 621 public conditional logit instances, direct search completes all cases with retries. Under a short common target, singleton bounds win on one family and a grouped Gurobi master completes more cases on the other. In a separate comparison on the same 621 instances, adaptive search completes 600 within the short-target protocol, versus 546 with singleton pricing and 542 with fixed refinements. We also test this rule on 500 to 5,000 sites. Equal mean attractions expose a limitation of rowwise bounds and motivate a targeted exchange heuristic.
 \end{abstract}
 
 \section{Introduction}
@@ -35,6 +41,62 @@ We ask three questions. How strong is the best inequality obtained by varying th
 
 Our main theoretical contribution is the dimension reduction in Theorem~\ref{sharp}. At a separating anchor the fractional vector lies in a box intersected by one hyperplane. A vertex of this slice has at most one fractional coordinate. A direct calculation at these vertices yields a sharp bound even when that coordinate corresponds to an arbitrarily large site. This last possibility rules out a stronger estimate obtained by assuming all attractions are bounded by the anchor. We also give an exactness test in terms of subset sums, a discrete strengthening, and a simultaneous rounding result. The one-row result concerns the unconstrained cube. It does not promise an 88 percent solution for \eqref{main}.
 
+\subsection{Which decisions fit the solver?}\label{scope}
+A planner has room for two stores. Two promising locations draw from the same neighborhood. A third looks weaker on its own but reaches customers the first two miss. Which pair should open? The key input is a separate attraction for each site and customer group. A single score per site discards the overlap that determines the answer.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[anchor=west,ink] at (0,3.75) {\bfseries Attractions by neighborhood};
+\node[anchor=west,ink] at (7.15,3.75) {\bfseries Expected customers captured};
+\foreach \y/\lab in {3/A,1.78/B,.56/C}{
+ \node[circle,draw=ink,fill=ice,thick,minimum size=7mm] (\lab) at (.52,\y) {\textbf{\lab}};}
+\node[draw=slate,rounded corners=3pt,minimum width=2.1cm,minimum height=9mm,fill=mist,align=center] (W) at (4.98,2.67) {West\\60 people};
+\node[draw=slate,rounded corners=3pt,minimum width=2.1cm,minimum height=9mm,fill=mist,align=center] (E) at (4.98,.81) {East\\40 people};
+\foreach \s/\t/\u/\lw in {A/W/4/2.4,B/W/3/1.9,B/E/0.25/.6,C/E/2/1.4}{
+ \draw[slate,line width=\lw pt] (\s) -- node[pos=.51,fill=white,inner sep=2pt] {$\u$} (\t);}
+\draw[gray!40] (6.65,0)--(6.65,3.44);
+\foreach \y/\sites/\v/\c in {2.95/AB/60.50/slate,1.86/AC/74.67/ink,.77/BC/72.69/slate}{
+ \node[anchor=east] at (7.98,\y) {\sites};
+ \fill[\c] (8.1,\y-.18) rectangle ({8.1+.064*\v},\y+.18);
+ \node[anchor=west,font=\small\bfseries] at ({8.12+.064*\v},\y) {\v};}
+\draw[gray] (8.1,.22)--(13.22,.22);
+\foreach \v in {0,20,40,60,80}{
+ \draw[gray] ({8.1+.064*\v},.22)--++(0,-.07) node[below,black,font=\footnotesize]{\v};}
+\end{tikzpicture}
+\caption{Choosing two of three stores. Missing links have zero attraction. The line labels give attraction relative to the outside option in each neighborhood. Site B wins on its own, yet the best pair excludes it.}\label{example}
+\end{figure}
+
+In Figure~\ref{example}, sites A, B and C individually capture $48$, $53$ and $26\tfrac23$ people in expectation. The best single store is B. Opening both A and B raises the western load to $7$, but the eastern load reaches only $1/4$. Thus their value is $60(7/8)+40(1/5)=60.5$. Opening A and C instead yields $60(4/5)+40(2/3)=74\tfrac23$. Replacing B with C loses $4.5$ expected customers in the west but gains $18\tfrac23$ in the east. The accompanying \texttt{example.py} enumerates all choices with rational arithmetic and checks the three direct searches against them.
+
+\paragraph{An input test.}
+Can the decision be expressed as choosing exactly $k$ distinct options from a fixed list? For each group, do the selected contributions add, and does the benefit equal the group's weight times its share of total attraction? If yes, the direct solver needs only the weight vector, the site-by-group attraction matrix and $k$. In particular, for fixed outside attraction $b_j>0$ and raw contributions $v_{ij}\ge0$, set $a_{ij}=v_{ij}/b_j$. Then
+\[
+ w_j\frac{\sum_{i\in S} v_{ij}}{b_j+\sum_{i\in S} v_{ij}}
+    = w_j h\left(\sum_{i\in S}a_{ij}\right).
+\]
+An upper limit of $k$ works too when any smaller selection can be extended to $k$ at no cost. Monotonicity guarantees that some optimum then uses the full limit.
+
+\paragraph{Other direct applications.}
+The same calculation applies to the following models under the stated assumptions.
+\begin{itemize}
+\item \textbf{Product assortment.} Select $k$ products. A segment chooses among the offered products and a no-purchase option. If a purchase has the same value across products within a segment, multiply segment demand by that value for $w_j$. Different product margins generally require a different numerator.
+\item \textbf{Several demand scenarios.} Choose sites before seeing a finite scenario. Give every segment--scenario pair a column, multiply its weight by the scenario probability and normalize using its own outside attraction. This solves the expected-value model with a common selection. A worst-case or adaptive objective changes the model.
+\item \textbf{Reducing residual loss.} Suppose a selected project contributes $v_{ij}$ to activity $j$ and residual loss is $c_j/(b_j+\sum_{i\in S}v_{ij})$ with $c_j>0$. Minimizing total loss is equivalent to maximizing the reduction from the empty set. That reduction has the form above with $w_j=c_j/b_j$. A multiplicative guarantee on the reduction need not give the same ratio on residual loss.
+\end{itemize}
+
+\paragraph{Where the theory reaches further.}
+A nondecreasing concave response such as $\log(1+t)$ or $1-\exp(-t)$ still admits the row inequalities and the two-item analysis below. For example, if independent devices detect an event with probabilities $p_{ij}<1$, then the probability of at least one detection is $1-\exp(-\sum_{i\in S}a_{ij})$ with $a_{ij}=-\log(1-p_{ij})$. The row separator in \texttt{separate.py} accepts a response and its derivative. The C++ search uses the logit formula for its values, marginal gains and conditional prices. It would require changes to solve the detection example. Likewise, for a convex cost $f(t)$ on $[0,W]$, $W=\sum_i a_i$, the response $f(0)-f(t)$ fits the row assumptions when $f$ is nonincreasing and smooth. 
+
+More generally, suppose $f$ is smooth and convex but may increase. Put $d=f'(W)$ and $g(t)=f(0)+dt-f(t)$. Then $g(0)=0$, $g''\le0$ and $g'(t)=d-f'(t)\ge0$. An affine upper bound $U(x)$ for $g(a^\top x)$ on binary points yields the valid inequality
+\[
+ y\ \ge\ f(0)+d\,a^\top x-U(x) \qquad\text{for the epigraph }y\ge f(a^\top x).
+\]
+This extends the cuts to convex costs of nonnegative additive loads. The linear correction can change the ranking of selections. Neither monotonicity of the resulting objective nor a multiplicative guarantee follows from the transformation.
+
+\paragraph{Where the feasible set matters.}
+With unequal opening costs, quotas or exclusions, valid row bounds remain valid on the restricted set. A mixed-integer master can enforce those conditions, but the top-$r$ step and greedy starts in the supplied implementations assume a pure count constraint. Capacity-driven reassignment, endogenous prices and interactions that change a site's attraction when another site opens can invalidate the additive load itself. Those require a new model. The experiments cover conditional logit capture and synthetic instances of \eqref{main}. The other applications above are reductions, not additional benchmark claims.
+
 \section{Prior work and scope of the claims}
 Freire, Moreno and Yushimito~\cite{freire} already used a greedy relaxation in a specialized branch-and-bound scheme for maximum capture. Ljubi\'c and Moreno~\cite{lm} developed outer approximation and two classes of submodular cuts. Mai and Lodi~\cite{mai} grouped customers in multicut outer approximation. M\'endez-Vogel, Marianov and L\"uer-Villagra~\cite{omega} compared combinations of cuts and row generation procedures. Legault and Frejinger~\cite{lf} developed a simulation-based method and released conditional logit data, including solutions obtained by multicut outer approximation (MOA) and a greedy, gradient and exchange heuristic (GGX). The conditional problems in their workbooks are the subject of our experiments. Simulation over choice profiles solves a different representation and is outside the timing comparison.
 
@@ -44,7 +106,7 @@ A particularly close antecedent is Si Salem et al.~\cite{wtp}, equation (9) and 
 
 We regard the capped coefficient as an elementary lifting and its integral form as a combination of known relaxations. We make no priority claim for either idea in isolation, for greedy branching, or for the $1-1/e$ factor. The specific results we propose for further scrutiny are the common threshold for separation, the contact and exactness characterization, and especially the sharp two-item formula and its logit constant. Searches covering maximum capture, logit row generation, concave-over-modular optimization, budgeted allocation and correlation gaps did not identify the latter formula. Our access to some articles, including~\cite{omega}, was limited to public previews. This is a qualified assessment of novelty.
 
-\section{A separating threshold for a single customer}
+\section{A separating threshold for a single customer}\label{threshold}
 Suppress $j$ and discard zero attractions, which do not affect the row. Let $h(0)=0$ and take $h$ increasing in the weak sense, concave, and twice continuously differentiable on $[0,\infty)$. Assume $h$ is nonzero. Write $a(S)=\sum_{i\in S}a_i$ and $F(S)=h(a(S))$. For $T\ge0$ set
 \begin{align}
  g_T&=h'(T),\qquad B_T=h(T)-Tg_T,\nonumber\\
@@ -79,6 +141,44 @@ The ratio $M_x(s)/s$ starts at $\sum_i x_i$, decreases strictly once a positive-
 \]
 Scan consecutive sorted intervals with cumulative masses and weighted sums, testing the crossing at interval endpoints. This also handles ties without dividing by zero.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.36cm,y=.73cm]
+\node[anchor=west,ink] at (-.36,5.47) {\bfseries How much to charge a site};
+\draw[->] (0,0)--(4.63,0) node[right] {$a_i$};
+\draw[->] (0,0)--(0,4.8) node[left] {$c_i$};
+\foreach \x in {1,2,3,4}\draw (\x,0)--++(0,-.1)node[below]{\x};
+\foreach \y/\t in {2/2,4/4}\draw(0,\y)--++(-.06,0)node[left]{$\t/9$};
+\draw[densely dotted,slate] (2,0)--(2,2)--(0,2);
+\draw[amber,very thick,dashed] (2,2)--(4.35,4.35);
+\draw[ink,very thick] (0,0)--(2,2) plot[domain=2:4.35,samples=60] (\x,{9*\x/(1+\x)-4});
+\fill[ink] (2,2)circle(2pt);
+\node[anchor=south east,amber] at (3.75,3.84){ordinary};
+\node[anchor=north,ink] at (3.51,2.92){capped};
+\draw[slate,<->] (4,3.2)--(4,4);
+\node[right,font=\footnotesize]at (4,3.62){$4/45$};
+\end{scope}
+\begin{scope}[shift={(8cm,0cm)},x=1.31cm,y=.73cm]
+\node[anchor=west,ink] at (-.38,5.47) {\bfseries Where to place the anchor};
+\fill[ice] (0,0)--(2,2)--(4,3)--(4.38,3)--(4.38,0)--cycle;
+\draw[->] (0,0)--(4.64,0) node[right] {$s$};
+\draw[->] (0,0)--(0,4.8);
+\foreach \x in {1,2,3,4}{
+ \draw(\x,0)--++(0,-.1)node[below]{\x};
+ \draw(0,\x)--++(-.06,0)node[left]{\x};}
+\draw[amber,dashed,very thick] (0,0)--(4.35,4.35) node[above left]{$s$};
+\draw[ink,very thick] (0,0)--(1,1.5)--(4,3)--(4.38,3);
+\draw[densely dotted,slate] (2,0)--(2,2)--(0,2);
+\fill[ink] (2,2)circle(2.3pt);
+\node[above left,ink] at (2,2.13) {$T=2$};
+\node[below,ink] at (3.63,2.66) {$M_x(s)$};
+\end{scope}
+\end{tikzpicture}
+\caption{One customer with $a=(1,4)$ and $x=(1,1/2)$. At anchor two, the coefficient of the large item drops from $4/9$ to $16/45$. The positive crossing on the right determines this anchor. The shaded region lies below $\min\{s,M_x(s)\}$, which is weighted by curvature in \eqref{integral}.}\label{cutpic}
+\end{figure}
+For Figure~\ref{cutpic}, $M_x(s)=1+s/2$ on $[1,4]$, so the crossing is $T=2$. Ordinary concavity gives $h(3)=3/4$. The cap gives $4/9+1/9+(16/45)/2=11/15$. Both bounds exceed the best attainable expectation, as the geometry in Figure~\ref{slicepic} will show.
 
 The same integral proof works for piecewise linear concave responses by placing an atom of size equal to the slope drop at each breakpoint and choosing the smaller side at a tie. Formula~\eqref{integral} explains why it is possible to separate all these budget constraints with one scalar. It also shows that allowing a different distribution for each truncation can lose information. For example take $a=(1,1)$ and $x=(1,1/2)$. The threshold is $3/2$. For logit $C=3/5$, whereas the first site is compulsory, so $\cl=(1/2+2/3)/2=7/12$.
 
@@ -117,7 +217,7 @@ For nonnegative integer attractions with total $W$, the attainable sums follow b
 Define $\gamma(h)$ as the infimum of $\cl(x)/C(x)$ over all finite positive attraction vectors and cube points with $C(x)>0$. We can eliminate both the dimension and the distributional optimization.
 
 \begin{theorem}[Two-item reduction]\label{sharp}
-For every response as in Section 3,
+For every response as in Section~\ref{threshold},
 \begin{equation}\label{ratio}
  \gamma(h)=\inf_{\substack{0\le q\le1\\A\ge T>0}}
  \frac{q h(qT)+(1-q)h(A+qT)}
@@ -141,7 +241,45 @@ If $A\ge T$, then $s=qT$ and \eqref{cap} gives $U_T=qh(T)+p h(A)$. This is preci
 Conversely, choose attractions $(qT,A)$ and marginals $(1,1-q)$ for $0<q<1$. This gives exactly the prescribed threshold and the unique distribution just described. Endpoints have ratio one. Finally $h(qT)\ge qh(T)$ and $h(A+qT)\ge h(A)\ge h(T)$, so relative loss is at most $q(1-q)$. Taking $q=1/2$, $A=T=1$ and $h(t)=\min(t,1)$ yields $3/4$. Smooth strictly concave examples approaching this are $h_d(t)=t(1+t^d)^{-1/d}$ for integers $d\ge2$, whose derivatives are $(1+t^d)^{-1-1/d}$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=4.55cm,y=3.45cm]
+\fill[mist] (0,0)rectangle(1,1);
+\draw[slate] (0,0)rectangle(1,1);
+\draw[->] (0,0)--(1.17,0)node[right]{$z_1$};
+\draw[->] (0,0)--(0,1.19)node[left]{$z_2$};
+\draw[ink,ultra thick] (0,1)--(1,.5);
+\draw[amber,thick,dashed] (1,0)--(1,1);
+\foreach \a/\b in {0/0,0/1,1/0,1/1}\fill[slate] (\a,\b)circle(2pt);
+\fill[ink] (.5,.75)circle(2.3pt);
+\node[ink,below left] at (.65,.64){$z_1+2z_2=2$};
+\node[above right,ink] at (.5,.75){$z$};
+\fill[amber] (1,.5)circle(2.8pt);
+\node[right,amber] at (1,.5){$x$};
+\node[left]at(0,1){$1$};
+\node[below left]at(0,0){$0$};
+\node[below]at(1,0){$1$};
+\draw[densely dotted,slate] (0,.5)--(1,.5);
+\node[left]at(0,.5){$1/2$};
+\end{scope}
+\begin{scope}[shift={(7.3cm,0cm)}]
+\node[ink,anchor=west] at (-.12,3.88){\bfseries Rounding the endpoint $x$};
+\node[draw=amber,fill=sand,rounded corners=3pt,inner sep=5pt] (X) at (.97,1.95) {$(1,1/2)$};
+\node[draw=slate,fill=mist,rounded corners=3pt,inner sep=5pt] (Y) at (4,3.05) {$(1,1)$};
+\node[draw=slate,fill=mist,rounded corners=3pt,inner sep=5pt] (Z) at (4,.85) {$(1,0)$};
+\draw[->,thick,slate] (X)--node[above left]{$1/2$}(Y);
+\draw[->,thick,slate] (X)--node[below left]{$1/2$}(Z);
+\node[right] at (4.7,3.05) {$h(5)=5/6$};
+\node[right] at (4.7,.85) {$h(1)=1/2$};
+\node[anchor=west,ink] at (-.12,0){$\cl(x)=2/3\quad<\quad C(x)=11/15$};
+\end{scope}
+\end{tikzpicture}
+\caption{Why one fractional item suffices. The slice for Figure~\ref{cutpic} is a line segment. Its midpoint $z$ is a mixture of its endpoints. At the endpoint $x$, item 1 must always be present. Only item 2 can be randomized, so no alternative dependence can improve the expectation.}\label{slicepic}
+\end{figure}
+
 This proof also gives a constructive distribution. Repeatedly split a fractional pair to its two maximal feasible endpoints in $P_T$ with probabilities preserving the starting point. Each path ends after at most $n$ splits. Round the last coordinate with its own probability. An individual sample requires no enumeration of the vertices. The random set need not have fixed cardinality.
+
 
 \begin{theorem}[Logit constant, computer-assisted]\label{logit}
 For $h(t)=t/(1+t)$,
@@ -370,7 +508,36 @@ Let the last available majorant have intercept $L$ and sorted coefficients $g_1\
 \begin{proof}
 Every such completion chooses $r$ sites from the suffix beginning at $i$. Its maximum linear value uses the first $r$ terms of that suffix. This maximum decreases weakly with $i$. Each completion has a unique first position.
 \end{proof}
-We visit the children in increasing order and stop once the suffix bound or the inherited bound prevents improvement. This removes the need to recompute prices for successive exclusions. The test uses the intercept and coefficients from the same round. Combining the smallest historical intercept with coefficients from a different round could invalidate it. The inherited minimum of complete upper bounds remains valid.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[anchor=west,ink] at (0,3.87) {\bfseries First site chosen};
+\node[ink] at (6.7,3.87) {\bfseries Prices in descending order};
+\node[anchor=west,ink] at (11.05,3.87) {\bfseries Bound};
+\foreach \i/\name/\u in {1/A/17,2/B/13,3/C/7,4/D/3}{
+ \pgfmathsetmacro{\yy}{4.05-.85*\i}
+ \node[anchor=west]at (.18,\yy){\name};
+ \foreach \j/\price in {1/9,2/8,3/5,4/2,5/1}{
+  \pgfmathsetmacro{\xx}{2.2+1.5*\j}
+  \ifnum\j<\i
+   \node[gray] at (\xx,\yy){$\times$};
+  \else
+   \ifnum\j<\numexpr\i+2\relax
+    \node[fill=ice,draw=ink,minimum width=1.24cm,minimum height=.59cm,rounded corners=2pt]at(\xx,\yy){\price};
+   \else
+    \node[fill=mist,minimum width=1.24cm,minimum height=.59cm,rounded corners=2pt] at (\xx,\yy){\price};
+   \fi
+  \fi}
+ \node[anchor=east]at(11.86,\yy){$\u$};
+}
+\draw[amber,dashed,thick] (0,1.925)--(14,1.925);
+\node[anchor=west,amber]at(12.15,1.5){prune};
+\node[anchor=west,amber]at(12.15,.65){prune};
+\end{tikzpicture}
+\caption{Five sites A through E, two slots, zero intercept and incumbent 12. Each row excludes earlier sites and highlights the two best remaining prices. Once the suffix bound falls to 7, the search can skip both remaining branches. These illustrative prices are upper bounds on contributions.}\label{suffixpic}
+\end{figure}
+
+As Figure~\ref{suffixpic} illustrates, we visit the children in increasing order and stop once the suffix bound or the inherited bound prevents improvement. This removes the need to recompute prices for successive exclusions. The test uses the intercept and coefficients from the same round. Combining the smallest historical intercept with coefficients from a different round could invalidate it. The inherited minimum of complete upper bounds remains valid.
 
 The direct search passed a further 400 exhaustive comparisons in mode A. An initial stand-alone pass completed 307 HM14 and 297 NYC cases, reaching the reference on 318 and 297 cases, respectively. To account for different loads across batches we then reran all three direct methods together, with randomized within-instance order, seven workers and the same one-second target. Table~\ref{matched} reports this second experiment. Branching order, restart frequency and the initial anchor also change in A. The experiment estimates their joint effect.
 \begin{table}[ht]
@@ -458,7 +625,43 @@ $n$ & Seed index & Baseline & Exchange & Strict wins out of three\\\midrule
 5000&2&0.35233&0.33129&3\\\bottomrule
 \end{tabular}
 \end{table}
-The new search exceeded the previous best by more than $10^{-7}$ in 14 of 18 trials. The largest shortfall in those trials was $0.374\%$ after rounding. The bound measures worst possible loss relative to the optimum, which can be substantially smaller. No tested algorithm established optimality on the balanced cases. The improvement is exploratory because the heuristic was designed after examining these instances.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=2.85cm,y=4cm]
+\node[ink,anchor=west] at (-.18,1.09){\bfseries Same mean, different capture};
+\draw[->] (0,0)--(2.24,0)node[right]{$t$};
+\draw[->] (0,0)--(0,.92) node[right]{$h(t)$};
+\draw[ink,very thick]plot[domain=0:2.1,samples=50](\x,{\x/(1+\x)});
+\draw[amber,thick] (0,0)--(2,.666667);
+\draw[dashed,slate](1,0)--(1,.5);
+\draw[slate,densely dotted](0,.5)--(1,.5) (0,.33333)--(1,.33333);
+\foreach \x in {1,2}\node[below]at(\x,0){$\x$};
+\node[left]at(0,.5){$1/2$};
+\node[left]at(0,.33333){$1/3$};
+\fill[ink] (1,.5)circle(2.3pt);
+\fill[amber] (1,.3333)circle(2.3pt);
+\node[ink,above left] at(1.32,.59){loads $(1,1)$};
+\node[amber,anchor=west]at(1.06,.26){loads $(0,2)$};
+\end{scope}
+\begin{scope}[shift={(8.18cm,0cm)},x=1cm,y=1cm]
+\node[ink,anchor=west]at(-.6,4.36){\bfseries Shortfall from the upper bound};
+\foreach \n/\y/\a/\b in {500 (1)/3.54/.41980/.36673,500 (2)/3.01/.41592/.34702,1500 (1)/2.48/.35225/.33915,1500 (2)/1.95/.34163/.34005,5000 (1)/1.42/.30695/.31199,5000 (2)/.89/.35233/.33129}{
+ \node[anchor=east,font=\footnotesize]at(.39,\y){\n};
+ \draw[slate,thick]({.6+35*(\a-.30)},\y)--({.6+35*(\b-.30)},\y);
+ \draw[amber,thick]({.6+35*(\a-.30)},\y)circle(3pt);
+ \fill[ink]({.6+35*(\b-.30)},\y)circle(1.9pt);}
+\draw[slate](.6,.5)--(5.15,.5);
+\foreach \x/\v in {.6/0.30,2.35/0.35,4.1/0.40}{
+ \draw[slate](\x,.5)--++(0,-.08)node[below,black,font=\footnotesize]{\v\%};}
+\draw[amber,thick](.08,-.4)circle(3pt)node[right=3pt,black,font=\footnotesize]{previous best};
+\fill[ink](2.99,-.4)circle(1.9pt)node[right=3pt,black,font=\footnotesize]{exchange median};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, two equally weighted groups with the same average load. Concentrating all attraction in one group loses $1/6$ of a unit of average capture. Right, labels give the number of sites and the seed in parentheses for Table~\ref{hardgrid}. Smaller shortfalls are better. The new median improves five of six instances.}\label{balpic}
+\end{figure}
+
+Figure~\ref{balpic} compares the six instances. The new search exceeded the previous best by more than $10^{-7}$ in 14 of 18 trials. The largest shortfall in those trials was $0.374\%$ after rounding. The bound measures worst possible loss relative to the optimum, which can be substantially smaller. No tested algorithm established optimality on the balanced cases. The improvement is exploratory because the heuristic was designed after examining these instances.
 
 \section{Conclusions}
 The most precise statement about the bound is distributional. An entire family of cap inequalities can be separated at one threshold, and two items capture the worst loss against the one-row concave closure. With many rows the common selection must reconcile incompatible distributions. The coverage example quantifies how far this can go.
