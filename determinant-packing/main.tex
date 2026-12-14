@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\V}{\operatorname{vert}}
+\newcommand{\mi}{\mathrm{MI}}
+\newcommand{\D}{\Delta}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Packing objectives for integer hulls and irreducible points},pdfauthor={OpenAI ChatGPT}}
+\begin{document}
+{\small\color{blue!55!black}AI-generated working draft prepared by OpenAI ChatGPT at Robert Hildebrand's request. December 14, 2026. Lean checks Theorem~\ref{lean} only. Independent review and priority checks remain open.}
+\begin{center}
+{\LARGE Packing objectives for integer hulls\\[3pt]and irreducible points}\\[6pt]
+{\large Determinant bounds, tightness and a mixed-integer extension}
+\end{center}
+\begin{abstract}
+For full column rank integral constraint matrices with maximum absolute full minor $\Delta$, we bound the number of irreducible lattice points by $C^n n^{n/2}\Delta$. Planar examples attain linear growth for every determinant budget, and projected permutohedra force the exponent $1/2$ in dimension up to exponential factors. We give a separate elementary $n^{O(n)}\Delta$ proof checked in Lean, a randomized enumeration procedure and a mixed-integer bound $O_{n,d}(\Delta(1+\log\delta)^{n-1})$, where $\delta$ measures the continuous block. For bounded systems with $N$ feasible lattice points, flatness also gives $O(n^2\sqrt{\log(2n)}\,N^{1-1/n})$ irreducible points. The main observation is that a set of objectives of appreciable volume places a given point in a cap containing few lattice points.
+\end{abstract}
+
+How many vertices can the integer hull have if we bound only the largest full minor of the constraint matrix? A bound such as $2\binom mn\Delta^{n-1}$ \cite{gms} counts choices among the $m$ constraints. Our argument counts objectives instead. The key is to give each point a set of objectives of positive volume, even when the point is not a vertex and no objective exposes it uniquely. Bounding the overlap of these sets removes the number of rows from the estimate.
+
+\section{The pure integer problem}
+Let $P=\{x:Ax\le b\}$, where $A$ is an integral $m$ by $n$ matrix of rank $n\ge1$. Write $a_i^\top$ for row $i$ and $\Delta=\max_{|I|=n}|\det A_I|$. Round $b$ down entrywise in this section, which leaves $S=P\cap\Z^n$ unchanged. A point $x\in S$ is \emph{irreducible} if $x+u,x-u\in S$ implies $u=0$. Write $X$ for these points. Every extreme point of $\conv S$ lies in $X$: it belongs to the generating set and cannot be a nontrivial midpoint. We allow unbounded and lower-dimensional $P$.
+
+Write $s_i(x)=b_i-a_i^\top x$, $h_i(x)=1+s_i(x)$ and $r_i(x)=a_i/h_i(x)$. Let $B_x$ have as rows $n$ of the normalized rows maximizing the absolute determinant $D_x$. By replacing one row at a time in the determinant, every normalized row is a combination of the chosen rows with coefficients of absolute value at most one. In particular,
+\begin{equation}\label{control}
+ |a_i^\top u|\le h_i(x)\|B_x u\|_1.
+\end{equation}
+If $x\in X$ and $u\in\Z^n$ has $\|B_xu\|_1<1$, then $|a_i^\top u|<1+s_i(x)$, so $|a_i^\top u|\le s_i(x)$ by integrality. This forces $u=0$. This separation statement applies to the difference of \emph{any} two distinct lattice points, using one fixed $B_x$.
+
+\begin{theorem}[Elementary bound, Lean checked]\label{lean}
+Put $r=1/(2n+2)$, $R=5n$ and $M=((R+1)/r)^n$. Then
+\[
+ |\V(\conv S)|\le |X|\le M(4n)^n r^{-n}\Delta .
+\]
+\end{theorem}
+\begin{proof}
+The body $\{u:\|B_xu\|_\infty\le r\}$ contains no nonzero lattice point since $nr<1$. Its volume is $(2r)^n/D_x$, so Minkowski's theorem gives $D_x\ge r^n$. Associate to $x$ the parallelotope $Q_x=B_x^\top[1,2]^n$ of volume $D_x$.
+
+If $c\in Q_x$, write $c=\sum_{i\in I_x}t_i r_i(x)$ with $1\le t_i\le2$. For $y\in P$,
+\begin{equation}\label{gap}
+ c^\top(y-x)=\sum_{i\in I_x}t_i\frac{s_i(x)-s_i(y)}{h_i(x)}\le2n.
+\end{equation}
+If $c^\top(x-y)\le2n$, rearranging gives $\sum_{i\in I_x}s_i(y)/h_i(x)\le4n$, hence $\|B_x(y-x)\|_1\le5n$. In particular this holds whenever $c\in Q_y$ as well, by applying \eqref{gap} at $y$. Fix just one $x$ with $c\in Q_x$. All transformed points $B_x(y-x)$ for which $c\in Q_y$ belong to $[-R,R]^n$. Cubes of radius $r$ around them are disjoint by the separation statement since $2nr<1$. They lie in $[-R-1,R+1]^n$. Thus the multiplicity is at most $M$.
+
+Let $B$ be an unnormalized row basis with $|\det B|=\Delta$. The same determinant replacement argument yields $Q_x\subset B^\top[-2n,2n]^n$. For any finite $F\subset X$, integrating multiplicity yields
+\[
+ |F|r^n\le\sum_{x\in F}D_x\le M(4n)^n\Delta .
+\]
+This also establishes finiteness.
+\end{proof}
+
+\paragraph{Audit of the earlier proof.}
+The earlier $\ell_1$ proof used $D_x\ge1/n!$, which follows by putting the open $\ell_1$ unit ball in the same Minkowski argument. Its comparison of augmented slacks is correct but unnecessary. Once $B_x$ is fixed, every pair is already separated by one in the transformed $\ell_1$ norm. Thus the earlier multiplicity $(1+10n(1+5n))^n$ can be replaced by $(1+10n)^n$ using disjoint balls of radius $1/2$. The cube version in Theorem~\ref{lean} instead makes every volume calculation a product of interval lengths. Neither argument assumes a normalized objective exposes the point, or that a point has any exactly tight rows.
+
+\section{Improving the dimension dependence}
+Let $\kappa_n$ be the Euclidean unit ball volume. We use the polar $C^\circ=\{u:v^\top u\le1\text{ for all }v\in C\}$ and ordinary $n$-volume $|C|$ in this section.
+\begin{theorem}\label{sharp}
+For $K=\conv\{\pm a_i\}$ one has
+\[
+ |X|\le 2560^n |K|/\kappa_n^2
+       \le 2560^n\Delta/\kappa_n
+       \le (1280\sqrt n)^n\Delta .
+\]
+\end{theorem}
+\begin{proof}
+Fix $x\in X$ and abbreviate
+\[
+ L=\conv(\{0\}\cup\{r_i(x)\}),\qquad H=\conv(L\cup(-L)),\qquad U=H^\circ .
+\]
+These bodies are full dimensional. The interior of $U$ contains no nonzero lattice point by the same integral slack argument. Hence $|U|\le2^n$. Kuperberg's reverse volume product bound \cite[Cor.~1.6]{kup} and Rogers--Shephard \cite{rs} give
+\[
+ 2^{-n}\kappa_n^2\le |U||H|,\qquad
+ |H|\le|L-L|\le\binom{2n}{n}|L|\le4^n|L|.
+\]
+Thus $|L|\ge\kappa_n^2/16^n$. Choose the Santal\'o point $p$ of $L$, and put $T=(L-p)^\circ$. By Blaschke--Santal\'o \cite{san},
+\[
+ |T||L|\le\kappa_n^2,\qquad |T|/|U|\le 8^n.
+\]
+The new set of objectives is $E_x=(p+L)/2\subset L\subset K$, with volume at least $\kappa_n^2/32^n$.
+
+Take $c=(p+w)/2\in E_x$. For $y\in P$ write $v=y-x$. Every $\ell\in L$ satisfies $\ell^\top v\le1$. Consequently $c^\top v\le1$. If also $c^\top v\ge-1$, then $p^\top v\ge-3$ since $w^\top v\le1$. Hence $(\ell-p)^\top v\le4$ for all $\ell\in L$, or $v\in4T$.
+
+Fix $c$ and any $x$ with $c\in E_x$. For every $y$ with $c\in E_y$, the inequality at $y$ gives $c^\top(x-y)\le1$. Thus all such differences $y-x$ lie in $4T$. Because $L\subseteq H$ and $p\in H$, we have $U/2\subseteq T$. Translates of $\operatorname{int}(U/2)$ by distinct lattice differences are disjoint and lie in $5T$. This bounds the multiplicity by $10^n|T|/|U|\le80^n$. Integrating over $K$ gives the first inequality. For the second apply \cite[Cor.~19]{blu} to $K$: the largest absolute determinant of $n$ vectors from $K$ is $\Delta$ by multilinearity. Finally the Euclidean ball contains $[-1/\sqrt n,1/\sqrt n]^n$.
+\end{proof}
+
+\section{What is tight?}
+\paragraph{Every determinant budget.}
+For any integer $t\ge1$ impose
+\[
+ 0\le x\le2t,\quad y\le t^2+1,\quad y\ge ix-i^2\quad(0\le i\le t,\ i\in\Z).
+\]
+The maximum absolute full minor is exactly $t$. At $x=2i+1$ the lines indexed by $i,i+1$ tie strictly above the others, since the maximizing index is nearest to $x/2$. This gives $t$ distinct integer vertices $(2i+1,i(i+1))$, $0\le i<t$. Taking the product with $[0,1]^{n-2}$ gives at least $2^{n-2}t$ vertices with the same maximum determinant. Thus the fixed-dimensional worst case is $\Theta_n(\Delta)$ for every $n\ge2$. In dimension one at most two points are irreducible.
+
+\paragraph{The coefficient as dimension grows.}
+Write $C_n^*$ for the supremum of $|\V(\conv S)|/\Delta$ over all rank-$n$ systems. Take the convex hull of permutations of $(1,\ldots,n+1)$ and drop its last coordinate, an affine isomorphism on its affine hull. It has $(n+1)!$ integral vertices. For completeness its description before projection consists of the total sum equation and the lower bound $k(k+1)/2$ on each sum over $k$ coordinates. To see sufficiency, sort any objective in descending order. Its value is the last coefficient times the total sum plus a nonnegative combination of the sums over successive prefixes, so a permutation simultaneously minimizes all terms. Eliminating the last coordinate leaves rows that are signed subset indicators. Hadamard's inequality gives $\Delta\le n^{n/2}$. Hence
+\[
+ (n+1)!/n^{n/2}\le C_n^*\le (1280\sqrt n)^n,\qquad
+ \log C_n^*=\tfrac12 n\log n+O(n).
+\]
+The same conclusion holds for the supremum using $|X|$. For each $n\ge3$ the product of the projected permutohedron in dimension $n-2$ and the planar example allows the same order up to exponential factors along arbitrarily large determinants, by block diagonality. This does not give the optimal constant or this dimension lower bound at every prescribed small $\Delta$.
+
+\section{A second bound from flatness}\label{flat}
+The size of the feasible lattice set gives another way to bound the same points. For instance, a box $[0,N]^n$ has $\Delta=1$ and $(N+1)^n$ lattice points. Conversely the interval $[0,1/t]$ has one lattice point and maximum full minor $t$ in the description $-x\le0$, $tx\le1$ for integral $t>1$. Thus the two parameters can behave quite differently.
+
+Let $F\ge1$ bound the flatness constants in dimensions $1,\ldots,n$. This means that every convex body of minimum lattice width greater than $F$ contains a lattice point in its interior, as does every translate. Letwin, Reis and Rothvoss \cite[Corollary~1.4]{lrr} give $F=O(n\sqrt{\log(2n)})$. The companion note \cite{helly} uses this fact to bound vertices by slicing in a narrow direction and averaging over lattice cosets in the wide case. We adapt the averaging step to force a nontrivial arithmetic progression. An interior lattice point alone could still be irreducible.
+
+\begin{theorem}\label{mass}
+Let $P$ be any nonempty lattice polytope in $\R^n$, $N=|P\cap\Z^n|$, and $X$ its irreducible lattice points. Then
+\[
+ |X|\le 4nF N^{1-1/n}.
+\]
+If $P$ has full dimension and minimum lattice width $w>N^{1/n}-1$, the same bound counts lattice points failing to lie at the center of a three-term progression in $P$ along a \emph{single} common nonzero integral direction chosen for $P$.
+\end{theorem}
+\begin{proof}
+Induct on $n$. In dimension one at most two endpoints are irreducible. A singleton is immediate. For smaller positive affine dimension, translate by a lattice point and use a basis of the lattice in the resulting linear span. This preserves all midpoint tests and the bound follows by monotonicity in dimension.
+
+In full dimension put $L=N^{1/n}$ and let $w$ be the minimum width over nonzero integral directions. If $w+1\le L$, slice in a primitive minimizing direction. Take the convex hull of the lattice points in each occupied layer. There are $s\le L$ such layers, with counts $N_i$ summing to $N$. An irreducible point is irreducible in its layer. Induction and concavity give
+\[
+ |X|\le4(n-1)F\sum_i N_i^{1-1/(n-1)}
+ \le4(n-1)F s^{1/(n-1)}N^{1-1/(n-1)}
+ \le4nF N^{1-1/n}.
+\]
+
+Suppose $w+1>L$. If $w\le3F$, then $L<3F+1\le4F$ and the trivial bound suffices. Otherwise fix $F/w<\alpha<1/3$. Every coset of $\Z^n$ meets $\alpha P$. Moreover $|\alpha P|>1$, where bars denote volume here. Indeed, the same covering holds for $\beta P$ with $F/w<\beta<\alpha$. Integrating its coset counts over $[0,1)^n$ gives $|\beta P|\ge1$. Consequently some coset contains two distinct points $a,b$ of $\alpha P$. Fix $u=a-b\in\Z^n\setminus\{0\}$.
+
+Let $R_u$ count lattice points $z$ with $z,z\pm u\in P$. For each coset $\xi+\Z^n$ choose $t\in\alpha P$ with $t\equiv-\xi-a-b\bmod\Z^n$. Translation by $a+b+t$ takes every point $y$ of this coset in $(1-3\alpha)P$ injectively to a point counted by $R_u$. Indeed its two neighbors are
+\[
+ y+2a+t,\qquad y+2b+t,
+\]
+both in $P$ by convexity. Conversely translating all $N$ lattice points by a representative of $\xi$ in $\alpha P$ puts them in that coset in $(1+\alpha)P$. Integrating the pointwise count inequalities gives
+\[
+ (1-3\alpha)^n|P|\le R_u,\qquad N\le(1+\alpha)^n|P|.
+\]
+Thus
+\[
+ \frac{|X|}{N}\le\frac{N-R_u}{N}
+ \le1-\left(\frac{1-3\alpha}{1+\alpha}\right)^n
+ \le\frac{4n\alpha}{1+\alpha}.
+\]
+The direction may depend on $\alpha$. Minimize $N-R_u$ over nonzero integral $u$ before letting $\alpha\downarrow F/w$. This yields $4nF/(w+F)\le4nF/L$ as required.
+\end{proof}
+
+Apply the result to the integer hull of a bounded system with $N\ge1$ feasible lattice points. Its lattice set is unchanged. Together with Theorem~\ref{sharp} this gives
+\[
+ |X|\le\min\left\{(1280\sqrt n)^n\Delta,\;
+ C n^2\sqrt{\log(2n)}\,N^{1-1/n}\right\}
+\]
+for an absolute $C$. On $[0,N_0]^n$ a fixed nonzero direction loses at least two coordinate layers when $N_0\ge2$, so the exponent in the common-direction estimate is sharp. This example has just $2^n$ irreducible points. The single-exponential IP preprint \cite{rlr} concerns lattice feasibility and covering. The bound above uses only the flatness corollary of \cite{lrr} and the geometric argument given here.
+
+\section{Enumeration and certification}
+\paragraph{A deterministic output-sensitive baseline.}
+For a bounded rational input in fixed dimension, optimization over $S$ is available by fixed-dimensional integer programming \cite{len}, with ties resolved by lexicographic optimization, so each nonempty call returns a vertex. A standard oracle hull construction uses $O_n(1+v+f)$ calls for $v$ vertices and $f$ relative facets of $\conv S$. Find the affine hull by testing both signs of a basis of normals to the current affine span and adding a point on failure. Once the span is complete, maintain the convex hull of known vertices. Maximize the outer normal of any unverified relative facet. Either add a new vertex beyond it, or certify the inequality permanently. Each certified facet remains a facet because it already contains affinely independent points spanning a relative hyperplane. When all pass, the two hulls coincide. The empty and singleton cases finish during initialization. Arithmetic and hull maintenance are polynomial in input and output size at fixed dimension, even with recomputation. This baseline uses no determinant bound. The same algorithm works with fixed-dimensional mixed-integer optimization, retaining lexicographic tie breaking.
+
+\paragraph{A sampling consequence of the packing proof.}
+For fixed $n$, all irreducible points can be listed with no false positives and failure probability at most $\eta\in(0,1)$ using
+\[
+ O_n\bigl(\Delta(\log(2\Delta)+\log(1/\eta))\bigr)
+\]
+trials, each of polynomial bit cost. This is determinant-sensitive. A large $\Delta$ does not imply a large output. The guarantee is for a given input, not simultaneous over all right-hand sides.
+
+Use $B$ as in Theorem~\ref{lean}. Sample an objective $c=B^\top w$ from a sufficiently fine grid in $[-2n,2n]^n$ as specified below. If the LP maximum $h_P(c)$ is finite and attained, enumerate up to $M+1$ integer points of
+\[
+ P\cap\{y:c^\top y\ge h_P(c)-2n\}.
+\]
+Otherwise skip the trial. Discard overflowing trials. For each retained point test irreducibility by integer feasibility of $x\pm u\in P$ with $u_j\ge1$ or $u_j\le-1$ for some $j$ and remove duplicates. For $c\in Q_x$, \eqref{gap} ensures that $x$ belongs to the cap, and every cap point satisfies $c^\top(x-y)\le 2n$. The proof of Theorem~\ref{lean} bounds \emph{all} lattice points in the cap by $M$. Thus a hit always recovers $x$. Enumeration up to a fixed cutoff uses fixed-dimensional feasibility and recursive coordinate splits. At any returned point $z$, partition the remaining solutions by their first coordinate differing from $z$ and the sign of the difference, using at most $2n$ subproblems. The cutoff bounds recursion depth even for unbounded inputs. Fixed-dimensional rational IP feasibility returns witnesses of polynomial bit length; finitely many successive calls at fixed dimension preserve polynomial bit length.
+
+\paragraph{Finite precision.}
+In $w$ coordinates the hit region is $W[1,2]^n$ with $W=B^{-\top}B_x^\top$. Its entries have absolute value at most one, and $|\det W|\ge r^n/\Delta$. Cofactor expansion gives $\|W^{-1}\|_\infty\le n!\Delta/r^n$ in the induced maximum norm. Partition each side of the sampling cube into equally many dyadic-count intervals with mesh at most $r^n/(2n!\Delta)$ and sample a uniform cell center. Any cell meeting $W[5/4,7/4]^n$ has center in the hit region, by the inverse norm bound. Thus the probability of hitting any fixed $x$ is at least
+$p_0=r^n/((8n)^n\Delta)$. The coefficients need only $O_n(1+\log\Delta)$ bits in $w$ coordinates. Take at least $p_0^{-1}\log_e(M(4n)^n r^{-n}\Delta/\eta)$ independent trials and apply the union bound. A maximum determinant basis can be found by enumerating row subsets for fixed $n$.
+
+For bounded $P$ one may seed the deterministic procedure with the sample hull and its extreme points, even if the sample misses vertices. A point extreme in that sample might cease to be extreme in the final hull. Verify affine span and facets as above, prune at the end, and use the deterministic method directly on an empty sample. This certifies the vertices, not completeness of a sample of nonvertex irreducible points.
+
+\section{A mixed-integer refinement}
+Now $D=n+d$, $n\ge1$, $A=(A_x,A_y)$ has rank $D$, and both $A,b$ are integral. No rounding of mixed right-hand sides is used. Write
+\[
+ S=P\cap(\Z^n\times\R^d),\quad
+ \Delta=\max_{|I|=D}|\det A_I|,\qquad
+ \delta=\max_{|J|=d}|\det(A_y)_J|
+\]
+with $\delta=1$ if $d=0$. Call $p\in S$ irreducible when there is no nonzero mixed direction $u\in\Z^n\times\R^d$ with $p\pm u\in S$.
+
+\begin{theorem}\label{mixed}
+The number of mixed irreducible points, hence of mixed hull vertices, is
+\[
+ O_D\bigl(\Delta(1+\log\delta)^{n-1}\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Use the same $h_i,r_i,B_p,D_p,Q_p$ as in the pure proof, now in dimension $D$. The slacks may be fractional, so the first separation step requires a smaller radius.
+
+\medskip
+\noindent\emph{Normalization.}
+Use $h_i(p)=1+s_i(p)$ as before but test $\|B_pu\|_1<1/2$. Then
+$|a_i^\top u|<(1+s_i(p))/2$. For $u\in\Z^D$, if $s_i(p)<1$ the integer on the left is zero; if $s_i(p)\ge1$ the right side is at most $s_i(p)$. Thus the lattice $B_p\Z^D$ has shortest Euclidean length at least $1/(2\sqrt D)$. The gap and comparison arguments in \eqref{gap} use only nonnegative slacks. For any $p,z$ with $c\in Q_p\cap Q_z$ they give
+\begin{equation}\label{comp}
+ \|B_p(z-p)\|_1\le5D,\qquad h_i(z)\le (1+5D)h_i(p).
+\end{equation}
+By taking the maximum of the normalized determinants, $D_z/D_p$ and $D_p/D_z$ are bounded by $(1+5D)^D$.
+
+\medskip
+\noindent\emph{Local integer boxes.}
+There is an invertible integer matrix $W_p$ such that
+$T_p=W_p B_p^{-1}$ has $\|T_p\|_\infty,\|T_p^{-1}\|_\infty\le C_D$.
+Indeed, the dual lattice $B_p^{-\top}\Z^D$ contains $D$ independent vectors of bounded length by the Euclidean successive-minima transference inequality \cite{ban}. Rounding coefficients in their real basis to nearest integers puts a dual vector within a bounded distance of every target. Approximate the $D$ vectors $L e_j$ for a sufficiently large constant $L=L(D)$ by these dual vectors and use their transposes as rows of $T_p$. The error from $LI$ has maximum row sum at most $L/2$, which proves both claims by the geometric series. This yields integral $W_p=T_pB_p$.
+
+Choose a fixed $\rho>0$ so small that $\|W_p(y-p)\|_\infty\le3\rho$ implies $\|B_p(y-p)\|_1\le1/4$. In this larger box all rows with $s_i(p)>1$ hold strictly by \eqref{control}. All remaining rows have slack at most $3/2$ there. Consequently
+\[
+ P_p=P\cap\{y:\|W_p(y-p)\|_\infty\le\rho\}
+\]
+has a description with integer normals consisting only of the retained rows and $\pm W_p$, and possibly nonintegral right-hand sides. Each of these normals times $B_p^{-1}$ has bounded coordinates by row replacement or the definition of $T_p$. The maximum full minor of this local description is $O_D(D_p)$.
+
+\medskip
+\noindent\emph{Flag count.}
+A bounded polytope in $\R^D$ with integral rank-$D$ normals and maximum full minor $H$ has $O_D(H)$ complete flags. In full dimension triangulate its normal fan compatibly with the original rays by pulling. Each full flag extends to a full flag of the subdivision, by successively extending a simplex on the boundary of each cone. The original flag is recovered from the minimal original cones carrying its members. Every maximal simplicial cone has $D!$ flags. Its ray generators chosen among the input normals together with zero span a simplex of volume at least $1/D!$. These simplices have disjoint interiors and lie in a parallelepiped of volume $2^D H$ by maximum determinant row replacement. If the affine dimension is $k<D$, fix $D-k$ independent normals tight everywhere. Express the remaining normals modulo their span, using as quotient basis a completion by input rows of maximum absolute determinant. Entries have magnitude at most one, and every nonzero $k$-row determinant has magnitude at least $1/H$ by taking ratios of completed determinants. The same packing proof applies in the quotient. The zero-dimensional case is immediate.
+
+\medskip
+\noindent\emph{Counting in the open box.}
+Consider only mixed irreducible points $x$ strictly inside the new box. The minimal face of $P_p$ containing $x$ projects injectively onto the first $n$ coordinates, since a kernel direction would give a two-sided segment. Its dimension $k$ is at most $n$. The rows active on this face are original rows, and among them there are $d$ with invertible continuous submatrix. With $q$ the absolute determinant of these $d$ rows in the continuous columns, all original slacks at points of the affine hull with integral projection belong to $q^{-1}\Z$ by Cramer's rule. Here $1\le q\le\delta$.
+
+Triangulate each such face by recursive coning from relative interior points, using one simplex per flag of that face. Each shorter flag extends to a complete one, giving $O_D(D_p)$ simplices in total over the relevant dimensions. For a simplex of dimension $k\ge1$ write the barycentric coefficients of $x$ as $\lambda_0,\ldots,\lambda_k$. Record a largest coordinate as index zero by relabeling and bin its value in $[1/(k+1),1]$ by intervals of ratio two. Omit index $k$. For each other index record the bin $[0,\tau)$ or a dyadic bin starting at $\tau=1/(4kq)$. There are $O_D((1+\log\delta)^{k-1})$ records, using half-open bins with endpoints assigned consistently.
+
+If two points $x,x'$ have the same record, order them so $\lambda_k\ge\lambda'_k$. In $2x-x'$ the coefficients $2\lambda_i-\lambda'_i$ are nonnegative except possibly at the small bins, where they exceed $-\tau$. Every retained original slack at the simplex vertices lies in $[0,3/2]$. Thus its reflected value exceeds $-1/q$ and is nonnegative by discreteness. The reflected point is inside the box of radius $3\rho$, where all discarded rows hold by construction. Irreducibility in the original $P$ rules out distinct points. Dimension zero contributes at most one point per face. The open box therefore contains at most $O_D(D_p(1+\log\delta)^{n-1})$ mixed irreducible points.
+
+\medskip
+\noindent\emph{Weighted overlap.}
+Fix an objective $c$ and a finite collection of points with $c\in Q_x$. Choose one $z$ in the collection. All $B_z(x-z)$ belong to a bounded cube by \eqref{comp}. For another center $p$ in this collection, $B_pB_z^{-1}$ has bounded entries by \eqref{comp} and maximality at $z$. Therefore $W_p B_z^{-1}$ has bounded entries too. Partition the cube into $O_D(1)$ subcubes of sufficiently small diameter. In each occupied subcube choose a point $p$ of the collection. Every point from that subcube is strictly inside the box at $p$. By determinant comparability and the open-box count,
+\[
+ \sum_{x:\,c\in Q_x}D_x^{-1}\le O_D((1+\log\delta)^{n-1})
+\]
+for every finite collection. Integrate with respect to $c$. Each point contributes one, and the union is contained in a parallelepiped of volume $(4D)^D\Delta$. This proves the claim.
+\end{proof}
+
+\paragraph{Why the second parameter cannot disappear.}
+Here is a three-dimensional check with $n=2,d=1$. Let
+\[
+ U=\begin{pmatrix}3&4\\2&3\end{pmatrix},\
+ v=(3,1)^\top,\quad a=U^{-k}v,\quad b'=U^kv,\quad c=U^{-k}e_1
+\]
+for $k\ge2$. Take the image of $0\le r,s\le1$, $1/2\le t\le1$ under $x=ar+b's+ct$, $y=s$, where $x$ is integral. The map is unimodular since $|\det(a,c)|=1$. Double only the inequality $t\ge1/2$ after inverting the map. This gives $\Delta=2$ and $\log\delta=O(k)$ by the fixed matrix powers.
+
+On $t=1/2$, $z=x-c/2$ lies in $e_1/2+\Z^2$ since $U\equiv I\bmod 2$. Put $z^\pm=z_1\pm\sqrt2z_2$ and $\lambda=3+2\sqrt2$. The map $U$ scales these two forms by $\lambda,\lambda^{-1}$. The $2k-1$ points $w_j=U^j e_1/2$, $|j|\le k-1$, belong to the coset and lie between the rays $a,b'$: their ratios $w_j^+/w_j^-=\lambda^{2j}$ lie between $\lambda^{\mp 2k}(3+\sqrt2)/(3-\sqrt2)$. Their coefficients satisfy
+$r\le w_j^-/a^-\le1/(2\lambda(3-\sqrt2))$ and $s\le w_j^+/b'^+\le1/(2\lambda(3+\sqrt2))$. Both are below one. Throughout the feasible coset on this face, $z^+,z^->0$ and $z^+z^-\ge1/4$ by the half-integral coordinates. At $w_j$ equality holds, so $z^+/w_j^++z^-/w_j^-$ has its unique minimum there by AM--GM. Each point lifts uniquely to a vertex of the mixed hull on this exposed face. Thus the logarithm is necessary already in dimension three.
+
+\paragraph{Sharpness of the logarithmic exponent.}
+For each fixed $n\ge2$ and $d=n$, fix a totally real degree-$n$ field, an integral basis starting with $1$, and the embedding matrix $E$. Such fields exist, for instance by applying Eisenstein at two to $\prod_{j=1}^n(X-2Mj)-2$ for large $M$, with a root within one of each $2Mj$. The element $1$ is primitive in the integral lattice. By Dirichlet's unit theorem the totally positive units congruent to $1$ modulo two have logarithms forming a full lattice in $\sum t_i=0$, since both conditions have finite index. Thus $\Omega_n(k^{n-1})$ units $u$ have embeddings in $[2^{-k},2^k]$, by taking small integer combinations of a fixed logarithmic basis. Use coefficient vectors. Every $u/2$ lies in $e_1/2+\Z^n$ and is uniquely exposed among this coset in the positive embedding orthant: the norm of $2z$ gives $\prod_i(Ez)_i\ge 2^{-n}$ and AM--GM gives $\sum_i(Ez)_i/(Eu)_i\ge n/2$ with equality only at $u/2$.
+
+Choose $R=2^{4k}$ and an integer matrix $B$ obtained by rounding $E^{-1}(RI+J)$, with $J$ a fixed sufficiently large constant-entry matrix. Then $EB$ is strictly positive entrywise and $(EB)^{-1}=R^{-1}I+O_n(R^{-2})$ entrywise by a geometric series. All $B^{-1}u/2$ lie in $(0,1)^n$, since $2^k/R^2=o(2^{-k}/R)$. Impose $0\le y\le\mathbf1$, $e_1/2\le x-By\le\mathbf1$, with $x$ integral. Double just the fractional lower row. Again $\Delta=2$ by unimodularity. On the face $x-By=e_1/2$, the vectors $z=By$ lie in the required coset and the chosen points lift uniquely. Finally $\delta\ge|\det B|=\Theta_n(R^n)$ and $\delta=O_n(R^n)$ by entry bounds. This proves sharpness in $\log\delta$ for fixed $\Delta$. Taking a product with the planar example in two additional continuous coordinates also multiplies the vertex count by at least $t$ and both determinant parameters by $t$. For $t\le 2^k$ this realizes the product order in Theorem~\ref{mixed}, without claiming a matching example for every dimension split.
+
+\section{Prior work and verification scope}
+The classical encoding-size results of Cook et al.~\cite{cook} and B\'ar\'any et al.~\cite{bhl} concern a different parameter. Chirkov and Zolotykh \cite{cz} study the same irreducibility notion and give a radius and row-count estimate. Chirkov \cite{ch} uses modular averaging in lower bounds. Veselov and Chirkov \cite[eqs.~(22),(23)]{vc} project mixed faces and use simplex covers. Hildebrand, Oertel and Weismantel \cite{how} give mixed hull algorithms for both input descriptions. Gribanov, Malyshev and Shumilov \cite[eqs.~(1)--(4)]{gms} compare an augmented-minor bound, a sensitivity-based estimate and $2\binom mn\Delta^{n-1}$ for integer vertices. Bludov et al.~\cite{blu} control continuous vertices via normal cones; we explicitly use their volume inequality. The priority search covered English and Russian titles and abstracts, preprints, and these sources. It did not establish priority. The volume inequality, midpoint criterion, projection onto injective faces and optimization-oracle baseline all have precedents.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Delta.linear\_delta} verifies Theorem~\ref{lean} over integral matrices and integral right-hand sides. Its hypothesis is a nonzero full minor and a common real bound on the absolute full minors. The conclusion includes finiteness and counts both irreducible points and the extreme points of the real convex hull. Rounding real right-hand sides is an external elementary reduction. The sharpened dimension estimate, tightness examples, flatness argument, algorithms and mixed-integer theorem are mathematical arguments, outside that formal verification. The draft awaits independent review.
+
+\begin{thebibliography}{99}\small
+\bibitem{ban} W. Banaszczyk. New bounds in some transference theorems in the geometry of numbers. Math. Ann. 296 (1993), 625--635.
+\bibitem{bhl} I. B\'ar\'any, R. Howe and L. Lov\'asz. On integer points in polyhedra: A lower bound. Combinatorica 12 (1992), 135--142.
+\bibitem{blu} M. Bludov, D. Gribanov, M. Klimenko, A. Kupavskii, Z. L\'angi, A. Rogozin and V. Voronov. On the vertices of Delta-modular polyhedra. \href{https://arxiv.org/abs/2506.12774}{arXiv:2506.12774v2}.
+\bibitem{ch} A. Yu. Chirkov. On the lower bound for the number of vertices of the convex hull of integer and partially integer points of a polyhedron (Russian). Diskretn. Anal. Issled. Oper. 3(2) (1996), 80--89. \href{https://www.mathnet.ru/php/getFT.phtml?jrnid=da&paperid=436&what=fullt}{Scan}.
+\bibitem{cz} A. Yu. Chirkov and N. Yu. Zolotykh. On the number of irreducible points in polyhedra. \href{https://arxiv.org/abs/1306.4289}{arXiv:1306.4289}.
+\bibitem{cook} W. Cook, M. Hartmann, R. Kannan and C. McDiarmid. On integer points in polyhedra. Combinatorica 12 (1992), 27--37.
+\bibitem{gms} D. Gribanov, D. Malyshev and I. Shumilov. On a simple connection between $\Delta$-modular ILP and LP, and a new bound on the number of integer vertices. \href{https://arxiv.org/abs/2203.03907}{arXiv:2203.03907}.
+\bibitem{how} R. Hildebrand, T. Oertel and R. Weismantel. Note on the complexity of the mixed-integer hull of a polyhedron. \href{https://arxiv.org/abs/1412.2520}{arXiv:1412.2520}.
+\bibitem{kup} G. Kuperberg. From the Mahler conjecture to Gauss linking integrals. \href{https://arxiv.org/abs/math/0610904}{arXiv:math/0610904}.
+\bibitem{helly} OpenAI ChatGPT. \href{https://github.com/RobertHildebrand/AI-papers/blob/0ccad81e7078c74a8c6bec79f84cd58c2c1cc023/quantitative-helly/main.tex}{Midpoint triples and quantitative Helly numbers}. AI-papers working draft (2026), proof of the lattice-width bound. The argument needed here is given in full in Section~\ref{flat}.
+\bibitem{lrr} B. Letwin, V. Reis and T. Rothvoss. Strongly log-concave measures and lattices. \href{https://arxiv.org/abs/2610.29238v2}{arXiv:2610.29238v2} (2026).
+\bibitem{rlr} V. Reis, B. Letwin and T. Rothvoss. Integer programming in single-exponential time. \href{https://hexagonmath.org/2612.01564v1}{Hexagon 2612.01564v1} (2026). Primarily AI-generated preprint.
+\bibitem{len} H. W. Lenstra, Jr. Integer programming with a fixed number of variables. Math. Oper. Res. 8 (1983), 538--548.
+\bibitem{rs} C. A. Rogers and G. C. Shephard. The difference body of a convex body. Arch. Math. 8 (1957), 220--233.
+\bibitem{san} L. A. Santal\'o. Un invariante af\'in para los cuerpos convexos del espacio de $n$ dimensiones. Port. Math. 8 (1949), 155--161.
+\bibitem{vc} S. I. Veselov and A. Yu. Chirkov. Estimates for the number of vertices of integer polyhedra (Russian). Diskretn. Anal. Issled. Oper. Ser.~2 14(2) (2007), 14--31. \href{https://www.mathnet.ru/php/getFT.phtml?jrnid=da&paperid=512&what=fullt}{Article}.
+\end{thebibliography}
+\end{document}
