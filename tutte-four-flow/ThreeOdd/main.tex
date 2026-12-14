@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\bd}{\partial}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\begin{center}
+{\small AI-generated research draft by OpenAI Codex. Independent review pending.}\\[9pt]
+{\Large\bfseries Small cuts and odd vertices in four-flow critical graphs}\\[6pt]
+14 December 2026
+\end{center}
+We study Tutte's conjecture that every bridgeless graph without a Petersen minor admits a nowhere-zero four-flow. The results here are local and computer-assisted. They do not assume any earlier classification of critical graphs. Priority has not been investigated.
+
+Use flows in $\F_2^2$, equivalently nowhere-zero four-flows by the standard group flow theorem. Every edge has a nonzero value and every incident sum vanishes. A finite connected bridgeless loopless multigraph is \emph{critical} if it has no such flow and every proper contraction has one. Delete loops after contraction. For a nonempty proper set $S$ write
+\[
+ d=|\delta_G(S)|,\qquad h=|\{v\in S:\deg_G(v)\text{ odd}\}|,\qquad c=d+h.
+\]
+In particular $c$ is even. Odd degrees always refer to the original graph unless explicitly qualified.
+
+\begin{thm}\label{local}
+Suppose $G$ is critical, $G[S]$ is connected and at least two vertices lie outside $S$. Then
+\[
+\begin{array}{c|rrrrr}
+c&4&6&8&10&12\\ \hline
+\text{upper bound on }|S|&1&2&3&5&10
+\end{array}
+\]
+For $c\le10$ the interior is a tree of order at most four or a pentagon. For $c=12$ and $h\le3$ the bound improves to nine.
+\end{thm}
+\begin{cor}
+If $h\le3$ and $d\le7$, a connected proper region has at most five vertices, even if the complement is a singleton. With exactly three odd vertices it is a three-vertex path, a four-vertex tree or a pentagon. The last two require $d=7$.
+\end{cor}
+\begin{proof}
+The singleton complement would imply at most four odd vertices in $G$, excluded below. For any tree of order $n$, $c\ge 4n-2(n-1)$ since each ambient degree rounded up to even is at least four. A pentagon similarly needs $c\ge10$.
+\end{proof}
+
+\paragraph{Basic facts.}
+Degree two permits suppression and a parallel pair can realize any sum, so critical graphs are simple of minimum degree three. Both shores of a cut of size two or three are connected by bridgelessness. If both are nonsingletons, contract each in turn. The flows agree after a color permutation since a two-cut has equal colors and a three-cut has distinct colors. Gluing contradicts criticality. Thus there are no two-cuts and every three-cut isolates a vertex.
+
+A triangle or square also permits contraction. In a flow on the contraction, lift the exterior edges. The cycle values are determined up to translation by the cyclic partial sums of exterior demands. A missing group element gives a translation avoiding zero. Only a square visiting all four elements can fail. Its successive demands then alternate two distinct nonzero values $a,b$ (opposite steps of a four-element tour coincide). In the exterior subgraph colored $a,b$, exactly the four cycle vertices have odd degree, by taking the linear functional equal to one on $a,b$. Swap the colors along a path joining two of these vertices. This interchanges $a,b$ at its ends, destroying alternation. Hence the girth is at least five.
+
+If there were a critical graph with at most eight odd vertices, minimize its edge count. At a vertex $v$ of degree at least four replace $vx,vy$ by $xy$. A cut drops by at most two, and a three-cut cannot separate $v$ from both $x,y$ since it isolates a cubic vertex. The result is bridgeless and connected. A flow would lift by copying the new color. Contract to a critical graph, contradicting minimality since splitting preserves parity and contraction cannot increase the odd count. Thus the graph is cubic, impossible since the first two distance layers around a vertex together with the vertex have ten distinct members.
+
+\section{Extending boundary colors}
+\begin{lem}\label{joins}
+In a three-edge-connected cubic loopless multigraph on at most twelve vertices every even set $T$ of size at most eight is the odd set of an edge set $J$ whose deletion leaves a connected spanning graph.
+\end{lem}
+\begin{proof}
+For two vertices take zero or one edge. Otherwise parallel edges would give a cut of size at most two. The empty set needs no edges. The exhaustive calculation in \texttt{joins.py} for the other cases gives
+\[
+\begin{array}{c|rrrrr}
+n&4&6&8&10&12\\\hline
+\text{generated}&1&3&25&256&3057\\
+\text{passing connectivity}&1&3&20&193&2320
+\end{array}
+\]
+The generator processes vertices in order. Among later vertices with identical earlier neighborhoods any permutation preserves the partial graph. Taking a prefix of each such class for the new neighbors therefore retains a representative of every completion up to relabeling. A remaining degree exceeding the number of available later peers is impossible. Duplicate representatives are harmless. Connectivity is tested after every pair of edge deletions.
+
+For each surviving graph take a rooted spanning tree. XOR the root paths for vertices in $T$ to get one join. Every other join differs by a cycle-space element, enumerated by subsets of fundamental cycles. Deleting more than $|E|-n+1$ edges cannot preserve connectivity. The program found a connected complement in all $4,694,670$ tests, counting multiplicities.
+\end{proof}
+
+\begin{lem}
+If $H=G[S]$ is three-edge-connected, $d\ge4$ and $c\le12$, every assignment of nonzero values of total sum zero on the cut extends over $H$.
+\end{lem}
+\begin{proof}
+Let $b(v)$ be the sum at $v$ of the prescribed edges. Choose coordinates making a least frequent cut color $(0,1)$. Put
+\[
+ T=\{v:\deg_H(v)\not\equiv b_1(v)\pmod2\},\quad
+ w=\#\{v:\deg_H(v)\text{ odd}\}+2\#\{v:\deg_H(v)\text{ even},\ b(v)\ne0\}.
+\]
+The set $T$ is even and is the ambient odd set in $S$ toggled once per incidence of the chosen color. For $d=4$ the least count is zero since all three counts have the same parity. For $d\ge5$, $h+\lfloor d/3\rfloor\le8$. Thus $|T|\le8$. Also $w\le c$ vertex by vertex. An even internal degree with nonzero demand needs either two or more ports or one port and ambient odd parity. An odd internal degree costs at least one.
+
+Reduce the internal demand problem, retaining three-edge-connectivity, $w$ and $|T|$. At degree at least five apply Mader's splitting theorem \cite{mader} to a pair preserving all local edge connectivities between other vertices. A cut isolating the center still has size at least three. Remove loops freely, restoring them with any color on lifting. The center demand is unchanged since the bypass color is copied twice. At degree four with zero demand split once by the same theorem and suppress the remaining degree-two center. This preserves connectivity between remaining vertices and removes no contribution to $w$ or $T$. A singleton remainder has zero total demand and is trivial. These reductions terminate by edge count.
+
+Expand each remaining degree-four vertex into adjacent cubic vertices with two old incidences each. There is a pairing preserving three-edge-connectivity. Indeed deleting the center leaves a connected graph, since two components would need six incidences. A deficient cut separating the new pair must use the joining edge and a bridge of that remainder separating the incidences two against two, with no incidence crossing. Bridges induce compatible partitions (root the bridge tree and take descendant sets), so at most one of the three pairings is forbidden. Other cuts inherit the old bound. Give the two vertices demands $(1,0)$ and $b+(1,0)$. Their contribution to $|T|$ equals the old one, and their combined weight is two. Contraction lifts any solution.
+
+The cubic instance now has $w\le12$ vertices. Take $J$ from Lemma~\ref{joins}. Give its edges $(0,1)$ and all other edges first coordinate one. The first demands hold by definition. On the connected complement solve the remaining second-coordinate equations by setting nontree bits to zero and eliminating leaves of a spanning tree. The residual sum is zero, so the root equation holds. All values are nonzero. Undo the reductions.
+\end{proof}
+
+\section{Proof of Theorem~\ref{local}}
+Write $n=|S|$ and $m=|E(G[S])|$. Two useful inequalities are
+\[
+ 4n-2m\le c,\qquad m+\sum_v\binom{\deg_{G[S]}v}{2}\le\binom n2.
+\]
+The first rounds ambient degrees up to even. The second counts pairs at distances one and two using girth. In particular $n=6$ forces $m\le6$ and $n=7$ forces $m\le8$ by balancing the degrees in the sum.
+
+Induct on $n$. For $n>1$ we have $d\ge4$. A flow after contracting $S$ gives a zero-sum prescription which cannot extend. Hence the preceding lemma forces a minimum internal cut of size $j=1$ or $2$. Its shores are connected and have even costs at least four with sum $c+2j$. Each cost is at most $c$. For clarity, the maximum combined orders from the inductive bounds before further exclusions are
+\[
+\begin{array}{c|rrrrr}
+c&4&6&8&10&12\\ \hline
+j=1&\text{impossible}&2&3&4&6\\
+j=2&2&3&4&6&11
+\end{array}
+\]
+A minimum cut of size two requires a cycle, excluding orders below five. At cost ten order six would require seven edges. Order five at cost at most ten requires a pentagon. This proves the first four columns of the theorem.
+
+At cost twelve and order seven we need exactly eight edges. Two distinct cycles cannot be edge-disjoint. Their union contains a theta graph (take an excursion of one cycle off the other). The three path lengths have pairwise sums at least five, hence total at least eight. Equality forces lengths $2,3,3$, accounting for the entire graph. At order at least eight the only possible cost pair is $4,12$ with $j=2$, since $6,10$ and $8,8$ give orders at most seven. Thus starting at the theta graph we add one vertex at a time with exactly two neighbors. Throughout $m=2n-6$, so every ambient degree is three or four. The two neighbors must have current degrees at most three and distance at least three.
+
+\paragraph{Finite end of the induction.}
+Start with edges $02,03,05,12,14,16,34,56$. The exhaustive pair test in \texttt{regions.py} gives one type each at orders eight, nine and ten, represented by successively adjoining vertices $7,8,9$ to pairs $(3,6),(2,7),(4,5)$. At order eleven the pairs for vertex $10$ are $(2,9)$ and $(8,9)$ up to isomorphism. The test tries every eligible pair. It checks isomorphism by a full adjacency-preserving bijection, using neighborhood colors only for pruning.
+
+For these last three graphs compute all realizable demand vectors. Begin with the all-zero vector and for each edge add each possible nonzero color at both endpoints, taking the union of the three translates. In \texttt{boundary.cc} two bits encode each coordinate. The four translates including zero form an orbit, and a state is reachable at the next step exactly when some other state in its orbit was reachable. Count only missing vectors of total zero vanishing at internal degree four. Let $a$ count nonzero demands at internal degree three.
+\[
+\begin{array}{c|r|l}
+\text{graph}&\text{missing}&a\text{ (multiplicity)}\\\hline
+10&12&0\ (3),\ 2\ (6),\ 4\ (3)\\
+11\text{ via }(2,9)&0&\\
+11\text{ via }(8,9)&7&0\ (1),\ 1\ (6)
+\end{array}
+\]
+Each internally cubic vertex of zero demand must be ambient odd since at most one port is available. The last graph has ten internally cubic vertices, forcing $h\ge9$, impossible since $d\ge4$. The order-ten graph has eight, forcing $h\ge4$. This excludes order eleven, finishes the induction, and proves the improvement for $h\le3$. \hfill$\square$
+
+\section{A bound for the twenty-odd-vertex case}
+\begin{cor}
+Let $G$ be critical with twenty odd vertices. Split $vx,vy$ at a vertex of degree at least four into $xy$. Suppose the result contracts to an eighteen-vertex graph $Q$ with degrees three and five, with $t$ vertices of degree five. Then
+\[
+ |V(G)|\le21+t.
+\]
+In particular $t\le2$ gives at most twenty-three vertices.
+\end{cor}
+\begin{proof}
+Each connected contraction block in the split graph contains an odd number of original odd vertices by parity. Exactly one contains three and the others one. Write $q$ for a block's quotient degree. In $G$ the boundary is $q$ or $q+2$. Only the block $A$ containing $v$ and a different block $B$ containing both $x,y$ can have an increase, with the latter possible only if $xy$ is internal to $B$. Indeed the change is two exactly when the cut separates $v$ from both ends.
+
+Give each block a baseline size $(q-1)/2$, totaling $18+t$. For connected blocks Theorem~\ref{local} bounds the size by this baseline plus one for containing three odds and one for an increased boundary, with one further unit possible only for a pentagon with both features and $q=5$.
+
+If $B$ exists and is disconnected in $G$, removal of $xy$ left two components. Their boundaries must be three and four since the sum is at most seven. Thus $q=5$. The first component is a singleton, the second contains zero or two odds and has order at most one or two respectively. This saves one unit from the baseline plus increments. If $B$ is connected it contains $x,y$ at distance at least three by girth through $v$. A block with one odd vertex has size at most three, impossible. With three odd vertices a pentagon has diameter two, also impossible. Thus when both boundaries increase, either $B$ saves a unit or it uses the unique three-odd block without a pentagon. In either case the total above baseline is at most three. With at most one increase this is immediate.
+\end{proof}
+
+The bound applies to the six eighteen-vertex models of our earlier draft by their degree sequences alone. It does not establish that a split reaches those models. In particular a contraction may retain twenty odd vertices. Controlling such quotients remains necessary for the general argument.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 joins.py} and \texttt{python3 regions.py} with assertions enabled, then \texttt{g++ -O3 -std=c++17 boundary.cc -o boundary} and \texttt{./boundary < cases.txt}. In the output each pair records $a$ and the total number of nonzero coordinates, followed by its multiplicity.
+
+\begin{thebibliography}{9}
+\bibitem{mader} W. Mader, A reduction method for edge-connectivity in graphs, Annals of Discrete Mathematics 3 (1978), 145--164.
+\end{thebibliography}
+\end{document}

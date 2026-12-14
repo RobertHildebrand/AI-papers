@@ -1,0 +1,45 @@
+\newpage
+\section{A consequence with no odd-vertex bound}
+\begin{thm}\label{split}
+Let $G$ be a smallest counterexample to Tutte's four-flow conjecture, minimizing the number of edges. Split any two edges incident with any vertex $v$ of degree at least four. Every flowless contraction of the resulting graph has at least twenty odd vertices.
+\end{thm}
+\begin{proof}
+Take a connected counterexample. It is critical since contraction preserves exclusion of $P$ and bridgelessness. As before $H$ is bridgeless and flowless. If it had a flowless contraction with at most eighteen odd vertices, it would contract to $Q$ among the seven graphs of Theorem~\ref{main}. Retain the notation $A,a,x,y,e$ from Section 4. We give the finite checks for this argument separately since they are independent of the enumeration of Section 5.
+
+If $e$ is internal to $A$ or joins $A$ to another block, restoring $vx,vy$ still yields a model of $Q$ in $G$, impossible. If $e$ is internal to another block $B$ with $G[B]$ connected, deleting $vx,vy$ yields the same minor. If $G[B]$ is disconnected, it has precisely two components joined in $H$ by $e$. Each has at least three boundary edges in $G$, so the image $b$ has degree five in $Q$. In the resulting minor $b$ is separated into two vertices carrying two and three of its old incidences, respectively, both joined to $a$. This minor always contains $P$, by the certificates below.
+
+We are left with $e$ joining two blocks outside $A$. Contracting all the blocks shows that $G$ contains $R(Q,a;e)$ as a minor, allowing parallel edges. If $Q$ is noncubic, the supplied certificates show that $Q-e$ contains $P$ except possibly for
+\[
+ (Q_3,2\,12),\ (Q_3,3\,13),\ (Q_4,2\,7),\ (Q_4,2\,12),\ (Q_4,3\,13).
+\]
+In these five cases the rerouting still has a Petersen minor unless $a$ is the unique degree-five vertex. In that last case all vertices labeled $10$ through $17$ correspond to singletons, since their boundary remains three. Their induced fragment is $P-\{0,1\}$ shifted by eight. The four-port completion from Section 4 is a proper minor: paths $4,3,8,5$ and $2,7,9,6$ are disjoint. A bridge would reconstruct $P$ by the earlier argument. Otherwise the completed graph has a flow by minimality, and its extension gives a contradiction.
+
+\paragraph{How to verify the noncubic cases.}
+The file \texttt{minors.json} supplies 1,204 deletion sequences. There are $6\cdot10\cdot17=1,020$ separations of a degree-five vertex with a distinguished other vertex, 109 ordinary edge deletions and 75 exceptional reroutings. In \texttt{audit\_split.py} each sequence is replayed, suppressing degree-two vertices and discarding leaves and parallel copies, followed by an explicit isomorphism test. Only successful minor witnesses are needed. The optional generator is \texttt{find\_minors.py}.
+\newpage
+\paragraph{Cubic cases.}
+Here every block except $A$ is a singleton. The fragment $F=Q-a-e$ has five ports. The first three are the neighbors of $a$ in increasing label order, the last two are the endpoints of $e$. Among pairs from the first three, retain a pair if both tests hold:
+\begin{enumerate}
+\item Every assignment of equal colors to the pair and three distinct colors to the remaining ports extends across $F$.
+\item A path joining the pair inside $F$ leaves the other three terminals connected after its vertices are removed. A single vertex is permitted when the two ports have the same terminal.
+\end{enumerate}
+The second condition makes the pair completion a minor. Retain the path for the added edge and contract a disjoint tree joining the other three terminals to form the star. If at least two pairs pass, at least one completion is bridgeless by the bridge test since the pairs overlap. Its flow extends, contradicting minimality.
+
+If a unique pair passes, the same proof applies unless a bridge isolates a cubic vertex $w$ carrying the pair. In that case $A-w$ is connected and can be contracted to $z$. This gives $F$ with the pair at $w$, the triple at $z$, and edge $wz$. If no pair passes contract all of $A$ to a single vertex. In both exceptional constructions the verifier finds a Petersen minor in every case.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Graph & No pair & One pair & Two pairs & Three pairs\\\midrule
+$P$ &0&60&0&60\\
+$Q_1$&6&146&0&280\\
+$Q_2$&4&136&0&292\\\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{cubic.py} handles these 984 cases. It tries the three possible positions for the occurrence of the pair color in the triple, enumerates simple paths and tests residual connectivity. For the exceptional constructions it verifies minors by deletions and suppressions followed by an isomorphism test. This finishes the argument.
+\end{proof}
+
+\paragraph{Example of a local restriction.}
+If a smallest counterexample has twenty odd vertices, a five-cycle through a vertex of degree at least four has at most one odd vertex among its other four vertices. Otherwise split off the two cycle edges there. Contracting the resulting square preserves nonexistence of a flow by Catlin's result and removes at least two odd vertices, contradicting Theorem~\ref{split}.
+
+\paragraph{Remaining gap.}
+The theorem controls one split followed by contractions. It does not control a second split, since the first split may create a Petersen minor. At twenty odd vertices an eighteen-vertex quotient can have a block containing three odd vertices, beyond Lemma~\ref{small}. New critical quotients are also possible. The full conjecture remains unresolved here.

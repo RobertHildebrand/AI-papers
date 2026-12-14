@@ -1,0 +1,10 @@
+Six distinct critical graphs and Petersen witnesses checked
+P0 1377 {'flow': 1290, 'reducible': 87}
+P1 264 {'Q3': 12, 'Q5': 3, 'flow': 216, 'reducible': 33}
+P2 312 {'flow': 246, 'reducible': 66}
+Q1 410 {'Q3': 4, 'Q4': 2, 'flow': 334, 'reducible': 70}
+Q2 372 {'Q3': 4, 'flow': 318, 'reducible': 50}
+Q3 4545 {'Q5': 2, 'flow': 4248, 'reducible': 295}
+Q4 5088 {'Q5': 2, 'Q6': 1, 'flow': 4680, 'reducible': 405}
+Q5 61344 {'flow': 60734, 'reducible': 610}
+Q6 66944 {'flow': 66080, 'reducible': 864}

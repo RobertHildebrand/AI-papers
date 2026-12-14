@@ -24,6 +24,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Four-flows at twenty odd vertices](tutte-four-flow/Descent/main.pdf) ([supporting drafts and verification code](tutte-four-flow/)). Robert Hildebrand posed the research question and directed this investigation. OpenAI Codex drafted a proposed computer-assisted proof of Tutte’s four-flow conjecture for graphs with at most 20 odd-degree vertices, with no limit on even-degree vertices. Independent review is pending.
+
 - [Capped tangents for maximum capture](maximum-capture/main.tex) ([PDF](maximum-capture/main.pdf), [code and logs](maximum-capture/replication.zip), [audit](maximum-capture/AUDIT.md)). **AI-generated draft pending independent review.** A two-item reduction for the sharp one-row logit bound, an adaptive search on 621 published cases and repeated tests through 5,000 sites.
 
 - [A parameterized strengthening of the Pardalos–Vavasis hardness theorem](rank-one-iqp/main.pdf) ([LaTeX](rank-one-iqp/main.tex), [Python checks](rank-one-iqp/check_rank_one.py), [BibTeX](rank-one-iqp/citation.bib)). A proposed reduction from k-Clique uses 2k variables and one negative square, with a unit gap even over the reals. Research question and direction by Robert Hildebrand. Draft and proposed proofs by OpenAI Codex. Independent review pending.

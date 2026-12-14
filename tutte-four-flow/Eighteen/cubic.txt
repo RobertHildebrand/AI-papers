@@ -1,0 +1,3 @@
+10 vertices, 12 pentagons, counts for 0..3 pairs: [0, 60, 0, 60]
+18 vertices, 10 pentagons, counts for 0..3 pairs: [6, 146, 0, 280]
+18 vertices, 8 pentagons, counts for 0..3 pairs: [4, 136, 0, 292]

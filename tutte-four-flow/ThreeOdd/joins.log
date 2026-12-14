@@ -1,0 +1,5 @@
+4 Counter({True: 1})
+6 Counter({True: 3})
+8 Counter({True: 20, False: 5})
+10 Counter({True: 193, False: 63})
+12 Counter({True: 2320, False: 737})

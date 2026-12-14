@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\bd}{\partial}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\begin{center}
+{\small AI-generated research draft by OpenAI Codex. Independent review pending.}\\[8pt]
+{\Large\bfseries Petersen minors after two edge deletions}\\[4pt]
+{\large Flower snarks and rings of claws}\\[5pt]
+14 December 2026
+\end{center}
+
+A split replaces two edges $xv,vy$ with a new edge $xy$. Splitting can introduce a Petersen minor even if the original graph excludes it. We give a restriction on how this can happen. The application to twenty odd vertices uses a published census. The deletion theorems use only the included finite checks and elementary reductions. Novelty has not been established.
+
+\section{Rings and the main result}
+Make $k$ disjoint claws $K_{1,3}$, called columns. At each column number the three leaves $0,1,2$. Join the leaves in successive columns by a matching of size three, cyclically. Call these matching edges rails and the claw edges spokes. Call each group of three matching edges a seam. By relabeling the leaves we can take all matchings to preserve labels except the last, which applies a permutation $p$. Write $R(k,p)$ for the graph. Only the conjugacy class of $p$ matters, by uniform relabeling. For a transposition and odd $k\ge5$ this is the flower snark $J_k$. Write $P$ for the Petersen graph.
+
+\begin{thm}\label{delete}
+Suppose $k\ge7$ for a nonidentity permutation or $k\ge8$ for the identity. For any two distinct edges $e,f$,
+\[
+ P\text{ is a minor of } R(k,p)-\{e,f\}
+ \quad\Longleftrightarrow\quad e,f\text{ do not belong to the same seam}.
+\]
+Also $J_5-e$ has a Petersen minor for every edge $e$.
+\end{thm}
+In particular, for every odd $k\ge7$ exactly $3k$ of the $\binom{6k}{2}$ deletion pairs destroy every Petersen minor of $J_k$.
+
+\paragraph{Why a common seam is exceptional.}
+Deleting an entire seam leaves an open chain of treewidth at most three. Eliminate the first center, making its leaves a clique. Eliminate these leaves in order, then repeat column by column. Each leaf has at most three remaining neighbors, consisting of later leaves of the same column, the next-column neighbors of earlier leaves, and its own successor when present. The next triple is a clique, so this order continues.
+
+If just two edges of the seam are deleted, any subdivision of $P$ must either avoid the last edge or use it on a path representing an edge $g$ of $P$. In either event the open chain contains $P-g$ as a minor for some $g$. Here we use the fact that a minor of maximum degree three has a subdivision model, obtained by joining the attachment points within each branch tree at a common median. But $P-g$ has treewidth at least four. The verifier checks all fifteen choices by trying every possible elimination of a vertex of degree at most three and filling its neighborhood into a clique. None leads to an empty graph. This uses the elimination characterization of treewidth and its monotonicity under minors.
+
+\paragraph{Positive certificates.}
+The attached calculation gives the following numbers of explicit Petersen minor witnesses. The rows of order seven concern two-edge deletions in different seams or with at least one spoke.
+\[
+\begin{array}{c|l|r|r}
+k&p&\text{witnesses}&\text{unneeded cases omitted}\\\hline
+5&\text{transposition, one deletion}&30&0\\
+7&\text{transposition}&840&0\\
+7&\text{three-cycle}&840&0\\
+7&\text{identity}&819&21
+\end{array}
+\]
+The 21 omissions are exactly pairs on the same track two seams apart cyclically in the untwisted seven-column ring. No assertion about these pairs is required.
+
+To reduce to the table, retain seven columns, including every column of a deleted spoke. Delete the centers of all unretained columns, then suppress their leaves along the tracks. More precisely, between retained columns keep each intact track path and discard broken paths. Thus each deleted rail breaks one edge of the new matching. For two different damaged seams retain at least one column on each of the two arcs between them, keeping the new seams distinct. There is no constraint from spokes in this case.
+
+For the identity permutation with two missing rails on the same track, let $a,b$ be the positive numbers of columns on those arcs. If the smaller is at most two, retain one there and six on the other. Otherwise retain three and four, choosing the larger arc for four. This is possible because $a+b\ge8$ and avoids the omitted cases. All reductions preserve the composite permutation up to relabeling. This proves Theorem~\ref{delete}.
+
+\section{Consequences for splitting}
+\begin{lem}
+Let $H$ result from $s$ splits of a Petersen-minor-free graph $G$. If a subcubic graph $Q$ is a minor of $H$, some set of at most $s$ edges of $Q$ meets every Petersen subdivision in $Q$.
+\end{lem}
+\begin{proof}
+Fix a subdivision model of $Q$ in $H$. Mark every surviving edge created by a split, keeping parallel copies distinct. Deleting the marked edges leaves a subgraph of $G$, even if some splits consumed previously created edges. Delete from $Q$ every edge whose model path contains a mark. The remaining subdivision lies in $G$, proving the claim.
+\end{proof}
+\begin{cor}
+One split of a Petersen-minor-free graph cannot produce any flower snark as a minor. After two splits, every subdivision model of $J_k$ for odd $k\ge7$ must use both new edges on different paths representing two rails of the same seam.
+\end{cor}
+\begin{proof}
+Single-edge deletions for larger flowers follow by deleting a second edge outside the same seam. Apply the lemma and Theorem~\ref{delete}. If a split consumed the first new edge, only one mark can survive.
+\end{proof}
+There is a further restriction. In such a two-split model, the center of either split must occur on the subdivision. Otherwise restore its two-edge path through the unused center and discard the other marked path, contradicting single-edge robustness. If the center is internal to a model path distinct from both marked paths, that path must represent the third rail of the same seam. Indeed, remove its path and the other marked path, and restore the split through the now free center. Theorem~\ref{delete} forces the two removed edges into a common seam. These arguments concern surviving split edges, so both restored edges were original edges.
+
+\section{The twenty-vertex case}
+For $J_5$ the two-deletion rule for larger flowers would be false. The full calculation is
+\[
+\begin{array}{l|rr}
+\text{two edges deleted}&P\text{ survives}&P\text{ absent}\\\hline
+\text{two spokes}&105&0\\
+\text{one spoke and one rail}&125&100\\
+\text{two rails}&40&65
+\end{array}
+\]
+Thus a subdivision of $J_5$ produced by two splits of a Petersen-minor-free graph must use both new edges on distinct paths, at least one representing a rail. The 165 pairs are necessary candidates only. We do not assert they can all arise.
+
+\begin{cor}
+After a single split of a Petersen-minor-free graph, no contraction can be a connected bridgeless cubic graph on twenty vertices that has no nowhere-zero four-flow but acquires one under every proper contraction.
+\end{cor}
+\begin{proof}
+For clarity we justify the link with the snark census. Work with nonzero values in $\mathbb F_2^2$, so at cubic vertices the three colors must be distinct. Call the proposed contraction $Q$. Parallel edges are impossible since they can realize any sum when lifting a flow from the contraction of their endpoints. A cut of size two or three with both shores nonsingletons would have connected shores by bridgelessness. Contract each shore in turn and glue the flows after permuting colors, since two cut values must agree and three must all differ. This proves cyclic four-edge-connectivity. A short cycle of length three or four would have boundary at most four. A triangle is excluded by the cut condition. To exclude a square, contract it and lift the external flow. The four port colors have even multiplicities. They extend unless they alternate two distinct colors. Indeed the cycle colors are translates of the four cyclic partial sums of the port values, and all four sums are distinct only for alternation. In the alternating case interchange those two colors on an exterior path of those colors joining two ports. Such a path exists since every exterior vertex has degree two in the two colors when the ports are included. Alternation is destroyed, a contradiction.
+
+For adjacent $u,v$, a flow on $Q/uv$ gives a proper three-edge-coloring after deleting $u,v$, by restriction. Consequently $Q$ is critical in the adjacent-vertex sense used in the census. There is just one such snark of order twenty \cite{census}, and $J_5$ is critical \cite{factor}. The one-split corollary excludes it.
+\end{proof}
+
+\paragraph{Scope.}
+In the twenty-odd-vertex investigation this removes the cubic case for a critical quotient retaining all twenty odds, independently of earlier classifications. A noncubic critical quotient may have twenty odd vertices and additional even vertices. Nothing here forces it to contain a flower snark. Also the two-split lemma concerns two actual splits without intervening contractions. An intermediate contraction can turn a single vertex into a branch set in the reverse direction. Tutte's conjecture remains unresolved by these arguments.
+
+\paragraph{Reproduction and correctness of the finite tests.}
+Run \texttt{python3 check.py} beside \texttt{witness.json}, with assertions enabled. Centers are numbered $0,\ldots,k-1$, and leaf $j$ in column $i$ is $(j+1)k+i$. For each positive certificate the program deletes listed edges, simplifying initially and after each step by removing leaves, suppressing degree-two vertices in increasing available label order, and dropping duplicate edges. Each operation yields a minor. The last graph is checked by an explicit adjacency-preserving bijection to $P$. The 21 unused slots are skipped by their edge positions, independently of certificate contents.
+
+For the separate $J_5$ pair table, simplification preserves the existence of a Petersen subdivision in both directions. A degree-two vertex on a subdivision must be internal to one path, and a subdivision of a simple cubic graph uses no parallel pair. In a simplified subcubic graph with more than fifteen edges a Petersen subdivision must omit an edge, since using them all would leave every vertex cubic and hence exactly ten vertices. The recursive test branches over every edge deletion, simplifying again. At fifteen edges only $P$ itself qualifies. This gives an exhaustive negative test as well as a positive one.
+
+\begin{thebibliography}{9}
+\bibitem{census} House of Graphs, \href{https://houseofgraphs.org/meta-directory/snarks}{Snarks}, table of critical and bicritical snarks, row of order twenty.
+\bibitem{factor} \href{https://www.emis.de/journals/EJC/Volume_17/PDF/v17i1r32.pdf}{Factorisation of Snarks}, Electronic Journal of Combinatorics 17 (2010), R32, discussion following Theorem 6.1.
+\end{thebibliography}
+\end{document}

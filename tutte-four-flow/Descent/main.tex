@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\bd}{\partial}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\begin{center}
+{\small AI-generated research draft by OpenAI Codex. Independent review pending.}\\[8pt]
+{\Large\bfseries Four-flows at twenty odd vertices}\\[4pt]
+{\large A computer-assisted reduction to the flower snark}\\[4pt]
+Research question and direction by Robert Hildebrand\\
+14 December 2026
+\end{center}
+\paragraph{Tutte's four-flow conjecture.}
+Every finite bridgeless graph with no Petersen minor admits a nowhere-zero four-flow. Equivalently, one can orient the edges and give each a value in $\{1,2,3\}$ so that the total entering each vertex equals the total leaving it.
+
+\paragraph{Progress toward the conjecture.}
+We propose a computer-assisted proof for graphs with at most twenty odd-degree vertices. The graph may have arbitrarily many even-degree vertices. The earlier drafts handle up to eighteen odd vertices. The new step is to rule out noncubic critical graphs with exactly twenty. The general conjecture remains open in this work.
+
+
+A connected bridgeless loopless multigraph is \emph{critical} here if it has no nowhere-zero four-flow and every proper contraction has one. Contractions retain all interblock edges and discard loops. We use the standard equivalent flow formulation with nonzero values in $\mathbb F_2^2$. Write $o(G)$ for the number of vertices of odd degree and $P$ for the Petersen graph.
+
+\begin{thm}\label{main}
+Assuming the earlier classification and local bound stated below, the only critical graph with exactly twenty odd vertices is the flower snark $J_5$. In particular a bridgeless graph with at most twenty odd vertices and no Petersen minor admits a nowhere-zero four-flow.
+\end{thm}
+The number of even vertices is unrestricted. The proof uses a published snark census and finite computations. The two computational flow checks share the expansion generators. Agreement cannot certify the mathematical coverage of those generators. We make no priority claim.
+
+\paragraph{Inputs supplied with this note.}
+We refer to the accompanying drafts by folder name. From \textit{Eighteen} we use the classification through eighteen odd vertices as $P$ and $Q_1,\ldots,Q_6$, all containing $P$ as a minor. The $Q_i$ have eighteen vertices of degrees three and five with at most two of degree five. Their edge lists are in \texttt{verify18.py}. We also use the elementary port colorings of its Section 4. From \textit{ThreeOdd} we use only the part of Theorem 1 with cost at most ten. For a connected induced region $S$ with at least two outside vertices, let $d$ be its boundary size and $h$ its number of odd vertices in the ambient graph. For $c=d+h=4,6,8,10$ the respective order bounds are $1,2,3,5$, and the region is a tree of order at most four or a pentagon. Recall also that critical graphs are simple with minimum degree three, girth at least five, no two-cut, and every three-cut isolates a vertex. The basic proofs appear in \textit{ThreeOdd}.
+
+\paragraph{Cubic case.}
+A cubic critical graph here is a critical snark in the adjacent-vertex sense. A flow on the contraction of $uv$ restricts to a proper three-edge-coloring after deleting $u,v$. The cut and girth conditions put the graph in the census \cite{census}, which lists just one critical snark on twenty vertices. We use $J_5$ consisting of a five-cycle, a ten-cycle and five centers $i$, $0\le i<5$, each joined to position $i$ on the first cycle and positions $i,i+5$ on the second. The program checks criticality. This is also the known critical flower snark \cite{flower}. The Petersen minor follows from the thirty single-deletion witnesses in \textit{Rings}.
+
+\section{Descent and the large quotients}
+Suppose a noncubic critical $G$ with $o(G)=20$ exists, minimizing the edge count. Choose $v$ of degree at least four and replace $vx,vy$ by $e=xy$. The resulting graph $H$ is connected and bridgeless. A cut drops by at most two and a three-cut cannot separate $v$ from both $x,y$. A flow would lift by copying the new color twice. Contract $H$ to a critical graph $Q$. Splitting preserves all parities and contraction cannot increase the odd count. Hence $Q$ is one of $P,Q_1,\ldots,Q_6,J_5$ by minimality and the inputs.
+
+Call the block containing $v$ by the name $A$. If $e$ lies inside $A$ or joins $A$ to another block, the same partition in $G$ contracts to $Q$, contradicting criticality since $A$ is nonsingleton. Otherwise $e$ joins two blocks outside $A$ or is internal to some $B\ne A$. With $q$ the quotient degree, the boundary in $G$ is $q+2$ at $A$ and at $B$ when present, and $q$ elsewhere. Only $B$ can be disconnected in $G$.
+
+\paragraph{Quotients other than $P$.}
+Each block has odd $h$. For $J_5$ all have $h=1$. For the eighteen-vertex quotients exactly one has $h=3$, all others one. Thus $c\le10$. An unchanged cubic block is a singleton. An internal mark at a cubic block $B$ is impossible. Boundary five gives connectivity and order at most three, so $x,y$ are joined by a path of length at most two, violating girth through $v$. If $B$ is disconnected its components have boundaries three and four, so $q=5$. The first component is a singleton, the second has at most two odd vertices and order at most two. This gives two isolated vertices or an edge and a singleton.
+
+The generator \texttt{blocks.py} tries each image of $A$ and each possible mark. Only $A$ and the degree-five blocks need expansion. For each such block it tries the connected shapes above and, for $B$, the disconnected alternatives. Assign every quotient incidence to a vertex of the shape. For $A$ add two ends at the same vertex $v$ of resulting degree at least four. For $B$ add ends at distinct vertices at distance at least three or in different components. Join these ends to $v$ or, for an external mark, replace its edge by two edges through $v$. Require minimum degree three and the prescribed odd count. Permutations preserving a shape act on port assignments, so only the lexicographically first assignment in each orbit is needed. The two extra ends are interchangeable. For a cubic $A$ of boundary five, three odd vertices would force a three-vertex path of ambient cubic vertices, impossible at $v$. This explains the empty $Q_1,Q_2$ families.
+
+\section{The Petersen quotient}
+All unchanged blocks are singletons. Use the labels of \textit{Eighteen}, with outer pentagon $012340$, spokes $i(i+5)$ and inner pentagon $5,7,9,6,8,5$. A pair completion replaces a five-port fragment by an edge joining the selected pair on the remainder side and a cubic star on the other three ends. Equal colors on the pair and three distinct colors on the triple extend in each use below by the explicit color tables of \textit{Eighteen}. Thus the completion is flowless. A bridge must separate the pair from the triple, since a port-free shore would already have a bridge in $G$. The pair shore has boundary three in $G$ and hence is a singleton.
+
+\paragraph{Excluding four ports.}
+An intact eight-vertex cubic fragment $P-\{0,1\}$ admits exactly the assignments equal on each of the pairs $4,5$ and $2,6$. Replace it by the two pair edges. A bridge would separate the pairs and force both shores to be singletons, impossible at twenty odds. The connected flowless completion has twelve odd vertices and therefore contracts to $P$. No original remainder edge can lie within a contraction block. Otherwise contract it in $G$ and use the fragment's forced equalities to induce a flow on the contracted completion, hence on $P$. Thus any nonsingleton block has size $s$ satisfying $3s\le3+4$, since only two added edges can be internal. It must have size two with both pair edges internal. Its union with the fragment has boundary three, again impossible. All singleton blocks would give ten odd vertices instead of twelve.
+
+\paragraph{External mark (P0).}
+If an endpoint of $e$ neighbors the image of $A$, deleting those two adjacent quotient vertices exhibits the excluded four-port fragment. Otherwise take $A$ at $0$ and $e=23$ by symmetry. The fragment $P-0-23$ admits each pair among $1,4,5$. At least one completion is bridgeless, since two overlapping pairs cannot both be isolated at cubic vertices (the shared port would force the same vertex, already carrying three ports and thus isolated in the connected remainder). Denote the resulting twelve-odd-vertex graph by $J$.
+
+\paragraph{Internal mark (P1, P2).}
+Here $A,B$ are connected since both have boundary five. Adjacent images give the four-port fragment. Otherwise label $B$ by $0$, $A$ by $2$ with common neighbor $1$. The seven-vertex fragment left by removing $0,1,2$ allows either pair $4,5$ or $3,7$. Write $r\ge s$ for the odd counts in the two blocks, so $r+s=12$. Pair the ports on the larger side. The completion is bridgeless since the two pair ports lie in a connected block with at least seven odd vertices and three remaining exits. That block now has boundary three. Contracting the shores in turn gives odd counts $r+1,s+3$. If $r\le7$, both graphs have flows by the earlier classification and gluing along the three-cut gives a contradiction.
+
+If $r=9$, the smaller block has three odd vertices and boundary five, hence is a path of three ambient cubic vertices. This cannot contain $v$ and cannot contain both $x,y$. Thus $r=11,s=1$. The smaller block is $A$ since $B$ needs distance at least three between $x,y$. The block $A$ is either $v$ alone (P1) or an edge from $v$ to a cubic vertex (P2). In P2 the cubic vertex cannot carry both fragment ports, by the four-port exclusion. Hence it joins $1$ and one of $3,7$, taken as $3$ by symmetry. The larger block $B$ with the added pair edge and the complementary shore contracted to a star gives a flowless graph $J$ with twelve odd vertices, since the other contraction has a flow.
+
+\paragraph{Generating the twelve-odd-vertex completions.}
+In all three cases $J$ contracts to $P$. Name the added edge $f$, the star $z$, its block $W$ and $D=W-\{z\}$. Exactly one block has three odd vertices, all others one, so $D$ has zero or two odd vertices. Let $t$ count star edges internal to $W$. Of the three quotient incidences at $W$, exactly $t$ pass through $D$. Restoring the ports gives
+\[
+ d_G(D)=2t+2\mathbf 1_{\{f\text{ internal to }D\}},\qquad c_G(D)\le10.
+\]
+This counts incidences even for an added loop. Each nonempty component costs at least four. Consequently $D$ is empty, one of the connected shapes used earlier, two singletons, or an edge and a singleton. Other blocks are singletons except possibly a block containing $f$ internally. That block has boundary five and is connected in $G$. It has order at most two with one odd vertex, or is a three-vertex path with three odd vertices.
+
+In \texttt{pblock.py} the right copy of $P$ has labels increased by ten, with $W$ at $10$. Assign its three incidences to $z$ or $D$. Restore the three star ports in all orders, with each internal star edge choosing its endpoint in $D$. In P0 the ports to $2,3$ meet at $v$, necessarily in $D$ since $P$ has no parallel edges. In P1 and P2 two of the ports go to vertex $2$ on the left, and the third to $1$. The pair edge is either an ordinary quotient edge avoiding $z$, internal to $D$, or internal to a different block as just described. Try both orders of its ends and all assignments to the expanded block. The code orders the incidence list on $D$ up to permutations preserving its internal graph, and may reverse the three-vertex path to avoid assigning its first incidence to its last vertex. These choices preserve all isomorphism classes.
+
+\section{Finite verification}
+Run \texttt{bash run.sh} in the Descent directory with Python 3.10 or later, assertions enabled and a GNU C++17 compiler. Counts include repeats. Each row partitions the generated assignments into failures of simplicity or girth, graphs with a flow, and flowless graphs with a flowless proper contraction.
+\[
+\begin{array}{lrrr}
+\text{family}&\text{rejected}&\text{flow}&\text{reducible}\\\hline
+P0&19260&14583&3153\\
+P1&52612&726&294\\
+P2&49532&3126&974\\
+Q_1,Q_2&0&0&0\\
+Q_3&32942&8533&435\\
+Q_4&32156&9142&612\\
+Q_5&774636&235256&5308\\
+Q_6&764880&240112&10208\\
+J_5&1860&300&0\\\hline
+\text{total}&1727878&511778&20984
+\end{array}
+\]
+For a flowless graph, a flow after contracting an edge exists exactly when one exists after deleting it. Indeed the endpoint imbalances in a lifted contraction flow coincide. If nonzero, that value on the edge would give a flow on the whole graph. Thus they vanish. The converse follows by summing the endpoint equations.
+
+The first program, \texttt{filter.cc}, tries nonzero colors in an edge order, forcing the last incident value at each vertex. For a flowless graph it returns an edge whose deletion remains flowless. Python independently tests the short-cycle filter. For all 532,762 remaining graphs and all 20,984 indicated deletions, \texttt{second.cc} checks the claimed flow status by a different criterion.
+
+\begin{lem}
+A graph $K$ has a nowhere-zero four-flow if and only if some even subgraph $C$ on the full vertex set has an even number of odd-degree vertices of $K$ in each component, including isolated vertices.
+\end{lem}
+\begin{proof}
+Take $C$ as the support of the first coordinate. The second coordinate must be one outside $C$. This creates odd parity exactly at odd vertices of $K$. Correcting these parities within each component of $C$ is possible exactly when their number there is even, by pairing them along tree paths modulo two.
+\end{proof}
+The second program enumerates all binary sums of fundamental cycles of a spanning forest in Gray code order. For every support it tests the lemma by merging components and toggling their parities.
+
+There is no critical survivor. This contradicts the choice of $G$. For a bridgeless graph without a flow, contract a flowless component to a critical graph. Every contraction preserves bridgelessness and cannot increase the odd count. All eight models contain $P$ as a minor, proving the remaining assertion of Theorem~\ref{main}.
+
+\paragraph{A consequence beyond the range.}
+Assume additionally the one-split theorem of \textit{Eighteen}. In a minimum-edge counterexample to Tutte's conjecture, after any one split at a vertex of degree at least four every flowless contraction must have at least \emph{twenty-two} odd vertices. Indeed that earlier theorem excludes counts through eighteen. A critical contraction with twenty odds would be $J_5$. In a subdivision of $J_5$ in the split graph, removing the model path using the new edge (or any one path if unused) would leave a subdivision of $J_5-e$ in the original graph, impossible by \textit{Rings}. This argument gives no classification at twenty-two and does not settle the unrestricted conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{census} House of Graphs, \href{https://houseofgraphs.org/meta-directory/snarks}{Snarks}, table of critical and bicritical snarks, row of order twenty.
+\bibitem{flower} \href{https://www.emis.de/journals/EJC/Volume_17/PDF/v17i1r32.pdf}{Factorisation of Snarks}, Electronic Journal of Combinatorics 17 (2010), R32, discussion following Theorem 6.1.
+\end{thebibliography}
+\end{document}
