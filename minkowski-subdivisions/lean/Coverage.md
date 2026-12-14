@@ -2,7 +2,7 @@
 
 [Paper](../main.pdf) · [Illustrated edition](../illustrated.pdf)
 
-**Partial verification.** A local Lean 4.34.0-rc2 rebuild checked 156 public declarations across 26 modules using Mathlib commit 85e3a25e006c35636f0e53b0e9296caca2685bc0. The axiom check allowed only propext, Classical.choice and Quot.sound. This count includes intermediate lemmas. The proof sources and build log are pending, so this page is a report of the local run. The repository alone cannot yet reproduce it.
+**Partial verification.** A local Lean 4.34.0-rc2 rebuild checked 156 public declarations across 26 modules using Mathlib commit 85e3a25e006c35636f0e53b0e9296caca2685bc0. The axiom check allowed only propext, Classical.choice and Quot.sound. This count includes intermediate lemmas. See the [proof sources](Minkowski/), [build instructions](README.md), [main theorem](Minkowski/Main.lean) and [audit transcript](verification.txt).
 
 ## The main implication chain
 

@@ -1,0 +1,922 @@
+% Compile with pdfLaTeX twice. For the annotated edition use illustrated.tex.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{needspace,enumitem,booktabs,tikz,caption}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{193752}
+\definecolor{sea}{HTML}{00756D}
+\definecolor{rust}{HTML}{AB4523}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Polyhedral subdivisions closed under Minkowski addition},
+  pdfauthor={Robert Hildebrand}]{hyperref}
+\captionsetup{font=small,labelfont={bf,color=ink},width=.96\linewidth}
+\newif\ifguide
+\ifdefined\illustratededition\guidetrue\fi
+\ifguide
+\usepackage[most]{tcolorbox}
+\newtcolorbox{aside}[1]{enhanced,sharp corners,boxrule=0pt,
+  borderline west={2pt}{0pt}{sea},colback=sea!5,colbacktitle=sea!5,
+  coltitle=sea!75!black,title={#1},fonttitle=\bfseries,top=0pt,
+  before skip=9pt,after skip=9pt}
+\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\x}{\mathbf x}
+\newcommand{\y}{\mathbf y}
+\newcommand{\z}{\mathbf z}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\w}{\mathbf w}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\av}{\mathbf a}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\T}{^{\mathsf T}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanof}{span}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\vertset}{vert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title{\color{ink}Polyhedral subdivisions closed under\\ Minkowski addition%
+\ifguide\\[5pt]{\large\color{sea}An illustrated companion}\fi}
+\author{Robert Hildebrand\\[2pt]
+\small Grado Department of Industrial and Systems Engineering, Virginia Tech\\
+\small\texttt{rhil@vt.edu}}
+\date{}
+\maketitle
+\begin{abstract}
+Which face-to-face tilings of $\R^k$ by polytopes have the property that
+the Minkowski sum of any two cells is a union of cells? We prove that,
+under local finiteness, the only examples up to an invertible linear map
+are products of the integer subdivision of the line and the standard
+triangulation of the plane. Negation and lattice periodicity follow from
+addition alone. It suffices to test pairs with one summand a vertex or an
+edge and with dimensions summing to less than $k$.
+The proof uses sums and intersections of subspaces tiled by cells.
+We characterize the same subdivisions by projections of the extended
+complex used in the infinite group problem. For the higher-dimensional
+braid triangulation, we construct extended vertices with any prescribed
+coordinate denominator $d\ge2$ in dimension $O(\log d)$. The largest individual
+denominator grows exponentially in $k$, while the least common
+denominator grows doubly exponentially.
+\end{abstract}
+\noindent\small\textbf{Draft and verification status.}
+This AI-assisted revision of Robert Hildebrand's manuscript includes
+proof revisions, extensions and a partial Lean~4 formalization developed
+with ChatGPT. The formal classification assumes explicit geometric
+data for the subdivision and supporting planes of cell sums.
+The accompanying \href{https://github.com/RobertHildebrand/AI-papers/blob/main/minkowski-subdivisions/lean/Coverage.md}{verification notes}
+describe the hypotheses and the results still outside Lean.
+\par\normalsize
+
+\section{Introduction}\label{sec:intro}
+Draw the integer grid in the plane and cut each unit square along its
+diagonal of slope one. Take any two triangles, edges or vertices of this
+triangulation. Their Minkowski sum is tiled by cells of the same
+triangulation. The analogous assertion in three dimensions fails even
+for two edges. What distinguishes the planar example?
+
+Throughout, a \emph{subdivision} $\Pcal$ of $\R^k$, $k\ge1$, is a locally
+finite, face-to-face complex of \emph{bounded} polytopes covering $\R^k$.
+We include all nonempty faces as cells and require that two cells meet,
+if at all, in a common face. Local finiteness means that every compact
+set meets only finitely many cells. We call a set \emph{cellular} if it is
+a union of cells, allowing the empty union. A compact cellular set is
+a finite union of cells. Write
+\[
+ I+J=\{\x+\y:\x\in I,\ \y\in J\},\qquad -I=\{-\x:\x\in I\}.
+\]
+A \emph{group polyhedral subdivision} has the origin as a vertex,
+has $-I$ as a cell for each cell $I$, and has $I+J$ cellular for every
+pair of cells $I,J$.
+
+Let $\A_1$ be the subdivision of the line at the integers, and let
+$\A_2$ be the subdivision of the plane by the lines
+\[
+ x_1=m,\qquad x_2=m,\qquad x_1-x_2=m\qquad(m\in\Z).
+\]
+These are the affine arrangements of types $A_1$ and $A_2$ in linear
+coordinates. We use the same notation for the induced subdivisions.
+A product has all Cartesian products of cells as its cells.
+
+\Needspace{10\baselineskip}
+\begin{theorem}[Classification]\label{thm:main}
+For a subdivision $\Pcal$ of $\R^k$ the following are equivalent.
+\begin{enumerate}
+\item\label{it:group} $\Pcal$ is a group polyhedral subdivision.
+\item\label{it:add} $I+J$ is cellular for all cells $I,J$.
+\item\label{it:test} $I+J$ is cellular whenever $\dim I\le 1$ and
+      $\dim I+\dim J<k$.
+\item\label{it:prod} An invertible linear map carries $\Pcal$ to
+      $\A_1^{\,p}\times\A_2^{\,q}$ for some $p,q\ge0$ with $p+2q=k$.
+\end{enumerate}
+The pair $(p,q)$ is unique.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92,line join=round]
+\foreach \i in {0,1,2}{
+\begin{scope}[shift={({4.75*\i},0)}]
+\begin{scope}
+\clip (-1.8,-1.34) rectangle (1.8,1.34);
+\ifcase\i
+ \fill[sea!22] (-1,0) rectangle (0,1);
+\or
+ \fill[sea!25] (-1,0)--(0,0)--(0,1)--cycle;
+ \fill[rust!19] (0,-1)--(0,0)--(1,0)--cycle;
+\or
+ \fill[sea!20] (0,0)--(1,0)--(.5,.5)--cycle;
+\fi
+\draw[ink!65] (-2,-2) grid (2,2);
+\ifnum\i>0
+ \foreach \j in {-3,...,3}{\draw[sea!85] (-2,{\j-2})--(2,{\j+2});}
+\fi
+\ifnum\i=2
+ \foreach \j in {-3,...,3}{\draw[rust!80] (-2,{\j+2})--(2,{\j-2});}
+\fi
+\foreach \j in {-1,...,1}\foreach \l in {-1,...,1}
+ \fill[ink] (\j,\l) circle (1.5pt);
+\ifnum\i=2
+ \foreach \j in {-2,...,1}\foreach \l in {-1,0}
+ \fill[rust] ({\j+.5},{\l+.5}) circle (1.5pt);
+ \draw[rust,very thick] (-.5,.5)--(.5,.5);
+ \draw[rust,very thick] (0,.5) circle (3pt);
+\fi
+\end{scope}
+\node[below,text=ink] at (0,-1.43) {\ifcase\i $\A_1\times\A_1$\or $\A_2$\or Both diagonals\fi};
+\end{scope}}
+\end{tikzpicture}
+\caption{The first two subdivisions satisfy the theorem. In the third,
+translate the horizontal edge $[(0,0),(1,0)]$ by the vertex
+$(-1/2,1/2)$. The resulting segment crosses the vertical edge at
+the circled point $(0,1/2)$ and contains no neighborhood of that
+point in the vertical edge. Hence the segment is not cellular.}
+\label{fig:grid}
+\end{figure}
+
+Figure~\ref{fig:grid} illustrates the two planar possibilities. The choice of origin matters. Translating the integer grid by a nonintegral
+vector can destroy closure even for sums of vertices. Boundedness
+matters as well. The two closed half-lines meeting at zero, together
+with their common vertex, satisfy the group property on the line but
+are outside our class.
+
+\paragraph{Motivation and related work.}
+In the infinite group problem, the triples of cells containing $\x$,
+$\y$ and $\x+\y$ describe the domains on which subadditivity can be
+tested by linear inequalities. Basu, Hildebrand and K\"oppe
+\cite[Lemmas 4.3--4.4]{BHK} established addition and projection
+properties for the standard planar triangulation, up to a reflection
+and scaling. Hildebrand, K\"oppe and Xu \cite[Section 3]{HKX} use these
+properties in their analysis of extremality. Theorem~\ref{thm:main}
+answers the converse geometric question in arbitrary dimension.
+
+Our proof first recovers a lattice dicing in the sense of Erdahl and
+Ryshkov~\cite{ER}. Its normal matrix has a totally unimodular
+representation. The key additional condition is that sums of linear subspaces
+tiled by cells are again tiled by cells. This distinguishes our setting
+from the separate classes stable under addition or intersection studied
+by Danilov and Koshevoy~\cite{DK}. For a fixed type $A$ arrangement,
+Early, K\"uhne and Monin~\cite{EKM} study when given alcoved polytopes
+have an alcoved sum. Here the requirement concerns \emph{every} cell
+pair, and the arrangement itself is unknown.
+
+Section~\ref{sec:proof} proves the classification. Section~\ref{sec:ext}
+characterizes projections and derives a finite subadditivity test.
+Sections~\ref{sec:tu} and~\ref{sec:det} separate the projection property
+from integrality and quantify the possible loss of integrality.
+
+\section{Proof of the classification}\label{sec:proof}
+
+The implications \ref{it:group}$\Rightarrow$\ref{it:add}$\Rightarrow$\ref{it:test}
+are immediate. Assume \ref{it:test} throughout the necessity argument.
+The key is to pass from bounded cells to whole subspaces without
+taking the negative of a cell.
+
+\subsection{Vertices and subspaces}
+
+Intersections of cellular sets are cellular, by the common-face
+condition. More precisely, each point belongs to the relative interior
+of a unique cell, its \emph{carrier}. Every cell containing the point
+contains its carrier as a face. Thus a cellular set containing the point
+contains its entire carrier. For example, a cellular singleton is a vertex.
+
+\begin{lemma}\label{lem:vertices}
+The vertex set $V$ is a full-rank lattice.
+\end{lemma}
+\begin{proof}
+Sums of two vertices are vertices by \ref{it:test}. Since every point is
+in a polytope of the subdivision, $\conv V=\R^k$. Fix $\vv\in V$ and write
+$-\vv=\sum_{i=1}^s\lambda_i\w_i$ with $\w_i\in V$, $\lambda_i\ge0$ and
+$\sum_i\lambda_i=1$. For $n=1,2,\ldots$ the vertices
+\[
+ \uu_n=n\vv+\sum_i\lfloor n\lambda_i\rfloor\w_i
+      =-\sum_i(n\lambda_i-\lfloor n\lambda_i\rfloor)\w_i
+\]
+stay in a bounded set. By local finiteness, $\uu_n=\uu_m$ for some
+$n>m$. Subtraction gives
+\[
+ (n-m)\vv+\sum_i
+ \bigl(\lfloor n\lambda_i\rfloor-\lfloor m\lambda_i\rfloor\bigr)\w_i=\zero .
+\]
+All coefficients are nonnegative integers, and the first is positive.
+This shows $\zero\in V$. Removing one copy of $\vv$ shows $-\vv\in V$,
+with the empty sum now allowed. Hence $V$ is a discrete additive
+subgroup spanning $\R^k$, as required.
+\end{proof}
+
+For $k=1$ the consecutive lattice points bound the maximal intervals,
+which proves \ref{it:prod}. Suppose henceforth that $k\ge2$.
+
+\begin{lemma}[Spans of edges]\label{lem:spaces}
+A linear subspace is cellular if and only if it is spanned by directions
+of edges of $\Pcal$. Every translate of such a subspace by a vertex is
+cellular. In particular, cellular subspaces are closed under sums and
+intersections.
+\end{lemma}
+\begin{proof}
+Let $E=[\uu,\vv]$ be an edge and $\boldsymbol{\delta}=\vv-\uu$.
+Every $E+\w$ with $\w\in V$ is cellular by \ref{it:test}.
+Consequently the line
+\[
+ \R\boldsymbol{\delta}=\bigcup_{m\in\Z}\bigl(E+(m\boldsymbol{\delta}-\uu)\bigr)
+\]
+is cellular. If $L$ is a cellular subspace of dimension at most $k-2$,
+then $L+\R\boldsymbol{\delta}$ is cellular too. Indeed, write the line as a union
+of edges and vertices, and $L$ as a union of cells of dimension at most
+$k-2$. Apply \ref{it:test} to each pair. Starting from $\{\zero\}$ this
+constructs every proper span of edge directions. The full space is
+cellular by definition. Translating any proper cellular subspace by a
+vertex uses only sums allowed by \ref{it:test}.
+
+Conversely, a cellular $d$-dimensional subspace contains a cell of
+dimension $d$, since finitely many lower-dimensional cells cannot cover
+a ball in the subspace. The edge directions of that polytope span the
+subspace, with the empty span understood for $d=0$. Closure under sums
+now follows by combining spanning sets, and closure under intersections
+follows from the carrier property.
+\end{proof}
+
+\ifguide
+\begin{aside}{Where the dimension bound enters}
+In dimension three we test only vertex--vertex, vertex--edge,
+vertex--polygon and edge--edge sums. To build a plane, tile each of two
+lines by edges and add the edges in pairs. To translate the plane, move
+each polygon by a vertex. There is no need to add two three-dimensional
+tiles or even to add an edge to a polygon.
+\end{aside}
+\fi
+
+\subsection{Recovering the hyperplanes and their spacing}
+
+Let $\Hcal_0$ consist of the cellular linear hyperplanes. These are
+exactly the directions of the $(k-1)$-cells, by Lemma~\ref{lem:spaces}.
+There are only finitely many. Indeed, each contains a $(k-1)$-cell
+meeting the closed unit ball, and the affine hull of that cell determines
+the hyperplane. The normals to these hyperplanes span $\R^k$ since they include the facet
+normals of a bounded full-dimensional cell.
+
+\begin{lemma}[Dicing]\label{lem:dicing}
+The subdivision is induced by the arrangement
+\[
+ \Hcal=\{H+\vv:H\in\Hcal_0,\ \vv\in V\}.
+\]
+In suitable linear coordinates $V=\Z^k$ and the hyperplanes are
+$\av\T\x=m$ for $m\in\Z$ and $\av\T$ a row of a totally unimodular
+matrix $D$ containing the identity $I_k$.
+\end{lemma}
+\begin{proof}
+All the indicated translates are cellular, and every $(k-1)$-cell
+lies in one of them by choosing a vertex of the cell.
+The arrangement is locally finite. For a fixed direction, each translate
+meeting a compact set contains a cell meeting that set, and distinct
+parallel translates are disjoint. Its union is exactly the
+$(k-1)$-skeleton, since every lower-dimensional cell is a face of a
+$(k-1)$-cell. Here purity also follows from completeness and local
+finiteness, by approaching a relative interior point through interiors
+of full-dimensional cells. The components of the complement are
+therefore the interiors of the maximal cells. Their closures and faces
+recover $\Pcal$.
+
+For each $H\in\Hcal_0$ choose a nonzero normal $\av$. The levels
+$\av\T V$ form a nonzero discrete subgroup of $\R$, by spanning and
+local finiteness of the translates. Scale $\av$ so that $\av\T V=\Z$.
+Every vertex now lies on one hyperplane from each family, the defining
+incidence property of a lattice dicing.
+
+Choose any $k$ independent normalized normals as the rows of $B$.
+Then $BV\subseteq\Z^k$. Conversely, for $\z\in\Z^k$ the solution of
+$B\x=\z$ is the singleton intersection of $k$ cellular hyperplanes, so
+it belongs to $V$. Thus $BV=\Z^k$. In coordinates $\y=B\x$ the rows $\av\T B^{-1}$
+are integral, since they take integer values on $\Z^k$, and include
+$I_k$. Every nonsingular square matrix of
+$k$ rows maps $\Z^k$ onto itself by the same argument, so its determinant
+is $\pm1$. Any smaller nonzero minor extends, up to sign, to such a
+determinant by adjoining the unit rows for the omitted columns.
+This proves total unimodularity, meaning that every square minor is
+$0$ or $\pm1$.
+\end{proof}
+
+\subsection{Why the extra normals form a matching}
+
+Keep one row per direction, with arbitrary sign except for the identity
+rows. The next identity is the main geometric step.
+
+\begin{lemma}[Deleting coordinates]\label{lem:delete}
+If $\av$ is a normal and $\av'=\av-a_j\e_j\ne\zero$, then
+$\av'$ is a normal up to sign.
+\end{lemma}
+\begin{proof}
+The identity
+\begin{equation}\label{eq:delete}
+ (\av')^\perp=\bigl(\av^\perp\cap\e_j^\perp\bigr)+\R\e_j
+\end{equation}
+follows by writing $\x=(\x-x_j\e_j)+x_j\e_j$. The right side is cellular
+by Lemma~\ref{lem:spaces}. Thus the left side belongs to $\Hcal_0$.
+As all nonzero entries of both normalized vectors are $\pm1$, the
+proportionality factor is $\pm1$.
+\end{proof}
+
+\ifguide
+\begin{aside}{Reading the deletion formula}
+For $\av=(1,1,1)\T$ and $j=3$, the intersection in
+\eqref{eq:delete} is the line $(t,-t,0)$. Adding the vertical axis
+produces the entire plane $(t,-t,s)$. The new normal is $(1,1,0)\T$.
+The argument takes place in the original subdivision, so no assertion
+about passing from a refinement to a coarser subdivision is needed.
+\end{aside}
+\fi
+
+\begin{lemma}\label{lem:matching}
+Each row outside $I_k$ has precisely two nonzero entries. The supports
+of these rows are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Suppose a row has nonzero entries $\alpha,\beta,\gamma$ in three
+columns. Repeated deletion gives each of the three pair restrictions.
+After row sign changes, their minor on these columns is
+\[
+ \det\begin{pmatrix}\alpha&\beta&0\\
+                     \alpha&0&\gamma\\
+                     0&\beta&\gamma\end{pmatrix}
+ =-2\alpha\beta\gamma ,
+\]
+contradicting total unimodularity. A singleton support is already
+represented by an identity row. Two nonproportional rows on the same
+pair would give a $2\times2$ minor of absolute value two.
+
+It remains to exclude two pairs meeting in one index. Relabel the three
+coordinates and reflect them if necessary so that the corresponding
+hyperplanes are $x_1=x_2$ and $x_2=x_3$. These two sign choices are
+consistent because the two pairs form a path. Intersect the first
+hyperplane with $x_3=0$ and the second with $x_1=0$. Their sum is
+\[
+ \{\x:x_1=x_2,\ x_3=0\}+\{\x:x_1=0,\ x_2=x_3\}
+ =\{\x:x_1-x_2+x_3=0\}.
+\]
+Indeed the first three coordinates of the sum are $(s,s+t,t)$ and
+all other coordinates are free. The resulting hyperplane is cellular
+by Lemma~\ref{lem:spaces}, forcing a normal with three nonzero entries,
+which we just excluded.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The disjoint pairs allow independent reflections so that each extra
+row gives a difference $x_i-x_j$. Lemma~\ref{lem:dicing} supplies all
+integer levels. The pairs thus give factors $\A_2$ and all remaining
+coordinates give $\A_1$. This proves \ref{it:prod}. There are $p+3q=k+q$
+distinct directions of facet hyperplanes, so $q$ and then $p$ are
+determined by the subdivision.
+
+For \ref{it:prod}$\Rightarrow$\ref{it:group}, each factor contains the
+origin as a vertex and negation permutes its defining hyperplanes,
+hence its cells. Sums of points and unit intervals in $\A_1$ have
+integer endpoints. In $\A_2$, every vertex of a sum is a sum of
+vertices, hence integral. Every edge of a two-dimensional sum is
+parallel to an edge of a summand. Indeed, the face maximizing a linear
+functional is the sum of the two maximizing faces, and if that sum is
+one-dimensional, at least one of them is a parallel segment.
+Thus all boundary edges lie on arrangement lines, and the polygon,
+being the intersection of their closed supporting half-planes, is
+cellular. A one-dimensional sum is a segment in an allowed direction
+with integral endpoints and is likewise cellular. A point sum is an
+arrangement vertex. Finally addition and negation act factor by factor
+on products and commute with invertible linear maps.
+\end{proof}
+
+\begin{corollary}[Recognition]\label{cor:recog}
+There are $\lfloor k/2\rfloor+1$ linear equivalence classes.
+Given a totally unimodular matrix containing $I_k$ and the arrangement
+of all integer levels of its nonzero rows, remove repeated directions.
+The subdivision is a group subdivision exactly when the remaining
+nonunit supports form a matching of pairs. After normalization this
+test takes one scan of the nonzero entries.
+\end{corollary}
+\begin{proof}
+The number follows from uniqueness and the possible values of $q$.
+The necessity proof works in any coordinates with the identity rows
+and normalized integer levels. Indeed, the given arrangement has
+vertex set $\Z^k$ by unimodularity, and every cellular hyperplane is
+one of its hyperplanes, since it contains a $(k-1)$-cell. Sufficiency
+follows by the independent reflections above. With duplicates removed,
+one need only check the support sizes and mark the coordinates used.
+\end{proof}
+
+\begin{example}[Two edges suffice in the braid triangulation]\label{ex:braid}
+The braid subdivision $\A_k$ has hyperplanes $x_i=m$ $(1\le i\le k)$
+and $x_i-x_j=m$ $(1\le i<j\le k)$ for all $m\in\Z$. In a unit cube
+these compare fractional parts, so the maximal cells are the simplices
+obtained by ordering the fractional parts and taking closures.
+In $\A_3$ take
+\[
+ I=[\zero,(1,1,0)\T],\qquad J=[\zero,(0,1,1)\T].
+\]
+Each is an edge, since it is cut out on one of the two lines used in the proof
+of Lemma~\ref{lem:matching} by consecutive integer levels. Their sum is
+the parallelogram $(s,s+t,t)$, $0\le s,t\le1$. Its plane has normal
+$(1,-1,1)\T$, absent from the arrangement. Thus the parallelogram
+cannot contain a two-dimensional cell and is not cellular.
+\end{example}
+
+\ifguide
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(2.25cm,-.6cm)},y={(1.25cm,1.05cm)},z={(0cm,2cm)},
+ >=Stealth, line join=round]
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (1,1,0);
+\coordinate (B) at (0,1,1);
+\coordinate (C) at (1,2,1);
+\draw[->,ink!65] (O)--(1.7,0,0) node[right] {$x_1$};
+\draw[->,ink!65] (O)--(0,3.85,0) node[right] {$x_2$};
+\draw[->,ink!65] (O)--(0,0,1.65) node[above] {$x_3$};
+\filldraw[fill=ink!10,fill opacity=.8,draw=ink] (O)--(A)--(C)--(B)--cycle;
+\draw[sea,very thick,->] (O)--(A) node[midway,below] {$I$};
+\draw[rust,very thick,->] (O)--(B) node[midway,left] {$J$};
+\draw[sea,thick,dashed] (B)--(C);
+\draw[rust,thick,dashed] (A)--(C);
+\node[ink,fill=ink!8,inner sep=2pt] at (.5,1,.5) {$I+J$};
+\node[below left] at (O) {$\zero$};
+\node[right] at (A) {$(1,1,0)$};
+\node[above] at (B) {$(0,1,1)$};
+\node[right] at (C) {$(1,2,1)$};
+\end{tikzpicture}
+\caption{The two edges from Example~\ref{ex:braid} span a plane missing
+from the braid arrangement. Projection onto the first and third
+coordinates identifies the parallelogram with the unit square.}
+\end{figure}
+\fi
+
+\section{Projections and the infinite group problem}\label{sec:ext}
+For cells $I,J,K$ define
+\[
+ F=\ext(I,J,K)=\{(\x,\y)\in I\times J:\x+\y\in K\},\qquad
+ (p_1,p_2,p_3)(\x,\y)=(\x,\y,\x+\y).
+\]
+The nonempty sets $F$ form the extended complex $\Delta\Pcal$.
+Indeed, one can intersect the product complex $\Pcal^3$ with the
+subspace $\z=\x+\y$ and then eliminate $\z$. The faces of each section
+are obtained by making inequalities of the product tight.
+Directly from the definition,
+\begin{equation}\label{eq:proj}
+ p_1 F=I\cap(K+(-J)),\quad
+ p_2 F=J\cap(K+(-I)),\quad
+ p_3 F=K\cap(I+J).
+\end{equation}
+
+\begin{theorem}[Projection criterion]\label{thm:proj}
+For a subdivision $\Pcal$ the following are equivalent.
+\begin{enumerate}
+\item $\Pcal$ is a group polyhedral subdivision.
+\item For every nonempty $F=\ext(I,J,K)$ the projections $p_1 F,p_2 F,p_3 F$
+are single faces of $I,J,K$, respectively.
+\item For every such $F$, the set $p_3 F$ is cellular.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Under the group property all three intersections in \eqref{eq:proj}
+are cellular. A nonempty convex cellular subset $S$ of a cell $C$ is a
+face. In fact, choose $\x\in\relint S$ and let $G$ be its carrier.
+Then $G$ is a face of $C$ and $G\subseteq S$. For any $\y\in S$
+different from $\x$, the segment from $\y$ to $\x$ extends beyond $\x$
+in $S$. The face property gives $\y\in G$. Thus $S=G$.
+This proves the second assertion, which implies the third.
+Conversely, the union of $p_3\ext(I,J,K)$ over all $K$ equals $I+J$,
+so Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\begin{corollary}[Triangulations]\label{cor:tri}
+For a triangulation, the group property is equivalent to the condition
+that every vertex $(\x,\y)$ of $\Delta\Pcal$ has $\x,\y,\x+\y\in V$.
+No triangulation in dimension $k\ge3$ satisfies this condition.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:proj} to singleton cells for necessity.
+Conversely, every $p_3F$ is the convex hull of the images of the vertices
+of $F$. Each image is a vertex of $K$, since it lies in $K$ and is a
+vertex of the subdivision. Every nonempty subset of the vertices of a
+simplex spans a face. Theorem~\ref{thm:proj} now applies. In dimension
+at least three, every product in Theorem~\ref{thm:main} has at least
+two positive-dimensional factors and hence a quadrilateral face.
+\end{proof}
+
+\begin{corollary}[Subadditivity on a finite quotient]\label{cor:finite}
+Suppose $\Pcal$ is a group polyhedral subdivision and
+$\pi:\R^k\to\R$ is affine on each cell and periodic under a full-rank
+sublattice $\Gamma\subseteq V$. Then $\pi$ is subadditive if and only if
+\[
+ \pi(\uu)+\pi(\vv)\ \ge\ \pi(\uu+\vv)
+ \qquad(\uu,\vv\in V/\Gamma),
+\]
+where values are evaluated at arbitrary representatives.
+\end{corollary}
+\begin{proof}
+The slack $\pi(\x)+\pi(\y)-\pi(\x+\y)$ is affine on every $F$.
+Its minimum there occurs at a vertex, and the projection criterion
+puts both coordinates in $V$. The extended cells cover $\R^{2k}$,
+and periodicity reduces the test to the indicated finite set.
+Necessity is immediate.
+\end{proof}
+
+When $\pi$ is subadditive, its zero-slack set on each extended cell is
+empty or a face. Its projections are therefore cells whenever nonempty.
+This describes the domains of the functional equations for perturbations.
+It does not establish that those equations force a perturbation to vanish.
+Extremality needs additional arguments, as in \cite{BHK,HKX}.
+
+\ifguide
+\begin{aside}{Why projecting vertices can be too weak}
+In a triangle any two vertices span an edge. In a square the opposite
+vertices span a diagonal. In both cases the endpoints are vertices of
+the cell, but only the edge is a face. The next section gives a
+three-dimensional subdivision where this distinction occurs for an
+actual projection.
+\end{aside}
+\fi
+
+\section{Integral extended vertices and total unimodularity}\label{sec:tu}
+
+Let $D$ be an integer matrix with $k$ columns containing $I_k$ and with
+no zero rows. Write $\Pcal(D)$ for the subdivision given by all integer
+levels of its rows. For an integer $r\ge2$ define
+\[
+ E_r(D)=
+ \begin{pmatrix}
+ D&0&\cdots&0\\
+ 0&D&\cdots&0\\
+ \vdots&\vdots&\ddots&\vdots\\
+ 0&0&\cdots&D\\
+ D&D&\cdots&D
+ \end{pmatrix},\qquad
+ F_r=\left\{(\x^1,\ldots,\x^r)\in\prod_{i=1}^r I_i:
+                          \sum_{i=1}^r\x^i\in K\right\},
+\]
+where $I_1,\ldots,I_r,K$ are cells of $\Pcal(D)$. Thus $E_2(D)$ is the
+extended matrix, and the nonempty $F_2$ are the cells of $\Delta\Pcal(D)$.
+
+\begin{lemma}\label{lem:integral}
+For fixed $r$, the matrix $E_r(D)$ is totally unimodular if and only
+if every nonempty $F_r$ has integral vertices.
+\end{lemma}
+\begin{proof}
+The cells $F_r$ are precisely the cells of the arrangement of all
+integer levels of the rows of $E_r(D)$. For each row one prescribes
+either equality at an integer or membership in a closed unit strip
+between consecutive integers. Grouping these prescriptions by block
+gives the stated cells, with any additional tight bounds selecting faces.
+Thus every vertex solves a nonsingular system of $rk$ rows with
+integer right-hand side. Conversely, every such solution is a vertex,
+since the corresponding hyperplanes have singleton intersection.
+All solutions are integral for all integer right-hand sides precisely
+when each nonsingular row basis has determinant $\pm1$. Indeed, applying
+the condition to unit right-hand sides gives an integral inverse.
+The identity rows allow completion of all smaller nonzero minors as in
+Lemma~\ref{lem:dicing}.
+\end{proof}
+
+\begin{proposition}\label{prop:array}
+For $D_d=\bigl[\begin{smallmatrix} I_d\\ \mathbf 1\T\end{smallmatrix}\bigr]$,
+the matrix $E_r(D_d)$ is totally unimodular for every $d\ge1$ and $r\ge2$.
+Consequently the normalized matrices of all subdivisions in
+Theorem~\ref{thm:main} have totally unimodular extensions for every $r$.
+\end{proposition}
+\begin{proof}
+Arrange the $rd$ coordinates in an $r$-by-$d$ array. Append a column
+of negative row sums and a row of negative column sums, placing the
+grand total in their common corner. This is a linear bijection onto
+arrays with zero row and column sums. The constraints on $F_r$ are
+now integer lower and upper bounds on individual entries, allowing
+equal bounds. The extension to one extra row and column accounts for
+the row sums, column sums and grand total in $E_r(D_d)$.
+
+If an array has a fractional entry, join each row to each column for
+which the common entry is fractional. Every nonisolated vertex of this
+bipartite graph has degree at least two, since each row and column
+sums to zero. There is an even cycle. Alternately adding and subtracting
+a small $\varepsilon$ around the cycle preserves all sums and is feasible
+in both directions, since every changed entry is strictly between its
+integer bounds. The original array cannot be a vertex. Apply
+Lemma~\ref{lem:integral}.
+
+For the last assertion, the one-dimensional block uses $D_1$ with a
+duplicate row removed, and the planar block uses $D_2$ after sign
+changes. Row and column sign changes, deleting duplicate rows and
+taking direct sums preserve total unimodularity. The extension of a
+direct sum is a direct sum of extensions up to permutations.
+\end{proof}
+
+The planar integrality phenomenon is also treated by Hildebrand,
+K\"oppe and Xu~\cite[Lemma 3.7]{HKX} using a formulation with an explicit
+balance equation. The array argument shows why it persists for a
+family strictly larger than the group subdivisions.
+
+\begin{example}[Integral extensions without cellular sums]\label{ex:array}
+For $D_3$ the only extra family is $x_1+x_2+x_3=m$.
+Here $D_3$ is totally unimodular by expansion along unit rows.
+Take the edges
+\[
+ I=[\zero,\e_1],\qquad J=[\e_2,\e_3].
+\]
+The latter is cut out by $x_1=0$, $x_1+x_2+x_3=1$ and nonnegativity.
+The sum spans the plane $x_2+x_3=1$, missing from the arrangement.
+More explicitly, let $K$ be the cell in the unit cube where
+$1\le x_1+x_2+x_3\le2$. Then $I+J\subset K$, and $p_3\ext(I,J,K)=I+J$
+meets the interior of $K$ at $(1/2,1/2,1/2)$ while having dimension two.
+Thus even integrality for all $r$ does not imply the projection criterion.
+\end{example}
+
+\section{How large can the determinants be?}\label{sec:det}
+
+For a matrix $M$, let $\delta(M)$ denote the largest absolute value of
+a square minor, including the empty minor of value one. Let $B_k$ consist of
+the $k$ unit rows and the rows $(\e_i-\e_j)\T$ for $1\le i<j\le k$. This is the normal matrix of $\A_k$. It is totally
+unimodular. In any square submatrix either a row has at most one
+nonzero entry and we expand along it, or all row sums vanish.
+
+\Needspace{9\baselineskip}
+\begin{theorem}[Exponential bounds]\label{thm:bound}
+For $k\ge1$ put $h=\lfloor 2k/3\rfloor$. Then
+\begin{equation}\label{eq:bounds}
+ 2^{\lfloor k/3\rfloor}\ \le\ \delta(E_2(B_k))\
+ \le\ \max_{\substack{D\ \mathrm{totally\ unimodular}\\
+                       D\ \mathrm{has}\ k\ \mathrm{columns}}}
+            \delta(E_2(D))\
+ \le\ \binom{h}{\lfloor h/2\rfloor}.
+\end{equation}
+For $k\ge3$ some vertex of $\Delta\Pcal(B_k)$ has a coordinate of
+reduced denominator $2^{\lfloor k/3\rfloor}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.}
+Append the identity to $D$ if necessary. This preserves total
+unimodularity and retains every old minor in the extension.
+As before, any nonzero minor of the extension can be completed to
+a full $2k$-row determinant of the same absolute value. Its rows
+come from the three blocks acting on $\x,\y,\z=\x+\y$.
+
+Use the smallest of the three blocks as the sum block, of size
+$c\le h$. This incurs no determinant factor. For example, to use the
+$\x$-block as the sum block, take $\z$ and $-\y$ as the two new
+variables, so that $\x=\z+(-\y)$. This change is unimodular, and
+row signs do not affect absolute values. The $\y$-block is treated
+symmetrically. Let the sizes of the two separate blocks now be $a,b$,
+where $a+b+c=2k$.
+
+Expand along the first $k$ columns. A nonzero term must use all $a$
+first-block rows and none of the $b$ second-block rows. This leaves
+$k-a$ sum-block rows to select. Each term is a signed product of two
+$k$-row determinants from $D$, allowing repetitions, and has absolute
+value at most one. Thus the bound is
+\[
+ \binom{c}{k-a}\le\binom{c}{\lfloor c/2\rfloor}
+                 \le\binom{h}{\lfloor h/2\rfloor}.
+\]
+Here $a,b\le k$ by nonsingularity.
+
+\emph{Lower bound and denominators.}
+Set $s=\lfloor k/3\rfloor$. For $s=0$ use the empty minor. Otherwise
+group the first $3s$ indices into triples
+$(a_i,b_i,c_i)=(3i-2,3i-1,3i)$. Write $z_j=x_j+y_j$.
+In each triple impose the five equations
+\begin{equation}\label{eq:triple}
+ y_{a_i}=0,\quad x_{b_i}=0,\quad z_{a_i}=z_{b_i},\quad
+ x_{c_i}=x_{a_i},\quad y_{c_i}=y_{b_i}.
+\end{equation}
+With $t_i=x_{a_i}$, these equations force the entries
+\begin{equation}\label{eq:table}
+\begin{array}{c|ccc}
+       &a_i&b_i&c_i\\ \hline
+ x     &t_i&0&t_i\\
+ y     &0&t_i&t_i\\
+ z     &t_i&t_i&2t_i
+\end{array}
+\end{equation}
+using only unit pivots. Link the triples by the remaining $s$ equations
+\begin{equation}\label{eq:link}
+ z_{c_i}=z_{a_{i+1}}\quad(1\le i<s),\qquad z_{c_s}=1.
+\end{equation}
+Fix any unused $x_j,y_j$ to zero. Every equation is an integer level
+of a row of $E_2(B_k)$ up to sign. Eliminating the five variables per
+triple in the order $y_{a_i},x_{b_i},y_{b_i},x_{c_i},y_{c_i}$ leaves
+\[
+ 2t_i-t_{i+1}=0\quad(1\le i<s),\qquad 2t_s=1 .
+\]
+This triangular system has determinant $2^s$ and $t_1=2^{-s}$. The
+original $2k$ equations therefore give a minor of absolute value $2^s$.
+Their unique solution is an extended vertex by the arrangement
+description in Lemma~\ref{lem:integral}.
+\end{proof}
+
+\ifguide
+\begin{aside}{A quarter in six dimensions}
+For $k=6$ the last triple has $t_2=1/2$. Equating $z_3$ and $z_4$
+forces $t_1=1/4$. The extended vertex is
+\[
+ \x=(1/4,0,1/4,1/2,0,1/2)\T,\qquad
+ \y=(0,1/4,1/4,0,1/2,1/2)\T.
+\]
+Independent copies of the three-dimensional example also give
+determinant four, but would only yield halves. The linking equation
+explains the larger denominator.
+\end{aside}
+\fi
+
+By Cramer's rule the upper bound in \eqref{eq:bounds} applies to each
+reduced coordinate denominator as well.
+The construction distinguishes large determinants from large vertex
+denominators. Independent blocks multiply determinants, whereas
+\eqref{eq:link} forces successive divisions by two in a single coordinate.
+In particular no polynomial bound on the denominators holds even for
+the braid triangulations.
+
+\subsection{Prescribing a denominator}
+
+An \emph{addition chain} for $d$ is a sequence
+$1=d_0<d_1<\cdots<d_\ell=d$ in which each new term is the sum of two
+earlier terms, possibly equal. The construction below realizes the
+chain using just three types of quantities, $x_i$, $y_i$ and $z_i=x_i+y_i$.
+We use only two operations permitted by the braid arrangement.
+We may fix any one of these quantities to an integer or equate two
+of the same type at different indices.
+
+\begin{proposition}\label{prop:chain}
+If $d\ge2$ has an addition chain of length $\ell$, then for every
+$k\ge3\ell$ the matrix $E_2(B_k)$ has a full-size minor of absolute
+value $d$, and the extended complex has a vertex with $x_1=1/d$.
+For the Fibonacci numbers $f_1=f_2=1$ and $f_{j+2}=f_{j+1}+f_j$,
+the same conclusions hold for $d=f_{\ell+2}$ and $k\ge2\ell+1$,
+$\ell\ge1$.
+\end{proposition}
+
+\begin{proof}
+Begin with $y_1=0$, leaving $t=x_1=z_1$ free. Store each term $d_jt$
+as a sum coordinate $z_i$. Given two stored values $z_i,z_j$, use
+three fresh indices $a,b,c$ and impose
+\[
+ y_a=0,\quad z_a=z_i,\qquad x_b=0,\quad z_b=z_j,\qquad
+ x_c=x_a,\quad y_c=y_b .
+\]
+These equations determine the six new variables in the displayed
+order by unit pivots and give $z_c=z_i+z_j$. In the first addition
+both inputs are $t$, so use $a=1$ and omit the first two equations.
+This costs $1+2+3(\ell-1)=3\ell$ indices. Set the final stored value
+to one and any unused pairs to zero. Eliminating the new variables
+leaves $dt=1$. Thus the system has determinant of absolute value $d$
+and defines the required vertex.
+
+For the Fibonacci chain, the first addition leaves a pair $(x_c,y_c)$
+equal to $(t,t)$. At each later step retain the larger of the two
+consecutive multiples of $t$ (either for a tie) and replace the
+smaller by their sum. For example, to retain $x_c$, introduce two
+indices $b,c'$ with
+\[
+ x_b=0,\quad z_b=z_c,\qquad x_{c'}=x_c,\quad y_{c'}=y_b .
+\]
+To retain $y_c$ interchange $x$ and $y$. Thus the new pair again
+consists of consecutive Fibonacci multiples, and its sum is the
+next Fibonacci multiple. This takes $3+2(\ell-1)$ indices and the
+same unit-pivot argument applies.
+\end{proof}
+
+\begin{corollary}[A common grid]\label{cor:grid}
+Let $Q_k$ be the least positive integer for which every vertex of
+$\Delta\Pcal(B_k)$ lies in $Q_k^{-1}\Z^{2k}$. Then
+\[
+ \log\log Q_k=\Theta(k)\qquad(k\to\infty).
+\]
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:bound} and Cramer's rule every coordinate
+denominator is at most $2^k$, so $Q_k$ exists and divides $(2^k)!$.
+
+Reading the binary expansion of $d$ after its leading one, double
+the current value at each bit and add one when the bit is one.
+This uses at most $2\lfloor\log_2 d\rfloor$ additions. Hence every
+integer $1\le d\le N=2^{\lfloor k/6\rfloor}$ divides $Q_k$ by
+Proposition~\ref{prop:chain}. To see the size of this constraint, put
+$m=\lfloor(N-1)/2\rfloor$. The number
+\[
+ Q_k\int_0^1 u^m(1-u)^m\,du
+   =\sum_{j=0}^m(-1)^j\binom mj\frac{Q_k}{m+j+1}
+\]
+is a positive integer because $m+j+1\le2m+1\le N$.
+Since $u(1-u)\le1/4$ on $[0,1]$, this integer is at most $Q_k4^{-m}$.
+Hence $4^m\le Q_k\le (2^k)^{2^k}$, which gives the claim.
+\end{proof}
+
+A single uniform grid containing \emph{all} extended vertices therefore
+requires a much larger denominator than any individual vertex does.
+This observation gives no lower bound on the running time of algorithms
+that work directly with the individual rational vertices.
+
+\ifguide
+\begin{aside}{Two different questions about grids}
+Suppose some vertices have coordinates of denominator two and others
+have coordinates of denominator three. A grid of mesh $1/3$ misses
+the halves. A uniform grid containing both needs denominator divisible
+by six. The corollary makes this least-common-multiple effect large
+by producing every denominator up to an exponential threshold.
+\end{aside}
+\fi
+
+\subsection{The exponential rate}
+Let $M_k$ denote the maximum in \eqref{eq:bounds} and let
+$L_k=\delta(E_2(B_k))$. The bounds in \eqref{eq:bounds} agree for $1\le k\le4$.
+For $k=5$, the Fibonacci construction gives $3$, again matching
+the upper bound. Thus the first five values of both $L_k$ and $M_k$
+are $1,1,2,2,3$.
+
+Both sequences are supermultiplicative.
+For $M_k$ take direct sums, and for $L_k$ retain only rows within two
+disjoint coordinate sets, including the unit rows. In both cases
+block determinants multiply. Consequently each sequence $U_k$ has a
+growth rate $\lim_{k\to\infty}U_k^{1/k}=\sup_{k\ge1} U_k^{1/k}$.
+Indeed, for fixed $d$ write $k=qd+r$ with $0\le r<d$. Then
+$U_k\ge U_d^q$ since all values are at least one. Take lower limits of
+$k$th roots and then the supremum over $d$. Since $f_j^{1/j}\to\varphi=(1+\sqrt5)/2$, the Fibonacci
+construction and Theorem~\ref{thm:bound} give
+\[
+ \sqrt{\varphi}\ \le\ \lim_{k\to\infty}L_k^{1/k}\
+ \le\ \lim_{k\to\infty}M_k^{1/k}\ \le\ 2^{2/3}.
+\]
+What are the exact values of these two rates, and are they equal?
+
+\Needspace{19\baselineskip}
+\subsection*{Acknowledgments}
+The author thanks Amitabh Basu and Matthias K\"oppe for many stimulating
+discussions on the infinite group problem and for helping establish
+the line of work that led to this paper. The author also gratefully
+acknowledges partial support from the National Science Foundation.
+
+\begin{thebibliography}{9}
+\bibitem{BHK}
+A.~Basu, R.~Hildebrand and M.~K\"oppe.
+Equivariant perturbation in Gomory and Johnson's infinite group problem.
+III. Foundations for the $k$-dimensional case with applications to $k=2$.
+\emph{Mathematical Programming} \textbf{163} (2017), 301--358.
+\doi{10.1007/s10107-016-1064-9}.
+\href{https://arxiv.org/abs/1403.4628v2}{arXiv:1403.4628v2}.
+
+\bibitem{DK}
+V.~I. Danilov and G.~A. Koshevoy.
+Discrete convexity and unimodularity---I.
+\emph{Advances in Mathematics} \textbf{189} (2004), 301--324.
+\doi{10.1016/j.aim.2003.11.010}.
+
+\bibitem{EKM}
+N.~Early, L.~K\"uhne and L.~Monin.
+When alcoved polytopes add.
+\href{https://arxiv.org/abs/2501.17249}{arXiv:2501.17249} (2025).
+
+\bibitem{ER}
+R.~M. Erdahl and S.~S. Ryshkov.
+On lattice dicing.
+\emph{European Journal of Combinatorics} \textbf{15} (1994), 459--481.
+\doi{10.1006/eujc.1994.1049}.
+
+\bibitem{HKX}
+R.~Hildebrand, M.~K\"oppe and L.~Xu.
+Equivariant perturbation in Gomory and Johnson's infinite group problem.
+IV. The general unimodular two-dimensional case.
+\href{https://arxiv.org/abs/2501.05582}{arXiv:2501.05582} (2025).
+\end{thebibliography}
+\end{document}

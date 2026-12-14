@@ -24,7 +24,7 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
-- [Polyhedral subdivisions closed under Minkowski addition](minkowski-subdivisions/main.pdf) ([illustrated edition](minkowski-subdivisions/illustrated.pdf), [verification notes](minkowski-subdivisions/lean/Coverage.md), [results](https://roberthildebrand.github.io/AI-papers/#minkowski-subdivisions)). Robert Hildebrand’s AI-assisted working draft classifies subdivisions closed under cell sums. Partial Lean verification under explicit geometric hypotheses.
+- [Polyhedral subdivisions closed under Minkowski addition](minkowski-subdivisions/main.pdf) ([illustrated edition](minkowski-subdivisions/illustrated.pdf), [LaTeX](minkowski-subdivisions/main.tex), [Lean](minkowski-subdivisions/lean/), [verification notes](minkowski-subdivisions/lean/Coverage.md), [results](https://roberthildebrand.github.io/AI-papers/#minkowski-subdivisions)). Robert Hildebrand’s AI-assisted working draft classifies subdivisions closed under cell sums. Partial Lean verification under explicit geometric hypotheses.
 
 - [Packing objectives for integer hulls and irreducible points](determinant-packing/main.pdf) ([LaTeX](determinant-packing/main.tex), [Lean](determinant-packing/lean/), [results](https://roberthildebrand.github.io/AI-papers/#determinant-packing)). **AI-generated working draft. Lean checks Theorem 1.** A sharp linear dependence on the largest full minor in fixed dimension, a flatness argument for irreducible points, and a mixed-integer extension. Independent review pending.
 

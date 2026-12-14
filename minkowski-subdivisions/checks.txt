@@ -1,0 +1,9 @@
+B_1, r=2: 3 maximal minors, max abs = 1
+B_2, r=2: 126 maximal minors, max abs = 1
+B_3, r=2: 18564 maximal minors, max abs = 2
+D_2, r=2: 126 maximal minors, max abs = 1
+D_2, r=3: 924 maximal minors, max abs = 1
+D_3, r=2: 924 maximal minors, max abs = 1
+Linked triples: every k from 3 to 38 passed.
+Addition chains: every denominator from 2 to 256 passed.
+Fibonacci: every chain length from 1 to 24 passed.
