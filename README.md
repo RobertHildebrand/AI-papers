@@ -1,4 +1,6 @@
-# <img src="icon.svg" width="34" alt=""> AI-generated papers
+# <img src="mark.svg" width="34" alt=""> AI-generated papers
+
+<p align="center"><a href="https://roberthildebrand.github.io/AI-papers/"><img src="solid.svg" width="420" alt="Projection of the convex hull of the 24 signed permutations of (2, 1, 1)"></a></p>
 
 This repository collects AI-generated and AI-assisted papers that I create. It is a home for exploratory research, mathematical notes, revised arguments, and other paper-length projects developed with AI.
 

@@ -40,6 +40,7 @@ out=f'''<!doctype html>
 <div class="eyebrow">Discrete mathematics &amp; optimization</div>
 <h1>AI-generated <em>papers</em></h1>
 <p>Explore research in discrete mathematics, optimization and robotics. Search the papers by keyword or browse open questions by topic and difficulty.</p>
+<div class="draftnotice" role="note"><b>Not peer reviewed.</b> These are exploratory working drafts that Robert Hildebrand developed with AI assistance. They have not been carefully checked or independently reviewed, and they are not necessarily intended for publication. Treat every claim as unverified unless a formal check is noted. The bar on each paper shows how much of it Lean has checked.</div>
 <div class="stats"><b>{len(catalog)}</b> entries <i></i> <b>11</b> companion papers <i></i> <b>{lean_count}</b> Lean projects</div><a class="jump" href="#results">Browse the {count} results &amp; questions →</a> <a class="jump robotics" href="#robotics">Robotics &amp; videos →</a></div>
 <img class="solid" src="solid.svg" alt="Projection of the convex hull of the 24 signed permutations of (2, 1, 1)" width="480" height="328"></div></div>
 <div id="switcher" class="wrap"><a href="#papers">Papers</a><a href="#results">Theorems &amp; lemmas <span>{count}</span></a><a href="#open-questions">Open questions <span>174</span></a></div>
@@ -103,4 +104,26 @@ for kind,n in counts.items():
 out=out.replace('</main>',(folder/'questions.html').read_text()+'</main>')
 assert out.count('id="question-') == 174
 assert 'id="minkowski-subdivisions"' in out
+# Lean coverage bar for each paper: (level 0-3, description from the paper's own scope note).
+LEAN={
+ 'graphic-tsp':(3,'Main theorems checked (Theorems 1, 1A and 6)'),
+ 'slope-theorem':(3,'Main theorem checked from definitions'),
+ 'determinant-packing':(3,'Theorem 1 checked; other results unchecked'),
+ 'gradient-polytopes':(2,'Merge, counting and parts of the realization argument'),
+ 'minkowski-subdivisions':(2,'Partial, under explicit geometric hypotheses'),
+ 'quadratic-free':(2,'Partial: core characterization and selected results'),
+ 'graver-circuit':(2,'Partial: sharp one-row bound'),
+ 'lattice-flags':(2,'Partial: part of the Andrews argument'),
+ 'quasiconvex-ip':(2,'Partial: selected estimates in Lemma 4'),
+ 'scored-dfs':(1,'Finite numerical certificates only'),
+}
+LEVELS=['No Lean formalization','Certificates only','Partial','Main result']
+def leanbar(key):
+ lvl,desc=LEAN.get(key,(0,'No Lean formalization'))
+ segs=''.join(f'<i class="on"></i>' if j<lvl else '<i></i>' for j in range(3))
+ text=LEVELS[lvl] if lvl==0 else f'{LEVELS[lvl]} · {desc}'
+ return f'<div class="leanbar lean{lvl}" title="Lean coverage: {text}"><span class="segs" aria-hidden="true">{segs}</span><span><b>Lean</b> {text}</span></div>'
+for key in [k for k in re.findall(r'<article id="([^"]+)"',out) if k!='open-problems']:
+ i=out.index(f'<article id="{key}"'); j=out.index('<div class="actions">',i)
+ out=out[:j]+leanbar(key)+out[j:]
 Path('index.html').write_text(out+'\n')
