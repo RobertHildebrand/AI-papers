@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.94in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue}
 \newtheorem{thm}{Theorem}
@@ -8,18 +8,36 @@
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\bp}[1]{\binom{#1}{3}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}[1]{\binom{#1}{3}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={Midpoint triples and quantitative Helly numbers},pdfauthor={OpenAI ChatGPT}}
 \begin{document}
-{\small\color{blue!55!black} AI-generated research draft by Astra 6.3. The arguments have not been independently checked. Priority is unverified.}
+{\small\color{blue!55!black}AI-generated working draft prepared by OpenAI ChatGPT at Robert Hildebrand's request. The original draft used Astra 6.3. Revised December 14, 2026. Independent review, priority checks and formal verification are pending.}
 \begin{center}
 {\LARGE Midpoint triples and quantitative Helly numbers}\\[5pt]
-{\large Joint growth, exact values and volume bounds}
+{\large Exact values, additive energy and intermediate-dimensional slicing}
 \end{center}
 Let $c(n,k)$ be the least number of inequalities one ever needs to retain from a finite linear system in $\R^n$ with exactly $k$ integer solutions to preserve those solutions. Write $N=2^n$. For $n,k\ge1$ we obtain
 \[
   2N-2\le c(n,k)\le 2N-k+\min\left\{\bp{k},\,N^{2/3}\big(6\bp{k}\big)^{1/3}\right\}.
 \]
-In particular $c(n,k)\sim 2^{n+1}$ whenever $n\to\infty$ and $k=o(2^{n/3})$. For $5\le k\le7$ and $n\ge k-1$ the first upper bound is attained. A finite residue calculation and integer certificates settle the smaller dimensions for $k=5,6$. For large $k$, Sections 8--10 sharpen both coefficients in the fixed-dimensional estimates of \cite[Theorem 4]{ag}. The displayed lower bound is from \cite[Lemma 13]{ag}. The bounded error for fixed $k$ was already proved in \cite[Corollary 3.13]{chs}.
+In particular $c(n,k)\sim 2^{n+1}$ whenever $n\to\infty$ and $k=o(2^{n/3})$. Sections 12--17 give the full range proved here. A finite residue calculation and integer certificates settle the smaller dimensions for $k=5,6$. For large $k$, Sections 8--10 sharpen both coefficients in the fixed-dimensional estimates of \cite[Theorem 4]{ag}. The displayed lower bound is from \cite[Lemma 13]{ag}. The bounded error for fixed $k$ was already proved in \cite[Corollary 3.13]{chs}.
 
+\textbf{Exact range.} For every $3\le k\le n+1$ we obtain $c(n,k)=2^{n+1}-k+\binom{k}{3}$. In particular the diagonal has a cubic correction. The same formula holds at $n=k-2$ for $8\le k\le12$. The cases with $9\le k\le12$ at $n=k-2$ use integer certificates.
+
+\textbf{Joint growth.} For $p_n=(n-1)/(n+1)$, fixed $0<\epsilon<1/8$ and sufficiently large $n$, we prove
+\[
+ c(n,k)\le 3\cdot 2^n k^{p_n}\quad\text{when}\quad
+ 1\le k\le 2^{(1/8-\epsilon)n^3/\log_2 n}.
+\]
+This is a partial answer to Question 2 of \cite{ag}. No threshold for a change in the true behavior is implied. The unrestricted question remains open.
+
+\textbf{Guide.} Sections 1--5 develop the midpoint method and small witnesses. Sections 6--11 compare bounds and treat volume, lower constructions and optimization. Sections 12--18 give exact formulas and study the least dimension. Sections 19--22 count equal sums and weighted configurations. Sections 23--28 combine flatness, slicing and a counterexample to a stronger width estimate. The code directory contains certificates and calculators.
+\newpage
+\pdfbookmark[1]{Counting triples, including the nonvertices}{s1}
 \section*{1. Counting triples, including the nonvertices}
 Let $g(n,j)$ maximize the number of vertices of a lattice polytope $P$ with exactly $j$ nonvertex lattice points, allowing lower-dimensional polytopes. By \cite[Theorem 2]{ag},
 \[
@@ -43,6 +61,7 @@ For a given total, balancing the sizes minimizes the left side since the forward
 \end{proof}
 The two simpler bounds above follow by summing $m-2\le\bp{m}$ or applying H\"older to $(m-2)_+^3\le6\bp{m}$. These estimates optimize or relax the triple count alone. Geometric restrictions may reduce the maximum further.
 \newpage
+\pdfbookmark[1]{Five nonvertices}{s2}
 \section*{2. Five nonvertices}
 \begin{thm}
 For every $n\ge4$, $g(n,5)=c(n,5)=2^{n+1}+5$.
@@ -73,6 +92,7 @@ and take the convex hull. Every nonzero integral last block is in $\pm U$. A coo
 In the zero layer the positive and negative weights agree, so the section lies in $\conv(P\cup[-1/2,1/2]^4)$. Restoring $x_5=1-\sum_{i\le4}x_i$, the cube misses the first four faces $x_h=-1$ and meets $x_5=-1$ only at $(1/2,1/2,1/2,1/2,-1)$, an average of points of $A$ on that face. Hence all five faces are unchanged. This preserves every original vertex and leaves only the five unit vectors as nonvertices in the lattice. The count is $37+32(2^r-1)=2^{n+1}+5$.
 \end{proof}
 \newpage
+\pdfbookmark[1]{Computing upper bounds by residue}{s3}
 \section*{3. Computing upper bounds by residue}
 The triple count retains more information than its sum. Write $X$ for the set of nonvertices in the lattice. Let $T_r$ count unordered triples of distinct members of $X$ whose sum modulo two is $r$. For the class of size $m_r$ and residue $r$,
 \[
@@ -105,6 +125,7 @@ $n\backslash k$&5&6&7&8&9\\\midrule
 \end{center}
 \textbf{A necessary condition for equality.} For $k\ge5$, attaining $2N-k+\binom k3$ requires all triple sums to be distinct, since $f(t)<t$ for $t\ge2$. Equivalently the binary matrix with columns $(1,y_i)$ has no dependency of size at most six. Indeed, two triples with equal sum have symmetric difference of size two, four or six. Conversely, split such a dependency equally and complete each half with the same unused indices to form triples.
 \newpage
+\pdfbookmark[1]{Matching constructions and exact certificates}{s4}
 \section*{4. Matching constructions and exact certificates}
 \begin{thm}[Computer-assisted]
 The following entries give both $g(n,k)$ and $c(n,k)$. Dashes indicate cases where the bounds differ. For $k=7$ the calculator gives $[19,25]$, $[39,43]$, $[77,83]$ in dimensions $3,4,5$, respectively.
@@ -133,6 +154,7 @@ The successful choices are the signed rows in \texttt{extra} in \texttt{verify.p
 \textbf{Verification and lifting.} The integer tests on the next page certify all five witnesses. For the simplex witnesses they also certify that adjoining $[-1/2,1/2]^{k-1}$ preserves the original vertices and the lattice point set. Thus the lift of Section 2 works verbatim with $k-1$ replacing four. For $r=n-k+1$ it adds $2^k(2^r-1)$ vertices and no nonvertices in the lattice. This gives the stated lower bounds.
 \end{proof}
 \newpage
+\pdfbookmark[1]{Reproducing the computations}{s5}
 \section*{5. Reproducing the computations}
 The verification programs in the supplement require only Python 3.8 or later and its standard library for verification. Run \texttt{python3 parity.py} and \texttt{python3 verify.py} in the \texttt{code} directory. The second command reads \texttt{normals.json}. It uses no tolerance tests. To compute bounds for an individual pair, run \texttt{python3 bounds.py 4 6}, replacing the last two arguments with $n,k$. The calculator uses the residue enumeration through $k=9$ and reports an interval when the bounds differ.
 
@@ -158,6 +180,7 @@ Dimension & Nonvertices & Vertices & Box points & Strict separators\\\midrule
 \textbf{Planar computations.} Averkov et al. \cite[Fig.~3]{ag} tabulate $g(2,k)$ through $30$. Rote \cite{rote} reports values through $200$. Given such a table, the recurrence
 $c(2,k)=\max\{g(2,k),c(2,k-1)-1\}$ computes the corresponding Helly numbers in one pass. This separates the geometric enumeration from the conversion to $c$.
 \newpage
+\pdfbookmark[1]{Comparing the bounds}{s6}
 \section*{6. Comparing the bounds}
 Write $p=(n-1)/(n+1)$. The following are upper bounds for $k\ge1$. Take their minimum wherever applicable. The row involving an unspecified constant is asymptotic.
 \begin{center}
@@ -189,6 +212,7 @@ For $7\le k<7\cdot 2^{n-5}$ choose $j=7$ and $s=\lfloor\log_2(k/7)\rfloor$. Then
 For $k\sim an$ with $a>0$, the relative error from $2N$ is $O_a(n^3/2^n)$. The same leading term holds for every polynomial $k$ and for $k=2^{\alpha n}$ with $0<\alpha<1/3$. At $k\asymp N^{1/3}$ we still get $\Theta(N)$. Above this scale the second triple estimate gives $O(N^{2/3}k)$, saving a factor of order $N^{1/3}$ over the linear bound. For fixed $n$ and sufficiently large $k$, the volume bound gives the correct power $k^p$.
 
 \newpage
+\pdfbookmark[1]{How far does this go toward a uniform bound?}{s7}
 \section*{7. How far does this go toward a uniform bound?}
 Question 2 of \cite{ag} asks whether $c(n,k)\le C2^n k^p$ for an absolute $C$. Dividing the second triple estimate by $Nk^p$ gives
 \[
@@ -200,24 +224,22 @@ Hence the proposed inequality holds with $C=3$ throughout the range
 \]
 The endpoint here is a consequence of the estimate, not an asserted change in the behavior of $c$. In particular, the range includes every fixed exponential $k\le A^n$ for sufficiently large $n$ depending on $A$. Theorem 5 gives the right power beyond this range but does not supply an absolute constant after normalization.
 
-\textbf{Numerical comparison.} The table uses $k=n$, the explicit linear upper bound of \cite[Theorem 3]{ag}, and Theorem 1. The lower bound includes the cube product on the preceding page with the best applicable choice of $j,s$.
+\textbf{Diagonal values.} The construction of Section 12 attains the upper bound from Section 1. The comparison column is the explicit bound from \cite[Theorem 3]{ag}.
 \begin{center}
-\begin{tabular}{rrrr}
-\toprule
-$n=k$ & Lower & Triple upper & Linear upper\\\midrule
-5 & 69 & 69 & 122\\
-8 & 539 & 560 & 1,272\\
-10 & 2,073 & 2,158 & 6,134\\
-16 & 131,126 & 131,616 & 589,808\\
-20 & 2,097,202 & 2,098,272 & 11,534,316\\
-30 & 2,147,483,758 & 2,147,487,678 & 17,179,869,154\\
+\begin{tabular}{rrr}\toprule
+$n=k$ & Exact & Linear upper\\\midrule
+5 & 69 & 122\\
+8 & 560 & 1,272\\
+10 & 2,158 & 6,134\\
+16 & 131,616 & 589,808\\
+20 & 2,098,272 & 11,534,316\\
+30 & 2,147,487,678 & 17,179,869,154\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-\textbf{Remaining questions.} Even on the diagonal the order of the additive error remains unclear. Can one close the gap between the linear and cubic corrections? Does $c(n,k)-2^{n+1}$ stabilize for fixed $k$? Boundedness alone does not imply this. The lift in Theorem 2 uses the special coordinate faces of its starting polytope. A general lift would require additional arguments.
-
+For fixed $k\ge3$, the difference $c(n,k)-2^{n+1}$ stabilizes at $\binom k3-k$ by $n=k-1$. The least dimension of equality is studied separately in Sections 16--18. Sections 21--27 extend the uniform range above by accounting for repeated midpoint sums and then selecting the dimension at which to stop slicing.
 \newpage
+\pdfbookmark[1]{A smaller coefficient at the optimal exponent}{s8}
 \section*{8. A smaller coefficient at the optimal exponent}
 We now treat the regime where the midpoint bound eventually loses to a volume estimate. Put $p_d=(d-1)/(d+1)$. The normalization matters: $U(P)=d!\operatorname{vol}_d(P)$ in lattice coordinates, so a unimodular simplex has $U=1$. In a rational affine subspace always use the induced lattice and its own dimension.
 
@@ -275,6 +297,7 @@ $2^{(1+2/d)/q}\le32$ and $(128\pi d)^{d/(d+1)}\le128d^2$ for $d\ge3$ (check $d=3
 \textbf{Why the split matters.} The linear estimate for late facets replaces the previous dimension's constant by its square root. The cutoff makes the early facets incur at most the same loss. Applying only the inductive estimate discards this saving. In ordinary volume the factorial cannot simply disappear from a universal estimate: a unimodular simplex already requires a coefficient of at least $(d+1)(d!)^{p_d}$. This observation concerns volume bounds and says nothing against the uniform Helly conjecture.
 
 \newpage
+\pdfbookmark[1]{From volume to lattice points}{s9}
 \section*{9. From volume to lattice points}
 \begin{thm}
 For $n\ge2$ and $k\ge1$,
@@ -301,6 +324,7 @@ For $d=2$ the second term simply bounds the positive-count layers. If $k\ge s^{d
 For $k<s^{d+1}$ each parity class has at most $k+1$ vertices by taking midpoints with one fixed vertex. Hence $M\le2^{d+1}s^2 k^{p_d}$. To check constants use $(d!)^{p_d}\ge d!/d^2$ and $2^d d^6/d!\le8192$ (check through $d=6$, after which the ratio of successive terms is below one).
 \end{proof}
 \newpage
+\pdfbookmark[1]{More efficient quadratic columns}{s10}
 \section*{10. More efficient quadratic columns}
 Here is a complementary improvement of the explicit lower bound in \cite[Theorem 4]{ag}. Write $d=n-1\ge1$. For integer $t\ge2$ put
 \[
@@ -332,6 +356,7 @@ For the limit take the largest $t$ with $K_t+tM\le k$. Then $t\sim(6k/d)^{1/(d+2
 The explicit lower estimate in \cite[Theorem 4]{ag} gives the coefficient $(2n)^{-p_n}$. The ratio of the two guaranteed coefficients is $2(12n/(n-1))^{p_n}$. This comparison concerns those explicit estimates only. Neither the optimal leading constant nor the uniform upper conjecture is settled.
 
 \newpage
+\pdfbookmark[1]{What a small subsystem certifies}{s11}
 \section*{11. What a small subsystem certifies}
 Let $Ax\le b$ have a finite set $X$ of integer solutions. Suppose a linear objective has a threshold $\tau$ such that exactly $k$ points satisfy $c^\top x\le\tau$. Apply the definition of $c(n,k)$ to the system augmented by that threshold. Keeping the threshold and at most $c(n,k)$ original rows preserves exactly those $k$ points. Indeed, restoring the threshold if it was omitted cannot delete any of the original $k$ points. All objective values up to the cutoff, including their multiplicities, are thus preserved. A cutoff splitting a tie requires a separate tie-breaking rule.
 
@@ -339,7 +364,630 @@ When $k$ grows proportionally to $n$, the lower and upper estimates on page one 
 
 \textbf{Connection to the companion papers.} The proof here needs a bound on vertices in terms of the number of nonvertices. The companion polar proofs instead start from normalized volume and also count faces. A bound on volume cannot be silently assumed from a bound on nonvertices. For example, for positive integers $m$ the tetrahedron with vertices $0,e_1,e_2,(1,1,m)$ has normalized volume $m$ and no other lattice points. At integer height $0<j<m$ both first coordinates must be at least one, while their sum is at most $1+j/m<2$. This explains the layer argument in Section 9.
 
-\section*{12. Literature}
+
+\newpage
+\pdfbookmark[1]{Exact values from alternating signs}{s12}
+\section*{12. Exact values from alternating signs}
+\begin{thm}\label{alternating}
+For every $3\le k\le n+1$,
+\[
+ \boxed{g(n,k)=c(n,k)=2^{n+1}-k+\C{k}.}
+\]
+Consequently $F(k)=\sup_{n\ge1}(c(n,k)-2^{n+1}+k)=\C{k}$ for all $k\ge3$.
+\end{thm}
+
+The upper bound is Theorem 1. We now give a single construction for the matching lower bound. Work in the sum-one lattice, with a cyclic order on the first block.
+Put $m=n+1$, $I=\{1,\ldots,k\}$ and $J=\{k+1,\ldots,m\}$. Call these the first and last blocks. Use the affine lattice
+\[
+ L=\{x\in\Z^m:\textstyle\sum_i x_i=1\},
+\]
+identified with $\Z^n$ by dropping the final coordinate. Its parity classes correspond to the $2^n$ odd subsets $S$ of $[m]$. We specify a set $V$ of generators. Let $\sigma$ be a cyclic permutation of $I$.
+\begin{enumerate}
+\item For $S=\{h\}\subset I$ include $2e_{\sigma(h)}-e_h$.
+\item For $S\subset I$ of size three, include the three points $\sum_{i\in S}e_i-2e_h$, $h\in S$.
+\item For every remaining odd $S$ take $c=\min(S\cap I)$ if possible, and $c=1$ otherwise. List $S\mathbin{\triangle}\{c\}$ in increasing order $t_1,\ldots,t_{2a}$. Include both
+\[
+ e_c\ \pm\ (e_{t_1}-e_{t_2}+\cdots+e_{t_{2a-1}}-e_{t_{2a}}).
+\]
+\end{enumerate}
+The symmetric difference in rule 3 is nonempty and even. If $S$ misses $I$, its first index in this list is 1, giving first blocks $2e_1$ and $0$. For example, on $S=\{1,2,3,4,5\}\subset I$ the two sign patterns are $++-+-$ and $+-+-+$.
+
+All generators have the indicated parity. Put $X=\{e_i:i\in I\}$. Each member of $X$ is the midpoint of two points from rule 2, since two further indices are available. The points of $X$ are distinct from $V$. Thus
+\[
+ |V|=k+3\C{k}+2\left(2^n-k-\C{k}\right)=2^{n+1}-k+\C{k}.
+\]
+It remains to prove that all generators are extreme and that no unlisted lattice points occur in $P=\conv V$.
+
+\begin{lem}[Prefix sums]\label{prefix}
+Suppose each vector in a convex combination starts with zeros, then a $+1$, and afterwards its nonzero entries alternate between $+1$ and $-1$, starting with either sign. An empty tail is allowed. If the average is integral, all first nonzero entries occur at the same index $c$. Either the average is $e_c$, or all vectors coincide. If the first tail sign is prescribed for every nonempty tail, all vectors coincide even in the unit-vector case.
+\end{lem}
+\begin{proof}
+At the earliest occupied index all entries are zero or one, with positive average, hence all are one. Ignore zero weights throughout. After that index each vector's running tail sums lie either in $\{0,1\}$ or in $\{0,-1\}$. A nonzero integral average tail sum forces every vector to reach the same sign there. All tail sums then lie in the same two-element set, and integrality forces agreement at every index. Differences recover the entries. If every average tail sum vanishes the average is $e_c$, and a prescribed sign forces agreement directly.
+\end{proof}
+\newpage
+\pdfbookmark[1]{No hidden lattice points}{s13}
+\section*{13. No hidden lattice points}
+Let $x\in P\cap L$ and fix any representation of $x$ as a convex combination of generators with positive weights. We show it is constant unless $x\in X$.
+
+\textbf{A nonzero last block.} Each generator has alternating nonzero signs on $J$. Its suffix sums within $J$ therefore lie in $\{0,1\}$ or $\{0,-1\}$. If $x_J\ne0$, some suffix sum is a nonzero integer. As in Lemma~\ref{prefix}, this forces agreement of all suffix sums and hence of the entire last block. Only rule 3 occurs.
+
+The common last block fixes its support, its final sign and the sum of the first block. Among rule 3 generators with $S\cap I\ne\varnothing$, the first block has the form in Lemma~\ref{prefix}. Its nonempty tail starts with the \emph{opposite} of the last nonzero sign on $J$, since the full alternating list has even length. Thus if only these generators occur, the combination is constant.
+
+There is at most one other generator for this fixed last block, with first block $0$ or $2e_1$. In the zero case the other possible first blocks have sum zero and start with $+1$ at their earliest occupied index. Mixing with zero would give a fractional entry there. In the $2e_1$ case all other first blocks have sum two and their first coordinate is zero or one. If any coordinate beyond the first in the first block has nonzero average, its absolute value is strictly less than one in a mixture with $2e_1$. Otherwise the first coordinate must average two, also impossible in a genuine mixture. This proves the assertion in both cases.
+
+\textbf{A zero last block.} If $x_J=0$ and $x_I$ is nonnegative then $x\in X$. Otherwise choose $h\in I$ with $x_h<0$. All generators have each coordinate at least $-1$, so every generator used has entry $-1$ at $h$. The exceptional first blocks $0,2e_1$ of rule 3 disappear. Only one rule 1 generator can occur, namely $2e_p-e_h$ for $p=\sigma(h)$. If it occurs and $x_p=2$, the combination is constant. Otherwise $x_p\le1$ and there must be a positive integral entry outside $\{p,h\}$ in the first block. Such an entry cannot be achieved in a mixture with that generator, which is zero there while all other entries there are at most one.
+
+We are left with rules 2 and 3. If no generator has a nonzero entry before $h$, rule 3 is impossible since it starts positively in $I$. The remaining rule 2 vectors agree by integrality of their zero-one coordinates outside $h$. If there is an occupied index before $h$, the earliest one is positive in every generator occupying it. Integrality forces every generator to start there. Thus even the rule 2 vectors start positively and have alternating tails. Lemma~\ref{prefix} forces identical first blocks since the average has a negative entry. These blocks have a nonempty tail. Its first sign prescribes the opposite final sign for every nonempty last block. Such last blocks cannot average to zero, by their one-sided suffix sums. Hence all generators coincide.
+
+This proves $P\cap L=V\cup X$ and $\operatorname{vert}(P)=V$, completing Theorem~\ref{alternating}.
+\newpage
+\pdfbookmark[1]{A smaller dimension for eight nonvertices}{s14}
+\section*{14. A smaller dimension for eight nonvertices}
+\begin{thm}
+$g(6,8)=c(6,8)=176$.
+\end{thm}
+\begin{proof}
+In the sum-one lattice on eight coordinates take the rules 1 and 2 only, using rule 1 in the form $2e_i-e_{s(i)}$ with $s=(1234)(5678)$. Project along
+$h=(1,1,1,1,-1,-1,-1,-1)$ by sending $x$ to the first six entries of $x+x_8h$. The output lattice is $\Z^6$, since one can take $x_8=0$ and solve for $x_7$. The fibers are lines parallel to $h$.
+
+We give exposing functionals $w$ perpendicular to $h$. For a double $2e_i-e_{s(i)}$ take $w_i=1,w_{s(i)}=-1$ and all other entries zero. For a triple $e_i+e_j-e_l$, take $w_l=-1$ and set $w_i,w_j$ equal to 1 except that a predecessor of $l$ under $s$ receives $0.9$. With $b=h_iw_i+h_jw_j+h_lw_l$, set the five remaining coordinates to $-h_t b/5$. They have absolute value at most $0.6$. Thus the triple uniquely maximizes among triples by the largest two and smallest one coordinates. Its value is at least $2.9$. A double with positive index $i$ or $j$ scores at most $2.8$ if its successor is $l$, and at most $2.6$ otherwise. All other doubles score at most $2.2$. The double functional likewise has unique maximum three. This proves strict exposure after projection.
+
+To count lattice points let $M(y)=\sum_i\max(0,-y_i)$. On the original hull $M\le1$ by convexity. For an integral image choose an integral lift $x$ and write a representative in the hull as $y=x+th$, $|t|\le1/2$, shifting $x$ by integral multiples of $h$ as needed. If $t\ne0$, the fractional parts of $y$ sum to four. Thus the floors sum to $-3$. No entry is below $-1$, so at least three entries are negative. Each contributes at least $|t|$ to $M$. A negative entry in a coordinate shifted positively would contribute at least $1-|t|$, a contradiction since the other two contribute at least $2|t|$ together. In coordinates shifted negatively a negative integer $x_i$ would give $y_i<-1$. Hence $x$ is a unit vector.
+
+For $t=0$ an integral lift in the hull is a unit vector, a triple or a double by $M\le1$. A coordinate equal to two forces the unique listed double attaining it. The eight unit images are distinct, since no difference of two units is a multiple of $h$, and they remain midpoints of distinct exposed triples. This gives $3\C8+8=176$ vertices and eight nonvertices. Apply Section 1.
+\end{proof}
+\newpage
+\pdfbookmark[1]{Consequences and the dimension question}{s15}
+\section*{15. Consequences and the dimension question}
+\textbf{No linear correction.} For $n=k-1$ the ratio
+\[
+ \frac{c(n,k)-2^{n+1}}k=\frac{(k-1)(k-2)}6-1
+\]
+diverges. In particular no absolute $C$ gives $c(n,k)\le 2^{n+1}+Ck$. For $k=n\ge3$ the exact answer is $2^{n+1}+(n^3-3n^2-4n)/6$. For example $c(10,10)=2158$.
+
+\textbf{Cube products.} For integers $j\ge3$, $s\ge0$, $n-s\ge j-1$ and $k\ge j2^s$, take the product of the witness for $(n-s,j)$ with the unit $s$-cube. Both lattice counts multiply by $2^s$, since the cube has only vertices as lattice points. The characterization in Section 1 gives
+\[
+ c(n,k)\ge 2^{n+1}+2^s\C j-k .
+\]
+One may also take $8\le j\le12$ and $n-s=j-2$ by Sections 14 and 17.
+
+\pdfbookmark[1]{A coding obstruction}{s16}
+\section*{16. A coding obstruction} Suppose $k\ge6$ and the upper bound is attained. The maximizing witness in Section 1 has exactly $k$ nonvertices by strict increase of $\C k$ at $k$. Every parity class has size two or three, and the midpoint injection is onto. Thus distinct triples of nonvertices have distinct sums modulo two. Indeed each comes from the unique triple of a three-point class and its sum has the residue of that class.
+
+Form a binary matrix with columns $(1,x_i\bmod 2)$ for the $k$ nonvertices. Its kernel has no nonzero word of weight below eight. Odd weights are impossible. A dependence of weight $2a$ for $1\le a\le3$ would give two triples with the same sum by splitting the support into two $a$-sets and appending the same $3-a$ outside indices to both. Consequently the singleton and triple sums in $\mathbb F_2^n$ are all distinct, giving
+\[
+ k+\C k\le2^n.
+\]
+For $k=8$ this proves that dimension six is minimal. Write $d(k)$ for the least dimension attaining the upper bound in Section 1.
+
+There is a second restriction. Put $r=\max(0,k-n-1)$. The kernel contains an $r$-dimensional subspace. Summing the weights in that subspace, each active coordinate contributes exactly $2^{r-1}$ if $r>0$. Hence
+\[
+ 8(2^r-1)\le k2^{r-1}.
+\]
+In particular dimensions $r=2,3,4$ require lengths at least $12,14,15$, respectively. Thus $d(11)\ge9$ even though $11+\C{11}\le 2^8$.
+\newpage
+\pdfbookmark[1]{Four exact values below dimension parameters}{s17}
+\section*{17. Four exact values below dimension $k-1$}
+\begin{thm}
+For $9\le k\le12$, $g(k-2,k)=c(k-2,k)=2^{k-1}-k+\C k$.
+In particular $d(9)=7$, $d(10)=8$, $d(11)=9$ and $9\le d(12)\le10$.
+\end{thm}
+\begin{proof}
+Index coordinates from zero. Set $I=\{0,\ldots,7\}$, $J=\{8,\ldots,k-1\}$. Append zeros to $h$ of Section 14 and keep coordinates $0,\ldots,5$ and $J$ of $x+x_7h$. Write $b_i$ for the image of $e_i$. Start $V$ with all $b_i+b_j-b_l$ for $i<j$ and $l\notin\{i,j\}$, and $2b_{i+1}-b_i$ with cyclic subscripts.
+
+Define a list $Y$ of 35 vectors. List the four-subsets of $I$ containing $0$ lexicographically, numbering from $0$ to $34$. At positions $1,4,32,33$ replace the set by its complement in $I$. Write the resulting set as $U=\{u_0<u_1<u_2<u_3\}$. Set $a=1$ except at positions $1,32,33$, where $a=2,2,3$ respectively. Include in $Y$ the vector
+$2b_{u_0}+2b_{u_a}-\sum_{i\in U}b_i$.
+
+For each nonempty $T\subseteq J$ let $z$ be the alternating sum of the $b_i$ on $T$ in increasing order starting positively. Add the following points to $V$.
+\begin{itemize}
+\item For $|T|=1$ include $z\pm y$ for each $y\in Y$.
+\item For $|T|=2,4$ list the triples of $I$ lexicographically. For each triple take permutation $(i,j,l)$ indexed from zero in lexicographic order by the corresponding digit of\\
+\texttt{20040255423343133122433143541231320212045040115201322021}.\\
+Include $b_i\pm(b_j-b_l-z)$. For $|T|=4$ also include $b_i\pm z$ for all $i\in I$.
+\item For $|T|=3$ take each $y$ in $Y$ and each $b_i-b_j$ for $i<j$ in $I$. Negate $y$ if its first six coordinates have negative dot product with $(128,64,32,16,8,4)$. Include $p=z+y$ and $2b_{\min T}-p$.
+\end{itemize}
+The finite verification below is part of the proof. Run \texttt{python3 verify\_helly.py} with the four JSON certificates. For each integer normal $w$ compute $B_w=\max_{v\in V}w^Tv$. The unique maximizers cover all of $V$. Each $b_i$ is a midpoint of distinct vertices. All points of the coordinate box outside these two disjoint lists violate some $w^Tx\le B_w$. The checker uses only integer arithmetic.
+\[
+\begin{array}{c|r|r|r|r}
+(n,k)&|V|&\text{normals}&\text{box points}&\text{excluded}\\\hline
+(7,9)&331&331&32000&31660\\
+(8,10)&622&622&128000&127368\\
+(9,11)&1178&1178&512000&510811\\
+(10,12)&2256&2256&2048000&2045732
+\end{array}
+\]
+Section 1 gives equality. Section 16 gives the dimension lower bounds, using $r=2$ for $k=11$ and $r=3$ for $k=12$.
+\end{proof}
+
+\newpage
+\pdfbookmark[1]{The parity obstruction and logarithmic dimension}{s18}
+\section*{18. The parity obstruction and logarithmic dimension}
+Write $d(k)$ for the least dimension attaining $c(n,k)=2^{n+1}-k+\binom k3$ when such a dimension exists. For $k\ge 6$, let $p(k)$ be the least $n$ admitting $k$ residues in $\mathbb F_2^n$ whose singleton and three-element subset sums are all distinct.
+
+\begin{thm}
+For $k\ge6$ one has $p(k)\le d(k)$ and
+\[
+ L(k)=\left\lceil\log_2\left(k+\binom k3\right)\right\rceil
+ \le p(k)\le 3\lceil\log_2 k\rceil\le L(k)+5.
+\]
+\end{thm}
+\begin{proof}
+Summing $m_r\le2+\binom{m_r}3$ and using the injection into midpoint triples gives the cubic bound. Equality requires $k$ nonvertices, every class of size two or three, and all triples of nonvertices used. The triple sums must therefore have distinct residues. Any zero sum of $2a$ distinct indices for $1\le a\le3$ would give two equal triple sums by splitting the support equally and appending $3-a$ common outside indices. This also rules out repeated singletons and collisions between singleton and triple sums. Counting now gives $L(k)$.
+
+For the upper bound on $p(k)$ use the binary BCH construction \cite{bch}. Take $m=\lceil\log_2 k\rceil$ and choose $k$ distinct elements $t$ of $\mathbb F_{2^m}$, allowing zero. Use the binary coordinates of
+\[
+                         (t,t^3,t^5).
+\]
+A collision gives a nonempty set of $s\le6$ distinct field elements with $s$ even and their first, third and fifth power sums zero. Squaring supplies the second and fourth power sums, and the constant row also sums to zero. Thus the Vandermonde matrix with rows of degrees $0,\ldots,s-1$ kills the all-ones vector, contradicting its invertibility.
+
+Finally $k\ge a+1$ for $a=2^{m-1}$, so $k+\binom k3\ge(a^3+5a+6)/6>2^{3m-6}$. Taking the ceiling proves the stated gap.
+\end{proof}
+For example, at $k=32$ this puts $p(k)$ between $13$ and $15$. The argument controls only the residues. It does not guarantee a lattice lift whose prescribed points remain extreme or whose hull has no additional lattice points. In particular it supplies no upper bound on $d(k)$.
+
+\newpage
+\subsection*{Realizing all forced triples}
+In the following construction $N$ denotes the new ambient dimension locally.
+A necessary part of equality is that every triple of nonvertices gives three distinct points by the inverse midpoint formula. We can realize these points simultaneously, even as vertices, in asymptotically optimal dimension for this restricted problem.
+
+\begin{thm}
+For each $k\ge 3$ there are lattice points $b_1,\ldots,b_k$ in dimension $N=O(\log k)$ such that the convex hull of
+\[
+ b_i+b_j-b_l\quad(i<j,\ l\notin\{i,j\}),\qquad
+ 2b_{i+1}-b_i\quad(1\le i\le k)
+\]
+with cyclic subscripts has exactly the displayed $3\C k+k$ vertices, and its only other lattice points are the $b_i$. The $k+\C k$ singleton and triple parity classes are distinct.
+\end{thm}
+\begin{proof}
+We first build a binary matrix $B$ with $k$ columns and $N$ rows. Fix $\eta=10^{-10}$ and choose a constant integer $D\ge6$ with
+$2\sum_{m>D}(3\pi)^m/m!<10^{-5}$. Choose $a_i\in\mathbb F_2^r$ so that every nonempty sum of at most $D$ distinct vectors is nonzero. Independent uniform choices work with positive probability once $2^r>\sum_{j=1}^D\binom{k}{j}$ by a union bound, so $r=O(\log k)$ suffices.
+
+Choose $N=O(r)$ vectors $u_t\in\mathbb F_2^r$ such that
+\[
+ \left|N^{-1}\sum_t(-1)^{u_t\cdot a}\right|\le\eta\qquad(a\ne0).
+\]
+Indeed the failure probability for independent uniform vectors is at most $2^{r+1}\exp(-N\eta^2/2)$ by the exponential moment bound for fair signs ($\cosh s\le e^{s^2/2}$). Set $B_{ti}=u_t\cdot a_i$ as a bit and $S_{ti}=1-2B_{ti}$. Work in the full rank lattice
+\[
+ \Lambda=\{x\in\Z^N:x\bmod2\in C\},\qquad
+ C=\{(u_t\cdot a)_t:a\in\mathbb F_2^r\}.
+\]
+A lattice basis identifies it with $\Z^N$. The columns $b_i$ of $B$ lie in $\Lambda$. Their singleton and triple sums have distinct ordinary residues by the choice of the $a_i$ and the bias bound, hence distinct residues modulo $2\Lambda$.
+
+\textbf{Rounding.} Any point of the hull is $B\lambda$ for $\sum_i\lambda_i=1$ and $\|\lambda\|_1\le3$. If $B\lambda\in\Lambda$ then every entry of $S\lambda$ is odd. Compare the empirical average over rows $S_t$ with independent fair signs $\epsilon_i$. For degree $m\le D$, the averages of $(S_t\lambda)^m$ and $\mathbb E(\epsilon\cdot\lambda)^m$ differ by at most $\eta 3^m$. Indeed repeated signs cancel in pairs in each monomial, and each remaining nonempty product has bias at most $\eta$. Taylor expansion therefore gives
+\[
+ \left|-1-\prod_i\cos(\pi\lambda_i)\right|
+ \le \eta e^{3\pi}+10^{-5}<10^{-4}.
+\]
+Let $\mu$ be the nearest integer vector coordinatewise. The product is negative, so $\sum\mu_i$ is odd. Since $|\cos(\pi x)|\le e^{-2\operatorname{dist}(x,\Z)^2}$ (use $\sin(\pi t/2)\ge t$ for $0\le t\le1/2$), we have $\|\lambda-\mu\|_2<0.01$. At most three coordinates round to nonzero integers, and $\|\mu\|_1\le3$ by integrality and the error bound on those coordinates.
+
+If $\|\mu\|_1=3$, at most $0.03$ of the original absolute mass lies outside that support. Thus $\|\lambda-\mu\|_1\le0.06$, forcing $B\lambda=B\mu$ and $\sum\mu_i=1$ by integrality. A vector $2e_i-e_j$ can occur only for the listed double. Indeed $\lambda_i>1.99$ forces weight greater than $0.99$ on the unique generator with coefficient two at $i$, so its negative coordinate must be $j$.
+
+Otherwise $\mu=\pm e_i$. Put $y=b_i$ in the positive case and $y=\mathbf 1-b_i$ in the negative case. Pairwise bias gives
+\[
+ N^{-1}\|B\lambda-y\|_2^2
+ = (4N)^{-1}\|S(\lambda-\mu)\|_2^2
+ \le (0.01^2+16\eta)/4.
+\]
+Any nonzero codeword and every complement of a codeword have relative weight at least $(1-\eta)/2$. Thus the negative case is impossible and $B\lambda-b_i$ is even coordinatewise. Since $\lambda_i>0.99$, the zero-sum vector $\lambda-e_i$ has positive mass at most $1.01$. Every bit row therefore evaluates it strictly between $-2$ and $2$, forcing equality to zero.
+
+\textbf{Exposure.} On the coefficient vectors a double is exposed by its positive coordinate. To expose $e_i+e_j-e_l$, assign scores $1,1,-1$ at $i,j,l$ and zero elsewhere, reducing the score of the cyclic successor of $l$ to $0.9$ if it is $i$ or $j$. The target scores at least $2.9$, every other generator at most $2.8$. For either score vector $v$, use $(Sv)^T S\lambda/N$ on the image, an affine functional since $S\lambda=\mathbf1-2B\lambda$. Its error from $v^T\lambda$ is at most $9\eta$ by pairwise bias. Thus all strict maxima persist. Each column remains a midpoint of two distinct triples.
+\end{proof}
+This leaves a precise gap. Equality requires an additional pair in every unused parity class while preserving exposure and excluding new lattice points. The theorem gives no such completion and does not prove $d(k)=O(\log k)$. Its constants are large and it is not a competitive numerical lower bound on $c(N,k)$.
+
+\newpage
+\pdfbookmark[1]{Equal pair sums from four points}{s19}
+\section*{19. Equal pair sums from four points}
+Return to $N=2^n$. Let $X$ be the nonvertices among the lattice points, and $m_r$ the size of parity class $r$ among all lattice points.
+For a finite set $X$, put $R_X(s)=\#\{\{x,y\}: x,y\in X,\ x+y=s\}$, counting unordered pairs with repetition. This is a representation function in additive number theory. Restricted sumsets, which exclude repeated summands, are surveyed in \cite{nat}. Here allowing a repeated summand is essential.
+
+\begin{thm}
+For every such polytope,
+\[
+ \boxed{\displaystyle\sum_r\binom{m_r}{4}\le
+ 2\sum_s\binom{R_X(s)}{3}
+ -\sum_{x\in X}\binom{R_X(2x)-1}{2}.}
+\]
+In particular if each sum has at most two representations, then
+$|P\cap\mathbb Z^n|\le3\cdot2^n$.
+\end{thm}
+\begin{proof}
+Take four distinct points $p_1,\ldots,p_4$ in a common class. Write $x_{ij}=(p_i+p_j)/2\in X$. Opposite edges satisfy
+\[
+ x_{12}+x_{34}=x_{13}+x_{24}=x_{14}+x_{23}
+ =\tfrac12(p_1+p_2+p_3+p_4).
+\]
+Adjacent edges have distinct midpoints, so the three unordered pairs have disjoint supports. At most one is a repeated pair since $2x=2y$ forces $x=y$.
+
+Fix three representations $(a,a'),(b,b'),(c,c')$ of one sum. Each triangular face selects one member of each pair. The four faces give precisely the four selections with an even number of primes, or precisely those with an odd number. Indeed moving from one face to another changes exactly two edge positions, counting the edges before identifying their labels. If one pair repeats, the two collections coincide.
+Each face's midpoint triple $u,v,w$ recovers its point set as
+$\{u+v-w,u+w-v,v+w-u\}$. Taking the union recovers the quartet. Thus there are at most two quartets per choice, and at most one for a choice containing $(x,x)$. This gives the subtraction term. The last assertion follows since every class then has size at most three.
+\end{proof}
+
+\textbf{Scope.} The last assertion concerns an individual witness. The next calculation optimizes over all residue multisets, removing the assumption on the representation function. Quartets cannot obstruct a witness in which every parity class has size two or three.
+\newpage
+\pdfbookmark[1]{Computable upper bounds}{s20}
+\section*{20. Computable upper bounds}
+Pad the list of residues of $X$ arbitrarily to $k$ entries $Y_i$ in $\mathbb F_2^n$. Indices distinguish equal residues. For each $r$ let $T_r$ count index triples with distinct indices and residue sum $r$. Every three points of class $r$ yield a distinct midpoint triple counted by $T_r$, by the recovery formula. The previous bound uses the largest $m\ge2$ with $\binom m3\le T_r$.
+
+Starting from that value, try decreasing $m$ until the following necessary tests pass. Values at most three need no additional test. All tests apply to any $m$-subset of an actual class.
+\begin{enumerate}
+\item Enumerate three disjoint unordered index pairs of equal residue sum, allowing at most one repeated pair. Generate the two face collections in the proof, taking only one when a pair repeats. Each collection has a common triangle sum $r$ modulo two. Store it under $r$ as a hyperedge on four index triples.
+\item Repeatedly remove triples occurring in fewer than $m-3$ remaining hyperedges and delete their incident hyperedges. Require at least $\binom m3$ triples and $\binom m4$ hyperedges to survive. Indeed every real triangle extends to $m-3$ real quartets, which have distinct face collections. Thus no real triangle is ever removed.
+\item For $m\ge5$ fix one point of the proposed class. Enumerate the $m-1$ distinct labels $a_i$ of midpoints on edges from it. On every other edge $ij$ require a label $b_{ij}$ with $Y_{b_{ij}}=r+Y_{a_i}+Y_{a_j}$ and surviving triple $\{a_i,a_j,b_{ij}\}$. Labels incident to any one point must be distinct. Backtracking tests existence. Real midpoint labels satisfy all these conditions.
+\end{enumerate}
+With the resulting capacities $M_r(Y)$, the bound is
+\[
+ c(n,k)\le 2^{n+1}-k+\max_Y\sum_r (M_r(Y)-2).
+\]
+Padding preserves the real labels. In affine rank $d$ we normalize an affine basis to $0,e_1,\ldots,e_d$ and enumerate the remaining multiset in its span. Affine changes preserve equal pair sums and transport triple sums by the same affine map. Residues with no triples contribute zero. The code skips a multiset when its triple bound cannot improve the running maximum.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}\toprule
+$(n,k)$ & $(3,8)$ & $(3,9)$ & $(3,10)$ & $(4,8)$ & $(4,9)$ & $(4,10)$ & $(4,11)$ & $(5,9)$ & $(5,10)$ \\ \midrule
+Triples &27&31&33&50&55&60&67&98&114\\
+Refined &25&30&30&48&53&54&59&92&104\\ \bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python3 midpoint\_quartets.py} with Python 3.8 or newer. The four columns give $n,k$ and the two upper bounds. These are comparisons within the method, with no claim of exact values or priority.
+
+\newpage
+\pdfbookmark[1]{Weighted quartets and additive energy}{s21}
+\section*{21. Weighted quartets and additive energy}
+\begin{thm}\label{weight}
+For $n,k\ge1$, let $U_*$ be the largest nonnegative integer satisfying
+\[
+ U_*^8\le N^5 k^4(k-1)^2\big(k(k-1)+U_*\big).
+\]
+Then
+\[
+ \boxed{c(n,k)\le 3N-k+U_*\le 3N-k+N^{5/8}k+N^{5/7}k^{6/7}.}
+\]
+\end{thm}
+The first inequality can be evaluated by integer bisection. The bound improves the triple estimate in order whenever $n\to\infty$ and $k/N^{1/3}\to\infty$. For $k\ge N^{5/8}$ the larger of the two power terms is $N^{5/8}k$. For fixed dimension and sufficiently large $k$ the known order $\Theta_n(k^{(n-1)/(n+1)})$ remains stronger \cite{chs,ag}.
+\textbf{Idea.} Each same-parity pair specifies a difference of two midpoints by using a third point. Repeated differences cost a limited global budget. In a class where this cost is low, Cauchy--Schwarz bounds how many representations the opposite-edge sums of a quartet can have. Weighting the quartets by reciprocal multiplicities combines these two restrictions without a structural classification.
+
+Write $j=|X|\le k$. Count ordered representations, including repeats, by
+\[
+ R(d)=\#\{(x,y)\in X^2:x-y=d\},\qquad
+ S(s)=\#\{(x,y)\in X^2:x+y=s\}.
+\]
+For a class $A$ define
+\[
+ D_A=\sum_{p\ne q\in A} R((p-q)/2),\qquad
+ W_A=\sum_{p,q,r,t\in A}^{*}\frac1{R((p-q)/2)\,S((p+q+r+t)/2)}.
+\]
+The star requires distinct entries and all tuples are ordered. Every denominator is positive by the midpoint representations below.
+\begin{lem}
+$\sum_A D_A\le j^2(j-1)$ and $\sum_A W_A\le j(j-1)$.
+\end{lem}
+\begin{proof}
+For fixed $d\ne0$, an ordered pair of half-difference $d$ is determined by its midpoint in $X$. Thus its multiplicity is at most $j$, and $\sum_{d\ne0}R(d)=j(j-1)$.
+
+For a quartet write $x_{uv}=(u+v)/2$ and put
+\[
+ a=x_{pr},\quad b=x_{qr},\quad c=x_{qt},\quad h=x_{pt},
+ \qquad e=x_{pq},\quad f=x_{rt}.
+\]
+Then $d=a-b=h-c$ and $s=a+c=e+f$. For fixed distinct $a,b\in X$ there are at most $R(d)$ choices of $(h,c)$ and subsequently $S(a+c)$ choices of $(e,f)$. This list determines the ordered quartet, since $p=e+d$, $q=e-d$, $r=2a-p$, $t=2h-p$. Summing weights first over $(e,f)$ and then over $(h,c)$ gives at most one per ordered $a,b$.
+\end{proof}
+\begin{lem}
+For $m=|A|\ge4$, write $(m)_i=m(m-1)\cdots(m-i+1)$. Then
+\[
+ (m)_4^2\le W_A D_A\big(D_A+(m-2)j\big).
+\]
+\end{lem}
+\begin{proof}
+Fix distinct $p,q\in A$, put $B=A\setminus\{p,q\}$ and let $F(z)$ count pairs $(x,r)\in X\times B$ with $x-r/2=z$ on $\tfrac12\Z^n$. For $e=(p+q)/2$,
+\[
+ \sum_{r\ne t\in B} S(e+(r+t)/2)
+ \le \sum_z F(z)F(e-z)\le \sum_z F(z)^2
+ = (m-2)j+\sum_{r\ne t\in B}R((r-t)/2)\le (m-2)j+D_A .
+\]
+The first inequality adds the diagonal. The identity counts equal values $x-r/2=y-t/2$. Summing over $p,q$ bounds $\sum^* S(s)$ by $(m)_2((m-2)j+D_A)$. Also $\sum^* R(d)=(m-2)(m-3)D_A$. Apply H\"older to $1=(1/(RS))^{1/3}R^{1/3}S^{1/3}$ over all ordered quartets and cancel one factor $(m)_4$.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{weight}]
+Set $u_A=(m-3)_+$ and $U=\sum_A u_A$. For $m\ge4$ we have $(m)_4^2\ge u_A^8(m-2)/u_A$ by bounding just one of the eight factors by $m-2$ and the rest by $u_A$. The last lemma gives
+\[
+ u_A^8\le W_A D_A(D_A+j u_A)
+\]
+also for smaller classes. H\"older with exponents $8,8,8,8/5$ now gives
+\[
+ U^8\le N^5\Big(\sum_A W_A\Big)\Big(\sum_A D_A\Big)
+ \Big(\sum_A D_A+jU\Big)
+ \le N^5 k^4(k-1)^2\big(k(k-1)+U\big).
+\]
+Thus $|P\cap\Z^n|\le3N+U_*$. For the explicit estimate put $a=N^{5/8}k$ and $b=N^{5/7}k^{6/7}$. We have $U_*^8\le a^8+b^7U_*$. If $U_*>a+b$, division by $U_*^8$ gives a contradiction since $(a/U_*)^8+(b/U_*)^7<1$.
+\end{proof}
+
+\begin{cor}
+For $p=(n-1)/(n+1)$ one has
+\[
+ \boxed{c(n,k)\le3\cdot2^n k^p\qquad(1\le k\le 2^{3n(n+1)/16}).}
+\]
+\end{cor}
+\begin{proof}
+For $k\le N^{(n+1)/6}$ use the triple estimate and $k^{2/(n+1)}\le N^{1/3}$. For $n\le3$ the two ranges have the same integer endpoints $1,2,4$ respectively. Otherwise in the remaining range $k^p>N^{(n-1)/6}\ge4$, and $k>N^{5/8}$. Thus $3N\le Nk^p$, and both power terms are at most $N^{5/8}k\le Nk^p$.
+\end{proof}
+This extends the range established by the triple argument for Question 2 in \cite{ag}. The full uniform question remains open here.
+
+\textbf{Numerical comparison.} With $t$ maximal such that $N\binom t3\le\binom k3$, balancing the class sizes gives the integer upper bound $Nt-k+\lfloor(\binom k3-N\binom t3)/\binom t2\rfloor$, since the forward differences of $\binom m3$ are nondecreasing. The supplied \texttt{energy\_bounds.py} computes both columns.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$n$&$k$&Balanced triples&Weighted quartets\\\midrule
+8&64&2,739&2,851\\
+12&256&69,194&61,695\\
+15&1,024&1,079,616&823,181\\
+18&4,096&17,032,490&11,387,225\\
+24&16,777,216&1,099,511,562,324&549,923,491,905\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[1]{Five and six points in one parity class}{s22}
+\section*{22. Five and six points in one parity class}
+Let $X$ be the $j$ nonvertex lattice points. All midpoints of distinct points in a parity class $A$ belong to $X$. Any triple in a class is determined by its midpoint triple $a,b,c$, since its points are $a+b-c,a+c-b,b+c-a$. Thus $\sum_A\binom{|A|}3\le\binom k3$, which gives $M\le 2N+N^{2/3}k$ by H\"older and $(m-2)_+^3\le6\binom m3$.
+
+For ordered representations in $X^2$ use $R(d)=\#\{x-y=d\}$ and $S(s)=\#\{x+y=s\}$. Put $D_A=\sum_{p\ne q\in A}R((p-q)/2)$. Since each half-difference determines an ordered pair once its midpoint is known, $\sum_A D_A\le j^2(j-1)$.
+
+\begin{thm}
+For $t\ge4$, $b=3t-4$ and $U=\sum_A(|A|-t+1)_+$,
+\[
+ U^b\le N^{2t-3} k^{2t-4}(k-1)^{t-2}\big(k(k-1)+U\big).
+\]
+\end{thm}
+\begin{proof}
+For each ordered distinct $t$-tuple $p,q,r_1,\ldots,r_{t-2}$ in $A$ set $d=(p-q)/2$ and $s=(p+q+r_1+r_2)/2$. Sum the weight $1/(R(d)^{t-3}S(s))$ over such tuples to obtain $W_A$. The midpoints from $p,q$ to $r_1$ are two distinct members of $X$ fixing $d$. For each later $r_i$ its corresponding pair of midpoints has at most $R(d)$ possibilities. The first two pairs fix $s$ by adding opposite edges. The remaining two midpoints of $pq$ and $r_1r_2$ have at most $S(s)$ choices, after which $p,q$ and all $r_i$ are recovered. Hence $\sum_A W_A\le j(j-1)$.
+
+For fixed $p,q$ put $B=A\setminus\{p,q\}$ and let $f(z)$ count $x-r/2=z$ with $x\in X,r\in B$. Writing $m=|A|$, Cauchy--Schwarz gives
+\[
+ \sum_{r_1\ne r_2\in B} S(s)
+ \le\sum_z f(z)f((p+q)/2-z)\le\sum_z f(z)^2\le D_A+(m-2)j.
+\]
+For $m\ge t$, average over ordered tuples. Writing $(m)_i=m!/(m-i)!$, the means of $R,S$ are bounded by $D_A/(m)_2$ and $(D_A+(m-2)j)/(m-2)_2$. H\"older on the weight, $t-3$ copies of $R$ and one $S$ gives
+\[
+ (m)_t(m)_2^{t-3}(m-2)_2\le W_A D_A^{t-3}(D_A+(m-2)j).
+\]
+With $u=(m-t+1)_+$ the left side has $b$ factors at least $u$, including $m-2$. Multiplying by $u/(m-2)$ gives $u^b\le W_A D_A^{t-3}(D_A+uj)$, also true for $m<t$. Summing via H\"older yields $U^b\le N^{2t-3}(\sum W_A)(\sum D_A)^{t-3}(\sum D_A+jU)$ as claimed.
+\end{proof}
+
+\newpage
+\pdfbookmark[1]{Lattice width and covering}{s23}
+\section*{23. Lattice width and covering}
+For a lattice polytope $P\subset\R^n$ write $M=|P\cap\Z^n|$, $V=|\operatorname{vert}P|$ and $j=M-V$. We allow lower affine dimensions. By Averkov et al.\ \cite[Theorem 2]{ag}, the quantitative Helly number satisfies $c(n,k)+k=\max_{P:j\le k}M$. In particular $M-k\le V$ on these witnesses. Write $N=2^n$ and $p=(n-1)/(n+1)$. Question 2 of \cite{ag} asks whether $c(n,k)\le C N k^p$ for some absolute $C$ and all positive $n,k$.
+
+\begin{thm}\label{width}
+Let $F\ge1$ bound the flatness constants in dimensions $1,\ldots,n$. Then
+\[
+ \boxed{V\le 2nF M^{1-1/n}.}
+\]
+Consequently for $k\ge(4nF)^n$ one has $c(n,k)\le4nF k^{1-1/n}$.
+\end{thm}
+
+\textbf{Flatness input.} Any convex body whose interior misses the lattice has lattice width at most $F$. One may take $F=n^{5/2}$ by \cite[Theorem 12]{ag}, or $F=O(n\sqrt{\log(2n)})$ by Letwin, Reis and Rothvoss \cite[Corollary 1.4]{lrr}. The latter gives $V=O(n^2\sqrt{\log(2n)}\,M^{1-1/n})$. The geometry behind the algorithm in \cite{rlr} is related. No runtime claim or unverified improvement to flatness from that preprint is needed.
+
+\begin{proof}
+Induct on $n$, the one-dimensional case following from $V\le2$. A lower-dimensional polytope can be treated in its affine lattice, using $M\ge1$. A singleton is immediate. For full dimension let $w$ be the minimum width in a nonzero primitive integral direction and $L=M^{1/n}$.
+
+If $w+1\le L$, take the integer hulls of the occupied lattice layers normal to a minimizing direction. Their number $s$ is at most $L$. A vertex remains extreme in its layer. With layer counts $M_i$ summing to $M$, induction and concavity give
+\[
+ V\le2(n-1)F\sum_i M_i^{1-1/(n-1)}
+ \le2(n-1)F s^{1/(n-1)} M^{1-1/(n-1)}
+ \le2nF M^{1-1/n}.
+\]
+
+Otherwise $w>L-1$. If $w\le F$ the claim follows from $V\le M$ and $L<F+1\le2nF$. For $w>F$ take $F/w<\delta<1$. Every translate of $\delta P$ meets the lattice. This implies
+\[
+ (1-\delta)^n\operatorname{vol}(P)\le j,\qquad
+ M\le(1+\delta)^n\operatorname{vol}(P).
+\]
+\newpage
+Indeed, for each coset $x+\Z^n$ choose a point of $\delta P$ in $-x+\Z^n$. Adding it sends the points of that coset in $(1-\delta)\operatorname{int}P$ injectively to interior lattice points of $P$. Conversely, adding a point of $\delta P$ in $x+\Z^n$ sends all $M$ lattice points injectively to that coset in $(1+\delta)P$. Integrate the two counting inequalities over a unit fundamental domain. Thus
+\[
+ \frac VM\le1-\left(\frac{1-\delta}{1+\delta}\right)^n
+ \le\frac{2n\delta}{1+\delta}.
+\]
+Let $\delta\downarrow F/w$. Since $w+F\ge L$, the result follows.
+
+If $M>2k$ and $j\le k$, then $M/2<V\le2nF M^{1-1/n}$ implies $M<(4nF)^n$, impossible for the stated range. Hence $M\le2k$, and the bound on $V$ yields the assertion for $c(n,k)$.
+\end{proof}
+
+\begin{cor}\label{range}
+For $n\ge150$ one has
+\[
+ \boxed{c(n,k)\le3\cdot2^n k^p\quad\text{for}\quad
+ 1\le k\le \left(\frac{3\cdot2^n}{4n^{7/2}}\right)^{n(n+1)/(n-1)}.}
+\]
+\end{cor}
+\begin{proof}
+The quartet argument in Section 21 gives $M\le3N+N^{5/8}k+N^{5/7}k^{6/7}$. For $k\le N^{(n+1)/6}$ use $M\le 2N+N^{2/3}k$ from the triple count in Section 1. In this range $k^{2/(n+1)}\le N^{1/3}$. From there through $k\le N^{3(n+1)/16}$ we have $k^p\ge3$, $k\ge N^{5/8}$ and $k^{2/(n+1)}\le N^{3/8}$, so each of the three quartet terms is at most $Nk^p$.
+
+For $n\ge150$, $2+\tfrac72\log_2 n\le3(n+1)/16$ by checking $150$ and comparing derivatives. Theorem~\ref{width} with $F=n^{5/2}$ therefore applies by the end of this range. The difference $1-1/n-p=(n-1)/(n(n+1))$ gives exactly the displayed threshold.
+\end{proof}
+
+\textbf{What a counterexample would require.} For any fixed $n$, the fixed-dimensional result of \cite{ag} bounds the ratio, so an unbounded sequence must have unbounded dimension. Along a sequence where the ratio tends to infinity, Theorem~\ref{width} with \cite{lrr} requires
+\[
+ \log_2 k\ge n^2-2n\log_2 n-\tfrac12 n\log_2\log_2 n-O(n).
+\]
+This follows by replacing $n^{5/2}$ with the improved $F$ in the proof. The leading term in this necessary condition is $n^2$. No counterexample is obtained. The exponent $1-1/n$ is larger than $p$ for $n>1$, so the argument alone cannot cover arbitrary $k$.
+\newpage
+\pdfbookmark[1]{Where the square-root scale is attained}{s24}
+\section*{24. Where the square-root scale is attained}
+For $k\ge1$ the polynomial inequality in Section 22 implies
+\[
+ M\le (t-1)N+N^{(2t-3)/b}k+N^{(2t-3)/(b-1)}k^{(b-2)/(b-1)}.
+\]
+Indeed $U^b\le a^b+h^{b-1}U$ for the two power terms $a,h$, and $U>a+h$ contradicts division by $U^b$. For the coefficient of $k$ the exponents are $5/8,7/11,9/14$ at $t=4,5,6$. They increase with $t$. This specific extension loses information by pricing each extra pair of edges separately. It gives no impossibility result for other higher-order counts.
+
+\begin{thm}
+For $n\ge2$ set $d=\lfloor4n/5\rfloor$, $B=(6F+1)^{n-d}$. Then
+\[
+ c(n,k)\le 3B2^d+\sqrt N\,k+B^{1/7}2^{5d/7}k^{6/7}-k.
+\]
+In particular $c(n,k)\le5\sqrt N\,k$ for $k\ge B\sqrt N$.
+\end{thm}
+\begin{proof}
+Recursively slice a witness along a minimum-width direction while dimension exceeds $d$ and width is at most $6F$. Each split makes at most $6F+1$ children. Reduce to the intrinsic affine lattice whenever dimension drops. At an earlier stop the width exceeds $6F$, so the two volume comparisons in Theorem~\ref{width} with $\delta=1/6$ give $M_i\le(7/5)^n j_i\le\sqrt N j_i$. At the other leaves use the quartet bound with dimension at most $d$ and $k=j_i$ (for $j_i=0$, parity gives $M_i\le 2^d$). Slice lattice counts add and all slice nonvertices are original nonvertices, hence $\sum j_i\le k$. There are at most $B$ leaves, $2^{5d/8}\le\sqrt N$, and $\sum j_i^{6/7}\le B^{1/7}k^{6/7}$. This gives the first claim. For the second use $2^d\le N$ and $2^{5d}\le N^4$.
+\end{proof}
+With \cite{lrr} this suffices starting at $k=2^{(1/5+o(1))n\log_2 n}$. The unrestricted additive estimate $O(N+\sqrt N k)$ remains unresolved here.
+
+\newpage
+\pdfbookmark[1]{Stopping at an intermediate dimension}{s25}
+\section*{25. Stopping at an intermediate dimension}
+Write $c(n,k)$ for the minimum number of inequalities sufficient to retain the integer solutions of any finite linear system in $\R^n$ with exactly $k$ integer solutions. For a lattice polytope $P$ write $M(P)=|P\cap\Z^n|$ and $v(P)=|\mathrm{vert}(P)|$. Theorem 2 of Averkov et al.\ \cite{ag} gives
+\[
+ c(n,k)+k=\max\{M(P): M(P)-v(P)\le k\},
+\]
+allowing lower-dimensional lattice polytopes. Put $p_d=(d-1)/(d+1)$ and use base-two logarithms. Question 2 of \cite{ag} asks if $c(n,k)\le C2^nk^{p_n}$ uniformly for positive $n,k$.
+\begin{thm}\label{main}
+For each $0<\epsilon<1/8$, for all sufficiently large $n$,
+\[
+ \boxed{c(n,k)\le3\cdot2^nk^{p_n}\qquad
+ (1\le k\le 2^{(1/8-\epsilon)n^3/\log n}).}
+\]
+\end{thm}
+The main step is to stop taking lattice layers at an intermediate dimension $r$. The size of a typical section decreases with each step. Taking this decrease into account retains nearly the full fixed-dimensional exponent, while the factorial in the fixed-dimensional coefficient is paid only in dimension $r$. The general question remains open.
+
+\begin{thm}\label{slice}
+Let $1\le r\le n$. Put $a_r=2r/(r+1)$, $B_1=2$, and
+\[
+ B_r=2^{16}r^4(r!)^{p_r}\quad(r\ge2),\qquad
+ H_d=2d^2+\lceil d^{5/2}\rceil+1,\qquad
+ C_{n,r}=B_r\prod_{d=r+1}^n H_d^{a_r/(d-1)}.
+\]
+Every nonempty lattice polytope in $\R^n$ satisfies
+\[
+ \boxed{v(P)\le C_{n,r}M(P)^{1-a_r/n}.}
+\]
+\end{thm}
+In particular the exponent exceeds $p_n$ by just $2(n-r)/(n(n+1)(r+1))$. At $r=\lfloor n/(2\log n)\rfloor$ this is $(4+o(1))\log n/n^2$, and $\log C_{n,r}=(1/2+o(1))n$.
+
+\textbf{Dependence on prior work.} The proof uses the explicit flatness bound in \cite[Theorem 12]{ag}. Section 8 gives the dimension-dependent volume argument so that the leading constant $1/8$ can be checked here. Using only the published order of magnitude $B_r=(3r)^{5r}$ from \cite[Theorem 4]{ag} also gives a cubic-over-logarithmic cutoff, with $1/40$ in place of $1/8$.
+\newpage
+\pdfbookmark[1]{How many layers?}{s26}
+\section*{26. How many layers?}
+All arguments work in the affine lattice of the polytope, by choosing lattice coordinates. Write $w$ for the minimum width over nonzero integral linear forms, and $F=d^{5/2}$ for the explicit flatness bound in dimension $d$. If $w>F$ and $F/w<\delta<1$, every translate of $\delta P$ contains a lattice point. For full-dimensional $P$ this gives
+\begin{equation}\label{cover}
+ (1-\delta)^d\operatorname{vol}P\le M-v,\qquad
+ M\le(1+\delta)^d\operatorname{vol}P .
+\end{equation}
+Indeed, translate points of $(1-\delta)\operatorname{int}P$ in the coset $x+\Z^d$ by a point of $\delta P$ in the opposite coset to obtain distinct interior lattice points. Conversely translate all lattice points of $P$ by a point of $\delta P$ in $x+\Z^d$. Integrate both count inequalities over a fundamental domain.
+
+\begin{lem}\label{layers}
+One can split a lattice polytope in dimension $d\ge2$ into at most $H_d M^{1/d}$ occupied integer layers of dimension at most $d-1$.
+\end{lem}
+\begin{proof}
+A lower-dimensional polytope needs only one layer. Otherwise choose a maximum-volume simplex in $P$, with vertices $z_0,\ldots,z_d$. Let $A$ have columns $z_i-z_0$, $i=1,\ldots,d$. For $x=z_0+Ab\in P$, replacing $z_i$ by $x$ shows $|b_i|\le1$. Minkowski's convex body theorem applied to the cube for $A^T\Z^d$ gives some $0\ne u\in\Z^d$ with $\|A^Tu\|_\infty\le|\det A|^{1/d}$. Thus
+\[
+ w\le2d |\det A|^{1/d}\le2d^2(\operatorname{vol}P)^{1/d}.
+\]
+If $w>F$, let $\delta\downarrow F/w$ in \eqref{cover} to obtain $w-F\le2d^2M^{1/d}$. The same inequality is trivial for $w\le F$. There are at most $w+1$ levels along a primitive minimizing direction. Even for a box with equal integer side lengths the layer count is $M^{1/d}$, so the exponent in this step cannot decrease uniformly.
+\end{proof}
+
+\begin{lem}
+Every nonempty lattice polytope in dimension at most $d$ satisfies $v(P)\le B_d M(P)^{p_d}$.
+\end{lem}
+\begin{proof}
+Induct from the line. Smaller dimensions follow by monotonicity. If $w>d^{7/2}$, apply \eqref{cover} with $\delta=1/d$ to get $\operatorname{vol}P\le4M$. The volume estimate gives the result.
+
+Otherwise there are at most $s=2d^4$ occupied layers. If $M\ge s^{d+1}$, induction and concavity give
+\[
+ v\le B_{d-1}s^{2/d}M^{p_{d-1}}\le B_d M^{p_d}
+\]
+because $p_d-p_{d-1}=2/(d(d+1))$. For $M<s^{d+1}$ use $v\le M$ and $M^{2/(d+1)}\le4d^8\le B_d$. The last comparison holds directly for $2\le d\le 11$. For $d\ge12$ use $p_d\ge1/2$ and the decreasing ratio $d^4/\sqrt{d!}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{slice}]
+The initial estimate $v\le B_r M^{p_r}$ is proved in the preceding lemma. Since $p_r=1-a_r/r$, assume the result up to $d-1$ and take the integer hulls of the $s$ occupied layers given by Lemma~\ref{layers}. Their lattice counts $M_i$ sum to $M$, and original vertices stay extreme. Concavity yields
+\begin{align*}
+ v&\le C_{d-1,r}\sum_i M_i^{1-a_r/(d-1)}
+ \le C_{d-1,r}s^{a_r/(d-1)}M^{1-a_r/(d-1)}\\
+ &\le C_{d,r}M^{1-a_r/d}.
+\end{align*}
+The crucial factor $M^{a_r/(d(d-1))}$ in the last step comes from the layer count.
+\end{proof}
+\newpage
+\pdfbookmark[1]{From lattice points to a uniform range}{s27}
+\section*{27. From lattice points to a uniform range}
+\begin{lem}
+For $n\ge200$ and $k\ge 2^{n(n+1)/6}$, every witness with $M-v\le k$ has $M\le2k$.
+\end{lem}
+\begin{proof}
+In dimension $d$ we first show $v\le2d^{7/2}M^{1-1/d}$. The line case is immediate. For a lower-dimensional body reduce dimension. If $w+1\le M^{1/d}$, slice as in Section 26 with $a=1$ and $s\le M^{1/d}$, using the induction coefficient $2(d-1)^{7/2}$. Otherwise $w>M^{1/d}-1$. When $w\le F=d^{5/2}$ the claim follows from $M^{1/d}<F+1$. If $w>F$, \eqref{cover} gives
+\[
+ v/M\le 1-((w-F)/(w+F))^d\le2dF/(w+F)\le2dF/M^{1/d}.
+\]
+Thus $M>2k$ implies $M/2<v$ and $M<(4n^{7/2})^n$. But $2+(7/2)\log n\le(n+1)/6$ for $n\ge200$ by checking the endpoint and derivatives.
+\end{proof}
+For smaller $k$, partition all lattice points by parity. Each triple in one class yields a triple of distinct nonvertex midpoints $a,b,c$ recovering the original points $a+b-c,a+c-b,b+c-a$. Thus $\sum_i\binom{m_i}3\le\binom k3$ for the class sizes $m_i$. Since $(m_i-2)_+^3\le6\binom{m_i}3$, H\"older gives $M\le2\cdot2^n+2^{2n/3}k\le3\cdot2^n k^{p_n}$ for $1\le k\le2^{n(n+1)/6}$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For larger $k$, we have $c(n,k)\le2 C_{n,r} k^{1-a_r/n}$ by the lemma and Theorem~\ref{slice}. For any $r<n$ this suffices whenever
+\[
+ \log k\le E(n,r):=\frac{n+\log(3/2)-\log C_{n,r}}{2(n-r)/(n(n+1)(r+1))}.
+\]
+Since $\log H_d=O(\log d)$, the product contributes $O((\log n)^2)$ to $\log C_{n,r}$. Take $r=\lfloor n/(2\log n)\rfloor$. Then $\log B_r=r\log r+O(r)=(1/2+o(1))n$ and $E(n,r)=(1/8+o(1))n^3/\log n$, as desired. With the alternative coefficient $(3r)^{5r}$, take $r=\lfloor n/(10\log n)\rfloor$ instead. It applies for positive nonvertex count by the characterization in \cite{ag}, and parity handles zero.
+\end{proof}
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$n$&$r$&Previous $\lfloor\log k_{\max}\rfloor$ & Certified exponent for $k$\\\midrule
+200&17&34,913&107,725\\256&23&58,718&270,485\\512&45&246,765&2,700,516\\1000&82&966,636&20,794,629\\\bottomrule
+\end{tabular}
+\end{center}
+The previous column uses the Section 27 width lemma directly with $4n^{7/2} k^{1-1/n}$. The last column rounds $E$ down using conservative logarithm estimates in \texttt{slicing.py}.
+\newpage
+\pdfbookmark[1]{Why a second power of width fails}{s28}
+\section*{28. Why a second power of width fails}
+We originally tried to replace the estimate $v/M\le2dF/(w+F)$ by $v/M\le C_d/w^2$. Even in the plane the latter fails for every fixed $C_2$.
+
+\begin{thm}
+There are lattice polygons of width $w\to\infty$ with $v/M=\Omega(w^{-4/3})$.
+\end{thm}
+\begin{proof}
+Use the classical primitive-direction construction. For a positive integer $R$ take the Minkowski sum of the segments $[0,(a,b)]$ and $[0,(a,-b)]$ for $1\le a,b\le R$ and $\gcd(a,b)=1$. There are at least $R^2/4$ coprime pairs since noncoprime pairs number at most $R^2\sum_{j=2}^\infty j^{-2}\le3R^2/4$ by integral comparison. No two generating directions are parallel. A normal perpendicular to a generator exposes a translate of that segment, since every other summand contributes one endpoint. Thus there are at least $R^2$ vertices.
+
+Both coordinate ranges have length at most $2R^3$, so $M\le(2R^3+1)^2$. The width in a nonzero integral direction $(u,v')$ is
+\[
+ \sum_{(a,b)} (|ua+v'b|+|ua-v'b|)=2\sum_{(a,b)}\max\{|u|a,|v'|b\}.
+\]
+If $u\ne0$, at most $R^2/8$ pairs have $a<R/8$, leaving at least $R^2/8$ terms of size at least $R/8$ before doubling. Use $b$ if $u=0$. Hence $R^3/32\le w\le2R^3$. The claimed lower bound follows, and $w^2 v/M\to\infty$.
+\end{proof}
+This example is compatible with the Helly conjecture. It rules out a particular way to sharpen the width calculation. More generally, no width-only estimate $v/M\le C_2 w^{-\beta}$ holds with $\beta>4/3$.
+
+\textbf{An interpolated bound.} For $n\ge200$ and $L=\log k\ge n(n+1)/6$ the same argument gives
+\[
+ \log\!\left(\frac{c(n,k)}{k^{p_n}}\right)
+ \le 2\sqrt{2L\log n/n}+O((\log n)^2).
+\]
+Indeed, for $1\le r\le n$ the left side is at most
+$r\log n+2L/(nr)+O((\log n)^2)$, since $\log(r!)\le r\log n$. Round $\sqrt{2L/(n\log n)}$ up to the next integer. If it exceeds $n$, take $r=n$ and use the exact zero exponent gap instead. The estimate describes how the coefficient grows when the size of $k$ is specified.
+
+\textbf{Remaining gap.} For a sequence along which $c(n,k)/(2^nk^{p_n})$ tends to infinity, fixed-dimensional bounds force $n\to\infty$. Theorem~\ref{main} then forces
+\[
+ \liminf\frac{(\log k)(\log n)}{n^3}\ge\frac18 .
+\]
+For every fixed $r<n$ the slicing exponent still exceeds $p_n$. At $r=n$ the coefficient is too large for a uniform conclusion. The range theorem does not prove the full conjecture.
+
+\newpage
+\pdfbookmark[1]{Scope, reproduction and open problems}{s29}
+\section*{29. Scope, reproduction and open problems}
+
+The mathematical inputs and the finite checks have different roles. Sections 4 and 17 need certificates for their lower bounds. Section 20 uses exhaustive residue enumeration for its numerical table. The general results in Sections 12, 18, 21--28 are proved symbolically. Computations on sample grids only check examples of those arguments.
+
+Run the following from \texttt{code/} with standard Python 3.9 or newer and assertions enabled.
+\begin{verbatim}
+python3 verify.py
+python3 verify_helly.py
+python3 parity.py
+python3 midpoint_quartets.py
+python3 check_columns.py
+python3 check_energy.py
+python3 check_flatness.py
+python3 slicing.py
+python3 bounds.py 10 12
+\end{verbatim}
+The last command should give 2256. The calculator combines selected bounds, including the stored residue improvements. A displayed gap may be loose. The separate slicing program computes a sufficient cutoff for the uniform inequality. It does not estimate the true transition point.
+
+\textbf{Open questions.} Is $d(12)$ nine or ten? Does $d(k)=O(\log k)$ hold once every unused parity class must be filled? Can the term $N^{1/2}k$ be achieved with only an additive $O(N)$ error throughout the joint regime? Finally, can one remove the range condition on $k$ in Section 25 while keeping an absolute constant? The planar example rules out a squared-width shortcut, leaving other geometric approaches available.
+
 The fixed-dimensional order follows from the lower bound in \cite{chs} and the matching upper bound in \cite{ag}. The midpoint method in \cite{chs} studies pairs of vertices. Huicochea and Navarro \cite{hn} also study midpoint sets of pairs of polytopes. Section 1 counts triples drawn from all lattice points within individual parity classes. Section 3 uses the residue of each triple sum to strengthen this count.
 
 Theorem, equation and section numbers for \cite{chs} and \cite{ag} refer to the linked preprints. The bibliographic entries give the published author names and order.
@@ -378,5 +1026,9 @@ Workshop on Computational Polyhedral Geometry, CG Week, Kanazawa, Japan, June 26
 Preprint, 2026. \href{https://arxiv.org/abs/2606.30856}{arXiv:2606.30856}.
 
 \bibitem{fm} Matthieu Fradelizi and Mathieu Meyer. Some functional forms of Blaschke--Santal\'o inequality. \emph{Mathematische Zeitschrift} \textbf{256} (2007), 379--395. \href{https://doi.org/10.1007/s00209-006-0078-z}{doi:10.1007/s00209-006-0078-z}.
+\bibitem{nat} M. B. Nathanson. Problems in additive number theory, VI: Sizes of sumsets. \emph{Acta Mathematica Hungarica} 176 (2025), 498--521. \href{https://arxiv.org/abs/2411.02365}{arXiv:2411.02365}.
+\bibitem{bch} R. C. Bose and D. K. Ray-Chaudhuri. On a class of error correcting binary group codes. \emph{Information and Control} 3 (1960), 68--79. \href{https://doi.org/10.1016/S0019-9958(60)90287-4}{doi:10.1016/S0019-9958(60)90287-4}.
+\bibitem{lrr} B. Letwin, V. Reis and T. Rothvoss. Strongly log-concave measures and lattices. \href{https://arxiv.org/abs/2610.29238v2}{arXiv:2610.29238v2} (2026).
+\bibitem{rlr} V. Reis, B. Letwin and T. Rothvoss. Integer programming in single-exponential time. \href{https://hexagonmath.org/2612.01564v1}{Hexagon 2612.01564v1} (2026). Primarily AI-generated preprint, partially checked by humans according to its provenance statement.
 \end{thebibliography}
 \end{document}

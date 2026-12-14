@@ -1,6 +1,13 @@
 """Bounds on c(n,k). Run python3 bounds.py 3 7. Exact parity enumeration for k<=9."""
 from math import comb, factorial, isqrt
 from parity import excess
+from pathlib import Path
+from energy_bounds import bounds as energy_bounds
+
+quartets = {(n,k):new for n,k,old,new in
+            (map(int,line.split()) for line in
+             Path(__file__).with_name("verified-quartets.txt").read_text().splitlines())}
+
 def bounds(n,k):
     if n<1 or k<0: raise ValueError('require n>=1 and k>=0')
     N=2**n
@@ -11,6 +18,9 @@ def bounds(n,k):
     if n==2 and k<=9:
         v=[7,8,9,8,8][k-5]
         return v,v
+    if k<=n+1 or (8<=k<=12 and n==k-2):
+        v=2*N-k+comb(k,3)
+        return v,v
     B=comb(k,3)
     a,b=2,k+1
     while b-a>1:
@@ -20,6 +30,7 @@ def bounds(n,k):
     upper=min(N*a+(B-N*comb(a,3))//comb(a,2)-k,
               N+((k+1)//2)*(N-2),(2*(k+1)+2)//3*(N-2)+2)
     if k<=9: upper=min(upper,2*N+excess(n,k)-k)
+    upper=min(upper,quartets.get((n,k),upper),energy_bounds(n,k)[1])
     lo=2*N-2
     # A witness in dimension d with j nonvertices and v vertices.
     W=[(3,5,18),(3,6,20),(4,6,40)]
@@ -27,9 +38,13 @@ def bounds(n,k):
     for d,j,v in W:
         if d<=n and (j<<(n-d))<=k:
             lo=max(lo,((v+j)<<(n-d))-k)
-    for j in [5,6,7]:
-        if k>=j and n>=j-1:
-            s=min(n-j+1,(k//j).bit_length()-1)
+    # For fixed cube dimension use the largest feasible alternating witness.
+    for s in range(min(n-2,k.bit_length()-1)+1):
+        j=min(k>>s,n-s+1)
+        if j>=3:
+            lo=max(lo,2*N+(comb(j,3)<<s)-k)
+        j=n-s+2
+        if 8<=j<=12 and (j<<s)<=k:
             lo=max(lo,2*N+(comb(j,3)<<s)-k)
     # Published volume bounds, using integer roots.
     def root(x,r):
