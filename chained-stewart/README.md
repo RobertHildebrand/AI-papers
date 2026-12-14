@@ -6,6 +6,8 @@
 
 This exploratory extension of [Beach et al. (2023)](https://doi.org/10.3389/fmech.2023.1225828) studies the largest axial leg load under gravity. It asks when optimal poses can be connected continuously and how the required supports change as the chain grows.
 
+[Robotics gallery · 16 videos, papers and code](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/) · [Interactive design comparison](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/papers/Assembler.html)
+
 ## Results to check
 
 - **Theorems 4.2, 6.2 and 13.1.** A sharp bottom-stage bound and a smooth selection give a six-dimensional region of globally optimal motion for the symmetric four-stage model at 5 kg.

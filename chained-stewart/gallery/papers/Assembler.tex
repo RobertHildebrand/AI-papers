@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.86in,top=.83in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{102D40}\definecolor{sea}{HTML}{007762}\definecolor{mute}{HTML}{456279}\definecolor{wash}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Three ways to carry five kilograms}}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{sea}\sffamily\small ASSEMBLER \quad / \quad DESIGN STUDY}\rhead{\color{mute}\sffamily\small ROBOTICS \quad + \quad OPTIMIZATION}
+\lfoot{\small\color{mute}\sffamily AI-generated research draft \quad / \quad For independent review}\rfoot{\color{sea}\sffamily\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[2]{\noindent{\color{sea}\sffamily\bfseries\small #1}\par{\huge\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt}{\color{ink}#1}}\endgroup\par}
+\newcommand{\captext}[1]{\par{\small\color{mute}\sffamily #1\par}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}\color{ink}
+{\color{sea}\sffamily\bfseries COMPUTATIONAL EXPERIMENT \quad / \quad DECEMBER 2026}\par
+{\fontsize{24.88}{30}\selectfont\bfseries Three ways to carry five kilograms\par}
+{\large\color{mute}A comparison of a uniform Stewart chain, a tapered chain and a balanced arm with a Stewart wrist\par}
+\medskip
+\includegraphics[width=\linewidth]{Reach.jpg}
+\captext{Figure 1. A synchronized frame during descent. The values shown are instantaneous. Each machine follows the same position and orientation at the tool.}
+\sub{Which design deserves a prototype?}
+For the two tasks studied here, we would prototype the tapered chain first if the goal is to retain the parallel stages and reduce base loading. A search over 120 geometries cuts the worst sampled leg force from 867.1 to 555.8 N at 5 kg. The peak gravitational bending moment at the base falls from 326.1 to 205.9 N\,m. These improvements depend on a mass assumption that can be tested before building a complete robot.
+
+The hybrid has only six linear legs. They carry at most 263.8 N, but its revolute joints must also carry torque. A comparison of leg force alone would conceal this cost. The simulations prescribe motion, ignore inertia and use ideal joints.
+\note{\textbf{First decision.} Weigh a proposed assembly of smaller plates and mounts. Under proportional mass savings, the taper must save more than 12.38 kg across the moving plates to outperform the uniform chain on the floor reach.}
+\newpage
+\topic{01 \quad / \quad EXPERIMENT}{One tool trajectory, three machines}
+The Assembler study [1] optimizes a sequence of poses for a chained Stewart platform. Here we hold the tool motion fixed and vary the mechanism. This answers a narrower question than optimizing each robot's entire reachable workspace.
+\sub{Two separate tasks}
+The reach starts upright at 2.02774 m, turns the tool face through $180^\circ$ and touches the floor at $(0.73783,-0.05732,0)$ m. The load is a point mass at the face center. The floor exerts no force. The return retraces the same states.
+
+The sweep takes the pose at reach phase 0.55 and rotates all moving plates about the vertical base axis from $-0.22$ to $+0.22$ radians. The bottom anchors stay fixed. This isolates the effect of twisting the lowest stage. The hybrid turns its base instead. We do not simulate the transfer between tasks.
+\sub{Replaying the reference motion}
+Let $(p_i,R_i)$ denote plate center and orientation for $i=0,\ldots,4$, starting at $(0,I)$. Extract relative translation $v_i$ and rotation $D_i$ from the stored final pose, both expressed in frame $i-1$. With $s\in[0,1]$ and the stored vectors $c_i$, use
+\[
+ R_i=R_{i-1}\exp(s\log D_i),\qquad
+ p_i=p_{i-1}+R_{i-1}\big[(1-s)h e_z+s v_i+s(1-s)c_i\big],
+\]
+where $h=0.5069351$ m and $\log$ uses the principal rotation vector. The endpoint and coefficients come from a local pose and path search. The replay data in the archive fix this choice across numerical environments. Video time follows a cubic smoothstep with pauses. All reported RMS values weight path samples uniformly.
+\sub{Where geometry and weight enter}
+Stages A through D run from base to tool. Each stage has two half-plates. Adjacent halves share one rigid frame. At radius ratio $q_i$, both anchor rings have radius $0.1553292 q_i$ m, outer radius $0.177 q_i$ m, axial offset 0.016637 m and mass $7.235 q_i^2$ kg per half. The mass law assumes equal thickness and areal density. Fixed mounts may prevent this scaling.
+
+Lower anchor angles are $(-15,15,105,135,225,255)^\circ$ and upper angles are $(-45,45,75,165,195,285)^\circ$. Add $30^\circ$ to both on B and D. Connect matching entries. All four ratios are one in the reference design.
+\note{\textbf{Controlled comparison.} The two chains share all plate frames. The hybrid reproduces frames 3 and 4. This preserves the complete tool pose while allowing different internal configurations.}
+\newpage
+\topic{02 \quad / \quad STATIC MODEL}{From a pose to six axial forces}
+For each stage, write $b_j,t_j$ for the two world anchors of leg $j$ and $u_j=(t_j-b_j)/\norm{t_j-b_j}$. Let $M$ be the mass carried above that stage and $H$ its first mass moment about the world origin. With $g=9.81$ m/s$^2$, solve
+\[
+ A f=g\begin{bmatrix}-H_y&H_x&0&0&0&-M\end{bmatrix}^{\!T},
+ \qquad A_{\cdot j}=\begin{bmatrix}b_j\times u_j\\u_j\end{bmatrix}.
+\]
+A positive $f_j$ denotes tension. The leg exerts $-f_j u_j$ on the upper body. Since $(t_j-b_j)\times u_j=0$, either anchor gives the same moment. Keeping all moments about one origin makes accumulation straightforward.
+\sub{Which masses are counted?}
+At each cut include the upper half-plate, all higher stages and the payload. A higher leg contributes 0.35 kg and first moment $0.20 b_j+0.15 t_j+0.0103 u_j$ in kg\,m, following the inherited numerical model. The cut's own legs are excluded from its axial solve. This convention approximates actuator self-weight. For the external base moment we include \emph{all} moving legs and use $g\norm{(H_x,H_y)}_2$. This gives a common metric in N\,m even when the drive types differ.
+\sub{Two tiers of design selection}
+Fix $q_A=1$ and choose $1\ge q_B\ge q_C\ge q_D\ge0.65$ on a 0.05 grid. There are $\binom{10}{3}=120$ choices. For every candidate use 401 poses per task at 5 kg. Screen lengths in $[0.38044,0.580434]$ m, directions within $55^\circ$ of their own neutral directions in both adjacent frames and positive determinants. All candidates passed these grid checks. Repeating all 120 evaluations with 10,001 samples per task returned the same two finalists and the same selected design.
+
+Over the combined task, pose and leg indices $a$, define
+\[
+ P(q)=\max_a |f_a(q)|,\qquad
+ S(q)=\left(\frac{1}{n}\sum_a f_a(q)^2\right)^{1/2}.
+\]
+Minimize $P$ first, then minimize $S$ over $P\le1.01\min P$. This allows an explicit sacrifice in the primary objective. It differs from breaking only exact ties.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Choice & $(q_B,q_C,q_D)$ & Peak (N)& RMS (N)\\\midrule
+Minimum peak & $(.75,.75,.65)$&554.98&298.55\\
+Selected within 1\% & $(.80,.75,.65)$&555.85&293.30\\
+Uniform & $(1,1,1)$&867.12&391.79\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 1. Only two candidates satisfy the second-tier cutoff. The selected taper accepts 0.87 N more peak force for 5.25 N less RMS force.}
+\newpage
+\topic{03 \quad / \quad HYBRID}{Replacing three stages with an arm}
+The hybrid has base yaw, shoulder and elbow pitch, a three-axis orienting gimbal and a full-size six-leg wrist. Each 0.8 m link weighs 3 kg with mass centered at its midpoint. The elbow and gimbal each add 2 kg. The hybrid's modeled moving mass excluding payload is 26.57 kg, versus 39.15 kg for the taper and 59.05 kg for the uniform chain. These are design assumptions. Counterbalance hardware has no modeled mass.
+\sub{Inverse kinematics}
+Write $w=p_3$, $L=0.8$, $\rho=\norm{w_{xy}}$, $\psi=\operatorname{atan2}(w_y,w_x)$ and $\theta=\operatorname{atan2}(\rho,w_z)$. Set
+\[
+ \delta=\arccos\frac{\norm{w}}{2L},\quad
+ \alpha=\theta-\delta,\quad \beta=\theta+\delta,\quad
+ e=L R_z(\psi)R_y(\alpha)e_z .
+\]
+Then $w=e+L R_z(\psi)R_y(\beta)e_z$. This branch keeps the elbow above 0.7 m. The shoulder angle is $\alpha$ and relative elbow angle is $\beta-\alpha$. Factor $(R_z(\psi)R_y(\beta))^T R_3$ into intrinsic ZYX gimbal angles. Project the wrist gravity moment onto each successive world axis for gimbal torques. At the upright start yaw is indeterminate. We choose approximately $-0.16742$ rad, the outgoing direction to rounding. This positional singularity deserves a controller study.
+\sub{What the balancer must do}
+Let $c=18.57+m$ kg include the gimbal, both wrist plates, the wrist legs and payload $m$. Write $h_w$ for their first moment relative to $w$ and $E=(R_z(\psi)e_y)^T(h_w\times(-g e_z))$. The external pitch moments are
+\[
+ a=gL(6.5+c)\sin\alpha,\quad b=gL(1.5+c)\sin\beta,\qquad
+ (\tau_s,\tau_e)=(a+b+E,\ b+E).
+\]
+The coefficient 6.5 collects half the first link, the elbow and the entire second link. Gravity gives zero yaw torque. An ideal conservative balancer subtracts $(a_5+b_5,b_5)$, where subscript 5 fixes the mass calibration while retaining the current angles. Its potential is $-gL[(6.5+c_5)\cos\alpha+(1.5+c_5)\cos\beta]$ up to a constant. Physical spring synthesis [2] remains open here.
+\note{\textbf{At 5 kg}, both residual pitch moments reduce to $E$. Across both tasks the raw shoulder and elbow peaks are 236.3 and 238.3 N\,m. Each residual peaks at 59.7 N\,m. The gimbal axes peak at 2.6, 59.1 and 9.5 N\,m. Internal compensation leaves the external gravity moment unchanged.}
+\newpage
+\topic{04 \quad / \quad RESULTS}{The worst pose depends on the machine}
+\includegraphics[width=\linewidth]{profiles.pdf}
+\captext{Figure 2. Blue denotes the uniform chain, green the taper and orange the hybrid. Dashed lines mark the 889.644 N axial threshold. Each curve shows one traversal at 5 kg.}
+The uniform chain reaches its largest floor-reach force at 86.48\% of the descent. The hybrid wrist peaks much earlier, at 49.55\%. During the sweep the uniform chain's base legs carry up to 867.1 N. The hybrid simply yaws its whole assembly, so its gravity loads stay constant.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Peak leg force (N)}&\multicolumn{2}{c}{Base moment (N\,m)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Design & Reach & Sweep & Reach & Sweep\\\midrule
+Uniform &692.8&867.1&326.1&288.5\\
+Tapered &554.8&555.8&205.9&182.9\\
+Hybrid wrist and arm &263.8&260.0&236.3&222.4\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 2. Maxima over 10,001 poses per path. The hybrid force column covers its six wrist legs only. Its base moment includes both links and the wrist.}
+\sub{Payload stress test}
+With 10 kg, the uniform sweep requires 1,014.9 N and exceeds the axial threshold. The taper peaks at 720.9 N over both tasks. The hybrid wrist stays below 372 N, but the fixed compensator leaves 114.5 N\,m at the elbow. This sensitivity matters for any machine expected to pick up or release a load.
+\newpage
+\topic{05 \quad / \quad SENSITIVITY}{How light must the plates be?}
+\includegraphics[width=\linewidth]{trade.pdf}
+\captext{Figure 3. Left, the two qualifying designs in blue and green among 120 sampled tapers. Right, the selected taper with progressively more of its assumed mass reduction.}
+Keep the selected geometry. With original masses the reach requires 920.05 N. Smaller radii shorten the moment arms. Under the area law, lighter plates more than compensate for that loss. Let $\lambda$ be the fraction of the predicted 19.89625 kg reduction realized proportionally at every plate. The reach ties the original at $\lambda\approx0.62208$ and passes the leg limit at $\lambda\approx0.08325$.
+\sub{An exact calculation on a finite trajectory}
+At fixed geometry $A$ is independent of the mass parameter $x$. If the wrench is affine, every signed force is $a_j+b_jx$. The peak is therefore convex and piecewise linear. If $x=0$ satisfies all bounds $|a_j|\le C$, the largest admissible $x\ge0$ is
+\[
+ x_{\max}=\min_{j:b_j\ne0}\frac{C-\operatorname{sign}(b_j)a_j}{|b_j|}.
+\]
+Indeed each nonconstant force first exits its interval at that endpoint. Intersect the intervals over legs and samples. For the mass test use $x=1-\lambda$ and $C=692.8212$ N. For payload use $x=m$ and $C=889.644$ N. Across both paths the resulting \emph{leg-only} ceilings are 5.76, 15.08 and 34.02 kg respectively. The last ignores all rotary limits. None is a rated payload.
+\sub{Scope of the evidence}
+The replay checks equilibrium, stroke, joint cones, sampled plate clearance and arm kinematics. Minimum leg centerline distances are 33.27 and 34.17 mm for the two chains on a 1,001-point check. Rendered barrels and joints are symbolic. Mount interference, buckling, stiffness, positioning error, friction, balance packaging, dynamics and continuous-time certification remain untested. The search covers one grid and prescribed paths. A next experiment should weigh the mounts and measure loaded deflection before optimizing new trajectories.
+\par\smallskip{\footnotesize\color{mute}
+[1] B. Beach et al. \href{https://doi.org/10.3389/fmech.2023.1225828}{Force-controlled pose optimization and trajectory planning for chained Stewart platforms}. Frontiers in Mechanical Engineering 9 (2023).\\
+{[2]} \href{https://doi.org/10.1016/j.mechmachtheory.2004.05.019}{Gravity-balancing of spatial robotic manipulators}. Mechanism and Machine Theory (2004).}
+\end{document}

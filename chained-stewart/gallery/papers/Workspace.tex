@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{124B63}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}GLOBAL OPTIMIZATION}\rhead{\small Force-optimal workspace}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+{\small\color{ink} AI-generated research note \quad $\vert$ \quad Preliminary proof for independent review}
+
+{\LARGE\bfseries A convex set of terminal poses admitting\\[3pt] globally force-optimal motion\par}
+\medskip
+Consider the gravity-only equilibrium model of Beach et al.\ [1] with four
+stages, a centered 5 kg payload, and the exactly symmetric idealization of the
+anchors. Let $\mathcal W^*$ denote terminal poses admitting a nonsingular
+configuration at the universal bottom-stage bound $T_0$. We give an explicit
+six-dimensional subset, a smooth selection on it and a test characterizing
+the entire equality set. Path connectivity of the entire set remains open.
+
+\textbf{Theorem 1.} Write terminal position as $(x,H)$, $x\in\R^2$, and
+orientation as the rotation of the normalized quaternion $(1,q)$,
+$q\in\R^3$. Let $o=.016637$, $r=.1553292$, $L=.580434$,
+$d=2r\sin15^\circ$, $h_1=2o+\sqrt{L^2-d^2}$ and $h_3=h_1+2(.5+2o)$.
+Then the following set lies in $\mathcal W^*$:
+\[
+ \boxed{\quad \|x\|_2\le .07,\qquad .46\le H-h_3-2o\le .53,\qquad
+ \|q\|_2\le .01.\quad}
+\]
+The terminal height ranges from approximately 2.167934 to 2.237934 m.
+The rotation axis is arbitrary and the angle can reach $2\arctan(.01)$,
+about $1.146^\circ$. On this set a single smooth choice of interior plates
+attains
+\[
+ T_0=\frac{61.945(9.81)}{6\sqrt{1-d^2/L^2}}\simeq102.26602\ \mathrm N,
+\]
+with each higher stage below 98 N. The set is convex in the displayed
+coordinates and represented by two second-order cone constraints and two
+linear bounds.
+
+\textbf{Motion planning consequence.} Join any two terminal coordinate
+vectors in the box of constraints above by a line segment. At every point
+use the formula on page 3. This gives a continuous lift to globally optimal
+configurations. Any prescribed continuous path inside the set works as well.
+A smooth time scaling gives smooth motion for the line segment. The statement
+allows free interior configurations at the endpoints. It does not connect
+arbitrary preassigned configurations in their fibers.
+
+\textbf{Scope.} This is a static result with zero extension margin on the
+first stage. It does not certify dynamics, clearance, robustness to tolerances
+or exact optimality for rounded anchor data. The proof uses the global wrench
+convention, without any numerical search over terminal poses.
+
+{\small [1] B. Beach et al., \emph{Force-controlled pose optimization and trajectory planning for chained Stewart platforms}, Front. Mech. Eng. 9 (2023).
+\href{https://doi.org/10.3389/fmech.2023.1225828}{doi:10.3389/fmech.2023.1225828}.}
+\newpage
+\head{1\quad Rigidity at equality}
+The planar lower anchors $b_j$ are at angles $-15,15,105,135,225,255$
+degrees on the circle of radius $r$. Upper anchors $t_j$ have angles
+$-45,45,75,165,195,285$. Both lists turn by $30^\circ$ on even stages.
+The anchor heights in the plate frames are $o,-o$. Write $\mathbb E$ for the
+six-leg average, $c=\sqrt3/2$. By averaging the two triples rotated through
+opposite angles,
+$\mathbb Et=\mathbb Eb=0$, $\mathbb Ett^\top=\mathbb Ebb^\top=r^2I/2$,
+$\mathbb Etb^\top=cr^2I/2$.
+
+\textbf{Lemma 2.} Let $l_j$ be leg lengths on stage 1 and $z_j$ their vertical
+components. Under $0<l_j\le L$, $z_j\ge0$ and $R_{33}\ge1/2$,
+$\mathbb E(z_j/l_j)\le\sqrt{1-d^2/L^2}$.
+Equality requires the centered, aligned, fully extended pose.
+
+\textit{Proof.} Scale $L$ to 1, so $.25\le r\le.30$. Write the horizontal
+leg components as $h_j=a+Ht_j-b_j$, $H$ the horizontal block of the
+rotation. Write $z_j=z+v^\top t_j$, $t=R_{33}$, $s=\|v\|=\sqrt{1-t^2}$ and
+$u=2-\operatorname{tr} H\ge1-t$ since the singular values are $1,t$. Then
+\[
+ B=\mathbb E\|h_j\|^2=d^2+\|a\|^2+r^2(cu-s^2/2).
+\]
+If $B\ge d^2$, then $\mathbb E(\|h_j\|^2/l_j^2)\ge d^2$, proving the bound
+by Cauchy--Schwarz. Equality forces all vertical direction cosines equal to
+$\sqrt{1-d^2}$, hence each horizontal component is nonzero and each $l_j=1$.
+Then $z_j$ is constant, so $v=0$, $t=1$. Now $B=d^2$ forces $a=0,u=0$,
+and $R=I$.
+
+Suppose $B<d^2$. Then $u<s^2/(2c)$, $t>2c-1$, $0<s<.682$.
+For $e_j=(t_j-b_j)/d$ one has $\mathbb E e_j^\top h_j=d(1-u/4)$.
+Cauchy--Schwarz applied to $l_j$ and $e_j^\top h_j/l_j$ gives the desired
+strict inequality if $A=\mathbb E l_j^2<(1-u/4)^2$.
+
+Otherwise $u<.269$, $d<.156$ and
+$z^2=A-B-r^2s^2/2>.90^2$. Since
+$\|a\|^2+r^2\|H-I\|_F^2/2=B-d^2+r^2(1-c)u$,
+$\|h_j-de_j\|\le\sqrt{3(1-c)u}\,r<.483rs$.
+The largest gap between top anchors is $90^\circ$, so some leg has
+$z_j\ge z+rs/\sqrt2$. For that leg,
+\[
+ 1-A\ge l_j^2-A\ge(\sqrt2z-2d\cdot.483)rs>.28s,\quad
+ 1-A\le u/2<s^2/(4c)<.197s ,
+\]
+a contradiction. \hfill$\square$
+
+Vertical equilibrium gives the bound $T_0$. At equality all six forces are
+equal with the same sign. Their horizontal moments cancel and so must the
+horizontal first moment of supported mass. Conversely, with this first pose
+and zero first moment, equal forces work by symmetry. Thus only the upper
+stage feasibility and force tests remain after imposing these conditions.
+\newpage
+\head{2\quad Eliminate the balance equation globally}
+Use global positions and rotations. Let $w$ denote the horizontal position
+of any one free interior plate above plate 1. Let $\Phi$ denote the horizontal
+first moment of all mass above stage 1. Each interior plate contributes mass
+14.47. Six shafts below and six motors above add $.9+1.2$ to its translation
+coefficient. Each upper leg contributes a direction correction of
+$.2(.089)-.15(.05)=.0103$ times its upward unit vector. Thus
+\[
+ \Phi=16.57w+h+.0103\sum_{j=1}^{12}P u_j(w),
+\]
+where $P$ projects horizontally, the twelve directions are for the adjacent
+stages, and $h$ is independent of $w$. For every raw leg vector $v$ replace
+normalization by $N(v)=v/\max\{.38044,\|v\|\}$. This agrees on all feasible
+poses.
+
+\textbf{Lemma 3.} With the other variables fixed, the map
+$G(w)=-(h+.0103\sum P N(v_j(w)))/16.57$ has a unique fixed point in
+$\R^2$. It depends continuously on those variables. The map’s Lipschitz constant
+in $w$ is less than $.00981$.
+
+\textit{Proof.} $N$ is projection onto the unit ball after scaling. Along
+any nonconstant line its derivative off the sphere is symmetric between
+$0$ and $I/.38044$ in the positive semidefinite order. The two stages have
+opposite translation signs, with six terms each. Their projected derivative
+sum is between $\pm6I_2/.38044$. Integrating along the segment gives the
+claim since $.0618/(.38044\cdot16.57)<.00981$. Apply the contraction theorem.
+Continuity follows by comparing the two fixed point equations and dividing
+the parameter perturbation by $1-.00981$. \hfill$\square$
+
+\textbf{Construction for Theorem 1.} Plates 1, 2 and 3 have identity orientation,
+heights $h_1,h_1+.5+2o,h_3$ and horizontal positions $0,-.16x,w$.
+Let $n=R(q)e_3$. The balance equation is
+\[
+ 16.57(w-.16x)+13.135x-.9oPn+
+ .0103\sum_{i=2}^4\sum_{j=1}^6 P u_{ij}=0 .
+\]
+Here $13.135=7.235+5+.9$. Iterate $G$ from $-.64x$. The ball of radius
+$.002$ around this point maps strictly inside itself. Indeed the horizontal
+stage translations have norms at most $.0112,.0356,.1168$.
+The top anchor perturbation is at most $.157(.02)=.00314$. The six reference
+directions of each aligned stage sum to zero horizontally. Comparing directions
+along a straight interpolation of the leg vectors, the residual after removing
+$16.57(w+.64x)$ is bounded by
+\[
+ |13.135-.8(16.57)|(.07)+.01498(.02)+
+ .0618\left(\frac{.0112+.0356}{.5}+
+ \frac{.1168+.00314}{.46-.00314}\right)<16.57(.002).
+\]
+All upper vertical components exceed .456, and lengths are at most
+$\operatorname{hypot}(.53+.00314,.1168+.08041+.00314)<L$.
+Joint deviations are below $.44+.17+.02$ radians by bounding both
+inclinations to vertical and the top rotation. The first stage satisfies
+the same joint limits directly. The fixed point is smooth by the implicit
+function theorem since clipping is inactive and $\|D_wG\|<1$.
+\newpage
+\head{3\quad A closed formula for vertical reactions}
+Let $J$ be positive planar rotation by $90^\circ$ and $\sigma_j=\pm1$
+the twist sign, so $t_j=cb_j+\sigma_j Jb_j/2$. Take moments about the
+center of the lower anchor plane. Write $a$ for the horizontal translation
+of the upper plate center, $B$ for the horizontal center of supported mass
+relative to that origin, and $z$ for the nominal vertical anchor separation.
+For parallel plates each leg is $(a+t_j-b_j,z)$. Put $v_j$ equal to the
+signed upward component of the reaction divided by one sixth of the weight.
+Define
+\[
+ \Delta=\mathbb E(\sigma_j v_j),\qquad C=\mathbb E(\sigma_j b_j v_j).
+\]
+Force and moment balance give
+\[
+ \mathbb E v_j=1,\quad \mathbb E b_jv_j=B,\quad
+ C=2J(a-(1-c)B),\qquad \Delta=-2(B\times a)/r^2,
+\]
+where the planar cross product is scalar. Indeed horizontal force balance
+reads $a+(c-1)B+JC/2=0$, and the axial moment equation reads
+$B\times a+r^2\Delta/2=0$. On each equilateral triple the constant and
+two coordinates form an orthogonal basis. Therefore the unique solution is
+\[
+ \boxed{v_j=1+\sigma_j\Delta+2b_j^\top(B+\sigma_j C)/r^2.}
+\]
+This also proves nonsingularity, including at stage 1. For supported mass
+$M_i$ the axial magnitudes are $(9.81M_i/6)|v_j|l_j/z$.
+
+\textbf{Bounds for stages 2 and 3.} Put $U_i=\sum_j Pu_{ij}$. Subtracting
+the masses below each cut from the zero total horizontal first moment gives
+\begin{align*}
+ B_2&=-\big(.9(-.16x)+.0103U_2\big)/45.375,\\
+ B_3&=.16x-\big(16.57(-.16x)+.9w+.0103(U_2+U_3)\big)/28.805 .
+\end{align*}
+Using $\|U_i\|\le6\|a_i\|/.5$ and page 3 gives the following parameters for
+$a=Ax+\alpha$, $B=Dx+\beta$, $\|\alpha\|\le p$, $\|\beta\|\le b$.
+\begin{center}
+\begin{tabular}{rrrrrrr}\toprule
+Stage &Mass (kg)&$A$&$D$&$p$&$b$&Peak bound (N)\\\midrule
+2&45.375&$-.16$&0&0&.00026&97.52\\
+3&28.805&$-.48$&.272&.002&.00030&97.82\\\bottomrule
+\end{tabular}
+\end{center}
+With $X=.07$, use orthogonality of $x,Jx$ to obtain
+\begin{align*}
+ |\Delta|&\le 2(X(|A|b+Dp)+pb)/r^2,\\
+ \|B\pm C\|&\le X\sqrt{D^2+4(|A|+.134D)^2}+b+2(p+.134b).
+\end{align*}
+Substitute these bounds into the boxed formula and use
+$l_j/z\le\sqrt{1+((d+X|A|+p)/.5)^2}$.
+\newpage
+\head{4\quad The tilted last stage}
+Now $B=a=x-w$ and $\|a\|\le A=.1168$. Write a leg as
+$(h_j,z_j)=(a+t_j-b_j,z)+(\delta_j,\eta_j)$, with
+$\|(\delta_j,\eta_j)\|\le\epsilon=.00314$ and $z\ge.46$.
+In the horizontal and yaw equations replace $a+t_j-b_j$ by
+$zh_j/z_j=a+t_j-b_j+e_j$. Hence
+\[
+ \|e_j\|\le e=\frac{\epsilon(1+(A+d)/.46)}{1-\epsilon/.46}<.00454.
+\]
+The previous decomposition into two triples is still exact. The horizontal
+and yaw equations now add $2J\mathbb E(e_jv_j)$ to $C$ and
+$-2\mathbb E((b_j\times e_j)v_j)/r^2$ to $\Delta$. Write $v^0$ for the
+unperturbed solution and $\|v\|_{\rm rms}^2=\mathbb E v_j^2$.
+The two corrections have magnitudes at most $2e\|v\|_{\rm rms}$ and
+$2e\|v\|_{\rm rms}/r$, respectively. Thus $v=v^0+Kv$ where the orthogonal
+triple decomposition yields
+\[
+ \|Kv\|_{\rm rms}^2=(\delta\Delta)^2+
+ \frac{2}{r^2}\|\delta C\|^2\le 12(e/r)^2\|v\|_{\rm rms}^2,\qquad
+ \|Kv\|_\infty\le (6e/r)\|v\|_{\rm rms}.
+\]
+In particular $k=\sqrt{12}e/r<.102$ gives invertibility. Since $B=a$,
+$\Delta^0=0$ and $C^0=2cJa$. Hence
+$\|v^0\|_{\rm rms}\le\sqrt{1+8(A/r)^2}$ and
+$\|v^0\|_\infty\le 1+4A/r$. The axial peak is bounded by
+\[
+ \frac{12.235(9.81)}6
+ \left(1+\frac{4A}{r}+\frac{6e}{r}
+ \frac{\sqrt{1+8(A/r)^2}}{1-k}\right)
+ \sqrt{1+\left(\frac{A+d+e}{.46}\right)^2}<98\ \mathrm N .
+\]
+This completes the proof of Theorem 1. The accompanying \texttt{margins.py}
+checks the scalar estimates using rational bounds. The independent numerical
+evaluation in \texttt{planner.py} uses the full equilibrium matrices.
+
+\textbf{What remains open.} Lemmas 2 and 3 give an exact reduction for the
+whole workspace. Fix the first plate, choose all remaining coordinates
+except $w$, recover the unique clipped fixed point and keep precisely those
+choices that pass all original kinematic, nonsingularity and force tests.
+Projecting these choices onto the terminal coordinates gives $\mathcal W^*$.
+On the retained set clipping is inactive. The free coordinates can still be
+restricted by nonconvex constraints. The reduction does not establish path
+connectivity of their projection, nor continuous lifting of every path there.
+\end{document}

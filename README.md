@@ -8,6 +8,10 @@ These papers are not necessarily intended for publication in a journal. Some are
 
 I welcome improvements to the work in this repository through pull requests, including corrections, clearer proofs, extensions, and formal verifications in Lean. Contributions that identify gaps or verify mathematical claims are especially welcome.
 
+## Robotics
+
+[Chained Stewart platforms · Papers, code and 16 videos](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/) · [Source archives](chained-stewart/gallery/code/) · [Interactive design comparison](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/papers/Assembler.html)
+
 ## Papers
 
 - [A parameterized strengthening of the Pardalos–Vavasis hardness theorem](rank-one-iqp/main.pdf) ([LaTeX](rank-one-iqp/main.tex), [Python checks](rank-one-iqp/check_rank_one.py), [BibTeX](rank-one-iqp/citation.bib)). A proposed reduction from k-Clique uses 2k variables and one negative square, with a unit gap even over the reals. Research question and direction by Robert Hildebrand. Draft and proposed proofs by OpenAI Codex. Independent review pending.
