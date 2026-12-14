@@ -1,0 +1,320 @@
+[
+  {
+    "id": "tutte-four-flow",
+    "topic": "Graph algorithms",
+    "title": "Tutte’s four-flow conjecture at twenty odd vertices",
+    "credit": "Robert Hildebrand · OpenAI Codex · December 14, 2026",
+    "summary": "Does every bridgeless graph without a Petersen minor admit a nowhere-zero four-flow? This draft proposes a partial result that awaits independent review.",
+    "links": [
+      [
+        "tutte-four-flow/Descent/main.pdf",
+        "PDF"
+      ],
+      [
+        "tutte-four-flow/Descent/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/tutte-four-flow",
+        "Supporting drafts and code"
+      ]
+    ],
+    "aside": [
+      "Scope",
+      "Twenty odd vertices",
+      "The proposed extension raises the limit from 18 to 20 odd-degree vertices. The number of even-degree vertices is unrestricted. The general conjecture remains open."
+    ]
+  },
+  {
+    "id": "chained-stewart",
+    "topic": "Robotics",
+    "title": "Pose Optimization and Motion Planning for Chained Stewart Platforms",
+    "credit": "AI-generated · December 13, 2026 · Robotics and optimization",
+    "summary": "See how a robot changes shape under load, walks on its end plates and works with other robots. Theorem 6.2 constructs a six-dimensional region of globally force-optimal poses. Theorem 13.1 connects them by continuous optimal paths. Sections 19–20 show how periodic attachments bound leg forces independently of chain length and why the required number of active supports grows linearly.",
+    "links": [
+      [
+        "chained-stewart/main.pdf",
+        "PDF"
+      ],
+      [
+        "chained-stewart/",
+        "Watch three gaits"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/chained-stewart",
+        "Code and proofs"
+      ],
+      [
+        "chained-stewart/citation.bib",
+        "BibTeX"
+      ],
+      [
+        "chained-stewart/gallery/#papers",
+        "Papers & code"
+      ],
+      [
+        "chained-stewart/gallery/",
+        "Watch the films"
+      ],
+      [
+        "chained-stewart/gallery/papers/Assembler.html",
+        "Compare designs"
+      ]
+    ],
+    "gallery": {
+      "poster": "chained-stewart/gallery/posters/Ascent.jpg",
+      "alt": "Four chained Stewart platforms lifting a lattice tower",
+      "url": "chained-stewart/gallery/",
+      "label": "Robotics · 5 papers · 16 videos"
+    }
+  },
+  {
+    "id": "truss-assembly",
+    "topic": "Robotics",
+    "title": "Robotic truss assembly",
+    "credit": "Robotics · 4 papers · 5 videos",
+    "summary": "Compare four ways to build the same bridge. Explore how temporary grips and changing loads determine the minimum crew.",
+    "links": [
+      [
+        "truss-assembly/main.pdf",
+        "Main paper"
+      ],
+      [
+        "truss-assembly/#papers",
+        "Papers & code"
+      ],
+      [
+        "truss-assembly/",
+        "Watch the films"
+      ]
+    ],
+    "gallery": {
+      "poster": "truss-assembly/posters/Gorge.jpg",
+      "alt": "Two truss sections meeting over a gorge",
+      "url": "truss-assembly/",
+      "label": "Robotics · 4 papers · 5 videos"
+    }
+  },
+  {
+    "id": "open-problems",
+    "topic": "Open problems",
+    "title": "Open Problems in Optimization, Discrete Geometry, and Combinatorics",
+    "credit": "AI-assisted research catalogue · November 28, 2026",
+    "summary": "A collection of open questions in discrete mathematics and optimization, with references and estimates of difficulty.",
+    "links": [
+      [
+        "open-problems/main.pdf",
+        "PDF"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/open-problems#status-notes",
+        "Status notes"
+      ],
+      [
+        "open-problems/main.tex",
+        "LaTeX"
+      ],
+      [
+        "open-problems/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Research catalog",
+      "174 questions",
+      "Browse by topic or age. The status notes distinguish earlier conjectures from subsequent progress."
+    ]
+  },
+  {
+    "id": "binary-quotient-cuts",
+    "topic": "Cutting planes",
+    "title": "A hierarchy of binary quotient group cuts",
+    "credit": "AI-generated · December 13, 2026 · Integer programming",
+    "summary": "How many dimensions does a binary group cut need? This draft gives partial bounds on the worst-case loss from using a low-dimensional quotient.",
+    "links": [
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/binary-quotient-cuts/main.pdf",
+        "PDF"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/binary-quotient-cuts/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/binary-quotient-cuts/check_quotients.py",
+        "Exact checks"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/binary-quotient-cuts/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Hierarchy",
+      "Beyond dimension three",
+      "The first three levels tie. A family of instances improves at every level from four onward."
+    ]
+  },
+  {
+    "id": "quadratic-free",
+    "topic": "Geometry",
+    "title": "Null contacts and maximal quadratic-free sets",
+    "credit": "Robert Hildebrand · Astra 6.3 · December 13, 2026",
+    "summary": "A valid null normal can be added to a quadratic-free cone. This gives a short proof of the homogeneous characterization and leads to a contact test for finite unions. For prescribed directions on the circle, requiring every row to be a facet makes the planar test easier. With integer angular gaps, it drops from weakly NP-complete to a linear-time alternation test.",
+    "links": [
+      [
+        "quadratic-free/main.pdf",
+        "PDF"
+      ],
+      [
+        "quadratic-free/facets.pdf",
+        "Prescribed facets"
+      ],
+      [
+        "quadratic-free/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/quadratic-free/lean",
+        "Lean proofs"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/quadratic-free",
+        "Verification scope and checks"
+      ]
+    ],
+    "aside": [
+      "Geometry",
+      "Prescribed facets",
+      "The companion note studies what changes when every prescribed direction must define a facet."
+    ]
+  },
+  {
+    "id": "maximum-capture",
+    "topic": "Integer programming",
+    "title": "Capped tangents for maximum capture",
+    "credit": "AI-generated · December 13, 2026 · Discrete optimization",
+    "summary": "The study compares adaptive search with mixed-integer solvers on public benchmarks and synthetic instances with up to 5,000 sites.",
+    "links": [
+      [
+        "maximum-capture/main.pdf",
+        "PDF"
+      ],
+      [
+        "maximum-capture/main.tex",
+        "LaTeX"
+      ],
+      [
+        "maximum-capture/replication.zip",
+        "Replication package"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/maximum-capture",
+        "Code and audit"
+      ],
+      [
+        "maximum-capture/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Approximation",
+      "A two-item reduction",
+      "The one-row bound is about 0.883704. The replication package includes the numerical study."
+    ]
+  },
+  {
+    "id": "rank-one-iqp",
+    "topic": "Complexity",
+    "title": "A parameterized strengthening of the Pardalos–Vavasis hardness theorem",
+    "credit": "Robert Hildebrand · OpenAI Codex · December 13, 2026",
+    "summary": "A reduction from k-Clique uses only 2k variables and a quadratic objective with a single negative square.",
+    "links": [
+      [
+        "rank-one-iqp/main.pdf",
+        "PDF"
+      ],
+      [
+        "rank-one-iqp/main.tex",
+        "LaTeX"
+      ],
+      [
+        "rank-one-iqp/check_rank_one.py",
+        "Python checks"
+      ],
+      [
+        "rank-one-iqp/citation.bib",
+        "BibTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/rank-one-iqp",
+        "Files and checks"
+      ]
+    ],
+    "aside": [
+      "Reduction",
+      "One negative square",
+      "A clique yields an integral zero. In its absence the construction gives a lower bound of one even for real feasible points. Independent review is pending."
+    ]
+  },
+  {
+    "id": "graver-circuit",
+    "topic": "Integer programming",
+    "title": "Sharp Graver bounds and arithmetic neighborhoods for integer programming",
+    "credit": "Robert Hildebrand · Astra 6.3 · December 13, 2026",
+    "summary": "A sharp one-row norm comparison gives the worst-case improvement radius.",
+    "links": [
+      [
+        "graver-circuit/main.pdf",
+        "PDF"
+      ],
+      [
+        "graver-circuit/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/graver-circuit/lean",
+        "Lean"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/graver-circuit",
+        "Code and data"
+      ]
+    ],
+    "aside": [
+      "Experiments",
+      "Local search in SCIP",
+      "The experiments compare circuit exchanges and integer counts as ways of exploring nearby feasible solutions."
+    ]
+  },
+  {
+    "id": "infinite-group",
+    "topic": "Cutting planes",
+    "title": "Slopes, additivity and binary complexity in the infinite group problem",
+    "credit": "Astra 6.3 · December 13, 2026",
+    "summary": "The draft studies prescribed slope counts, a Lipschitz facet with infinitely many slopes and a proposed polynomial-time extremality test for rational one-row input.",
+    "links": [
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/infinite-group/main.pdf",
+        "PDF"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/infinite-group/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/infinite-group/check.py",
+        "Exact checks"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/blob/main/infinite-group/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Survey questions",
+      "Nine problems",
+      "Examples concern discontinuous facets and an infinite set of slopes. The algorithmic question concerns rational one-row input."
+    ]
+  }
+]

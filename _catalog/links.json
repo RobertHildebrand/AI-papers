@@ -1,0 +1,62 @@
+{
+  "dfs-leaves": [
+    [
+      "dfs-leaves/main.pdf#page=6",
+      "Path TSP"
+    ],
+    [
+      "dfs-leaves/main.pdf#page=8",
+      "Depot repair"
+    ],
+    [
+      "https://github.com/RobertHildebrand/AI-papers/tree/main/dfs-leaves",
+      "Files and checks"
+    ]
+  ],
+  "graphic-tsp": [
+    [
+      "graphic-tsp/main.pdf#page=2",
+      "Theorem 1A"
+    ],
+    [
+      "https://github.com/RobertHildebrand/AI-papers/tree/main/graphic-tsp",
+      "Files and checks"
+    ]
+  ],
+  "scored-dfs": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/tree/main/scored-dfs",
+      "Files and checks"
+    ]
+  ],
+  "lattice-flags": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/tree/main/lattice-flags",
+      "Companion notes and checks"
+    ]
+  ],
+  "quantitative-helly": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/tree/main/quantitative-helly",
+      "Calculator and certificates"
+    ]
+  ],
+  "cubic-values": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/blob/main/cubic-values/README.md",
+      "Scope and citation"
+    ]
+  ],
+  "quasiconvex-ip": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/blob/main/quasiconvex-ip/lean/README.md",
+      "Lean · Lemma 4 estimates"
+    ]
+  ],
+  "slope-theorem": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/blob/main/slope-theorem/lean/README.md",
+      "Lean · proof scope"
+    ]
+  ]
+}
