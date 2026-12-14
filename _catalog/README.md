@@ -1,3 +1,5 @@
+> **AI assistants:** read [../AGENTS.md](../AGENTS.md) first. It lists what you may and may not change when posting a paper.
+
 # Updating the AI Papers catalog
 
 GitHub Pages serves the repository's root `index.html`. Edit the source here and rebuild the page to keep search, deep links, video previews and the theorem index intact.
