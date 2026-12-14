@@ -109,3 +109,10 @@ r('equivariance','Theorem','A finite test for an infinite group facet','For cont
 r('witness','Theorem','A new witness on the refined grid','For the periodic face equations with full projections and finitely many relations modulo translations in §5, a nonzero continuous periodic solution vanishing on the coarse grid implies a piecewise linear solution nonzero on the refined grid for every integer m ≥ 3. It can be a different solution.','871-912')
 r('perturb','Lemma','The finite perturbation criterion','On a finite quotient a minimal valid function is extreme exactly when the only perturbation vanishing at zero and the target and additive on every tight pair is the zero function.','503-520')
 r('rank','Corollary','A matrix with 9q² unknowns','In the standard two-dimensional setting the rank test at refinement three uses (3q)² perturbation values. For rational vertex values its bit complexity is polynomial in q and the input bit length.','1691-1711')
+
+r=group('determinant-packing')
+r('packing-linear','Theorem','Linear determinant bound','For integral data with full column rank, the number of irreducible lattice points is at most a dimension-dependent constant times Δ. Lean checks the elementary estimate, including unbounded systems.','38-43')
+r('packing-sharp','Theorem','Dimension dependence','In dimension n there are at most (1280√n)ⁿ Δ irreducible points. Projected permutohedra match the leading term in the logarithm of the best coefficient.','65-108')
+r('packing-flatness','Theorem','Irreducible points from flatness','Among N lattice points of a lattice polytope in dimension n, at most 4nF N^(1−1/n) are irreducible, where F bounds flatness through dimension n.','110-121')
+r('packing-mixed','Theorem','Mixed-integer hulls','With n integer variables in fixed total dimension, the count is O(Δ(1+log δ)^(n−1)), where δ is the largest absolute full minor of the continuous block.','181-195')
+r('packing-pell','Example','Unbounded counts at determinant two','With two integer variables and one continuous variable, powers of a unimodular matrix give arbitrarily many mixed hull vertices while Δ stays equal to two.','241-251')

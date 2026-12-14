@@ -89,3 +89,10 @@ paper('equivariant-perturbation-iv','Cutting planes','Equivariant perturbation I
 [('Finite perturbations · §2','On the finite group, set a perturbation to zero at the origin and the target. Require it to be additive wherever the minimal function is additive. Extremality is equivalent to the resulting homogeneous system having only the zero solution.'),
 ('Why the refined grid works · §5','A continuous perturbation can vanish at every sampled point. The finite-witness theorem constructs another solution of the same face equations with a nonzero refined-grid value. That is enough for the finite rank test to detect a violation.')],
 'The finite algorithm uses (3q)² unknowns. Its bit complexity for rational data is polynomial in q and the input bit length. The standard two-dimensional triangulation is an essential hypothesis of the stated result.',[])
+
+paper('determinant-packing','Integer programming','Packing objectives for integer hulls and irreducible points',
+'How many vertices can an integer hull have if we know only the dimension and the largest absolute full minor Δ? For each fixed dimension at least two, the worst case grows linearly in Δ. The upper bound covers every feasible lattice point that is never a midpoint of two distinct feasible lattice points.',
+'In dimension n the best coefficient of Δ has logarithm (n/2) log n + O(n). In mixed systems even Δ = 2 permits arbitrarily many vertices. A second determinant parameter measures the continuous columns.',
+[('Nearly optimal objectives','Assign each irreducible point a set of objectives for which it lies near the LP optimum. Lattice separation bounds how many sets overlap.'),
+('A second count from flatness','The flatness bound of Letwin, Reis and Rothvoss lets us find three-term arithmetic progressions in wide polytopes. Averaging over lattice cosets bounds how many points lack a neighbor on either side in a common direction.')],
+'AI-generated working draft awaiting independent review. Lean checks Theorem 1 for integral data. The sharper coefficient, flatness argument, algorithms and mixed-integer results have written proofs only.',[])

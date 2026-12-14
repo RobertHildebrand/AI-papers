@@ -14,10 +14,11 @@ def icon(name):
  return f'<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{icons[name]}"/></svg>'
 def link(key,path,label):
  mode='tree' if '.' not in path else 'blob'
- if path in ('main.pdf','main.tex','citation.bib') and key in ('graphic-tsp','scored-dfs','dfs-leaves'):
+ if path in ('main.pdf','main.tex','citation.bib') and key in ('graphic-tsp','scored-dfs','dfs-leaves','determinant-packing'):
   return f'<a href="{key}/{path}">{label}</a>'
  return f'<a href="{base}/{mode}/main/{key}/{path}">{label}</a>'
 lean_paths={k:'lean' for k in ('gradient-polytopes','lattice-flags','slope-theorem','quasiconvex-ip','graphic-tsp')}
+lean_paths['determinant-packing']='lean'
 lean_paths['scored-dfs']='ScoredDFS.lean'
 # Keep the original lead article and present the other graph papers together.
 ordered = sorted(papers, key=lambda p: p[0]!='graphic-tsp')

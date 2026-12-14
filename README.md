@@ -24,6 +24,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Packing objectives for integer hulls and irreducible points](determinant-packing/main.pdf) ([LaTeX](determinant-packing/main.tex), [Lean](determinant-packing/lean/), [results](https://roberthildebrand.github.io/AI-papers/#determinant-packing)). **AI-generated working draft. Lean checks Theorem 1.** A sharp linear dependence on the largest full minor in fixed dimension, a flatness argument for irreducible points, and a mixed-integer extension. Independent review pending.
+
 - [Four-flows at twenty odd vertices](tutte-four-flow/Descent/main.pdf) ([supporting drafts and verification code](tutte-four-flow/)). Robert Hildebrand posed the research question and directed this investigation. OpenAI Codex drafted a proposed computer-assisted proof of Tutte’s four-flow conjecture for graphs with at most 20 odd-degree vertices, with no limit on even-degree vertices. Independent review is pending.
 
 - [Capped tangents for maximum capture](maximum-capture/main.tex) ([PDF](maximum-capture/main.pdf), [code and logs](maximum-capture/replication.zip), [audit](maximum-capture/AUDIT.md)). **AI-generated draft pending independent review.** A two-item reduction for the sharp one-row logit bound, an adaptive search on 621 published cases and repeated tests through 5,000 sites.
@@ -70,6 +72,7 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 To cite an individual preprint, use the BibTeX entry in its directory. Papers with citation metadata provide a copyable citation in its README and a downloadable `citation.bib` file:
 
+- [Packing objectives for integer hulls and irreducible points](determinant-packing/README.md#citation) ([BibTeX](determinant-packing/citation.bib)).
 - [Open problems catalogue](open-problems/README.md#citation) ([BibTeX](open-problems/citation.bib)).
 - [Chained Stewart platforms](chained-stewart/README.md#citation) ([BibTeX](chained-stewart/citation.bib)).
 - [Binary quotient group cuts](binary-quotient-cuts/README.md#citation) ([BibTeX](binary-quotient-cuts/citation.bib)).
