@@ -1,3 +1,4 @@
+import FacetQ
 import Angles
 open QFree
 #print axioms extendNull
@@ -10,3 +11,8 @@ open QFree
 #print axioms localExtension
 #print axioms diagonal
 #print axioms partitionWalk
+#print axioms liftClique
+#print axioms supportClique
+#print axioms cycleObstruction
+#print axioms compatible
+#print axioms improveResidual

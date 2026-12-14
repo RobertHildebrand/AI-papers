@@ -1,6 +1,6 @@
 name = "quadratic_free"
 version = "0.1.0"
-defaultTargets = ["Angles"]
+defaultTargets = ["Angles","FacetQ"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,5 @@ name = "FiniteQ"
 name = "LocalQ"
 [[lean_lib]]
 name = "Angles"
+[[lean_lib]]
+name = "FacetQ"

@@ -8,3 +8,8 @@
 'QFree.localExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFree.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFree.partitionWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFree.liftClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFree.supportClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFree.cycleObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFree.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFree.improveResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
