@@ -10,6 +10,8 @@ I welcome improvements to the work in this repository through pull requests, inc
 
 ## Papers
 
+- [A parameterized strengthening of the Pardalos–Vavasis hardness theorem](rank-one-iqp/main.pdf) ([LaTeX](rank-one-iqp/main.tex), [Python checks](rank-one-iqp/check_rank_one.py), [BibTeX](rank-one-iqp/citation.bib)). A proposed reduction from k-Clique uses 2k variables and one negative square, with a unit gap even over the reals. Research question and direction by Robert Hildebrand. Draft and proposed proofs by OpenAI Codex. Independent review pending.
+
 - [A three-point bound for graphic TSP](graphic-tsp/main.pdf) ([LaTeX](graphic-tsp/main.tex), [Lean proofs](graphic-tsp/lean/), [BibTeX](graphic-tsp/citation.bib)). The unrestricted bound improves the leading coefficient from 14524/10481 to 100643/72629. Lean verifies the general theorem and a refinement for optimal extreme points. Research question and direction by Robert Hildebrand. Draft and proposed proofs by OpenAI Codex.
 
 - [Choosing a depth-first search for graphic TSP](scored-dfs/main.pdf) ([LaTeX](scored-dfs/main.tex), [Lean certificates](scored-dfs/ScoredDFS.lean), [BibTeX](scored-dfs/citation.bib)). For every fixed k ≥ 4, the proposed DFS rule gives a coefficient below 4/3 on k-vertex-connected simple graphs of maximum degree at most k+1. Lean checks nine finite certificates. The graph proof and general formula remain unformalized. Research question and direction by Robert Hildebrand. Draft and proposed proofs by OpenAI Codex.
