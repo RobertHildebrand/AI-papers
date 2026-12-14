@@ -12,6 +12,8 @@ The [mathematical writing guide](skills/write-math-papers/SKILL.md) includes wor
 
 ## Robotics
 
+[Robotic truss assembly · 4 papers and 5 videos](https://roberthildebrand.github.io/AI-papers/truss-assembly/) · [Minimum crews (PDF)](truss-assembly/main.pdf) · [Code, data instructions and certificates](truss-assembly/) · [Compare four deck orders](https://roberthildebrand.github.io/AI-papers/truss-assembly/#comparison)
+
 [Chained Stewart platforms · Papers, code and 16 videos](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/) · [Source archives](chained-stewart/gallery/code/) · [Interactive design comparison](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/papers/Assembler.html)
 
 ## Research catalogue

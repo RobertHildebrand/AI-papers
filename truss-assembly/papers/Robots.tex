@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in,top=.86in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage[scale=.92]{sourcesanspro}
+\usepackage{inconsolata,booktabs,enumitem,graphicx,fancyhdr,microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{132F48}
+\definecolor{sea}{HTML}{00756C}
+\definecolor{rust}{HTML}{AA4521}
+\definecolor{pale}{HTML}{EFF5F6}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Robot counts in truss assembly}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{deep}DISCRETE OPTIMIZATION\quad / \quad ROBOTIC ASSEMBLY}
+\fancyhead[R]{\small\sffamily\color{sea}Research note\quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{deep}Robot counts in truss assembly\quad / \quad AI-generated research draft}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlist{nosep,leftmargin=1.45em}
+\newcommand{\page}[2]{\clearpage{\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{deep}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\res}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}\newcommand{\T}{^{\mathsf T}}\newcommand{\sg}{\sigma}
+\newcommand{\sm}{\setminus}\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\proofdone}{\unskip\nobreak\hfill$\square$}
+\newcommand{\flow}[4]{\par\smallskip\noindent\begin{tikzpicture}[every node/.style={font=\sffamily\small,align=center},f/.style={fill=pale,rounded corners=2pt,minimum height=9mm,text width=3.14cm,inner sep=2pt},a/.style={-{Stealth[length=1.6mm]},sea,thick}]
+\node[f] (a) {#1};\node[f,right=6mm of a] (b) {#2};\node[f,right=6mm of b] (c) {#3};\node[f,right=6mm of c] (d) {#4};
+\draw[a](a)--(b);\draw[a](b)--(c);\draw[a](c)--(d);\end{tikzpicture}\par}
+\newcommand{\boom}{\foreach \i/\x/\y in {0/0/0,1/0/6,2/4/3,3/8/0,4/8/6,5/16/0,6/16/6,7/20/3}{\coordinate(n\i) at (\x,\y);}
+\draw[deep,line width=2pt](-.28,-.65)--(-.28,6.65);
+\foreach \y in {0,1,...,6}{\draw[deep](-.28,\y)--(-.88,\y-.6);}
+\foreach \e/\i/\j in {1/0/2,2/1/2,3/0/3,4/1/4,5/2/3,6/2/4,7/3/4,8/3/5,9/4/6,10/3/6,11/5/6,12/5/7,13/6/7}{\draw[deep,line width=1.35pt](n\i)--(n\j) node[midway,fill=white,text=sea,font=\sffamily\bfseries\small,inner sep=1.7pt]{\e};}
+\foreach \i in {0,...,7}{\node[circle,fill=deep,text=white,inner sep=2pt,minimum size=14pt,font=\sffamily\bfseries\small]at(n\i){\i};}
+\draw[-{Stealth},rust,very thick] (20,2.52)--(20,.36) node[right,font=\sffamily\small]{5 kN};}
+\begin{document}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE\quad /\quad TEAM SIZE\par}
+{\fontsize{26}{30}\selectfont\sffamily\bfseries\color{deep}How many robots does a truss need?\par}
+{\large\sffamily Optimal schedules, temporary supports and rigidity\par}
+
+In our model a robot can install a bar, hold a joint, or do both at that joint. This creates three different optimization problems. How quickly can the team finish? How much can it reduce the highest force-to-capacity ratio? How many grips are indispensable for stability? We answer each question for a specified model.
+
+\begin{center}\IfFileExists{end.jpg}{\includegraphics[width=.965\linewidth,trim=0 128 0 91,clip]{end.jpg}}{\includegraphics[width=.965\linewidth,height=5.7cm,keepaspectratio]{../posters/Gorge.jpg}}\end{center}
+\vspace{-9pt}
+{\small\sffamily\color{deep}An 84 m bridge with 186 bars. Blue indicates tension and coral indicates compression. The rover weighs 60 kN. The animation compresses time and shows nominal geometry.}
+
+\sub{Minimum rounds on the bridge}
+A round gives each of $R$ robots one installation. An occupied gripper can install a bar incident to its held node. Each new node gets one robot, which holds it for three rounds. Release takes no additional round. Robots can move freely between assignments. All bars in a round must touch the previously grounded assembly, with the two banks linked through ground. We allow simultaneous fastening at a common joint. We check the system after each round and after each group release.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Robots $R$&1&2&3&4&5&6\\\midrule
+Proved minimum rounds&186&93&62&47&38&31\\
+Peak utilization (\%)&77.00&77.00&77.00&77.00&77.00&77.00\\
+Peak grip reaction (kN)&384.8&384.8&389.2&353.9&393.7&393.7\\\bottomrule
+\end{tabular}\end{center}
+\vspace{-5pt}
+\res{Time certificate}Every schedule needs at least $\lceil186/R\rceil$ rounds. The schedules on page 2 meet this bound, with numerical stiffness checks. The reaction row describes these particular schedules. With permission to idle, a larger team can always repeat the schedule of a smaller one.
+
+\boxnote{\textbf{What the numbers mean.} The 77.00\% peak is unavoidable if both 40 m halves must stand without grips before closure. The calculation does not rule out better force utilization if the team can retain supports through closure. The construction robot in the film represents an ideal support with a fastening tool. Neither the cable forces nor collision-free travel have been established.}
+\page{01\quad BRIDGE}{A constructive schedule for six team sizes}
+\sub{Geometry and numbering}
+For $i=0,\ldots,21$ use three nodes at $x=4i-42$ meters, with $(y,z)$ equal to $(-5,0),(0,-3),(0,3)$ in that order. Node $3i+j$ has local index $j\in\{0,1,2\}$. The two end sections are fixed. Each bank grows by ten bays. Write $O_j,N_j$ for the old and new sections, counting inward. The following rows are three jobs of three bars each.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Gripped node & First bar & Second bar & Third bar\\\midrule
+$N_0$&$O_0N_0$&$O_1N_0$&$O_2N_0$\\
+$N_1$&$O_1N_1$&$O_2N_1$&$N_0N_1$\\
+$N_2$&$O_2N_2$&$N_0N_2$&$N_1N_2$\\\bottomrule
+\end{tabular}
+\end{center}
+At each depth list jobs in the order west 0, east 0, west 1, east 1, west 2, east 2. Repeat to obtain 60 jobs. Divide this list into consecutive groups of $R$. Start every job in a group together. Execute the three columns, then release together. Finally, across sections 10 and 11 add the six bars $(30+a,33+b)$ in increasing $b$, then increasing $a$, with $0\le b\le a\le 2$, at most $R$ per round.
+
+\res{Why it works}For $R\le6$, the old node of the first bar was completed at least one group earlier or is anchored. Each remaining endpoint has an earlier job in the list, possibly in the current group, hence is present after column one. Before release, all new nodes are pinned and the older structure stays rigid. After release the complete prefix is rigid by induction in list order. Each new node has three earlier neighbors whose triangle lies in a plane missing the new node. Indeed, for the three rows the respective tetrahedra have absolute edge determinant $120\ \mathrm{m}^3$ (base cross-section double area 30 times length 4). Thus the three new directional constraints determine all three components of its velocity. The final six bars preserve rigidity. Since $R$ divides 60, the round count is $3(60/R)+\lceil6/R\rceil=\lceil186/R\rceil$.\proofdone
+
+\boxnote{The time certificate is combinatorial. The capacity, grip and displacement tests are floating-point checks. At round 90 in the two-robot schedule the simultaneous release raises peak utilization from 20.72\% to 77.00\%. Checking only the held structure would miss the critical state.}
+
+\sub{Loads and mechanical checks}
+Use kN and meters. Bar $e$ has $EA=1.6\cdot10^6$, weight $0.62 L_e$ split equally between endpoints, tension limit 1900 and compression limit $\min(1700,75000/L_e^2)$. Illustrative limits are 400 kN per grip in Euclidean norm and 125 mm per node. The maximum displacement is 119.70 mm. These are example parameters. The nominal static model resets the stress-free geometry at each check and omits fitting forces, dynamics, global buckling, deck weight and robot self-weight.
+
+After six closing bars utilization is 50.73\%. For the crossing, distribute 15 kN at each of four wheel contacts on rails $j=1,2$ at axle offsets $\pm1.25$ m. Interpolate linearly to adjacent nodes, clamping the contact to an anchor beyond the span. The maximum utilization is 58.76\%. Between axle passages over joints the load and forces are affine in position. The maximum of the signed capacity ratios is convex there, so checking interval endpoints suffices. The rover model includes no local rail bending.
+\page{02\quad EXACT FORCE OPTIMIZATION}{A second grip can change the optimum}
+\sub{Serial assembly with delayed release}
+Only one member goes in at a time. Let $S$ be the present bars, $H$ the held nodes and $R$ the team size. A free robot can install any touching bar and must hold a newly introduced node. A robot already holding a node can install an incident bar between existing nodes. A grip may persist arbitrarily long. Release one node per release action. No regripping is allowed. Test every resulting state, including the state just before each release. The target is $(E,\varnothing)$.
+
+\begin{center}\begin{tikzpicture}[scale=.45]\boom\end{tikzpicture}\end{center}
+\vspace{-9pt}
+{\small\sffamily Dark disks label joints and white boxes label bars. For this variant the tip load is 5 kN and both limits on bar 8 are 37.5 kN.}
+
+The eight nodes in order are $(0,0),(0,6),(4,3),(8,0),(8,6),(16,0),(16,6),(20,3)$. Fix nodes 0 and 1. Use $EA=10^6$, weight $L_e$ kN equally split, the tip load from first appearance of node 7, and limits 300 in tension and $\min(300,19200/L_e^2)$ in compression except for bar 8. Enforce 50 mm and 100 kN componentwise displacement and grip limits.
+
+\res{Mechanics for both examples}Remove the fixed and held coordinates. Let $b_e$ map the remaining displacements to extension and $k_e=EA/L_e$. Require positive definite $K=\sum_{e\in S} k_e b_e b_e^\top$, solve $Ku=p$, and recover $f_e=k_e b_e^\top u$. The zero-dimensional solve is admissible. Recover grip reactions from the residual in the eliminated coordinates. Define $c(S,H)$ as the largest of $f_e/T_e,-f_e/C_e$ across installed bars, or infinity on failure.
+
+\res{Certificate}Initialize the empty state at zero, all others at infinity. For each legal move $q\to q'$ relax $D(q')\gets\min\{D(q'),\max(D(q),c(q'))\}$. A smaller peak at identical $(S,H)$ dominates every larger one because all future checks depend only on that state. The graph is acyclic in increasing $(|S|,-|H|)$ order. The code uses a priority queue with the mandatory terminal cost as a lower bound. Positive numbers below install bars and negative numbers release nodes.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}\toprule
+$R$&Optimal actions\\\midrule
+1&$1,2,-2,3,5,-3,4,6,7,-4,9,10,-6,11,8,-5,13,12,-7$\\
+2&$1,2,3,5,-3,4,6,7,-4,8,-2,9,10,11,-6,12,13,-7,-5$\\\bottomrule
+\end{tabular}\end{center}
+\vspace{-5pt}
+The one-robot peak is $7699933096/17186188725$ (44.80\%) on bar 8 just before releasing node 7. Strictly below it only 102 states are reachable, excluding the goal. With two robots, node 5 stays held from bar 8 until the last release. The peak equals the terminal lower bound $733/2250$ (32.58\%), optimal for every $R\ge2$. All these comparisons use rational arithmetic. On the original 20 kN instance the one-robot optimum already equals its terminal value $173/375$, so additional grips cannot improve it.
+\boxnote{At a 40\% utilization ceiling, exactly two robots are necessary and sufficient on the weak-bar instance. A policy that releases each joint as soon as it is braced can miss this benefit.}
+
+\page{03\quad MINIMUM CREW}{Some structures require many simultaneous grips}
+\res{Model}Use the serial rules of page 3, full translational grips, fixed anchors and one bar at a time. At every stage require infinitesimal rigidity of the active, unheld nodes. Ignore capacities and loads in this section. Positive axial stiffness makes this equivalent to a positive definite reduced stiffness. A gripper may hold only one joint. Grounded components may connect through ground.
+
+\begin{minipage}{.30\linewidth}
+\centering\begin{tikzpicture}[scale=1.02]
+\coordinate(A) at (0,0);\coordinate(B) at (4,0);\coordinate(U) at (0,2);\coordinate(V) at (1,1);\coordinate(W) at (3,2);
+\draw[very thick,deep] (A)--(U)--(V)--(A) (U)--(W)--(V) (W)--(B);
+\foreach \p/\l in {U/x,V/y,W/z}{\node[circle,inner sep=2.7pt,fill=sea,label=above:$\l$] at (\p){};}
+\foreach \p in {A,B}{\node[rectangle,inner sep=3pt,fill=deep,label=below:$\p$] at (\p){};}
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}{.66\linewidth}
+\res{Exactly two}Set $A=(0,0),B=(4,0),x=(0,2),y=(1,1),z=(3,2)$. Install $Ax,Ay,xy$, release $x$, install $Bz,xz,yz$, then release $y,z$. With $y$ held, $Ax$ and $xy$ restrain $x$. At completion the rigid triangle can only rotate about $A$ under $Ax,Ay$, and $Bz$ rules out that rotation. With one grip the first free node has only one possible bar to an anchor. It cannot be released. Introducing a second free node requires a second grip before the first one can be released. An instantaneous handoff would change the model.
+\end{minipage}
+
+\sub{A family with unbounded minimum crew}
+\res{Proposition}For every even $n\ge4$ there is a rigid two-dimensional framework with $n^2$ vertices, two anchors and degree at most four whose minimum grip count $r$ satisfies
+\[
+                 \lceil n/4\rceil-2\ \le\ r\ \le\ 2n-2.
+\]
+Crossings of bars are permitted without joint contact. No crossing-free planar claim is made for this family.
+
+\prf Put vertices at $(i,j)\in\{1,\ldots,n\}^2$, fix $(1,1),(n,1)$, and use all nearest-neighbor grid bars. Add $(1,j)(n,j+1)$ and $(j,1)(j+1,n)$ for $1\le j<n$. Each noncorner boundary vertex gets one extra edge and corners get at most two. The grid forces velocities to be $(a_j,b_i)$. The first added family gives $(n-1)(a_{j+1}-a_j)+b_n-b_1=0$. Both anchors imply $a_1=b_n=b_1=0$, so $a_j=0$. The second family then forces $b_{j+1}=b_j$, proving final rigidity.
+
+At some stage the active vertex set $S$, including anchors, has size $n^2/2$, since a bar introduces at most one vertex. At least $n$ grid edges cross its boundary. Indeed, each mixed row or column contributes a distinct crossing. If neither orientation is entirely mixed, a monochromatic row and column have the same color. The opposite color lies in the product of the mixed rows and columns. Their counts have product at least $n^2/2$ and hence sum at least $n$.
+
+Thus at most $2|S|-n/2$ bars can be present by the degree bound. With $h$ held nodes rigidity requires at least $2(|S|-2-h)$ independent rows, giving the lower bound. For the upper bound hold all $2n-3$ nonanchors of the first row and first column as they are introduced along the grid. One extra robot fills the rest in row order using the left and lower neighbors, releasing after each pair. Install every remaining bar and release the boundary grips one by one.\proofdone
+
+\res{Spatial extension}To avoid nonincident intersections, embed the grid in $z=0$ and attach each nonanchor to its own fixed point one unit above with a vertical bar. These bars kill out-of-plane velocities. Small generic perturbations preserve full final rank and remove crossings. Count $S$ only among the original vertices. At most $|S|-2$ vertical bars can be present, so $3(|S|-2-h)\le 2|S|-n/2+|S|-2$ and $h\ge n/6-4/3$. This extension uses additional fixed points.
+
+\end{document}

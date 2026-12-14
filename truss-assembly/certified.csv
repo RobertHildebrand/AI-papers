@@ -1,0 +1,101 @@
+id,m,unloaded,loaded,lower_proof,verified_states,induced_states
+100026.json,73,2,2,rigidity bound,95,0
+100344.json,103,1,1,rigidity bound,124,0
+1005278.json,43,1,INF,final displacement,0,0
+105348.json,41,1,1,rigidity bound,53,0
+106090.json,150,INF,INF,mechanism,0,0
+1079827.json,40,2,2,rigidity bound,51,0
+108334.json,49,1,2,release bound,64,0
+108446.json,44,2,2,rigidity bound,57,0
+108693.json,36,1,2,release bound,47,0
+109176.json,35,1,1,rigidity bound,44,0
+109572.json,67,2,INF,final displacement,0,0
+110802.json,46,2,2,rigidity bound,61,0
+1120761.json,30,1,1,rigidity bound,38,0
+1120775.json,45,INF,INF,mechanism,0,0
+112542.json,70,1,1,rigidity bound,83,0
+112998.json,76,1,1,rigidity bound,91,0
+122126.json,43,1,1,rigidity bound,51,0
+1224385.json,38,1,1,rigidity bound,46,0
+125067.json,36,1,1,rigidity bound,46,0
+129891.json,42,1,1,rigidity bound,55,0
+129932.json,59,1,1,rigidity bound,76,0
+130442.json,36,2,2,rigidity bound,47,0
+1307400.json,27,1,1,rigidity bound,33,0
+132447.json,45,1,1,rigidity bound,57,0
+134630.json,57,INF,INF,mechanism,0,0
+136635.json,40,2,2,rigidity bound,53,0
+138208.json,40,2,2,rigidity bound,53,0
+1382595.json,52,1,1,rigidity bound,64,0
+1396906.json,43,2,2,rigidity bound,55,0
+162338.json,70,2,INF,final displacement,0,0
+162890.json,62,1,1,rigidity bound,78,0
+163740.json,45,1,1,rigidity bound,58,0
+1758046.json,42,1,1,rigidity bound,54,0
+178200.json,42,1,1,rigidity bound,53,0
+200075.json,49,1,1,rigidity bound,60,0
+225949.json,86,2,2,rigidity bound,112,0
+233332.json,128,INF,INF,mechanism,0,0
+237183.json,71,1,1,rigidity bound,90,0
+237626.json,32,2,2,rigidity bound,41,0
+237632.json,59,2,2,rigidity bound,77,0
+248192.json,40,1,1,rigidity bound,51,0
+271303.json,49,1,1,rigidity bound,61,0
+278455.json,44,2,2,rigidity bound,58,0
+289679.json,40,2,2,rigidity bound,53,0
+314000.json,42,2,2,rigidity bound,56,0
+314438.json,39,2,2,rigidity bound,51,0
+332164.json,67,1,INF,final displacement,0,0
+343548.json,40,1,1,rigidity bound,49,0
+37211.json,69,INF,INF,mechanism,0,0
+37365.json,84,1,1,rigidity bound,95,0
+38095.json,42,2,2,rigidity bound,54,0
+383022.json,39,1,1,rigidity bound,48,0
+395052.json,35,1,1,rigidity bound,45,0
+40847.json,36,2,2,rigidity bound,46,0
+409626.json,40,1,1,rigidity bound,52,0
+409632.json,64,1,2,release bound,84,0
+44374.json,54,2,3,release bound,72,0
+45136.json,71,2,2,rigidity bound,93,0
+471986.json,102,2,2,rigidity bound,126,0
+471992.json,41,1,1,rigidity bound,52,0
+472041.json,109,2,INF,final displacement,0,0
+472135.json,60,1,1,rigidity bound,75,0
+52072.json,57,1,1,rigidity bound,73,0
+551075.json,34,1,1,rigidity bound,44,0
+591245.json,57,1,1,rigidity bound,73,0
+59127.json,50,1,1,rigidity bound,62,0
+613661.json,30,1,1,rigidity bound,35,0
+619670.json,76,2,2,rigidity bound,96,0
+63052.json,71,INF,INF,mechanism,0,0
+677340.json,36,1,1,rigidity bound,43,0
+69351.json,74,INF,INF,mechanism,0,0
+70562.json,81,1,1,rigidity bound,99,0
+70748.json,41,2,2,rigidity bound,54,0
+70833.json,43,2,INF,final displacement,0,0
+711199.json,32,1,1,rigidity bound,41,0
+72605.json,57,3,3,rigidity bound,76,394
+73335.json,44,1,1,rigidity bound,55,0
+73876.json,59,1,1,rigidity bound,71,0
+75142.json,44,INF,INF,mechanism,0,0
+763719.json,42,1,1,rigidity bound,54,0
+77190.json,47,1,1,rigidity bound,61,0
+780079.json,60,1,1,rigidity bound,73,0
+79195.json,44,1,1,rigidity bound,50,0
+79787.json,35,1,1,rigidity bound,42,0
+82469.json,26,INF,INF,mechanism,0,0
+83005.json,39,1,1,rigidity bound,49,0
+83429.json,41,1,2,release bound,53,0
+84622.json,43,1,1,rigidity bound,54,0
+849728.json,40,2,2,rigidity bound,53,0
+87075.json,44,2,INF,final displacement,0,0
+88568.json,49,2,2,rigidity bound,63,0
+89448.json,57,2,2,rigidity bound,76,0
+89474.json,36,1,1,rigidity bound,47,0
+90441.json,69,1,1,rigidity bound,88,0
+91207.json,42,2,2,rigidity bound,56,0
+931877.json,54,2,2,rigidity bound,71,0
+931888.json,38,1,2,release bound,49,0
+940042.json,42,2,2,rigidity bound,55,0
+99908.json,63,INF,INF,mechanism,0,0
+roboarch_florian.json,45,INF,INF,mechanism,0,0
