@@ -1,5 +1,39 @@
 [
   {
+    "id": "jointly-optimal-cuts",
+    "topic": "Cutting planes",
+    "title": "Jointly optimal cutting planes for group problems",
+    "credit": "AI-assisted working draft · December 2026 · Partial Lean verification",
+    "summary": "Which cuts remove the most volume together? For cyclic groups of prime order, the draft identifies the optimal pairs, triples and quadruples. At order 11, multiplier 5 adds more to the best triple than multiplier 4 does.",
+    "links": [
+      [
+        "jointly-optimal-cuts/main.pdf",
+        "PDF"
+      ],
+      [
+        "jointly-optimal-cuts/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/jointly-optimal-cuts/verification/lean",
+        "Lean proofs"
+      ],
+      [
+        "jointly-optimal-cuts/computations.zip",
+        "Code and data"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/jointly-optimal-cuts",
+        "Project"
+      ]
+    ],
+    "aside": [
+      "Verification",
+      "What Lean checks",
+      "Lean verifies all budgets at order 7 under the group conditions. For primes at least 61 it proves that the second cut adds more than 70% of the first cut’s volume. The general pair proof still needs a bound on competing cuts."
+    ]
+  },
+  {
     "id": "tutte-four-flow",
     "topic": "Graph algorithms",
     "title": "Tutte’s four-flow conjecture at twenty odd vertices",

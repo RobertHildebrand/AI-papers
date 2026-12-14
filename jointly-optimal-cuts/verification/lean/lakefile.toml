@@ -1,0 +1,173 @@
+name = "joint_cuts_certificates"
+version = "0.1.0"
+defaultTargets = ["JointCuts", "Certificates", "Prefix", "Positivity", "RealCore", "Products", "Overlap", "Limits", "FixedLimit", "Structural", "Obstruction", "Selection", "Ordering", "Majorization", "Greedy", "FiniteGeometry", "SymmetryProduct", "CutApplications", "SectionCalculations", "LiteratureReduction", "StandardInputs", "MiddlePrefix", "Fourth", "Gap", "GeometricOverlap", "VertexTransfer", "Augment", "Multipliers", "Tent", "UnionOpt", "GroupOpt", "Rigidity", "Classification", "Five", "Saturation", "Tiny", "Seven", "Growth", "Shear", "VolumeTree", "SevenVolumes", "SevenOptimal", "ElevenBase", "ElevenVolumes", "ElevenFaces", "ElevenVertices", "ElevenOptimal", "RampFeasible", "PairGain", "PairThreshold", "OptimalStep", "OverlapStep", "FixedOverlap", "LargePair", "Audit"]
+
+[[lean_lib]]
+name = "JointCuts"
+
+[[lean_lib]]
+name = "Certificates"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "Positivity"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc2"
+
+[[lean_lib]]
+name = "RealCore"
+
+[[lean_lib]]
+name = "Products"
+
+[[lean_lib]]
+name = "Overlap"
+
+[[lean_lib]]
+name = "Limits"
+
+[[lean_lib]]
+name = "FixedLimit"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Structural"
+
+[[lean_lib]]
+name = "Obstruction"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
+name = "Ordering"
+
+[[lean_lib]]
+name = "Majorization"
+
+[[lean_lib]]
+name = "Greedy"
+
+[[lean_lib]]
+name = "FiniteGeometry"
+
+[[lean_lib]]
+name = "SymmetryProduct"
+
+[[lean_lib]]
+name = "CutApplications"
+
+[[lean_lib]]
+name = "SectionCalculations"
+
+[[lean_lib]]
+name = "LiteratureReduction"
+
+[[lean_lib]]
+name = "StandardInputs"
+
+[[lean_lib]]
+name = "MiddlePrefix"
+
+[[lean_lib]]
+name = "Fourth"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "GeometricOverlap"
+
+[[lean_lib]]
+name = "VertexTransfer"
+
+[[lean_lib]]
+name = "Augment"
+
+[[lean_lib]]
+name = "Multipliers"
+
+[[lean_lib]]
+name = "Tent"
+
+[[lean_lib]]
+name = "UnionOpt"
+
+[[lean_lib]]
+name = "GroupOpt"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Classification"
+
+[[lean_lib]]
+name = "Five"
+
+[[lean_lib]]
+name = "Saturation"
+
+[[lean_lib]]
+name = "Tiny"
+
+[[lean_lib]]
+name = "Seven"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Shear"
+
+[[lean_lib]]
+name = "VolumeTree"
+
+[[lean_lib]]
+name = "SevenVolumes"
+
+[[lean_lib]]
+name = "SevenOptimal"
+
+[[lean_lib]]
+name = "ElevenVolumes"
+
+[[lean_lib]]
+name = "ElevenFaces"
+
+[[lean_lib]]
+name = "ElevenOptimal"
+
+[[lean_lib]]
+name = "ElevenBase"
+
+[[lean_lib]]
+name = "ElevenVertices"
+
+[[lean_lib]]
+name = "PairGain"
+
+[[lean_lib]]
+name = "PairThreshold"
+
+[[lean_lib]]
+name = "OptimalStep"
+
+[[lean_lib]]
+name = "RampFeasible"
+
+[[lean_lib]]
+name = "LargePair"
+
+[[lean_lib]]
+name = "OverlapStep"
+
+[[lean_lib]]
+name = "FixedOverlap"

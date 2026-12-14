@@ -26,6 +26,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Jointly optimal cutting planes for group problems](jointly-optimal-cuts/main.pdf) ([LaTeX](jointly-optimal-cuts/main.tex), [Lean](jointly-optimal-cuts/verification/lean/), [code and data](jointly-optimal-cuts/computations.zip)). Robert Hildebrand and Yuan Zhou study which cuts remove the most volume together in finite cyclic groups. AI-assisted working draft with partial Lean verification.
+
 - [Polyhedral subdivisions closed under Minkowski addition](minkowski-subdivisions/main.pdf) ([illustrated edition](minkowski-subdivisions/illustrated.pdf), [LaTeX](minkowski-subdivisions/main.tex), [Lean](minkowski-subdivisions/lean/), [verification notes](minkowski-subdivisions/lean/Coverage.md), [results](https://roberthildebrand.github.io/AI-papers/#minkowski-subdivisions)). Robert Hildebrand’s AI-assisted working draft classifies subdivisions closed under cell sums. Partial Lean verification under explicit geometric hypotheses.
 
 - [Packing objectives for integer hulls and irreducible points](determinant-packing/main.pdf) ([LaTeX](determinant-packing/main.tex), [Lean](determinant-packing/lean/), [results](https://roberthildebrand.github.io/AI-papers/#determinant-packing)). **AI-generated working draft. Lean checks Theorem 1.** A sharp linear dependence on the largest full minor in fixed dimension, a flatness argument for irreducible points, and a mixed-integer extension. Independent review pending.

@@ -1,4 +1,18 @@
 const subjects = {
+  "jointly-optimal-cuts": {
+    "authors": "Robert Hildebrand · Yuan Zhou",
+    "topics": [
+      "Cutting planes",
+      "Integer programming"
+    ],
+    "keywords": [
+      "group cuts",
+      "cut selection",
+      "union volume",
+      "Lean"
+    ],
+    "aliases": "cyclic group Gomory GMI minimal valid functions jointly optimal cutting planes"
+  },
   "graphic-tsp": {
     "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [

@@ -1,0 +1,2183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\definecolor{cutblue}{RGB}{35,88,135}
+\definecolor{cutorange}{RGB}{191,91,35}
+\definecolor{cutgreen}{RGB}{44,121,96}
+\tikzset{cutaxis/.style={->,thin,black!65},
+ cutline/.style={thick,cutblue},
+ cutnote/.style={font=\small,align=center}}
+
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ext}{ext}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\G}{\mathcal G}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\gmic}{\mathrm{GMI}}
+\title{Jointly optimal cutting planes for group problems}
+\author{Robert Hildebrand \and Yuan Zhou}
+\date{Working draft: December 2026}
+\begin{document}
+\maketitle
+
+\begin{quote}
+\small
+\textbf{AI disclosure.} Yuan Zhou and Robert Hildebrand conceived this paper and provided the early results. ChatGPT Astra 6.2 and 6.3 completed many of the new results.
+\end{quote}
+
+\begin{abstract}
+Which cuts remove the largest volume together? We maximize the volume of the union of cut-off regions over minimal valid functions on a cyclic group of prime order $q$. After normalizing the right-hand side to $q-1$, the optimal pair uses multipliers $1,2$ for $q\ge5$, and the optimal triple adds $3$ for $q\ge7$. The optimal fourth cut uses multiplier $4$ for every prime $q\ge13$, but multiplier $5$ at $q=11$. All these collections are unique up to permutation. We prove the classification by radial convexity, sharp coefficient-product inequalities, overlap bounds and exact comparisons at small orders. For each fixed budget $k\ge257$ and all sufficiently large primes, the first $k$ multipliers are suboptimal. A second cut on the third chain face adds more volume than multiplier $k$.
+\end{abstract}
+
+\section{Introduction}
+A cutting-plane algorithm often has more valid inequalities available than it can profitably add to a linear programming relaxation. Adding a cut can improve the bound, but it can also make subsequent relaxations more expensive to solve. Even when we have a good measure of the strength of a single cut, how should we choose several cuts together? Dey and Molinaro~\cite{DM18} discuss the theoretical challenges of cut selection in integer programming.
+
+We study this question in a group relaxation, which retains a congruence condition arising from integrality. In the finite cyclic model a valid function assigns a coefficient to each residue class. The resulting inequality cuts off a region of the nonnegative orthant of group variables. Its volume measures the strength of the cut independently of a particular objective vector or fractional solution.
+
+Our starting point is the paper \emph{Optimal cutting planes from the group relaxations} by Basu, Conforti, Di Summa, and Zambelli~\cite{BCDSZ19}. They motivate the cut-off-volume criterion and solve the corresponding single-cut optimization problem for cyclic groups of prime order. After normalizing the group right-hand side to $q-1$, the optimal function is $g_q(i)=i/(q-1)$, the finite-group GMI function in these coordinates. Their work also develops an infinite-group counterpart based on an integral of the logarithm of a valid function. We focus here on the finite-dimensional volume problem and use their single-cut optimum as the benchmark $V_q$.
+
+With two cuts, a point removed by both should be counted only once. The resulting objective is the volume of the \emph{union} of their cut-off regions. Should an optimal pair still contain the best single cut? Two individually weaker cuts might cover more volume together. The same question arises again when a third cut is available. Even finding the best addition to an optimal pair would leave open the possibility of a better triple that omits one or both members of that pair.
+
+\subsection{Contributions}
+For budgets up to four the optimal collections are nested. Write $\pi_{q,k}$ for the multiplicative cut obtained by multiplying the group equation by $k$ and applying the GMI function for the resulting right-hand side, as in the $k$-cut construction of Cornu\'{e}jols, Li and Vandenbussche~\cite{CLV03}. With the original right-hand side normalized to $q-1$, we obtain the following classification over \emph{all minimal valid functions}.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Budget & Unique optimal collection & Prime orders & Result\\
+\midrule
+1 & $\{\pi_{q,1}\}$ & $q\ge2$ & \cite{BCDSZ19}\\
+2 & $\{\pi_{q,1},\pi_{q,2}\}$ & $q\ge5$ & Theorem~\ref{thm:globalpair}\\
+3 & $\{\pi_{q,1},\pi_{q,2},\pi_{q,3}\}$ & $q\ge7$ & Theorem~\ref{thm:globalthree}\\
+4 & $\{\pi_{q,1},\pi_{q,2},\pi_{q,3},\pi_{q,4}\}$ & $q\ge13$ & Theorem~\ref{thm:four}\\
+4 & $\{\pi_{q,1},\pi_{q,2},\pi_{q,3},\pi_{q,5}\}$ & $q=11$ & Theorem~\ref{thm:four}\\
+4 & All four extreme functions & $q=7$ & Theorem~\ref{thm:four}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus, for $q\ge7$, selecting a cut of maximum additional volume at each of the first four steps recovers the unique jointly optimal collection at every step. The first three cuts also rank first, second and third by individual volume among extreme functions (Corollary~\ref{cor:rank}). This agreement requires proof because individual volumes ignore overlap. Our conclusion concerns the geometric objective in the group relaxation. Instance-dependent selection criteria such as those in~\cite{TKSW23} address a different question.
+
+At the fourth step the distinction becomes visible. For large primes a competitor individually stronger than the fourth cut covers much of the region already removed by the third. This overlap rules it out at budget four. Yet its additional volume stays bounded away from zero relative to $V_q$, while the limiting gain of multiplier $k$ tends to zero with $k$. Theorem~\ref{thm:257} turns this observation into a counterexample to the general multiplier rule.
+
+\paragraph{Why the pair theorem helps with triples.}
+Delete a cut outside the proposed triple from any competing triple. The two remaining cuts remove at most the volume of the optimal pair. Consequently, it suffices to show that the third proposed cut adds more to that pair than any outside cut can remove by itself. The same argument compares a proposed pair with the optimal single cut. We use this comparison at large orders and exact rational certificates at small orders.
+
+There is a difficulty with this strategy. Convex combinations give distinct minimal functions arbitrarily close to any proposed cut whenever $\M_q$ has more than one point. Radial convexity lets us restrict the comparison to extreme functions, where tight subadditivity inequalities force gaps in the coefficients. How large can a cut be if every nonzero coefficient is at least $a$? Theorem~\ref{thm:floor} answers this question exactly for $1/(q-1)\le a\le 2/(q-1)$. Its proof uses a subadditivity inequality that holds in every even dimension. For triples we also exploit the positions of the small coefficients. The remaining task is to control the overlap of the proposed cut with those already selected. Figures~\ref{fig:resultconnections} and~\ref{fig:proofroute} summarize the argument.
+
+Prime order is structural here. Every nonzero residue generates the group, forcing a uniform positive lower bound on every nonzero coefficient of a minimal function. All cut-off regions are therefore bounded after deleting the common zero coordinate. Composite groups can have further zero coefficients and infinite cut-off volume; Remark~\ref{rem:prime-scope} gives an example. Prime order also supplies the rearrangement theorem used in the product comparisons.
+
+A complementary result explains the size of the improvement. Distinct fixed multiplicative cuts have exponentially small relative overlaps as $q$ grows. Their individual volume ratios converge to $c_k=k^{k-1}e^{-(k-1)}/(k-1)!$, giving
+\[
+ \frac{\OPT_2(q)}{V_q}\longrightarrow1+\frac2e,
+ \qquad
+ \frac{\OPT_3(q)}{V_q}\longrightarrow1+\frac2e+\frac9{2e^2}.
+\]
+Thus the second and third cuts contribute asymptotically about $74\%$ and $61\%$ of the single-cut benchmark $V_q$, respectively. Section~\ref{sec:infinite-connection} explains what survives on finite coordinate sections when the infinite-group right-hand side is held fixed.
+
+\subsection{Outline}
+Section~\ref{sec:model} defines the group model and relates volume to LP gap closure for a family of objectives. Section~\ref{sec:convexity} proves radial convexity and the reduction to extreme functions. Sections~\ref{sec:multiplicative}--\ref{sec:ordering} introduce the candidates, compute their volumes, and bound their overlaps. Sections~\ref{sec:uniform} and~\ref{sec:chainfaces} develop the competitor bounds; Section~\ref{sec:globalproofs} assembles the global pair and triple proofs. Section~\ref{sec:four} proves the fourth-cut classification and the failure of the rule for larger budgets. Section~\ref{sec:computations} explains the exact finite certificates and the scope of Lean verification. Appendix~\ref{sec:exactvolume} gives the exact volume evaluator.
+
+Section~\ref{sec:infinite-connection} explains the connection to the infinite-group problem, defines joint optimality on coordinate sections, and gives a fixed-right-hand-side separation result. The separate companion \emph{Additional results and research directions} preserves the longer infinite-group analysis, growing-budget estimates, fourth-cut comparisons, and exploratory results.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,
+ box/.style={draw=cutblue,fill=cutblue!5,rounded corners,align=center,text width=3.55cm,minimum height=1.15cm},
+ conclusion/.style={draw=cutgreen,fill=cutgreen!7,rounded corners,align=center,text width=8.5cm,minimum height=.95cm}]
+ \node[box] (extreme) at (0,0) {Radial convexity\\An optimum exists among\\extreme functions};
+ \node[box] (bounds) at (4.4,0) {Gaps and majorization\\Uniform bounds on\\competing extreme cuts};
+ \node[box] (candidate) at (8.8,0) {Candidate volumes\\and overlap estimates\\Lower bounds on joint volume};
+ \node[conclusion] (optimal) at (4.4,-2.05) {Unique optima through four cuts\\Theorems~\ref{thm:globalpair}, \ref{thm:globalthree} and~\ref{thm:four}};
+ \node[draw=cutorange,fill=cutorange!5,rounded corners,align=center,text width=6cm,minimum height=.8cm] (finite) at (4.4,-3.7) {Exact rational certificates\\Orders below the analytic thresholds};
+ \draw[->,thick] (extreme.south)--(optimal.north west);
+ \draw[->,thick] (bounds.south)--(optimal.north);
+ \draw[->,thick] (candidate.south)--(optimal.north east);
+ \draw[->,thick,cutorange] (finite.north)--(optimal.south);
+\end{tikzpicture}
+\caption{The main proof dependencies. Convexity specifies which competitors need to be considered; coefficient-product bounds control their strength; volume and overlap estimates control the proposed collection. These ingredients settle the large orders, while exact certificates cover the remaining primes. Figure~\ref{fig:proofroute} expands the final triple comparison.}
+\label{fig:resultconnections}
+\end{figure}
+
+\section{Finite group model and joint volume}\label{sec:model}
+Let $G=\Z/q\Z$ and $b\ne0$. The group problem is
+\[
+ I_b(G)=\left\{y\in\Z_+^G:\sum_{x\in G}x\,y(x)=b\text{ in }G\right\}.
+\]
+A nonnegative function $\pi:G\to\R_+$ is valid if $\sum_x\pi(x)y(x)\ge1$ for every $y\in I_b(G)$. It is minimal if no different nonnegative valid function is componentwise smaller. We use the standard characterization of minimal functions: $\pi(0)=0$, subadditivity, and $\pi(x)+\pi(b-x)=1$ for all $x$. Thus their set $\M_b(G)$ is a polytope, and its vertices are the extreme functions; see~\cite{BCDSZ19} and the references therein. In particular, $\pi(b)=1$ and $0\le\pi(x)\le1$.
+
+Every nonnegative valid function $a$ dominates a minimal one. Indeed, minimize the sum of coefficients over the valid functions in the box $[0,a]$. This nonempty set is compact, being an intersection of closed halfspaces with the box, and any minimizer is minimal. Decreasing coefficients enlarges the cut-off region, so restricting the maximization to minimal functions loses no optimal value. The coordinate indexed by zero is omitted throughout, since its coefficient is zero.
+
+\begin{lemma}[Uniform positivity]\label{lem:positive}
+% Lean status: verified over Mathlib Real using the standard minimal-function characterization; uniform_positivity_minimal_conditions.
+If $q$ is prime, $b\ne0$, and $\pi\in\M_b(G)$, then
+\[
+ \pi(x)\ge\frac1{q-1}\qquad(x\ne0).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a nonzero residue $x$. Since $q$ is prime, multiplication by $x$ permutes the nonzero residues: if $rx=sx$ modulo $q$, then $r=s$ modulo $q$. In particular, there is an $m\in\{1,\ldots,q-1\}$ with $mx=b$.
+
+Subadditivity implies $\pi(rx)\le r\pi(x)$ for every positive integer $r$: the induction step is $\pi((r+1)x)\le\pi(rx)+\pi(x)$. Symmetry at zero and $\pi(0)=0$ give $\pi(b)=1$. Applying the induction at $r=m$ yields $1\le m\pi(x)$, and division by $m\le q-1$ gives the stated bound.
+\end{proof}
+
+\begin{remark}[Why prime order matters]\label{rem:prime-scope}
+Primality is sufficient to exclude all zero coefficients except the coordinate at the group identity. It also means that the cyclic setting covers every finite group of that order. The same volume objective need not be finite at composite orders. For example, on $\Z/4\Z$ with right-hand side $b=3$, the function
+\[
+ (\pi(0),\pi(1),\pi(2),\pi(3))=(0,1,0,1)
+\]
+is minimal: it is the parity function, hence subadditive, and $\pi(x)+\pi(3-x)=1$. After omitting the zero-residue coordinate, its closed cut-off region is
+\[
+ \{(z_1,z_2,z_3)\in\R_+^3:z_1+z_3\le1\},
+\]
+which has infinite three-dimensional volume because $z_2$ is unrestricted. Thus the prime-order theory cannot simply be extended to all cyclic groups with the same unrestricted maximization objective. Bounded sections, restrictions on the admitted functions, or an appropriate quotient formulation would require a separate definition and analysis.
+\end{remark}
+
+For $a\in\R_{>0}^d$, write
+\[
+ Q_a=\{z\in\R_+^d:a\cdot z\le1\},\qquad
+ V(a)=\vol(Q_a)=\frac1{d!\prod_{j=1}^d a_j}.
+\]
+For completeness, the substitution $w_j=a_jz_j$ maps $Q_a$ to the standard simplex $\{w\ge0:\sum_jw_j\le1\}$. Its Jacobian contributes $1/\prod_j a_j$, and the standard simplex has volume $1/d!$. The latter follows by induction, slicing at the last coordinate: $\int_0^1(1-t)^{d-1}/(d-1)!\,dt=1/d!$. This proves the displayed formula.
+
+Although equality points are not removed by the valid inequality, they lie in a measure-zero boundary and do not affect volume. For $\pi\in\M_b(G)$ we identify $\pi$ with its vector on $G\setminus\{0\}$, of dimension $d=q-1$.
+
+\begin{remark}[Meaning and normalization of volume]\label{rem:volume-meaning}
+Here $\vol$ is ordinary $(q-1)$-dimensional Lebesgue measure in the nonzero-residue coordinates. Adding inequalities removes the union of their violated regions from the nonnegative orthant, which explains the union objective. The coefficient of the zero-residue variable is zero for every minimal function; retaining that unrestricted coordinate would make the volume infinite. Lemma~\ref{lem:positive} ensures boundedness after it is omitted, since $Q_\pi\subseteq[0,q-1]^{q-1}$.
+
+At any fixed prime order there is also a bounded-domain interpretation without introducing a truncation parameter into the ranking. If $d=q-1$, $B\ge d$, and $Z$ is uniform on $[0,B]^d$, then for every collection of minimal cuts
+\[
+ \Pr\{Z\text{ violates at least one selected cut}\}
+ =\frac{\vol(\bigcup_i Q_{\pi^i})}{B^d}.
+\]
+The equality is unaffected by the boundary hyperplanes. Since every cut-off region lies in this box, maximizing the probability and maximizing union volume are equivalent, and enlarging $B$ changes all objective values by the same factor. This is a mathematical interpretation of the measure, not an assumption about the distribution of points encountered by a solver.
+
+All cut right-hand sides are normalized to one: a cut $a\cdot z\ge\beta$ with $\beta>0$ is represented by $a/\beta$. Thus rescaling an inequality does not change the measured set. A common positive diagonal change of coordinates multiplies every volume by the same determinant factor and preserves volume ratios and rankings. These observations do not justify rescaling different candidate cuts' coordinates differently.
+
+The orthant itself has infinite volume, so our ratio to $V_q$ is a comparison with GMIC, not a fraction of the entire relaxation removed. As $q$ changes, the dimension changes; the normalized ratios compare performance relative to the single-cut benchmark in each dimension. They do not define an infinite-dimensional Lebesgue volume. Finally, this geometric criterion does not weight points by an objective function or an instance-specific distribution and does not by itself imply improved integer-programming bounds or running times.
+\end{remark}
+
+\begin{definition}
+For a positive integer $k$, a tuple $(\pi^1,\ldots,\pi^k)$ is jointly optimal if it maximizes
+\[
+ F_k(\pi^1,\ldots,\pi^k)
+ =\vol\left(\bigcup_{i=1}^k Q_{\pi^i}\right)
+\]
+over $\M_b(G)^k$. We denote this maximum by $\OPT_k(q,b)$. Repetitions are allowed, equivalently one may choose at most $k$ distinct functions.
+\end{definition}
+
+For prime $q$, multiplication by a nonzero residue permutes group elements and the nonzero coordinate axes, preserving volume. We may therefore normalize $b=q-1$. Write $\M_q=\M_{q-1}(\Z/q\Z)$ and $\OPT_k(q)=\OPT_k(q,q-1)$. For
+\begin{equation}\label{eq:gmic}
+ g_q(i)=\frac{i}{q-1},\quad 1\le i\le q-1,
+ \qquad V_q:=V(g_q)=\frac{(q-1)^{q-1}}{((q-1)!)^2},
+\end{equation}
+the single-cut theorem of~\cite{BCDSZ19} gives $\OPT_1(q)=V_q$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\
+\midrule
+$q$, $d=q-1$ & Prime group order and volume dimension\\
+$\M_q$ & Minimal functions with right-hand side $q-1$\\
+$Q_\pi$ & Closed cut-off simplex of $\pi$\\
+$V_q$ & Optimal single-cut volume, attained by $g_q$\\
+$\pi_{q,m}$, $R_m(q)$ & Multiplicative cut and its volume divided by $V_q$\\
+$\OPT_K(q)$ & Largest union volume obtainable with at most $K$ cuts\\
+\bottomrule
+\end{tabular}
+\end{center}
+The normalization $V_q$ always refers to one cut. Thus a joint-volume ratio can exceed one; it measures improvement over the best single cut.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+ \fill[cutblue!13] (0,0)--(3,0)--(0,1.5)--cycle;
+ \fill[cutorange!17] (0,0)--(1.5,0)--(0,3)--cycle;
+ \fill[cutgreen!22] (0,0)--(1.5,0)--(1,1)--(0,1.5)--cycle;
+ \draw[cutline] (3,0)--(0,1.5);
+ \draw[thick,cutorange,dashed] (1.5,0)--(0,3);
+ \draw[cutaxis] (0,0)--(3.35,0) node[right] {$z_1$};
+ \draw[cutaxis] (0,0)--(0,3.35) node[above] {$z_2$};
+ \node[cutblue] at (2.1,.23) {$Q_a$};
+ \node[cutorange] at (.26,2.12) {$Q_b$};
+ \node[font=\footnotesize,align=center] at (.55,.53) {overlap\\counted once};
+ \node[below left] at (0,0) {$0$};
+ \begin{scope}[xshift=6.0cm]
+  \fill[cutblue!10] (0,0)--(3,0)--(0,1.5)--cycle;
+  \fill[cutorange!12] (0,0)--(1.5,0)--(0,3)--cycle;
+  \draw[cutline] (3,0)--(0,1.5);
+  \draw[thick,cutorange,dashed] (1.5,0)--(0,3);
+  \draw[cutaxis] (0,0)--(3.35,0) node[right] {$z_1$};
+  \draw[cutaxis] (0,0)--(0,3.35) node[above] {$z_2$};
+  \draw[->,thick,black!65] (0,0)--(2.7,1.35) node[right] {$tu$};
+  \fill[cutorange] (1.2,.6) circle (1.7pt);
+  \fill[cutblue] (1.5,.75) circle (1.7pt);
+  \draw[thin] (1.2,.6)--(.8,1.65) node[above,font=\small] {$1/(b\cdot u)$};
+  \draw[thin] (1.5,.75)--(2.5,1.75) node[above,font=\small] {$1/(a\cdot u)$};
+  \node[cutnote] at (1.5,-.55) {Union reaches the farther boundary.};
+ \end{scope}
+ \node[cutnote] at (1.5,-.55) {Removed region: $Q_a\cup Q_b$.};
+\end{tikzpicture}
+\caption{The union objective and its radial description, illustrated with $a=(1/3,2/3)$ and $b=(2/3,1/3)$. Along each nonnegative ray, the union ends at the larger of the two intercepts. This gives the maximum in~\eqref{eq:radial}. The diagram illustrates coefficient geometry; it is not a two-dimensional prime-group instance.}
+\label{fig:uniongeometry}
+\end{figure}
+
+\subsection{Volume and integrality-gap closure}\label{sec:gapclosure}
+How does the volume score relate to improvement of an LP bound? Consider the group problem with right-hand side $q-1$ and $d=q-1$ nonzero residues. For each $j=1,\ldots,d$, give variable $j$ unit cost and all other variables cost $d$. We minimize this cost. The initial relaxation drops the congruence and retains only nonnegativity, so its value is zero. For a nonempty finite set $S\subseteq\M_q$, let $\gamma_j(S)$ be the fraction of the gap closed by imposing all cuts in $S$ on this relaxation. Write $G(S)=(\prod_{j=1}^d\gamma_j(S))^{1/d}$.
+
+\begin{proposition}\label{prop:gapclosure}
+For these $d$ objectives, put $a_j=\min_{\pi\in S}\pi(j)$. Then
+\[
+ \max_{\pi\in S} V(\pi)
+ \ \le\ \vol\Bigl(\bigcup_{\pi\in S}Q_\pi\Bigr)
+ \ \le\ G(S)^d=\frac1{d!\prod_{j=1}^d a_j}.
+\]
+In particular $V(\pi)=\prod_{j=1}^d\gamma_j(\{\pi\})$ for every minimal function $\pi$.
+\end{proposition}
+\begin{proof}
+Let $r_j\in\{1,\ldots,d\}$ satisfy $jr_j\equiv-1\pmod q$. The integer optimum is $r_j$: using only variable $j$ attains this cost, and any other variable costs at least $r_j$. The point $e_j/a_j$ is feasible for the strengthened LP. For a cut $\pi$ attaining the minimum at $j$, every feasible $z$ satisfies
+\[
+ 1\le\pi\cdot z\le a_j z_j+\sum_{i\ne j}z_i
+ \le a_j\Bigl(z_j+d\sum_{i\ne j}z_i\Bigr),
+\]
+since $a_j\ge1/d$. Thus the LP optimum is $1/a_j$ and $\gamma_j(S)=1/(r_ja_j)$. The $r_j$ permute $1,\ldots,d$, giving the product identity. The union contains each individual simplex and lies in $Q_a$, even though $a$ need not itself be valid.
+\end{proof}
+
+Rankings can differ. At $q=13$, write $S_m=\{\pi_{13,1},\pi_{13,2},\pi_{13,3},\pi_{13,m}\}$. Theorem~\ref{thm:four} gives strictly larger union volume to $S_4$ than to $S_6$, whereas
+\[
+ G(S_4)^{12}=\frac{33}{280}<\frac{55}{432}=G(S_6)^{12}.
+\]
+Indeed, both collections close $11/24$ of the gap at $j=8$. The only other fractions below one are $9/35$ at $j=11$ for $S_4$ and $5/18$ at $j=10$ for $S_6$. The product identity for a single cut therefore has a specific scope. It concerns the stated family of costs and relaxation.
+
+\paragraph{Restricting volume to a target bound.}
+For a given positive cost vector $c$ and $\Delta>0$, put $T=\{z\ge0:c\cdot z\le\Delta\}$. The score
+$\vol(T\cap\bigcup_{\pi\in S} Q_\pi)$ is monotone and submodular in $S$, since the part of a new simplex left uncovered in $T$ shrinks as $S$ grows. It equals $\vol(T)$ exactly when the strengthened LP has value at least $\Delta$. Indeed, if a feasible point costs less than $\Delta$, scaling it up slightly and adding a sufficiently small positive vector gives a strictly feasible point below $\Delta$ with an open neighborhood outside the union. Conversely, if the bound holds, the uncovered part lies on the hyperplane $c\cdot z=\Delta$. This score depends on the objective and the target. The rest of the paper uses unrestricted union volume.
+
+\section{Convexity and extreme-function reduction}\label{sec:convexity}
+The radial viewpoint turns a geometric union into a maximum of scalar convex functions. It proves both existence of an optimum and the reduction to extreme functions in one step.
+
+\begin{theorem}[Radial representation and convexity]\label{thm:convex}
+% Lean verifies convexity and continuity via the slack integral. The radial formula is separate.
+Fix $d,k\ge1$ and let $U$ have the uniform probability distribution on
+\[
+ \Delta_{d-1}=\{u\in\R_+^d:\textstyle\sum_j u_j=1\}.
+\]
+For positive vectors $a^1,\ldots,a^k$,
+\begin{equation}\label{eq:radial}
+ F_k(a^1,\ldots,a^k)=\frac1{d!}\E\left[\max_{1\le i\le k}(a^i\cdot U)^{-d}\right].
+\end{equation}
+In particular, $F_k$ is jointly convex and continuous on $(\R_{>0}^d)^k$.
+\end{theorem}
+
+
+\begin{proof}
+We separate the geometry, normalization, and convexity steps. For any nonzero $z\in\R_+^d$, set $t=\sum_jz_j$ and $u=z/t$. Then $u\in\Delta_{d-1}$ and $z=tu$. Along this ray, the condition $z\in Q_{a^i}$ is exactly
+\[
+ t(a^i\cdot u)\le1,\qquad\text{or}\qquad 0\le t\le\frac1{a^i\cdot u}.
+\]
+All these intervals start at zero. Their union therefore ends at the largest endpoint,
+\[
+ \rho(u)=\max_{1\le i\le k}\frac1{a^i\cdot u}.
+\]
+This is why a maximum, rather than a sum, appears in the formula: overlap along each ray is counted only once.
+
+For $d\ge2$, parametrize $u$ by its first $d-1$ coordinates on
+\[
+ D=\{(u_1,\ldots,u_{d-1})\ge0:\textstyle\sum_{j<d}u_j\le1\},
+ \qquad u_d=1-\sum_{j<d}u_j.
+\]
+The derivative columns of $(t,u_1,\ldots,u_{d-1})\mapsto tu$ are $u$ and $t(e_j-e_d)$, $j<d$. Factoring $t$ from the latter columns and using $\sum_j u_j=1$ gives absolute determinant $t^{d-1}$. The map is one-to-one for $t>0$; the omitted origin and boundary faces have zero volume. Change of variables and integration in $t$ give
+\[
+ F_k=\int_D\int_0^{\rho(u)}t^{d-1}\,dt\,du
+     =\frac1d\int_D\rho(u)^d\,du.
+\]
+The coordinate simplex $D$ has volume $1/(d-1)!$, so uniform probability on $D$ has density $(d-1)!$. Its affine image is uniform probability on $\Delta_{d-1}$: the constant surface-area Jacobian cancels when the measure is normalized. Thus $\int_D\rho^d=\E[\rho(U)^d]/(d-1)!$, proving the factor $1/d!$. For $d=1$, $U=1$ and the union is the interval from zero to $\max_i1/a^i_1$, giving the same formula.
+
+For convexity, take two coefficient tuples $A=(a^1,\ldots,a^k)$ and $B=(b^1,\ldots,b^k)$ and $0\le\lambda\le1$. The scalar function $f(t)=t^{-d}$ satisfies $f''(t)=d(d+1)t^{-d-2}>0$ on $(0,\infty)$. Consequently, for every fixed $u$,
+\begin{align*}
+ \max_i f(((1-\lambda)a^i+\lambda b^i)\cdot u)
+ &\le\max_i\bigl((1-\lambda)f(a^i\cdot u)+\lambda f(b^i\cdot u)\bigr)\\
+ &\le(1-\lambda)\max_i f(a^i\cdot u)
+       +\lambda\max_i f(b^i\cdot u).
+\end{align*}
+Taking expectations proves joint convexity of $F_k$.
+
+Finally, near any fixed positive tuple, choose $\alpha>0$ smaller than all nearby coefficients. Since the coordinates of $u$ sum to one, every dot product is at least $\alpha$. The integrand is then bounded by $\alpha^{-d}$ and is continuous in the coefficients. Dominated convergence proves continuity.
+\end{proof}
+
+\paragraph{A second proof of convexity and continuity.}
+There is a direct way to recover union volume by integrating the largest violation. For $A=(a^1,\ldots,a^k)$ and $z\ge0$ put
+\[
+ H_A(z)=\max\{0,1-a^1\cdot z,\ldots,1-a^k\cdot z\}.
+\]
+For $0<t<1$, the set where $H_A\ge t$ is exactly $(1-t)\bigcup_i Q_{a^i}$. Indeed, $H_A(z)\ge t$ means that $a^i\cdot z\le1-t$ for some $i$. The layer-cake formula therefore gives
+\begin{equation}\label{eq:slackintegral}
+ \int_{\R_+^d} H_A(z)\,dz
+ =\int_0^1 (1-t)^d F_k(A)\,dt
+ =\frac{F_k(A)}{d+1}.
+\end{equation}
+For fixed $z$, the maximum of these affine functions of $A$ is convex. Integration preserves convexity, and the integral is finite since $H_A\le1$ and vanishes outside a bounded union. Thus $F_k$ is convex and hence continuous on the open positive orthant.
+
+\begin{corollary}[Existence of an extreme optimum]\label{cor:extreme}
+% Lean verifies existence for compact positive families and for the prime group conditions.
+Let $P\subset\R_{>0}^d$ be a nonempty compact polytope. The maximum of $F_k$ over $P^k$ is attained at a tuple of vertices of $P$. In particular, for every prime $q$ and every $k$, there exists a jointly optimal tuple in $(\ext\M_q)^k$.
+\end{corollary}
+\begin{proof}
+The polytope $P$ is the convex hull of its finite vertex set $E$. Also $P^k$ is compact, and Theorem~\ref{thm:convex} makes $F_k$ continuous on it. Hence a maximizing tuple $A=(a^1,\ldots,a^k)$ exists.
+
+To see why a vertex tuple is equally good, write each coefficient vector as
+\[
+ a^i=\sum_{v\in E}\lambda_{i,v}v,
+ \qquad\lambda_{i,v}\ge0,\qquad\sum_{v\in E}\lambda_{i,v}=1.
+\]
+For a vertex tuple $\boldsymbol v=(v_1,\ldots,v_k)\in E^k$, put $w_{\boldsymbol v}=\prod_{i=1}^k\lambda_{i,v_i}$. These weights are nonnegative and sum to one. Moreover,
+\[
+ A=\sum_{\boldsymbol v\in E^k}w_{\boldsymbol v}\boldsymbol v:
+\]
+in coordinate $i$, summing over all other vertices contributes the factor $\prod_{j\ne i}\sum_{v\in E}\lambda_{j,v}=1$. Joint convexity therefore gives
+\[
+ F_k(A)\le\sum_{\boldsymbol v\in E^k}w_{\boldsymbol v}F_k(\boldsymbol v)
+       \le\max_{\boldsymbol v\in E^k}F_k(\boldsymbol v).
+\]
+At least one vertex tuple has value at least that of $A$, and since $A$ was maximizing, that tuple is also optimal.
+
+For the group model, restrict each function to its nonzero coordinates and take $P=\M_q$. The minimality conditions define a closed polytope inside $[0,1]^{q-1}$, hence a compact set; it is nonempty, for example because it contains the GMI function. Lemma~\ref{lem:positive} gives $P\subset\R_{>0}^{q-1}$. Thus all hypotheses apply, and the vertices of this coefficient polytope are precisely the extreme functions.
+\end{proof}
+
+\begin{corollary}[Uniqueness up to permutation]\label{cor:unique}
+Let $P$ and $E=\ext P$ be as above. Suppose that among all subsets of $E$ of size at most $k$, exactly one subset $S$ maximizes union volume and $|S|=k$. Then the maximizers over $P^k$ are precisely the permutations of $S$.
+\end{corollary}
+\begin{proof}
+Let $A$ be a maximizing tuple. In the proof of Corollary~\ref{cor:extreme}, let $E_i$ consist of the vertices with $\lambda_{i,v}>0$. Every tuple in $E_1\times\cdots\times E_k$ receives positive weight. Since the weighted average of their values is at least $F_k(A)$ and no value exceeds $F_k(A)$, each such tuple maximizes $F_k$. Its distinct entries must therefore form $S$. As $|S|=k$, each occurs exactly once.
+
+Fix all positions except $i$. Only one member of $S$ remains available for position $i$, so $E_i$ is a singleton. This holds for every $i$, proving the claim.
+\end{proof}
+
+The hypothesis $|S|=k$ matters. At $q=5$ two extreme cuts already remove the entire attainable union. A third entry can be any minimal function, as Proposition~\ref{prop:smallthree} shows.
+
+\paragraph{A sufficient condition for every optimum to be extreme.}
+Let $P\subset\R_{>0}^d$ be any nonempty compact set. Suppose that all maximizing tuples in $(\ext P)^k$ have the same vector sum $c$. Then every maximizer in $P^k$ belongs to $(\ext P)^k$. This applies in particular when the maximizing extreme tuples are the permutations of one tuple.
+
+To see this, let $T$ be the compact set of maximizers in $P^k$. If a point of $T$ lies strictly between two points of $P^k$, convexity forces both endpoints to lie in $T$. Consequently every extreme point of $T$ is extreme in $P^k$, hence has extreme entries. In particular such a tuple exists, since a nonempty compact set has an extreme point (maximize the squared Euclidean norm).
+
+Now maximize $\|\sum_i a^i-c\|$ over $A\in T$. By the same argument the maximum is attained at an extreme point of $T$, where it is zero. Thus every tuple in $T$ has sum $c$. If one entry were strictly between two distinct points of $P$, replacing just that entry by either endpoint would give two tuples in $T$ with different sums, a contradiction.
+
+\paragraph{How to use Corollary~\ref{cor:extreme}.}
+The vertices here are vertices of the \emph{coefficient polytope} $P$, not vertices of the removed regions $Q_a$. For $k=3$, the corollary says that every triple of coefficient vectors is no better than some triple of extreme coefficient vectors. It requires no explicit evaluation of a triple intersection: the preceding convexity inequality is sufficient. It also does not say that choosing the best cut individually at each step produces a globally optimal tuple. Figure~\ref{fig:vertexreduction} illustrates the convexity argument with the other cuts held fixed.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[x=1cm,y=1cm]
+  \filldraw[fill=cutblue!7,draw=cutblue,thick] (0,0)--(3.6,0)--(.9,2.4)--cycle;
+  \node[below left] at (0,0) {$v_1$};
+  \node[below right] at (3.6,0) {$v_2$};
+  \node[above] at (.9,2.4) {$v_3$};
+  \draw[dashed,black!35] (1.5,.8)--(0,0);
+  \draw[dashed,black!35] (1.5,.8)--(3.6,0);
+  \draw[dashed,black!35] (1.5,.8)--(.9,2.4);
+  \fill[cutblue] (0,0) circle (2pt);
+  \fill[cutblue] (3.6,0) circle (2pt);
+  \fill[cutblue] (.9,2.4) circle (2pt);
+  \fill[cutorange] (1.5,.8) circle (2.6pt);
+  \node[right,cutorange] at (1.57,.9) {$a$};
+  \node[align=center] at (1.8,-.7) {Coefficient polytope $P$\\$a=(v_1+v_2+v_3)/3$};
+ \end{scope}
+ \node[align=left,text width=7.5cm,anchor=west] at (5.0,1.05) {
+ Fix the other cuts and write\\[3pt]
+ $H(a)=F_k(a,a^2,\ldots,a^k)$.\\[8pt]
+ Convexity gives\\[3pt]
+ $\displaystyle H(a)\le\frac{H(v_1)+H(v_2)+H(v_3)}3$\\[5pt]
+ $\displaystyle\phantom{H(a)}\le\max_{j=1,2,3}H(v_j)$.};
+ \draw[->,thick,cutorange] (3.85,1.05)--(4.7,1.05);
+\end{tikzpicture}
+\caption{Why a vertex choice suffices in Corollary~\ref{cor:extreme}. The triangle is a schematic coefficient polytope, not a removed region in the original variable space. At its centroid, convexity bounds the objective by the average of the three vertex values, so at least one vertex is no worse. The same argument uses arbitrary convex-combination weights in any polytope. Replacing one coefficient vector at a time, with the other cuts fixed, yields a vertex tuple without decreasing joint volume.}
+\label{fig:vertexreduction}
+\end{figure}
+
+\begin{corollary}[Additional volume]\label{cor:additional}
+% Lean status: not formalized as a complete statement.
+For any fixed finite collection of positive vectors $A$, the additional volume
+\[
+ a\longmapsto\vol\left(Q_a\setminus\bigcup_{b\in A}Q_b\right)
+\]
+is convex on $\R_{>0}^d$. Its maximum over a compact positive polytope is attained at a vertex.
+\end{corollary}
+\begin{proof}
+Let $B=\bigcup_{b\in A}Q_b$. All sets involved are bounded and measurable. The disjoint decomposition $B\cup Q_a=B\,\dot\cup\,(Q_a\setminus B)$ gives
+\[
+ \vol(Q_a\setminus B)=\vol(B\cup Q_a)-\vol(B).
+\]
+The first term is $F_{|A|+1}$ with the coefficients in $A$ fixed; restricting a jointly convex continuous function in this way preserves convexity and continuity. The second term is independent of $a$. The vertex argument in Corollary~\ref{cor:extreme} now applies to this one-variable objective. If $A$ is empty, the objective is simply $V(a)$ and the same argument applies with $k=1$.
+\end{proof}
+
+\begin{remark}
+These conclusions require no large-$q$ assumption. They do not imply that every optimal tuple is extreme, or that an optimal $k$-tuple can be extended to an optimal $(k+1)$-tuple. Composite groups can admit zero coefficients at nonzero elements and infinite orthant volumes, so that setting requires an additional restriction or a different objective.
+\end{remark}
+
+\begin{proposition}[When does a cut add volume?]\label{prop:saturation}
+Let $B$ be a nonempty finite set of positive coefficient vectors and let $a>0$. Suppose all vectors in $B\cup\{a\}$ have the same coordinate sum. Then
+\[
+ \vol\Bigl(Q_a\setminus\bigcup_{b\in B}Q_b\Bigr)>0
+ \quad\Longleftrightarrow\quad a\notin\conv B.
+\]
+Consequently, for a polytope $P$ of positive vectors with constant coordinate sum, a finite selection $B\subseteq P$ attains the full union volume if and only if $\ext P\subseteq B$.
+\end{proposition}
+\begin{proof}
+If $a\in\conv B$, then $a\cdot z\le1$ implies $b\cdot z\le1$ for some $b\in B$. Otherwise, strict separation gives $w$ with $a\cdot w<\min_{b\in B}b\cdot w$. Adding a sufficiently large multiple of the all-ones vector makes $w$ strictly positive and preserves the comparison. Choose $t$ strictly between the two sides. Then $w/t$ has an open neighborhood in $Q_a$ outside all selected regions. This proves the equivalence. The full union is the union over the vertices, and a missing vertex cannot be a convex combination of the selected points.
+\end{proof}
+
+For minimal group functions the coordinate sum is $q/2$, by summing the symmetry equations. Hence the optimal volume increases strictly at every step until all extreme functions can be selected. Indeed, any smaller optimal collection omits an extreme function, which adds positive volume.
+
+\begin{proposition}[Adding a cut to an optimal collection]\label{prop:certificate}
+Let $k\ge2$ and let $E$ be a finite set of positive vectors. Write $U(A)=\vol(\bigcup_{a\in A} Q_a)$ for $A\subseteq E$. Suppose $A$ maximizes $U$ over subsets of size at most $k-1$, with $|A|=k-1$. For $t\in E\setminus A$ put $S=A\cup\{t\}$ and
+\[
+ M=\max\bigl(\{V(a):a\in E\setminus S\}\cup\{0\}\bigr).
+\]
+If $U(S)-U(A)\ge M$, then $S$ is optimal among subsets of size at most $k$. Strict inequality gives uniqueness. If $E$ is the vertex set of a positive polytope, the conclusions hold over the polytope, with uniqueness up to permutation.
+\end{proposition}
+\begin{proof}
+Consider $B\ne S$ with $|B|\le k$. If $B\subset S$, then $|B|\le k-1$, so $U(B)\le U(A)$. Otherwise choose $b\in B\setminus S$. Deleting $b$ gives
+\[
+ U(B)\le U(B\setminus\{b\})+V(b)\le U(A)+M.
+\]
+Comparing with $U(S)$ proves both assertions over $E$. Apply Corollaries~\ref{cor:extreme} and~\ref{cor:unique} for the polytope.
+\end{proof}
+
+For pairs we take $E=\ext\M_q$ and $A=\{g_q\}$, using the single-cut theorem of~\cite{BCDSZ19}. For triples we will take $A=\{g_q,\pi_{q,2}\}$ after proving the pair theorem. In both cases the bound $M$ is needed only for extreme functions outside the proposed collection.
+
+\section{Multiplicative cuts and the main optimality results}\label{sec:multiplicative}
+For $0<f<1$, define the periodic function
+\[
+ \gmic_f(x)=\begin{cases}x/f,&0\le x\le f,\\(1-x)/(1-f),&f\le x<1.\end{cases}
+\]
+Following the $k$-cut construction of Cornu\'{e}jols, Li, and Vandenbussche~\cite{CLV03}, for an integer $k$ with $k\not\equiv0\pmod q$, define the multiplicative $k$-cut for $b=q-1$ by
+\begin{equation}\label{eq:kcut}
+ \pi_{q,k}(i)=\gmic_{\{k(q-1)/q\}}(\{ki/q\}),\qquad 0\le i\le q-1,
+\end{equation}
+where braces denote fractional part. For prime $q$, multiplication by $k$ is a group automorphism. Pulling back the nonnegative subadditive symmetric GMI function preserves those properties and sends its right-hand side to $q-1$. Hence $\pi_{q,k}\in\M_q$. In fact it is a vertex. Take $1\le k<q$ by periodicity and relabel the residues by multiplication by $k$, so the right-hand side becomes $t=q-k$. The tight subadditivity rows along the two paths
+\[
+ 0,1,\ldots,t\qquad\text{and}\qquad 0,-1,\ldots,-k=t\pmod q
+\]
+force the relabeled coefficients $p_j$ and $p_{-r}$ to be $j p_1$ and $r p_{-1}$ for $1\le j\le t$ and $1\le r\le k$, respectively. Since $p_t=1$, both slopes and thus all coordinates are fixed. These rows define a singleton face, and the inverse permutation preserves vertices.
+
+Figure~\ref{fig:multiplicativefunctions} shows the first four functions and their finite-group samples. This definition is independent of interval-index conventions. In particular $\pi_{q,1}=g_q$.
+
+For odd $q\ge5$, write $q=2N+1$ and let $h_q=\pi_{q,2}$. Directly from~\eqref{eq:kcut},
+\begin{equation}\label{eq:h}
+ h_q(i)=\begin{cases}
+ \displaystyle\frac{2i}{q-2},&1\le i<N,\\[4pt]
+ \displaystyle\frac12,&i=N,\\[4pt]
+ \displaystyle\frac{2i-q}{q-2},&N<i\le q-1.
+ \end{cases}
+\end{equation}
+The asymptotic statements below hold along all odd integers $q\ge5$; statements comparing with $\OPT_k(q)$ use prime $q$.
+
+The main finite-group conclusions can now be stated in this notation:
+\[
+ \OPT_2(q)=\vol(Q_{\pi_{q,1}}\cup Q_{\pi_{q,2}})\quad(q\ge5\text{ prime}),
+\]
+\[
+ \OPT_3(q)=\vol(Q_{\pi_{q,1}}\cup Q_{\pi_{q,2}}\cup Q_{\pi_{q,3}})
+ \quad(q\ge7\text{ prime}).
+\]
+Theorems~\ref{thm:globalpair} and~\ref{thm:globalthree} also show that these equalities determine the maximizing tuples up to permutation. For $q\ge11$, Theorem~\ref{thm:four} extends the triple by $\pi_{q,4}$ except at $q=11$, where the extension is $\pi_{11,5}$. The results for smaller primes at budget three are given in Proposition~\ref{prop:smallthree}. The next sections compute the candidate volumes and their overlaps before deriving the bounds that exclude every competing extreme collection.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[xshift=0.0cm,yshift=-0.0cm,x=5.5cm,y=2.25cm]
+\draw[black!12] (0,1)--(1,1);\draw[cutaxis] (0,0)--(1.07,0);\draw[cutaxis] (0,0)--(0,1.15);
+\node[left] at (0,1) {$1$};\node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};\node[below] at (.5,-.06) {$x$};
+\draw[cutline] plot coordinates {(0.00000000,0) (0.96551724,1) (1.00000000,0)};
+\fill[cutorange] (0.00000000,0.00000000) circle (1.05pt);
+\fill[cutorange] (0.03448276,0.03571429) circle (1.05pt);
+\fill[cutorange] (0.06896552,0.07142857) circle (1.05pt);
+\fill[cutorange] (0.10344828,0.10714286) circle (1.05pt);
+\fill[cutorange] (0.13793103,0.14285714) circle (1.05pt);
+\fill[cutorange] (0.17241379,0.17857143) circle (1.05pt);
+\fill[cutorange] (0.20689655,0.21428571) circle (1.05pt);
+\fill[cutorange] (0.24137931,0.25000000) circle (1.05pt);
+\fill[cutorange] (0.27586207,0.28571429) circle (1.05pt);
+\fill[cutorange] (0.31034483,0.32142857) circle (1.05pt);
+\fill[cutorange] (0.34482759,0.35714286) circle (1.05pt);
+\fill[cutorange] (0.37931034,0.39285714) circle (1.05pt);
+\fill[cutorange] (0.41379310,0.42857143) circle (1.05pt);
+\fill[cutorange] (0.44827586,0.46428571) circle (1.05pt);
+\fill[cutorange] (0.48275862,0.50000000) circle (1.05pt);
+\fill[cutorange] (0.51724138,0.53571429) circle (1.05pt);
+\fill[cutorange] (0.55172414,0.57142857) circle (1.05pt);
+\fill[cutorange] (0.58620690,0.60714286) circle (1.05pt);
+\fill[cutorange] (0.62068966,0.64285714) circle (1.05pt);
+\fill[cutorange] (0.65517241,0.67857143) circle (1.05pt);
+\fill[cutorange] (0.68965517,0.71428571) circle (1.05pt);
+\fill[cutorange] (0.72413793,0.75000000) circle (1.05pt);
+\fill[cutorange] (0.75862069,0.78571429) circle (1.05pt);
+\fill[cutorange] (0.79310345,0.82142857) circle (1.05pt);
+\fill[cutorange] (0.82758621,0.85714286) circle (1.05pt);
+\fill[cutorange] (0.86206897,0.89285714) circle (1.05pt);
+\fill[cutorange] (0.89655172,0.92857143) circle (1.05pt);
+\fill[cutorange] (0.93103448,0.96428571) circle (1.05pt);
+\fill[cutorange] (0.96551724,1.00000000) circle (1.05pt);
+\node[above] at (.5,1.17) {$m=1$};
+\end{scope}
+\begin{scope}[xshift=6.6cm,yshift=-0.0cm,x=5.5cm,y=2.25cm]
+\draw[black!12] (0,1)--(1,1);\draw[cutaxis] (0,0)--(1.07,0);\draw[cutaxis] (0,0)--(0,1.15);
+\node[left] at (0,1) {$1$};\node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};\node[below] at (.5,-.06) {$x$};
+\draw[cutline] plot coordinates {(0.00000000,0) (0.46551724,1) (0.50000000,0) (0.96551724,1) (1.00000000,0)};
+\fill[cutorange] (0.00000000,0.00000000) circle (1.05pt);
+\fill[cutorange] (0.03448276,0.07407407) circle (1.05pt);
+\fill[cutorange] (0.06896552,0.14814815) circle (1.05pt);
+\fill[cutorange] (0.10344828,0.22222222) circle (1.05pt);
+\fill[cutorange] (0.13793103,0.29629630) circle (1.05pt);
+\fill[cutorange] (0.17241379,0.37037037) circle (1.05pt);
+\fill[cutorange] (0.20689655,0.44444444) circle (1.05pt);
+\fill[cutorange] (0.24137931,0.51851852) circle (1.05pt);
+\fill[cutorange] (0.27586207,0.59259259) circle (1.05pt);
+\fill[cutorange] (0.31034483,0.66666667) circle (1.05pt);
+\fill[cutorange] (0.34482759,0.74074074) circle (1.05pt);
+\fill[cutorange] (0.37931034,0.81481481) circle (1.05pt);
+\fill[cutorange] (0.41379310,0.88888889) circle (1.05pt);
+\fill[cutorange] (0.44827586,0.96296296) circle (1.05pt);
+\fill[cutorange] (0.48275862,0.50000000) circle (1.05pt);
+\fill[cutorange] (0.51724138,0.03703704) circle (1.05pt);
+\fill[cutorange] (0.55172414,0.11111111) circle (1.05pt);
+\fill[cutorange] (0.58620690,0.18518519) circle (1.05pt);
+\fill[cutorange] (0.62068966,0.25925926) circle (1.05pt);
+\fill[cutorange] (0.65517241,0.33333333) circle (1.05pt);
+\fill[cutorange] (0.68965517,0.40740741) circle (1.05pt);
+\fill[cutorange] (0.72413793,0.48148148) circle (1.05pt);
+\fill[cutorange] (0.75862069,0.55555556) circle (1.05pt);
+\fill[cutorange] (0.79310345,0.62962963) circle (1.05pt);
+\fill[cutorange] (0.82758621,0.70370370) circle (1.05pt);
+\fill[cutorange] (0.86206897,0.77777778) circle (1.05pt);
+\fill[cutorange] (0.89655172,0.85185185) circle (1.05pt);
+\fill[cutorange] (0.93103448,0.92592593) circle (1.05pt);
+\fill[cutorange] (0.96551724,1.00000000) circle (1.05pt);
+\node[above] at (.5,1.17) {$m=2$};
+\end{scope}
+\begin{scope}[xshift=0.0cm,yshift=-3.6cm,x=5.5cm,y=2.25cm]
+\draw[black!12] (0,1)--(1,1);\draw[cutaxis] (0,0)--(1.07,0);\draw[cutaxis] (0,0)--(0,1.15);
+\node[left] at (0,1) {$1$};\node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};\node[below] at (.5,-.06) {$x$};
+\draw[cutline] plot coordinates {(0.00000000,0) (0.29885057,1) (0.33333333,0) (0.63218391,1) (0.66666667,0) (0.96551724,1) (1.00000000,0)};
+\fill[cutorange] (0.00000000,0.00000000) circle (1.05pt);
+\fill[cutorange] (0.03448276,0.11538462) circle (1.05pt);
+\fill[cutorange] (0.06896552,0.23076923) circle (1.05pt);
+\fill[cutorange] (0.10344828,0.34615385) circle (1.05pt);
+\fill[cutorange] (0.13793103,0.46153846) circle (1.05pt);
+\fill[cutorange] (0.17241379,0.57692308) circle (1.05pt);
+\fill[cutorange] (0.20689655,0.69230769) circle (1.05pt);
+\fill[cutorange] (0.24137931,0.80769231) circle (1.05pt);
+\fill[cutorange] (0.27586207,0.92307692) circle (1.05pt);
+\fill[cutorange] (0.31034483,0.66666667) circle (1.05pt);
+\fill[cutorange] (0.34482759,0.03846154) circle (1.05pt);
+\fill[cutorange] (0.37931034,0.15384615) circle (1.05pt);
+\fill[cutorange] (0.41379310,0.26923077) circle (1.05pt);
+\fill[cutorange] (0.44827586,0.38461538) circle (1.05pt);
+\fill[cutorange] (0.48275862,0.50000000) circle (1.05pt);
+\fill[cutorange] (0.51724138,0.61538462) circle (1.05pt);
+\fill[cutorange] (0.55172414,0.73076923) circle (1.05pt);
+\fill[cutorange] (0.58620690,0.84615385) circle (1.05pt);
+\fill[cutorange] (0.62068966,0.96153846) circle (1.05pt);
+\fill[cutorange] (0.65517241,0.33333333) circle (1.05pt);
+\fill[cutorange] (0.68965517,0.07692308) circle (1.05pt);
+\fill[cutorange] (0.72413793,0.19230769) circle (1.05pt);
+\fill[cutorange] (0.75862069,0.30769231) circle (1.05pt);
+\fill[cutorange] (0.79310345,0.42307692) circle (1.05pt);
+\fill[cutorange] (0.82758621,0.53846154) circle (1.05pt);
+\fill[cutorange] (0.86206897,0.65384615) circle (1.05pt);
+\fill[cutorange] (0.89655172,0.76923077) circle (1.05pt);
+\fill[cutorange] (0.93103448,0.88461538) circle (1.05pt);
+\fill[cutorange] (0.96551724,1.00000000) circle (1.05pt);
+\node[above] at (.5,1.17) {$m=3$};
+\end{scope}
+\begin{scope}[xshift=6.6cm,yshift=-3.6cm,x=5.5cm,y=2.25cm]
+\draw[black!12] (0,1)--(1,1);\draw[cutaxis] (0,0)--(1.07,0);\draw[cutaxis] (0,0)--(0,1.15);
+\node[left] at (0,1) {$1$};\node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};\node[below] at (.5,-.06) {$x$};
+\draw[cutline] plot coordinates {(0.00000000,0) (0.21551724,1) (0.25000000,0) (0.46551724,1) (0.50000000,0) (0.71551724,1) (0.75000000,0) (0.96551724,1) (1.00000000,0)};
+\fill[cutorange] (0.00000000,0.00000000) circle (1.05pt);
+\fill[cutorange] (0.03448276,0.16000000) circle (1.05pt);
+\fill[cutorange] (0.06896552,0.32000000) circle (1.05pt);
+\fill[cutorange] (0.10344828,0.48000000) circle (1.05pt);
+\fill[cutorange] (0.13793103,0.64000000) circle (1.05pt);
+\fill[cutorange] (0.17241379,0.80000000) circle (1.05pt);
+\fill[cutorange] (0.20689655,0.96000000) circle (1.05pt);
+\fill[cutorange] (0.24137931,0.25000000) circle (1.05pt);
+\fill[cutorange] (0.27586207,0.12000000) circle (1.05pt);
+\fill[cutorange] (0.31034483,0.28000000) circle (1.05pt);
+\fill[cutorange] (0.34482759,0.44000000) circle (1.05pt);
+\fill[cutorange] (0.37931034,0.60000000) circle (1.05pt);
+\fill[cutorange] (0.41379310,0.76000000) circle (1.05pt);
+\fill[cutorange] (0.44827586,0.92000000) circle (1.05pt);
+\fill[cutorange] (0.48275862,0.50000000) circle (1.05pt);
+\fill[cutorange] (0.51724138,0.08000000) circle (1.05pt);
+\fill[cutorange] (0.55172414,0.24000000) circle (1.05pt);
+\fill[cutorange] (0.58620690,0.40000000) circle (1.05pt);
+\fill[cutorange] (0.62068966,0.56000000) circle (1.05pt);
+\fill[cutorange] (0.65517241,0.72000000) circle (1.05pt);
+\fill[cutorange] (0.68965517,0.88000000) circle (1.05pt);
+\fill[cutorange] (0.72413793,0.75000000) circle (1.05pt);
+\fill[cutorange] (0.75862069,0.04000000) circle (1.05pt);
+\fill[cutorange] (0.79310345,0.20000000) circle (1.05pt);
+\fill[cutorange] (0.82758621,0.36000000) circle (1.05pt);
+\fill[cutorange] (0.86206897,0.52000000) circle (1.05pt);
+\fill[cutorange] (0.89655172,0.68000000) circle (1.05pt);
+\fill[cutorange] (0.93103448,0.84000000) circle (1.05pt);
+\fill[cutorange] (0.96551724,1.00000000) circle (1.05pt);
+\node[above] at (.5,1.17) {$m=4$};
+\end{scope}
+\end{tikzpicture}
+\caption{The first four multiplicative cuts at $q=29$. The blue curve is the continuous function $x\mapsto\gmic_{(29-m)/29}(\{mx\})$; orange dots are the finite-group coefficients $\pi_{29,m}(i)$ at $x=i/29$. The endpoint $x=1$ repeats the zero residue. Multiplication changes where the coefficients are small, creating the separation used in the overlap bounds.}
+\label{fig:multiplicativefunctions}
+\end{figure}
+
+\subsection{Volume and overlap of the first two cuts}
+
+
+\begin{proposition}[Individual volume]\label{prop:individual}
+% Lean status: partial; see verification/lean/README.txt for precise scope.
+For odd $q\ge5$,
+\begin{equation}\label{eq:individual}
+ \frac{V(h_q)}{V_q}
+ =2\left(\frac{q-2}{q-1}\right)^{q-2}.
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+The first branch of~\eqref{eq:h} contributes the even numerators $2,4,\ldots,2N-2$; the last branch, excluding $i=2N$, contributes the odd numerators $1,3,\ldots,2N-3$. The middle and final entries are $1/2$ and $1$. Thus
+\[
+ \prod_{i=1}^{q-1}h_q(i)=\frac{(2N-2)!}{2(2N-1)^{2N-2}}
+ =\frac{(q-3)!}{2(q-2)^{q-3}}.
+\]
+Divide $\prod_i g_q(i)=(q-1)!/(q-1)^{q-1}$ by this expression to obtain~\eqref{eq:individual}.
+\end{proof}
+
+\begin{theorem}[Exponentially small relative overlap]\label{thm:overlap}
+% Lean status: partial; see verification/lean/README.txt for precise scope.
+Let $c=\frac12\log3-\frac23\log2>0$. For odd $q\to\infty$,
+\begin{equation}\label{eq:overlap}
+ 0\le\frac{\vol(Q_{g_q}\cap Q_{h_q})}{V_q}
+ \le B_q:=\prod_{i=1}^{q-1}\frac{2g_q(i)}{g_q(i)+h_q(i)}
+ =\exp\bigl(-(q-1)(c+o(1))\bigr).
+\end{equation}
+In particular, for every $0<c'<c$, the overlap ratio is at most $e^{-c'(q-1)}$ for all sufficiently large odd $q$.
+Moreover, for every odd $q\ge5$ the explicit bound
+\begin{equation}\label{eq:explicit-overlap}
+ B_q\le C e^{-c(q-1)},\qquad C=\frac32e^{4/3},
+\end{equation}
+holds.
+\end{theorem}
+
+
+\begin{proof}
+If $g_q\cdot z\le1$ and $h_q\cdot z\le1$, then $((g_q+h_q)/2)\cdot z\le1$. Hence their intersection is contained in $Q_{(g_q+h_q)/2}$, whose volume ratio is precisely $B_q$.
+
+Put $q=2N+1$ and $w_{N,i}=(g_q(i)+h_q(i))/(2g_q(i))$. The three branches give
+\[
+ w_{N,i}=\begin{cases}
+ \displaystyle\frac12+\frac{2N}{2N-1},&i<N,\\[4pt]
+ 1,&i=N,\\[4pt]
+ \displaystyle\frac12+\frac{N(2i-2N-1)}{(2N-1)i},&i>N.
+ \end{cases}
+\]
+All these quantities lie between $1/2$ and $2$. For $i>N$, with $x=i/(2N)$, their difference from $3/2-1/(2x)$ is $O(1/N)$ uniformly in $i$. The logarithm is Lipschitz on $[1/2,2]$, and the limiting function is continuous on $[1/2,1]$. Consequently the first branch and the last branch are ordinary convergent Riemann sums, while the middle entry contributes zero. We obtain
+\begin{align*}
+ -\frac{\log B_q}{2N}
+ &=\frac1{2N}\sum_{i=1}^{2N}\log w_{N,i}\\
+ &\longrightarrow\frac12\log\frac32+
+       \int_{1/2}^1\log\left(\frac32-\frac1{2x}\right)\,dx\\
+ &=\frac12\log\frac32-\frac16\log2
+   =\frac12\log3-\frac23\log2=c.
+\end{align*}
+The integral is evaluated by writing its integrand as $\log(3x-1)-\log(2x)$. Finally $6c=\log(27/16)>0$, proving the exponential bound.
+
+To make the bound explicit, set $W(x)=3/2-1/(2x)$ on $[1/2,1]$. For $i>N$ and $x=i/(2N)$, direct subtraction gives
+\[
+ w_{N,i}-W(x)=\frac{1-1/x}{2N-1}\ge-\frac1{2N-1}.
+\]
+Both arguments of the logarithm are at least $1/2$, so
+$\log w_{N,i}\ge\log W(x)-2/(2N-1)$. Since $\log W$ is increasing, its right-endpoint Riemann sum is at least its integral. The first $N-1$ terms have $w_{N,i}\ge3/2$. Consequently
+\[
+ -\log B_q\ge (N-1)\log\frac32+
+ 2N\int_{1/2}^1\log W(x)\,dx-\frac{2N}{2N-1}
+ =2Nc-\log\frac32-\frac{2N}{2N-1}.
+\]
+Use $N\ge2$ and $2N/(2N-1)\le4/3$ to obtain~\eqref{eq:explicit-overlap}.
+\end{proof}
+
+\begin{corollary}[Joint-volume limit]\label{cor:limit}
+For odd $q\to\infty$,
+\begin{equation}\label{eq:limit}
+ \frac{\vol(Q_{g_q}\cup Q_{h_q})}{V_q}\longrightarrow1+\frac2e.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Inclusion--exclusion expresses the ratio as $1+V(h_q)/V_q$ minus the overlap ratio. Apply Proposition~\ref{prop:individual} and Theorem~\ref{thm:overlap}.
+\end{proof}
+
+\section{Asymptotic additivity for fixed multiplicative cuts}\label{sec:fixedcuts}
+Throughout this section, $q$ tends to infinity through primes and all multipliers are fixed positive integers smaller than $q$. Write
+\[
+ R_k(q)=\frac{V(\pi_{q,k})}{V_q},\qquad
+ c_k=\frac{k^{k-1}}{(k-1)!}e^{-(k-1)}.
+\]
+\begin{proposition}[Volume of a fixed multiplicative cut]\label{prop:kvolume}
+% Lean status: ratio and limit verified in residue coordinates in Multipliers.lean.
+For prime $q>k$,
+\begin{equation}\label{eq:kvolume}
+ R_k(q)=\frac{(q-1)!}{(q-1)^{q-1}}
+ \frac{(q-k)^{q-k}}{(q-k)!}
+ \frac{k^{k-1}}{(k-1)!}
+ \longrightarrow c_k.
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+Multiplication by $k$ permutes the nonzero residues. Consequently the multiset of nonzero coefficients of $\pi_{q,k}$ consists of
+\[
+ \frac{t}{q-k}\quad(1\le t\le q-k),\qquad
+ \frac{s}{k}\quad(1\le s\le k-1).
+\]
+Their product is $(q-k)!\,(k-1)!/((q-k)^{q-k}k^{k-1})$. The simplex volume formula gives~\eqref{eq:kvolume}. To check its limit directly, put $n=q-1$ and $r=k-1$. The first two factors in~\eqref{eq:kvolume} equal
+\[
+ \left(\prod_{\ell=0}^{r-1}(1-\ell/n)\right)
+ (1-r/n)^{n-r}\longrightarrow e^{-r},
+\]
+with the empty product interpreted as one.
+\end{proof}
+
+\begin{lemma}[Uniform individual-volume comparison]\label{lem:uniformindividual}
+% Lean status: not formalized as a complete statement.
+For prime $q$ and $1\le j<q$,
+\begin{equation}\label{eq:uniformindividual}
+ 1\le\frac{R_j(q)}{c_j}\le\frac{q-1}{q-j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $n=q-1$ and $r=j-1$. Taking logarithms in~\eqref{eq:kvolume} gives
+\[
+ \log\frac{R_j(q)}{c_j}
+ =\sum_{\ell=0}^{r-1}\log(1-\ell/n)
+ +(n-r)\log(1-r/n)+r.
+\]
+For the decreasing function $f(x)=\log(1-x/n)$,
+\[
+ \int_0^r f(x)\,dx=-(n-r)\log(1-r/n)-r,
+\]
+and comparison of left and right rectangle sums gives
+\[
+ 0\le\sum_{\ell=0}^{r-1}f(\ell)-\int_0^r f(x)\,dx
+ \le f(0)-f(r)=\log\frac{n}{n-r}.
+\]
+Exponentiate. The same formulas hold at $r=0$ with empty sums.
+\end{proof}
+
+\begin{lemma}[Overlap of distinct fixed multipliers]\label{lem:fixedoverlap}
+% Lean status: partial; see verification/lean/README.txt for precise scope.
+For $1\le j<k<q$, put $m=\lfloor(q-k)/k\rfloor$ and $\eta_{jk}=2\sqrt{jk}/(j+k)<1$. Then
+\begin{equation}\label{eq:fixedoverlap}
+ \frac{\vol(Q_{\pi_{q,j}}\cap Q_{\pi_{q,k}})}{V_q}
+ \le\sqrt{R_j(q)R_k(q)}\,\eta_{jk}^{m}.
+\end{equation}
+For fixed $j,k$, the right-hand side decays exponentially in $q$.
+\end{lemma}
+
+
+\begin{proof}
+For any positive coefficient vectors $a,b$, the intersection is contained in $Q_{(a+b)/2}$ and
+\[
+ \frac{V((a+b)/2)}{\sqrt{V(a)V(b)}}
+ =\prod_{i=1}^{q-1}\frac{2\sqrt{a_i b_i}}{a_i+b_i}.
+\]
+Each factor is at most one. For $1\le i\le m$, both multiplicative cuts lie on their first increasing segment, so
+\[
+ a_i=\frac{ji}{q-j},\qquad b_i=\frac{ki}{q-k},\qquad
+ \frac{b_i}{a_i}=\frac{k(q-j)}{j(q-k)}>\frac{k}{j}>1.
+\]
+Since $2\sqrt{x}/(1+x)$ decreases for $x>1$, each of these $m$ factors is at most $\eta_{jk}$. This proves the bound. Finally $m=q/k+O(1)$ and both volume ratios have finite limits by Proposition~\ref{prop:kvolume}.
+\end{proof}
+
+\begin{lemma}[Overlap from symmetry]\label{lem:symmetricoverlap}
+% Lean status: not formalized as a complete statement.
+Let $q\ge3$ be prime, let $a,b\in\M_q$, and put $D(a,b)=\sum_{i=1}^{q-1}(a_i-b_i)^2$. Then
+\[
+ \vol(Q_a\cap Q_b)\le\sqrt{V(a)V(b)}\,e^{-D(a,b)/2}.
+\]
+For the first three multiplicative cuts, with $q\ge7$ prime, the squared distances are
+\begin{equation}\label{eq:three-distances}
+\begin{array}{c|c}
+ (j,k)&D(\pi_{q,j},\pi_{q,k})\\\hline
+ (1,2)&\displaystyle\frac{q^2(q-3)}{12(q-1)(q-2)}\\[3pt]
+ (1,3)&\displaystyle\frac{q^2(q-4)}{9(q-1)(q-3)}\\[3pt]
+ (2,3)&\displaystyle\frac{5q^2(q-5)}{36(q-2)(q-3)}
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:fixedoverlap}, bound the intersection by the averaged-coefficient simplex. Pair each coordinate $i$ with $q-1-i$. Writing $s=a_i+b_i$ and $\delta=a_i-b_i$, the product of their two factors is
+\[
+ \sqrt{\left(1-\frac{\delta^2}{s^2}\right)
+             \left(1-\frac{\delta^2}{(2-s)^2}\right)}
+ \le1-\frac{\delta^2}{2}\left(\frac1{s^2}+\frac1{(2-s)^2}\right)
+ \le1-\delta^2\le e^{-\delta^2}.
+\]
+Here $0<s<2$ and the middle inequality follows from convexity of $x\mapsto x^{-2}$. Each pair contributes $2\delta^2$ to $D$. The fixed coordinate $(q-1)/2$ has coefficient $1/2$ in both cuts, and the endpoint $q-1$ has coefficient one; their factors are one. Multiplication proves the bound.
+
+For~\eqref{eq:three-distances}, put $b_{m,r}=\lfloor rq/m\rfloor$ for $0\le r\le m$. In the block $b_{m,r-1}<i<b_{m,r}$, formula~\eqref{eq:kcut} gives
+\[
+ \pi_{q,m}(i)=\frac{mi-(r-1)q}{q-m}.
+\]
+At each interior endpoint $i=b_{m,r}$, $1\le r<m$, the value is $(rq-mi)/m$. The needed endpoints and their values, in increasing index order, are
+\[
+\begin{array}{c|c|c}
+ q & m=2 & m=3\\\hline
+ 6n+1 &(3n,1/2)&(2n,1/3),\ (4n,2/3)\\
+ 6n-1 &(3n-1,1/2)&(2n-1,2/3),\ (4n-1,1/3).
+\end{array}
+\]
+For each pair, split at the union of its endpoints and add the endpoint terms separately. On each remaining interval $l\le i\le u$ the difference is $Ai+B$, contributing
+\[
+ A^2[H(u)-H(l-1)]+(u-l+1)\bigl[AB(l+u)+B^2\bigr],
+ \qquad H(x)=x(x+1)(2x+1)/6.
+\]
+Substitution gives the same expressions in~\eqref{eq:three-distances} for both residue classes. In particular, for $q\ge61$, these three distances exceed, respectively,
+\begin{equation}\label{eq:three-distance-lower}
+ \frac{q-1/8}{12},\qquad\frac{q-1/8}{9},\qquad\frac{5(q-1/8)}{36}.
+\end{equation}
+
+Indeed, after removing the prefactors $1/12,1/9,5/36$, the expressions are $q-2q/((q-1)(q-2))$, $q-3q/((q-1)(q-3))$, and $q-6q/((q-2)(q-3))$. Each subtracted term is less than $1/8$ in this range.
+\end{proof}
+
+\begin{theorem}[Asymptotic additivity]\label{thm:fixedadditivity}
+% Lean status: not formalized as a complete statement.
+For every fixed nonempty finite set $S$ of positive integer multipliers,
+\begin{equation}\label{eq:fixedadditivity}
+ \frac{\vol(\bigcup_{k\in S}Q_{\pi_{q,k}})}{V_q}
+ \longrightarrow\sum_{k\in S}c_k.
+\end{equation}
+For any fixed $k\notin S$, the additional volume of the $k$-cut satisfies
+\begin{equation}\label{eq:fixedmarginal}
+ \frac{\vol(Q_{\pi_{q,k}}\setminus\bigcup_{j\in S}Q_{\pi_{q,j}})}{V_q}
+ \longrightarrow c_k.
+\end{equation}
+In both statements the difference between the normalized volume and the corresponding sum of individual volume ratios is exponentially small in $q$.
+\end{theorem}
+\begin{proof}
+For any finite family of measurable sets $A_k$,
+\[
+ 0\le\sum_{k\in S}\vol(A_k)-\vol\Bigl(\bigcup_{k\in S}A_k\Bigr)
+ \le\sum_{\substack{j,k\in S\\j<k}}\vol(A_j\cap A_k).
+\]
+Indeed, a point in exactly $r\ge1$ sets contributes $r-1\le\binom r2$ to this inequality. Also
+\[
+ 0\le\vol(A_k)-\vol\Bigl(A_k\setminus\bigcup_{j\in S}A_j\Bigr)
+ \le\sum_{j\in S}\vol(A_k\cap A_j).
+\]
+Apply Lemma~\ref{lem:fixedoverlap} to each of the finitely many pairs and Proposition~\ref{prop:kvolume} to the individual volumes.
+\end{proof}
+
+\begin{corollary}[The three-cut ratios]\label{cor:threecutlimit}
+% Lean status: not formalized as a complete statement.
+The individual $3$-cut ratio is exactly
+\[
+ R_3(q)=\frac92\frac{q-2}{q-1}
+ \left(\frac{q-3}{q-1}\right)^{q-3}.
+\]
+Writing $A_q=Q_{g_q}\cup Q_{h_q}$, we have
+\begin{align*}
+ \frac{V(\pi_{q,3})}{V_q},\quad
+ \frac{\vol(Q_{\pi_{q,3}}\setminus A_q)}{V_q}
+ &\longrightarrow\frac9{2e^2}=0.6090087746\ldots,\\
+ \frac{\vol(A_q\cup Q_{\pi_{q,3}})}{V_q}
+ &\longrightarrow1+\frac2e+\frac9{2e^2}=2.3447676569\ldots,\\
+ \frac{\vol(A_q\cup Q_{\pi_{q,3}})}{\vol(A_q)}
+ &\longrightarrow1+\frac{9}{2e^2(1+2/e)}=1.3508602380\ldots.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:kvolume} with $k=3$ and Theorem~\ref{thm:fixedadditivity} with the sets of multipliers $\{1,2\}$ and $\{1,2,3\}$.
+\end{proof}
+\begin{remark}
+The asymptotic calculation by itself concerns the specified cuts. Theorem~\ref{thm:globalthree} below proves that this triple is globally optimal for every prime $q\ge7$, so the displayed triple limit also gives the asymptotic value of $\OPT_3(q)/V_q$. The multipliers and their number are fixed in Theorem~\ref{thm:fixedadditivity}. Growing-budget estimates are retained in the companion.
+\end{remark}
+
+\section{Ordering the multiplicative cuts}\label{sec:ordering}
+The global proofs need the exact ordering of all multiplicative cuts, including multipliers that grow with $q$. Put
+\[
+ \mathcal C_q=\{\pi_{q,j}:1\le j\le(q-1)/2\}
+\]
+for odd prime $q$.
+
+\begin{lemma}[Ordering the multiplicative cuts]\label{lem:multorder}
+% Lean status: partial; see verification/lean/README.txt for precise scope.
+For prime $q$ and $1\le j<q$, one has $\pi_{q,q-j}=\pi_{q,j}$. For odd primes the cuts in $\mathcal C_q$ are distinct, their individual volumes strictly decrease with $j$, and $\mathcal C_q$ contains every distinct multiplicative cut modulo $q$.
+\end{lemma}
+
+
+\begin{proof}
+The identity $\gmic_{1-f}(1-x)=\gmic_f(x)$ for $0<x<1$ gives the asserted equality, also valid at residue zero by periodicity. To order the volumes, define $A(t)=t^t/t!$ for positive integer $t$. Equation~\eqref{eq:kvolume} becomes
+\[
+ R_j(q)=\frac{(q-1)!}{(q-1)^{q-1}}A(j)A(q-j).
+\]
+Writing $b(t)=(1+1/t)^t$, we have $A(t+1)/A(t)=b(t)$. The function $b$ is strictly increasing for $t>0$, since
+\[
+ \frac{d}{dt}\log b(t)=\log(1+1/t)-\frac1{t+1}>0;
+\]
+the inequality follows by integrating $1/(1+x)>1/(1+1/t)$ from $0$ to $1/t$. Hence for $j<(q-1)/2$,
+\[
+ \frac{R_{j+1}(q)}{R_j(q)}=\frac{b(j)}{b(q-j-1)}<1.
+\]
+Strictly different volumes imply distinct cuts.
+\end{proof}
+
+\section{Coefficient gaps and selection certificates}\label{sec:uniform}
+We first isolate a consequence of extremality that is lost if one works only with minimal functions. The obstruction below abstracts the extrapolation argument used in the single-cut proof of~\cite[Lemma 3.3]{BCDSZ19}.
+
+\begin{lemma}[Tight-inequality obstruction]\label{lem:obstruction}
+% Lean status: checked in the stated formal scope; see verification/lean/README.txt for precise scope.
+Let $P$ be a polytope in an affine space, described there by finitely many affine inequalities $\ell_j\ge0$. If $v$ is a vertex of $P$ and $p\in P\setminus\{v\}$, then some defining inequality satisfies $\ell_j(v)=0<\ell_j(p)$.
+\end{lemma}
+
+
+\begin{proof}
+Otherwise every inequality that is tight at $v$ is also tight at $p$. Choose $\lambda\in(0,1)$ sufficiently small that $\ell_j(v)-\lambda\ell_j(p)\ge0$ for each of the remaining, finitely many inequalities. Then $w=(v-\lambda p)/(1-\lambda)\in P$ and $v=\lambda p+(1-\lambda)w$, contradicting extremality.
+\end{proof}
+
+\begin{theorem}[Coefficient gaps after excluding two cuts]\label{thm:coefficient-gap}
+% Lean status: not formalized as a complete statement.
+Let $q\ge5$ be prime, $\pi\in\ext\M_q$, and $x_2=(q+1)/2$. Then
+\begin{align}
+ \pi\ne g_q&\quad\Longrightarrow\quad\pi(1)\ge\frac2{q-2},\label{eq:gap-g}\\
+ \pi\ne h_q&\quad\Longrightarrow\quad\pi(x_2)\ge\frac3{2(q-3)}.\label{eq:gap-h}
+\end{align}
+In particular, if $\pi\notin\{g_q,h_q\}$, then
+\begin{equation}\label{eq:minimum-gap}
+ \pi(x)\ge\frac1{q-3}\qquad(x\ne0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+All nonzero coefficients are positive, so the inequality from Lemma~\ref{lem:obstruction} must be a subadditivity inequality with positive slack at the comparison function.
+
+For comparison with $g_q$, put $a=\pi(1)$. Subadditivity and symmetry give
+\[
+ 1-(q-1-j)a\le\pi(j)\le ja\qquad(0\le j\le q-1).
+\]
+The only subadditivity inequalities with positive slack at $g_q$ have $i+j\ge q$. For such an inequality its slack at $\pi$ is at least
+\[
+ [1-(q-1-i)a]+[1-(q-1-j)a]-(i+j-q)a
+ =2-(q-2)a.
+\]
+If $a<2/(q-2)$ all those slacks are positive, contradicting Lemma~\ref{lem:obstruction} unless $\pi=g_q$. This proves~\eqref{eq:gap-g}.
+
+For comparison with $h_q$, relabel the group by $j\mapsto jx_2$. The right-hand side becomes $t=q-2$. Write $p_j=\pi(jx_2)$ and $a=p_1$. In these coordinates $h_q$ has values $j/t$ for $0\le j\le t$, and value $1/2$ at $j=q-1$. Symmetry forces $p_{q-1}=1/2$, and
+\[
+ 1-(t-j)a\le p_j\le ja\qquad(0\le j\le t).
+\]
+For two indices in $\{0,\ldots,t\}$, positive slack at the comparison function occurs only when their sum is $q-1$ or at least $q$. In the former case the slack at $p$ is at least $3/2-(q-3)a$; in the latter it is at least $2-(q-4)a$. If exactly one index is $q-1$, the only positive-slack cases have the other index $j\in\{1,\ldots,t\}$, and their slack is
+\[
+ \frac12+p_j-p_{j-1}\ge\frac32-(q-3)a.
+\]
+With both indices equal to $q-1$ the inequality is tight for every minimal function. Thus, if $a<3/[2(q-3)]$, every inequality having positive slack at $h_q$ also has positive slack at $\pi$: indeed $2-(q-4)a>0$ under the same assumption. Lemma~\ref{lem:obstruction} proves~\eqref{eq:gap-h}.
+
+Finally, for any $x\ne0$ let $m\in\{1,\ldots,q-1\}$ satisfy $mx=q-1$. If $m\le q-3$, subadditivity gives $\pi(x)\ge1/m\ge1/(q-3)$. The remaining cases $m=q-1$ and $m=q-2$ correspond respectively to $x=1$ and $x=x_2$, and are covered by~\eqref{eq:gap-g} and~\eqref{eq:gap-h}.
+\end{proof}
+
+A floor of $1/(q-3)$ alone still allows the volume ratio to approach one, as we show after Theorem~\ref{thm:floor}. We first quantify the gap needed for the pair proof.
+
+\begin{proposition}[Gain of the second cut]\label{prop:finite-reduction}
+For every prime $q\ge61$,
+\[
+ \vol(Q_{h_q}\setminus Q_{g_q})>\frac7{10}V_q.
+\]
+\end{proposition}
+\begin{proof}
+It suffices to retain 32 factors in the product from Lemma~\ref{lem:fixedoverlap}.
+Write $a_i=g_q(i)$, $b_i=h_q(i)$ and $F_i=4a_i b_i/(a_i+b_i)^2$.
+For $1\le i\le29$ we have $b_i\ge2a_i$, so $F_i\le8/9$.
+At $i=(q+t)/2$ for $t\in\{1,3,5\}$, the residue of $2i$ is $t$.
+Hence $a_i\ge1/2$ and $b_i=t/(q-2)\le t/59$, giving
+\[
+ F_i\le\frac{4b_i}{a_i+b_i}\le\frac{4t}{29+t}.
+\]
+All remaining factors are at most one. Consequently
+\[
+ \frac{\vol(Q_{g_q}\cap Q_{h_q})^2}{V_q V(h_q)}
+ \le \left(\frac89\right)^{29}\frac4{30}\frac{12}{32}\frac{20}{34}
+ < \left(\frac7{200}\right)^2.
+\]
+For $n=q-2$, Bernoulli's inequality and $1+x\le e^x$ give
+$2\le(1+1/n)^n\le e$. By~\eqref{eq:individual},
+$147/200<2/e\le V(h_q)/V_q\le1$.
+Subtracting the overlap costs at most $7V_q/200$, proving the claim.
+\end{proof}
+
+Section~\ref{sec:uniformpair} establishes the required bound by combining a sharper coefficient floor with a product inequality.
+
+\subsection{Bounding the gain of a third cut}\label{sec:triplecertificate}
+Suppose $\{g,h\}$ is an optimal pair. Proposition~\ref{prop:certificate} compares the gain from adding $t$ with the largest outside volume. Write $U_{ab}=\vol(Q_a\cup Q_b)$. By inclusion--exclusion,
+\begin{equation}\label{eq:triplelower}
+ \vol\bigl(Q_t\setminus(Q_g\cup Q_h)\bigr)
+ \ge U_{gt}+U_{ht}-V(g)-V(h)-V(t).
+\end{equation}
+The difference is exactly $\vol(Q_g\cap Q_h\cap Q_t)$. Thus two pair evaluations can suffice even when computing the triple intersection would be expensive. The overlap between $g$ and $h$ has already been accounted for in the optimal pair volume.
+
+\begin{proposition}[Triple certificate without a known pair optimum]\label{prop:triplecertificate}
+Let $g,h,t$ be distinct members of a finite set $E$ of positive vectors with the three largest individual volumes, in that order. If $M\ge0$ bounds the remaining individual volumes, every subset of size at most three other than $\{g,h,t\}$ has union volume at most
+\begin{equation}\label{eq:triplealternative}
+ \max\{U_{gh}+M,\ V(g)+V(t)+M\}.
+\end{equation}
+If the proposed triple attains or exceeds this bound it is optimal, and strict inequality gives uniqueness.
+\end{proposition}
+\begin{proof}
+The first term covers subsets containing both $g,h$. If one is missing, at most one of the two largest cuts is available, giving the second bound.
+\end{proof}
+Some saved certificates also check this bound. The triple proof below uses the sharper comparison obtained from the optimal pair.
+
+\subsection{An explicit competing edge next to the 3-cut}\label{sec:modifiedthree}
+The $4$-cut cannot serve as a universal individual-volume bound after the first three cuts are excluded. The following edge supplies a stronger asymptotic competitor, which must be treated separately in the global triple proof.
+
+\begin{proposition}[A modified 3-cut]\label{prop:modifiedthree}
+% Lean status: not formalized as a complete statement.
+Let $q>3$ be prime and $t=q-3$. For the relabeled right-hand side $t$, the minimal functions satisfying $p_j=j/t$ for $0\le j\le t$ form the edge
+\[
+ p_{q-2}=\alpha,\qquad p_{q-1}=1-\alpha,\qquad
+ \frac{t-1}{2t}\le\alpha\le\frac23.
+\]
+One endpoint is the GMI function with right-hand side $t$. Pulling the other endpoint back by multiplication by $3$ gives an extreme function $\widehat\pi_q$ for right-hand side $q-1$, with
+\begin{equation}\label{eq:modifiedthree}
+ \frac{V(\widehat\pi_q)}{V_q}
+ =\frac{8(q-3)^2}{9((q-3)^2-1)}R_3(q)
+ \longrightarrow\frac4{e^2}.
+\end{equation}
+For all sufficiently large prime $q$, this function is nonmultiplicative and its individual volume exceeds that of the $4$-cut.
+\end{proposition}
+\begin{proof}
+The equalities $p_j+p_1=p_{j+1}$ for $1\le j<t$, together with $p_t=1$, define a face of the minimal-function polytope and force $p_j=j/t$ for $j\le t$. Symmetry leaves just the parameter $\alpha$ on the two remaining coordinates. The subadditivity inequalities with both inputs $q-2$ and both inputs $q-1$ respectively require
+\[
+ 2\alpha\ge\frac{t-1}{t},\qquad 2(1-\alpha)\ge\alpha.
+\]
+These bounds suffice. For regular indices $i,j\le t$, sums at most $t$ give equality, sums $t+1,t+2$ have left side at least one, and sums at least $q$ have slack $q/t$. For input $q-2$ and a regular index, the only potentially restrictive case is index $1$, with slack $2\alpha+1/t-1$; index $2$ maps to zero and indices at least $3$ have slack $\alpha+2/t$. For input $q-1$, regular index $1$ maps to zero and indices at least $2$ have slack $1-\alpha+1/t$. The mixed pair of exceptional indices is the symmetry equality. Cases with index zero are identities. Thus the feasible face is precisely the nondegenerate interval stated above, and its endpoints are vertices.
+
+Multiplication by $3$ sends the original right-hand side $q-1$ to $q-3$, preserving validity and extremality under pullback. Compared with the upper endpoint, the lower endpoint changes only the exceptional coefficient product from $2/9$ to $(t^2-1)/(4t^2)$. This proves~\eqref{eq:modifiedthree}. Its limiting ratio $4/e^2$ lies strictly between $c_3=9/(2e^2)$ and $c_4=32/(3e^3)$, since $e>8/3$. By the strict ordering in Lemma~\ref{lem:multorder}, for sufficiently large $q$ its volume lies strictly between those of the $3$-cut and $4$-cut, so it cannot be any multiplicative cut.
+\end{proof}
+
+Already at $q=29$, exact arithmetic gives $V(\widehat\pi_q)/V_q=0.562480\ldots>R_4(q)=0.561823\ldots$. The construction therefore rules out using the $4$-cut as a universal outside-volume upper bound. It also shows that any eventual uniform upper bound on the outside maximum must be at least $4/e^2=0.541341\ldots$. The global triple proof must therefore control this modified cut as well as the multiplicative competitors.
+
+\section{Coefficient product bounds}\label{sec:chainfaces}
+The product estimates in this section are the common analytic input to both global optimality proofs. We first handle saturated chains, then extend the bounds to explicitly defined coefficient slabs.
+Saturated chains admit a tail representation whose dimension is independent of $q$. For positive integers $m$ and $q\ge2m$, set $t=q-m$ and consider functions for right-hand side $t$ satisfying
+\begin{equation}\label{eq:saturatedchain}
+ p_j=\frac jt\qquad(0\le j\le t).
+\end{equation}
+These equalities are forced by the chain $p_j+p_1=p_{j+1}$, $1\le j<t$, and $p_t=1$, so they define a face of the minimal-function polytope. Put $v_a=p_{q-a}$ for $1\le a<m$.
+
+\begin{lemma}[A fixed-dimensional tail polytope]\label{lem:tailpolytope}
+% Lean status: not formalized as a complete statement.
+The function defined by~\eqref{eq:saturatedchain} and the tail $v$ is minimal exactly when
+\begin{align}
+ 0\le v_a\le1,\quad v_a+v_{m-a}&=1 &&(1\le a<m),\label{eq:tailsym}\\
+ v_b&\le v_a+\frac{a-b}{t} &&(1\le b<a<m),\label{eq:tailorder}\\
+ v_a+v_b&\ge v_{a+b} &&(a,b\ge1,\ a+b<m).\label{eq:tailsub}
+\end{align}
+Denote this polytope by $P_{m,t}$. It has $\lfloor(m-1)/2\rfloor$ free variables after symmetry, and
+\[
+ t'\ge t\quad\Longrightarrow\quad P_{m,t'}\subseteq P_{m,t}.
+\]
+\end{lemma}
+\begin{proof}
+Symmetry pairs the regular coordinates $j,t-j$ and pairs the tail indices $q-a,q-(m-a)$. Nonnegativity and symmetry give~\eqref{eq:tailsym}. The inequality with inputs $a-b$ and $q-a$ gives~\eqref{eq:tailorder}; two tail inputs with $a+b<m$ give~\eqref{eq:tailsub}.
+
+Conversely, consider every type of subadditivity inequality. Two regular inputs with sum at most $t$ give equality. With sum between $t+1$ and $q-1$, their sum of values exceeds one and dominates the tail value; with sum at least $q$, the output is regular and the slack is $q/t$.
+For a regular input $r$ and tail input $q-a$, the case $r<a$ is precisely~\eqref{eq:tailorder}; $r=a$ has output zero; and $r>a$ has slack $v_a+a/t\ge0$.
+For two tail inputs, $a+b<m$ is~\eqref{eq:tailsub}, and $a+b=m$ is symmetry. If $a+b>m$, the output is regular and the required inequality is
+\[
+ v_a+v_b\ge1-\frac{a+b-m}{t}.
+\]
+Apply~\eqref{eq:tailorder} with lower index $m-a<b$ and use $v_{m-a}=1-v_a$ to obtain it. The assumption $q\ge2m$ ensures the regular-output indices in these cases are nonnegative and in the stated range. This verifies all inequalities. The final inclusion follows because the only $t$-dependent upper bounds decrease with $t$. The constant tail $v_a=1/2$ satisfies all nonconstant inequalities strictly after eliminating symmetry, giving the stated dimension.
+\end{proof}
+
+\subsection{A fixed polytope and a general majorization theorem}\label{sec:longchainstructure}
+The dependence on the tail parameter can be removed entirely. For $m\ge2$, let $W_m$ consist of sequences $w_0,\ldots,w_m$ satisfying
+\[
+ w_0=0,\quad w_m=1,\quad w_0\le w_1\le\cdots\le w_m,
+ \quad w_a+w_{m-a}=1,
+ \quad w_a+w_b\ge w_{a+b}\quad(a+b\le m).
+\]
+
+\begin{proposition}[An affine model independent of the group order]\label{prop:fixedtailmodel}
+% Lean status: not formalized as a complete statement.
+For every $t\ge m$, the map
+\[
+ w_a=\frac{t v_a+a}{t+m}\quad(1\le a<m)
+\]
+is an affine bijection from $P_{m,t}$ onto $W_m$. In particular, the vertex structure of the tail polytope is independent of $t$ in this range.
+\end{proposition}
+\begin{proof}
+The order inequalities~\eqref{eq:tailorder} become monotonicity of $w$. Symmetry and the nonwrapped subadditivity inequalities become the stated symmetry and subadditivity of $w$; endpoint bounds follow from $0\le v_a\le1$.
+Conversely, for $w\in W_m$, put $v_a=((t+m)w_a-a)/t$. Order, symmetry, and subadditivity follow by reversing the same substitutions. It remains to check the box bounds. Partition $m$ into $\lceil m/a\rceil$ positive integers at most $a$. Subadditivity and monotonicity imply
+\[
+ 1=w_m\le\lceil m/a\rceil w_a,
+ \qquad
+ w_a\ge\frac1{\lceil m/a\rceil}>\frac{a}{2m}\ge\frac{a}{t+m}
+ \quad(1\le a<m).
+\]
+Hence $v_a>0$. Symmetry then gives $v_a<1$.
+\end{proof}
+
+\begin{lemma}[Cyclic subadditivity of the tail]\label{lem:cyclictail}
+% Lean status: not formalized as a complete statement.
+For every $m\ge2$, $t\ge m$, and $v\in P_{m,t}$, extend $v$ by $v_0=0$. Then $v$ is subadditive on $\Z/m\Z$ and satisfies $v_a+v_{-a}=1$ for every nonzero residue $a$.
+\end{lemma}
+\begin{proof}
+Symmetry is already part of $P_{m,t}$. Let $w\in W_m$ correspond to $v$ by Proposition~\ref{prop:fixedtailmodel}. For positive $a,b$ with $a+b<m$, put $\sigma=w_a+w_b-w_{a+b}$. Subadditivity and monotonicity give
+\[
+ 0\le\sigma\le\min\{w_a,w_b\}\le\frac12.
+\]
+For the last bound, at least one of $a,b$ is at most $m/2$, where monotonicity and symmetry force $w$ to be at most $1/2$. The inverse affine map therefore gives
+\[
+ 0\le v_a+v_b-v_{a+b}
+ =\left(1+\frac mt\right)\sigma\le1.
+\]
+If instead $a+b>m$, set $c=m-a$, $d=m-b$, so $c+d<m$. Symmetry yields
+\[
+ v_a+v_b-v_{a+b-m}=1-(v_c+v_d-v_{c+d})\ge0.
+\]
+For $a+b=m$ the sum is one and the output is $v_0=0$. Inputs equal to zero give equality. This covers all cyclic subadditivity inequalities.
+\end{proof}
+
+\begin{lemma}[Sorted prefixes imply product bounds]\label{lem:prefixproduct}
+Let $0<a_1\le\cdots\le a_n\le1$ and $0<b_1\le\cdots\le b_n\le1$. If
+\[
+ \sum_{i=1}^j a_i\ge\sum_{i=1}^j b_i\quad(1\le j<n),
+ \qquad \sum_{i=1}^n a_i=\sum_{i=1}^n b_i,
+\]
+then $\prod_i a_i\ge\prod_i b_i$, with equality only when the two sorted vectors coincide.
+\end{lemma}
+
+\begin{proof}
+This is the logarithmic case of Karamata's inequality~\cite{MOA11}. For a direct proof put $D_j=\sum_{i=1}^j(a_i-b_i)$. The tangent inequality for $\log$ at $a_i$, followed by summation by parts, gives
+\[
+ \sum_{i=1}^n(\log a_i-\log b_i)
+ \ge \sum_{i=1}^n\frac{a_i-b_i}{a_i}
+ =\frac{D_n}{a_n}+\sum_{j=1}^{n-1}D_j
+ \left(\frac1{a_j}-\frac1{a_{j+1}}\right)\ge0.
+\]
+Indeed $D_n=0$, every earlier $D_j$ is nonnegative, and $a$ is increasing in the weak sense. The tangent inequality is strict at any index with $a_i\ne b_i$. Exponentiating gives both conclusions.
+\end{proof}
+
+\begin{theorem}[Majorization from cyclic subadditivity]\label{thm:tailmajorization}
+% Lean status: checked in the stated formal scope; see verification/lean/README.txt for precise scope.
+Let $m\ge2$ and let $v:\Z/m\Z\to\R$ be subadditive, with $v_0=0$ and $v_a+v_{-a}=1$ for $a\ne0$. For every subset $S\subseteq\{1,\ldots,m-1\}$ of size $k$,
+\begin{equation}\label{eq:tailsubsets}
+ \sum_{a\in S}v_a\ge\frac{k(k+1)}{2m}.
+\end{equation}
+In particular, for the sorted values $v_{(1)}\le\cdots\le v_{(m-1)}$,
+\begin{equation}\label{eq:tailmajorization}
+ \sum_{a=1}^k v_{(a)}\ge\frac{k(k+1)}{2m},
+ \qquad \sum_{a=1}^{m-1}v_a=\frac{m-1}{2}.
+\end{equation}
+These inequalities apply to every $v\in P_{m,t}$ for every $t\ge m$.
+\end{theorem}
+
+
+\begin{proof}
+For distinct nonzero residues $a,b$, define
+\[
+ D_{ab}=v_a+v_{b-a}-v_b.
+\]
+Subadditivity gives $D_{ab}\ge0$, and symmetry gives
+$D_{ab}+D_{ba}=v_{b-a}+v_{a-b}=1$. Thus these entries are fractional orientations of the edges of a complete graph, with opposite orientations summing to one.
+Writing $T=\sum_{a=1}^{m-1}v_a$, direct summation gives
+\[
+ \sum_{\substack{b\ne0\\b\ne a}}D_{ab}
+ =(m-2)v_a+(T-v_{-a})-(T-v_a)=m v_a-1.
+\]
+Summing these row sums over $a\in S$, each internal unordered pair contributes one, and all terms going from $S$ to its complement are nonnegative. Hence
+\[
+ m\sum_{a\in S}v_a-k
+ =\binom{k}{2}
+   +\sum_{\substack{a\in S\\b\notin S,\ b\ne0}}D_{ab}
+ \ge\binom{k}{2},
+\]
+which proves~\eqref{eq:tailsubsets}. Choose the $k$ smallest coordinates for the prefix bound. Summing symmetry gives $2T=m-1$. The final assertion follows from Lemma~\ref{lem:cyclictail}.
+\end{proof}
+
+\begin{corollary}[Product bound and equality]\label{cor:tailproduct}
+% Lean status: not formalized as a complete statement.
+For every $m\ge2$, $t\ge m$, and $v\in P_{m,t}$,
+\[
+ \prod_{a=1}^{m-1}v_a\ge\frac{(m-1)!}{m^{m-1}}.
+\]
+Equality holds precisely when the tail values are a permutation of $1/m,\ldots,(m-1)/m$. If $t>m$, equality holds only for $v_a=a/m$ in the original index order.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:tailmajorization} with singleton subsets and symmetry gives $1/m\le v_a\le1-1/m$. Apply Lemma~\ref{lem:prefixproduct} to the sorted tail and the ramp $1/m,\ldots,(m-1)/m$. This proves the product inequality and its equality characterization.
+If $t>m$, any adjacent decrease in such a permutation has size at least $1/m$, whereas~\eqref{eq:tailorder} allows an adjacent decrease of at most $1/t<1/m$. There can be no adjacent decrease, forcing $v_a=a/m$.
+\end{proof}
+
+\begin{theorem}[Optimality on every long saturated-chain face]\label{thm:chaincertificate}\label{cor:fullchainrange}
+% Lean status: not formalized as a complete statement.
+Let $q$ be prime, $2\le m<q/2$, and $t=q-m$. Among all minimal functions for right-hand side $t$ satisfying~\eqref{eq:saturatedchain}, the GMI function uniquely maximizes cut-off volume. After pullback to right-hand side $q-1$, this says
+\[
+ V(\pi)\le V(\pi_{q,m}),
+\]
+with equality only for $\pi=\pi_{q,m}$. The same uniqueness is immediate for $m=1$.
+For $q\ge61$, every function on a long saturated-chain face other than the first two singleton faces satisfies
+\[
+ V(\pi)\le R_3(q)V_q<\frac{631}{1000}V_q<\frac7{10}V_q.
+\]
+\end{theorem}
+\begin{proof}
+The regular coefficient product is $t!/t^t$. Corollary~\ref{cor:tailproduct} gives the minimum possible tail product, uniquely attained at $v_a=a/m$ because $t>m$. Together these are exactly the GMI coefficients. Multiplication by $m$ permutes the nonzero coordinates, preserving their product and volume. When $m=1$, the chain already fixes all coefficients.
+For the final assertion, $m\ge3$ and Lemma~\ref{lem:multorder} gives $R_m(q)\le R_3(q)$. Lemma~\ref{lem:uniformindividual} and $e>\sum_{j=0}^5 1/j!=163/60$ give
+\[
+ R_3(q)\le\frac{30}{29}\frac9{2e^2}
+ <\frac{486000}{770501}<\frac{631}{1000}.
+\]
+\end{proof}
+
+\subsection{The third coefficient gap}
+\begin{theorem}[Separation from the third chain face]\label{thm:thirdchaingap}
+% Lean status: not formalized as a complete statement.
+Let $q\ge7$ be prime and let $x_3$ be the inverse of $3$ modulo $q$. If $\pi\in\ext\M_q$, then
+\[
+ \pi\notin\{\pi_{q,3},\widehat\pi_q\}
+ \quad\Longrightarrow\quad
+ \pi(x_3)\ge\frac4{3(q-4)}.
+\]
+Consequently every extreme function outside
+$\{g_q,h_q,\pi_{q,3},\widehat\pi_q\}$ satisfies
+$\pi(x)\ge1/(q-4)$ for every $x\ne0$.
+\end{theorem}
+\begin{proof}
+Relabel by $p_j=\pi(jx_3)$, so the right-hand side is $t=q-3$. Put $a=p_1$, $\alpha=p_{q-2}$; symmetry gives $p_{q-1}=1-\alpha$. Subadditivity along the regular chain and symmetry give
+\[
+ 1-(t-j)a\le p_j\le ja\quad(1\le j\le t),
+ \qquad \frac{1-a}{2}\le\alpha\le\frac23.
+\]
+The last two bounds follow respectively from the subadditivity slacks
+\[
+ L:=a+2\alpha-1\ge0,\qquad U:=2-3\alpha\ge0.
+\]
+Assume $a<4/[3(t-1)]$. All subadditivity inequalities with positive inputs, except those listed below, have a strictly positive lower bound from this table. Here $i,j\le t$ denote regular indices, and the input order is immaterial.
+\[
+\begin{array}{c|c}
+\text{Inputs or sum}&\text{Lower bound on slack}\\\hline
+ i+j=t+1&4/3-(t-1)a\\
+ i+j=t+2&3/2-(t-3/2)a\\
+ i+j>q&2-(t-3)a\\
+ (j,q-2),\ 3\le j\le t&3/2-(t-3/2)a\\
+ (j,q-1),\ 2\le j\le t&4/3-(t-1)a
+\end{array}
+\]
+Each bound is positive: at the assumed upper bound for $a$, the second is $(t+3)/[6(t-1)]>0$ and the third is $2(t+3)/[3(t-1)]>0$. Pairs summing to $q$ have positive slack because the output is zero and the inputs are nonzero.
+
+The possible tight inequalities are therefore: regular pairs with sum at most $t$; the symmetry pair $(q-2,q-1)$; the two pairs $(1,q-2)$ and $(q-2,q-2)$, both with slack $L$; and the pair $(q-1,q-1)$, with slack $U$. Pairs involving zero are identities. The first two classes are tight at both endpoints of the chain edge in Proposition~\ref{prop:modifiedthree}. The $L$ rows are tight at its lower endpoint, and the $U$ row at its upper endpoint. Moreover $L$ and $U$ cannot both vanish, since that would require $a=-1/3$.
+
+Choose the lower endpoint if $L=0$, and the upper endpoint otherwise. Every defining inequality tight at $p$ is tight at the chosen endpoint; nonnegativity inequalities at nonzero coordinates are strictly slack. Lemma~\ref{lem:obstruction} forces an extreme $p$ to equal that endpoint. This proves the claimed gap.
+
+For the final assertion, take $r\in\{1,\ldots,q-1\}$ with $rx=q-1$ modulo $q$. If $r\le q-4$, then $r\pi(x)\ge1$ proves the bound. The cases $r=q-1,q-2,q-3$ are covered by Theorem~\ref{thm:coefficient-gap} and the new gap, respectively; each of their bounds is at least $1/(q-4)$ for $q\ge7$.
+\end{proof}
+
+This separation theorem uses extremality to exclude a whole neighborhood of the third chain face. It does not establish the high-volume structural target: the resulting coefficient bounds still need to be converted into a uniform product bound for the remaining extreme functions.
+
+\subsection{Tail products without saturation}\label{sec:chainstability}
+The tail bound needed below does not require a saturated regular chain. A separate quantitative stability estimate is retained in the companion.
+
+\begin{proposition}[Tail product without chain saturation]\label{prop:unsaturatedtail}
+% Lean status: not formalized as a complete statement.
+Let $q$ be prime, $2\le m<q/2$, $t=q-m$, and $x_m=m^{-1}\bmod q$. For $\pi\in\M_q$, write $p_j=\pi(jx_m)$ and $a=p_1$. If $a\le1/m$, the tail $v_r=p_{q-r}$, $1\le r<m$, satisfies
+\[
+ \prod_{r=1}^{m-1}v_r\ge\frac{(m-1)!}{m^{m-1}}.
+\]
+\end{proposition}
+\begin{proof}
+Symmetry gives $v_r+v_{m-r}=1$, and tail subadditivity gives $v_r+v_s\ge v_{r+s}$ when $r+s<m$. For $b<r$, subadditivity and $p_{r-b}\le(r-b)a$ give
+$v_b\le v_r+(r-b)a$.
+Set
+\[
+ w_r=\frac{v_r+ra}{1+ma}\quad(1\le r<m),\qquad w_0=0,\quad w_m=1.
+\]
+These inequalities make $w$ nondecreasing, subadditive for sums at most $m$, and symmetric about $m$. For $r+s<m$, its subadditivity slack $\sigma=w_r+w_s-w_{r+s}$ lies between zero and $\min(w_r,w_s)\le1/2$. The corresponding $v$ slack is $(1+ma)\sigma\le1$. Symmetry then makes every wrapped subadditivity slack of $v$ nonnegative, as in Lemma~\ref{lem:cyclictail}. Thus $v$, extended by $v_0=0$, is subadditive on $\Z/m\Z$. Theorem~\ref{thm:tailmajorization}, followed by Lemma~\ref{lem:prefixproduct}, yields the product bound.
+\end{proof}
+
+\subsection{A uniform certificate from two cyclic blocks}\label{sec:twoblocks}
+For $x_m=m^{-1}\bmod q$, put $S_{q,m}=\{\pi\in\M_q:\pi(x_m)\le1/m\}$. On the following subregion of this slab, both coefficient blocks satisfy cyclic majorization. The companion discusses the stronger product question on the full slab.
+\begin{theorem}[Two cyclic blocks]\label{thm:twoblocks}
+% Lean status: not formalized as a complete statement.
+Let $q$ be prime, $2\le m<q/2$, $t=q-m$, and $p_j=\pi(jx_m)$ for $\pi\in\M_q$. Suppose
+\[
+ p_1\le1/m,\qquad
+ p_i+p_j-p_{i+j}\le1\quad(i,j\ge1,\ i+j<t).
+\]
+Then
+\[
+ \prod_{j=1}^t p_j\ge\frac{t!}{t^t},\qquad
+ V(\pi)\le R_m(q)V_q.
+\]
+In particular, for prime $q\ge61$ and $3\le m<q/2$, every such function has volume below $0.631V_q$. No extremality or chain saturation is required.
+\end{theorem}
+\begin{proof}
+Define $u_0=0$ and $u_j=p_j$ for $1\le j<t$, as a function on $\Z/t\Z$. Symmetry gives $u_j+u_{t-j}=1$. Nonwrapped subadditivity is inherited from $p$. For $i+j>t$, put $r=t-i$ and $s=t-j$, so $r+s<t$. The wrapped slack is
+\[
+ u_i+u_j-u_{i+j-t}
+ =1-(p_r+p_s-p_{r+s})\ge0.
+\]
+For $i+j=t$, the slack is one, and zero inputs give identities. Thus $u$ is cyclically subadditive. Theorem~\ref{thm:tailmajorization} and its logarithmic product argument apply with group order $t$, even when $t$ is composite, and give
+$\prod_{j=1}^{t-1}p_j\ge(t-1)!/t^{t-1}=t!/t^t$. Since $p_t=1$, this is the stated regular product bound. Proposition~\ref{prop:unsaturatedtail} supplies the other block's product bound. Their product is the coefficient product of $\pi_{q,m}$. The final assertion follows from Theorem~\ref{thm:chaincertificate}.
+\end{proof}
+
+\begin{corollary}[Automatic cyclic blocks and complete large-multiplier slabs]\label{cor:automaticslab}
+% Lean status: not formalized as a complete statement.
+Let $q$ be prime, $2\le m<q/2$, $t=q-m$, and $p_j=\pi(jx_m)$ for $\pi\in\M_q$. If
+\[
+ p_1\le\min\left\{\frac2t,\frac1m\right\},
+\]
+then
+\[
+ \prod_{j=1}^t p_j\ge\frac{t!}{t^t},\qquad
+ V(\pi)\le R_m(q)V_q.
+\]
+In particular, if $q/3\le m<q/2$, the ordinary $m$-cut maximizes volume throughout the entire slab $S_{q,m}$ for every prime $q$. Uniqueness is not asserted here.
+\end{corollary}
+\begin{proof}
+Set $a=p_1$. For positive $i,j$ with $i+j<t$, subadditivity along the generator gives $p_i\le ia$, $p_j\le ja$, and $p_{t-i-j}\le(t-i-j)a$. Symmetry then gives
+\[
+ 0\le p_i+p_j-p_{i+j}
+ \le ia+ja-\bigl(1-(t-i-j)a\bigr)=ta-1.
+\]
+Thus $a\le2/t$ makes all the upper-slack inequalities of Theorem~\ref{thm:twoblocks} automatic. The other assumption supplies its tail hypothesis. If $m\ge q/3$, then $t\le2m$, so $1/m\le2/t$ and every function in $S_{q,m}$ meets both conditions. The ordinary $m$-cut belongs to this slab and attains the bound.
+\end{proof}
+
+For $m<q/3$, the corollary covers $1/t\le p_1\le2/t$, allowing a chain deficit $tp_1-1$ as large as one. Any failure of the remaining regular-block target must therefore have
+\[
+ 2\le m<q/3,\qquad \frac2{q-m}<p_1\le\frac1m.
+\]
+Corollary~\ref{cor:automaticslab} is the bound used in the global proofs.
+
+\begin{corollary}[Localization of a high-volume extreme competitor]\label{cor:highvolumeminimum}
+% Lean status: not formalized as a complete statement.
+Let $q\ge11$ be prime and let $\pi\in\ext\M_q\setminus\{g_q,h_q\}$ satisfy $V(\pi)>R_3(q)V_q$. Then
+\[
+ \pi(x)\ge\frac2{q-1}\quad\text{for every nonzero }x\ne x_2,
+ \qquad
+ \pi(x_2)\ge\frac3{2(q-3)}.
+\]
+More precisely, for every $3\le m<q/2$,
+\[
+ \pi(x_m)>\min\left\{\frac2{q-m},\frac1m\right\}.
+\]
+\end{corollary}
+\begin{proof}
+The strict directional bounds follow from Corollary~\ref{cor:automaticslab} and $R_m(q)\le R_3(q)$. To obtain the coordinate statement, let $r\in\{1,\ldots,q-1\}$ satisfy $rx=q-1$ modulo $q$. If $r\le(q-1)/2$, subadditivity gives $\pi(x)\ge1/r\ge2/(q-1)$. Otherwise write $r=q-m$. For $m\ge3$, both $2/(q-m)$ and $1/m$ are at least $2/(q-1)$. The cases $m=1,2$ are precisely the first two coefficient gaps of Theorem~\ref{thm:coefficient-gap}.
+\end{proof}
+
+This narrows the possible high-volume extreme competitors but does not yet bound their products. In particular, the weaker lower bound at $x_2$ is retained explicitly; it cannot be replaced by $2/(q-1)$ using the present argument. Section~\ref{sec:uniformpair} turns this localization into a uniform outside-volume bound.
+
+\section{Global optimality of two and three cuts}\label{sec:globalproofs}
+The remaining task is a comparison of two numbers: how much a candidate cut adds, and how much any competing extreme cut could add. Figure~\ref{fig:proofroute} summarizes this argument for triples. The structural lemmas supply the competitor bound; the overlap lemmas supply the candidate bound.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small]
+ \node[draw=cutblue,fill=cutblue!5,rounded corners,align=center,text width=4.8cm,minimum height=1.05cm] (candidate) at (0,0)
+ {\textbf{Candidate collection}\\third volume minus overlaps};
+ \node[draw=cutorange,fill=cutorange!5,rounded corners,align=center,text width=4.8cm,minimum height=1.05cm] (competitor) at (6,0)
+ {\textbf{Competing extreme cuts}\\coefficient gaps and product bounds};
+ \node[draw=black!40,align=center,text width=10.8cm,minimum height=1.05cm] (comparison) at (3,-1.9)
+ {Replacement gap $>$ overlap loss\\$R_3(q)-\mathcal B_q>1/50> L_q$ \quad ($q\ge101$)};
+ \node[draw=cutgreen,fill=cutgreen!6,rounded corners,align=center,text width=10.8cm,minimum height=.8cm] (conclusion) at (3,-3.65)
+ {Global triple optimality, then extension to all minimal functions};
+ \draw[->,thick,cutblue] (candidate.south)--(1,-1.35);
+ \draw[->,thick,cutorange] (competitor.south)--(5,-1.35);
+ \draw[->,thick] (comparison.south)--(conclusion.north);
+\end{tikzpicture}
+\caption{The comparison underlying the global triple proof. The left branch controls overlap geometrically; the right branch uses extremality to bound every outside cut. Once the replacement gap exceeds the overlap loss, the candidate wins. The finite orders are handled by exact rational comparisons.}
+\label{fig:proofroute}
+\end{figure}
+
+
+\subsection{A sharp volume bound from the smallest coefficient}\label{sec:middleprefix}\label{sec:uniformpair}
+
+Sorting the coefficients puts the smallest one at index $1$. We want to keep its value in the product comparison, so we need a sum inequality that starts at index $2$.
+
+\begin{theorem}[Middle prefixes of a subadditive sequence]\label{thm:middleprefix}
+Let $d\ge4$ be even and let $p_1,\ldots,p_d$ be real numbers satisfying $p_{i+j}\le p_i+p_j$ for positive $i,j$ with $i+j\le d$. Then
+\begin{equation}\label{eq:middleprefix}
+ \sum_{j=2}^L p_j\ \ge\ \frac{p_d}{d}\sum_{j=2}^L j
+ \qquad(2\le L\le d-2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $p_0=0$ and subtract the line through the origin and $(d,p_d)$. The differences $x_j=p_j-jp_d/d$ are subadditive and $x_d=0$. Suppose $L$ is the first index with $\sum_{j=2}^L x_j<0$. Every suffix ending at $L$ then has negative sum, since the discarded prefix has nonnegative sum. In particular $x_L<0$. Pair each suffix with its reversal to obtain
+\[
+ (L-a+1)x_{a+L}\le\sum_{i=a}^L(x_i+x_{a+L-i})
+ =2\sum_{i=a}^L x_i<0
+ \qquad(2\le a\le L,\ a+L\le d).
+\]
+Thus every index from $L+2$ through $\min(2L,d)$ has negative value.
+
+We claim that $x_n<0$ for every even $n$ from $L+2$ through $d$. Beyond the interval just proved, use strong induction. At $2L+2$ add the indices $L$ and $L+2$. For $2L+4\le n\le4L$, add two copies of $n/2$, which belongs to the interval. For $n>4L$, add $2L$ and the smaller even index $n-2L$. In each case subadditivity gives strict negativity. Taking $n=d$ contradicts $x_d=0$.
+\end{proof}
+
+The parity restriction matters. For odd $d\ge5$, the sequence $p_j=j\bmod 2$ is subadditive and fails~\eqref{eq:middleprefix} at $L=2$.
+
+\begin{theorem}[Sharp volume bound with a coefficient floor]\label{thm:floor}
+Let $q\ge5$ be prime, $d=q-1$, and $1/d\le a\le2/d$. Then
+\[
+ \max_{\substack{\pi\in\M_q\\\pi(x)\ge a\ (x\ne0)}}\frac{V(\pi)}{V_q}
+ =\frac{(1/d)(1-1/d)}{a(1-a)}.
+\]
+A feasible function attains equality exactly when its sorted nonzero-coordinate values are
+\[
+ a,\quad 2/d,\ 3/d,\ \ldots,\ (d-2)/d,\quad 1-a,\quad 1.
+\]
+\end{theorem}
+\begin{proof}
+Sort the nonzero-coordinate values as $f_1\le\cdots\le f_d$ and set $f_0=0$. By~\cite[Theorem 3.1]{BCDSZ19}, $f\in\M_q$. Thus $f_d=1$ and $f_j+f_{d-j}=1$. Theorem~\ref{thm:middleprefix} compares every prefix of $(f_2,\ldots,f_{d-2})$ with the corresponding prefix of $(j/d)_{j=2}^{d-2}$. The totals agree by symmetry. Lemma~\ref{lem:prefixproduct} gives
+\[
+ \prod_{j=1}^d f_j\ge f_1(1-f_1)\prod_{j=2}^{d-2}\frac jd
+ \ge a(1-a)\prod_{j=2}^{d-2}\frac jd,
+\]
+since $a\le f_1\le1/2$. The simplex formula gives the upper bound, and strictness in the product comparison gives the stated equality condition.
+
+For attainment, use the displayed values in residue order, with value zero at the origin. This changes only entries $1,d-1$ of $g_q$ and preserves symmetry. In a sum of positive indices without wraparound, the output cannot be $1$, and a decreased input at $d-1$ can only be paired with $1$, giving equality. With wraparound the original slack is $q/d$ and the change is at most $3/d$. This proves subadditivity and hence minimality.
+\end{proof}
+
+For example, the floor $a=1/(q-3)$ permits a ratio of $(q-2)(q-3)^2/[(q-1)^2(q-4)]\to1$. In contrast, increasing the floor to $3/[2(q-3)]$ gives a limiting ratio of $2/3$. This is where the localization of extreme competitors enters.
+
+\begin{corollary}[Outside volume for pairs]\label{thm:uniformoutside}
+For prime $q\ge11$ and $\pi\in\ext\M_q\setminus\{g_q,h_q\}$,
+\[
+ \frac{V(\pi)}{V_q}\le\max\{R_3(q),\kappa_q\},
+ \qquad \kappa_q=\frac{4(q-2)(q-3)^2}{3(q-1)^2(2q-9)}<\frac23.
+\]
+\end{corollary}
+\begin{proof}
+If the ratio exceeds $R_3(q)$, Corollary~\ref{cor:highvolumeminimum} gives the floor $3/[2(q-3)]\le2/(q-1)$. Substitute it into Theorem~\ref{thm:floor}. The strict inequality reduces to $3q^2-22q+27>0$.
+\end{proof}
+
+\begin{theorem}[Unique optimal pair]\label{thm:globalpair}
+% Lean status: not formalized as a complete statement.
+For every prime $q\ge5$, the only maximizing pairs in $\M_q^2$ are $(g_q,h_q)$ and $(h_q,g_q)$.
+\end{theorem}
+
+
+\begin{proof}
+For $q\ge61$, Theorem~\ref{thm:chaincertificate} gives $R_3(q)<0.631$. Combining Corollary~\ref{thm:uniformoutside} and Proposition~\ref{prop:finite-reduction}, we obtain, for every extreme $\pi$ outside the pair,
+\[
+ V(\pi)<\frac23V_q<\frac7{10}V_q<\vol(Q_{h_q}\setminus Q_{g_q}).
+\]
+For each prime $17\le q<61$, exact evaluation by~\eqref{eq:divided} gives
+\[
+ \frac{\vol(Q_{h_q}\setminus Q_{g_q})}{V_q}>\max\{R_3(q),\kappa_q\}.
+\]
+In both ranges Proposition~\ref{prop:certificate} excludes every other extreme pair. For $q=5$ the direct calculation in Proposition~\ref{prop:smallthree} below proves the claim. For $q=7,11,13$, Section~\ref{sec:computations} verifies a unique winning extreme pair and a strict improvement over one cut. In every case Corollary~\ref{cor:unique} excludes all other minimal-function pairs.
+\end{proof}
+
+\subsection{The best third choice and global triple optimality}\label{sec:thirdchoice}
+Fix the first two cuts and define
+\[
+ \Delta_q(\pi)=\vol\bigl(Q_\pi\setminus(Q_{g_q}\cup Q_{h_q})\bigr).
+\]
+This is a convex function of $\pi$, since it is the three-cut union volume with two arguments fixed, minus a constant. Hence a maximum is attained at an extreme function. We now sharpen the individual-volume bound sufficiently to identify the best third choice. The same bound also proves global triple optimality.
+
+\begin{theorem}[A uniform gap after the first three cuts]\label{thm:outsidethree}
+% Lean status: not formalized as a complete statement.
+For every prime $q\ge17$,
+\[
+ M_q^{(3)}:=\max_{\pi\in\ext\M_q\setminus\{g_q,h_q,\pi_{q,3}\}}
+ \frac{V(\pi)}{V_q}<\min\left\{\frac45R_2(q),\frac35\right\}.
+\]
+Consequently $\limsup_{q\to\infty,\ q\text{ prime}} M_q^{(3)}\le8/(5e)<9/(2e^2)$.
+\end{theorem}
+\begin{proof}
+Write $d=q-1$ and set
+\[
+ a_3=\frac4{3(q-4)},\quad t_3=q-3,\quad b_3=\frac3{t_3}-a_3,
+\]
+\[
+ a_2=\frac3{2(q-3)},\quad t_2=q-2,\quad c_2'=\frac2d,
+ \quad b_2=\frac6{t_2}-a_2-c_2'.
+\]
+Define the product factors
+\begin{align*}
+ K_{3,q}&=\frac{\prod_{j=1}^2(j/t_3)(1-j/t_3)}
+ {a_3(1-a_3)b_3(1-b_3)},\\
+ K_{2,q}&=\frac{\prod_{j=1}^3(j/t_2)(1-j/t_2)}
+ {a_2(1-a_2)c_2'(1-c_2')b_2(1-b_2)},\\
+ K_{0,q}&=\frac{d-1}{2(d-2)}.
+\end{align*}
+We prove the explicit bound
+\begin{equation}\label{eq:outside-three-bound}
+ M_q^{(3)}\le\mathcal B_q:=\max\left\{
+ R_4(q),\ \frac{8(q-3)^2}{9((q-3)^2-1)}R_3(q),\
+ R_3(q)K_{3,q},\ R_2(q)K_{2,q},\ K_{0,q}\right\}.
+\end{equation}
+The second entry handles the modified cut $\widehat\pi_q$. Consider any other extreme competitor with volume greater than $R_4(q)V_q$. For every multiplier $m\ge4$ with $m<q/2$, Corollary~\ref{cor:automaticslab} and $R_m(q)\le R_4(q)$ force its inverse-multiplier coefficient above the automatic-block threshold. As in Corollary~\ref{cor:highvolumeminimum}, the coefficient gaps at the remaining directions give
+\begin{equation}\label{eq:three-direction-floors}
+ \pi(x_3)\ge a_3,\qquad \pi(x_2)\ge a_2,\qquad
+ \pi(x)\ge2/d\quad(x\ne0,x_2,x_3).
+\end{equation}
+Here the first inequality uses Theorem~\ref{thm:thirdchaingap}, which is why $\widehat\pi_q$ was handled separately.
+
+\emph{Case 1: $\pi(x_3)\le2/(q-3)$.}
+The automatic two-block theorem applies with $m=3$. All regular coefficients are at least $a_3$, since $a_3\le a_2\le2/d$. Sort the $t_3-1$ regular coefficients other than the endpoint $1$. They satisfy the cyclic-majorization prefix bounds of Theorem~\ref{thm:tailmajorization}, and their sorted entries at indices $j$ and $t_3-j$ sum to one. In the comparison ramp $j/t_3$, replace its first two entries by $a_3,b_3$ and its last two by their reflected complements. This vector is increasing because $1/t_3\le a_3\le3/(2t_3)$; its first prefix uses the coefficient floor, and all subsequent lower-half prefixes equal the usual ramp prefixes. Symmetry supplies the upper half. Lemma~\ref{lem:prefixproduct} therefore improves the regular-block product bound by the factor $1/K_{3,q}$. Keeping the tail-product bound gives $V(\pi)/V_q\le R_3(q)K_{3,q}$.
+
+\emph{Case 2: $\pi(x_3)>2/(q-3)$ and $\pi(x_2)\le2/(q-2)$.}
+Apply the automatic blocks with $m=2$. Every coefficient is at least $a_2$, and all but possibly $\pi(x_2)$ are at least $c_2'=2/d$. Thus the first two sorted regular entries are at least $a_2,c_2'$, respectively. Replace the first three ramp entries by $a_2,c_2',b_2$ and reflect them at the other end. This is increasing, and its first two prefixes are valid lower bounds; all prefixes from the third onward in the lower half are unchanged. To check the ordering, write $t=t_2$: then
+\[
+ c_2'-a_2=\frac{t-7}{2(t^2-1)},\quad
+ b_2-c_2'=\frac{t^2+5t-12}{2t(t^2-1)},\quad
+ a_2+c_2'-\frac3t=\frac{t^2-t+6}{2t(t^2-1)}.
+\]
+Also $b_2\le4/t$. Lemma~\ref{lem:prefixproduct}, followed by the tail bound, gives $V(\pi)/V_q\le R_2(q)K_{2,q}$.
+
+\emph{Case 3: both inverse-direction coefficients exceed these thresholds.}
+Now every nonzero coefficient is at least $2/d$. Theorem~\ref{thm:floor} with $a=2/d$ gives $V(\pi)/V_q\le K_{0,q}$. This completes~\eqref{eq:outside-three-bound}.
+
+\emph{Comparing the five bounds.}
+For $K_{3,q}$ and $K_{2,q}$ we can ignore the reflected factors when seeking an upper bound. Indeed, the replacements increase the lower prefix sums and preserve the total of the replaced entries. Reversing and taking complements preserves these comparisons, since a prefix of the reflection subtracts a suffix from its length. Thus Lemma~\ref{lem:prefixproduct} shows that the reflected product can only increase.
+
+Scale the first two entries in Case~1 by $t=t_3\ge14$. They become $u=4t/[3(t-1)]$ and $3-u$. Since $4/3<u\le3/2$, we get $K_{3,q}\le2/[u(3-u)]<9/10$. In Case~2 the three entries scaled by $t=t_2\ge15$ are
+\[
+ u=\frac{3t}{2(t-1)},\qquad v=\frac{2t}{t+1},\qquad
+ w=6-u-v=\frac52+\frac{t-7}{2(t^2-1)}.
+\]
+Hence $uv>3$, $w>5/2$ and $K_{2,q}\le6/(uvw)<4/5$.
+
+The modified cut has factor $8t_3^2/[9(t_3^2-1)]<9/10$. Recall $b(t)=(1+1/t)^t$ from Lemma~\ref{lem:multorder}. Since $b$ increases to $e$ and $b(13)>259/100$,
+\[
+ \frac{9R_3(q)}{10R_2(q)}=\frac{81}{40b(q-3)}<\frac45,\qquad
+ \frac{R_4(q)}{R_2(q)}=\frac{16}{3b(q-4)b(q-3)}<\frac45.
+\]
+Finally $K_{0,q}\le15/28<8/(5e)<4R_2(q)/5$, since $R_2(q)=2/b(q-2)$. This proves $\mathcal B_q<4R_2(q)/5$. For $q\ge29$, $b(q-2)\ge b(27)>8/3$ also gives $\mathcal B_q<3/5$. At $q=17,19,23$ direct substitution in~\eqref{eq:outside-three-bound} gives the same strict bound.
+\end{proof}
+
+\begin{corollary}[A uniform replacement margin]\label{cor:thirdreplacement}
+For every prime $q\ge17$, $R_3(q)-\mathcal B_q>1/50$.
+\end{corollary}
+\begin{proof}
+Since $e<87/32$ (sum through $1/6!$ and bound the remaining tail by $8/(7\cdot7!)$),
+\[
+ R_3(q)-\mathcal B_q>
+ R_2(q)\left(\frac9{4b(q-3)}-\frac45\right)>
+ \frac{64}{87}\left(\frac{72}{87}-\frac45\right)>\frac1{50}.
+\]
+\end{proof}
+
+\begin{corollary}[Individual ranking]\label{cor:rank}
+For every prime $q\ge7$, the three largest individual volumes among extreme functions are attained uniquely, in decreasing order, by $g_q,h_q,\pi_{q,3}$.
+\end{corollary}
+\begin{proof}
+For $q\ge17$ combine Lemma~\ref{lem:multorder} with Corollary~\ref{cor:thirdreplacement}. For $q=7,11,13$ sort the complete lists in Table~\ref{tab:pairs} by the reciprocal coefficient product. The first three positions have the asserted order and no ties.
+\end{proof}
+
+Individual ranking leaves one issue. The third cut loses some of its volume to overlap, whereas a competing cut might add nearly all of its volume. We now compare this loss with the replacement margin.
+
+\begin{theorem}[Unique optimal triple and third choice]\label{thm:globalthree}
+% Lean status: not formalized as a complete statement.
+For every prime $q\ge7$, the maximizing tuples in $\M_q^3$ are precisely the permutations of $(g_q,h_q,\pi_{q,3})$. In particular, with $g_q,h_q$ fixed,
+\[
+ \Delta_q(\pi)<\Delta_q(\pi_{q,3})\qquad(\pi\in\M_q,\ \pi\ne\pi_{q,3}).
+\]
+Moreover,
+\[
+ \lim_{\substack{q\to\infty\\q\text{ prime}}}\frac{\OPT_3(q)}{V_q}
+ =1+\frac2e+\frac9{2e^2}.
+\]
+\end{theorem}
+
+
+\begin{proof}
+For $q\ge23$, Theorem~\ref{thm:globalpair} and Proposition~\ref{prop:certificate} reduce the proof to
+\[
+ \Delta_q(\pi_{q,3})>\mathcal B_q V_q.
+\]
+Indeed, deleting any outside cut leaves a pair of volume at most $\OPT_2(q)$, even if the competing triple omits both $g_q$ and $h_q$. The bound on the deleted cut comes from~\eqref{eq:outside-three-bound}.
+
+For $q\ge101$, only the overlaps of the third cut with the first two enter this gain. By Lemma~\ref{lem:symmetricoverlap},
+\[
+ \frac{\Delta_q(\pi_{q,3})}{V_q}\ge R_3(q)-L_q,\qquad
+ L_q:=\sum_{j=1}^2\sqrt{R_j(q)R_3(q)}\,
+ e^{-D(\pi_{q,j},\pi_{q,3})/2}.
+\]
+Using $R_2<3/4$, $R_3<631/1000$ and~\eqref{eq:three-distance-lower}, we obtain
+\[
+ L_q<\frac45e^{-11/2}+\frac7{10}e^{-7}
+ <\frac{20}{41}\left(\frac{500}{1359}\right)^5
+ +\frac7{10}\left(\frac{500}{1359}\right)^7<\frac1{50}.
+\]
+Here $e>1359/500$ and $\sqrt e>41/25$ follow by summing $1/j!$ through $j=8$. Corollary~\ref{cor:thirdreplacement} gives the required gain.
+For the sixteen primes $29\le q<101$, use~\eqref{eq:triplelower} with $g=g_q$, $h=h_q$ and $t=\pi_{q,3}$. The exact rational checks in Section~\ref{sec:computations} give
+\[
+ \frac{U_{gt}+U_{ht}-V(g)-V(h)-V(t)}{V_q}-\mathcal B_q
+ >\frac1{50}.
+\]
+The smallest left-hand side occurs at $q=29$. At $q=23$ the same expression exceeds $1/1000$, which also suffices.
+
+For $q=7,11,13,17,19$, Section~\ref{sec:computations} verifies that the proposed triple uniquely maximizes volume among extreme subsets of size at most three. Corollary~\ref{cor:unique} now gives the classification over all minimal functions. Fixing $g_q,h_q$ leaves only $\pi_{q,3}$ as the maximizing third entry. The limit follows from Theorem~\ref{thm:fixedadditivity}.
+\end{proof}
+
+\begin{proposition}[The prime orders below seven]\label{prop:smallthree}
+% Lean verifies these statements under the group conditions in Tiny.lean and Five.lean.
+With right-hand side normalized to $q-1$, the remaining prime orders satisfy
+\[
+ \OPT_k(2)=\OPT_k(3)=1\quad(k\ge1),\qquad
+ \OPT_k(5)=\frac7{12}\quad(k\ge2).
+\]
+At $q=5$ the first two multiplicative cuts already attain the optimum for any larger cut budget, and the $3$-cut repeats the $2$-cut.
+\end{proposition}
+\begin{proof}
+For $q=2$, normalization forces the only nonzero coefficient to be $1$. For $q=3$, symmetry forces the coefficient vector $(1/2,1)$. Their simplex volumes are both one, and there is only one minimal function in each case.
+
+For $q=5$, symmetry writes every minimal coefficient vector as
+\[
+ a(s)=(s,1/2,1-s,1).
+\]
+Subadditivity at $(1,1)$ and $(3,3)$ gives $1/4\le s\le2/3$. Both endpoints are feasible, namely $g_5$ and $h_5$, so the entire interval is feasible. Also $\pi_{5,3}=h_5$ by direct substitution.
+
+In fact, let $l$ and $u$ be the smallest and largest parameters in any nonempty selection. Its union volume is exactly
+\[
+ \frac{1}{12l}+\frac{1}{12(1-u)}.
+\]
+Indeed, $a(s)\cdot z$ has slope $z_1-z_3$ in $s$. On $z_1\ge z_3$, the union therefore agrees with $Q_{a(l)}$. The substitution $w_1=z_1-z_3$, with all other coordinates unchanged, has determinant one and gives the simplex with coefficients $(l,1/2,1,1)$. Its volume is $1/(12l)$. On $z_3>z_1$ the union agrees with $Q_{a(u)}$, so this part has volume
+$1/(12u(1-u))-1/(12u)=1/(12(1-u))$.
+The sum is at most $7/12$, with equality precisely when $l=1/4$ and $u=2/3$. This also proves uniqueness of the optimal pair.
+\end{proof}
+
+\section{The fourth cut and the limits of the multiplier rule}\label{sec:four}
+Write $A_k=\{\pi_{q,1},\ldots,\pi_{q,k}\}$ and $Q(A)=\bigcup_{\pi\in A}Q_\pi$.
+Individual rankings alone do not settle the selection problem. At the next step the ranking can give the wrong answer in either direction. For large $q$ the modified third cut beats the fourth cut individually but adds little to $A_3$. At $q=11$ the fifth cut is individually weaker than the fourth but adds more.
+
+\begin{theorem}[Unique optimal quadruple]\label{thm:four}
+For every prime $q\ge7$, the unique optimal collection of four minimal functions, up to permutation, is
+\[
+ \begin{cases}
+ \ext\M_7 & q=7,\\
+ A_3\cup\{\pi_{11,5}\}& q=11,\\
+ A_4 & q\ge13.
+ \end{cases}
+\]
+In particular the optimal triple extends uniquely to the optimal quadruple, and
+$\OPT_4(q)/V_q\to 1+2/e+9/(2e^2)+32/(3e^3)$.
+\end{theorem}
+
+We prove the theorem for $q\ge29$ by isolating one exceptional competitor. Put $H=\widehat\pi_q$ from Proposition~\ref{prop:modifiedthree}. We bound the individual volume of every extreme cut outside $A_4\cup\{H\}$. For $H$ itself we must account for its overlap with the ordinary third cut.
+
+\subsection{A second coefficient bound on the regular block}
+Fix $m\in\{2,3,4\}$, put $t=q-m$ and write $p_i=\pi(ix_m)$, $v_s=p_{q-s}$ for $1\le s<m$. The indices $0,\ldots,t$ form the regular block. We use the equivalent form of subadditivity
+\[
+ p_i+p_j+p_k\ge1\qquad(i+j+k\equiv t\pmod q),
+\]
+obtained by symmetry. In particular an equality in this display is a tight subadditivity row.
+
+\begin{lemma}[A tight row away from the chain]\label{lem:fourwitness}
+Let $q\ge29$ be prime and $\pi$ extreme with $p_1\le2/t$. If $\pi$ is outside the saturated $m$-chain face, then there are regular indices satisfying at least one of
+\begin{align}
+ i+j=t-s,\quad &p_i+p_j\ge1+1/m\qquad(1\le s<m),\label{eq:witnesspair}\\
+ i+j+k=t-m,\quad &p_i+p_j+p_k=2.\label{eq:witnesstriple}
+\end{align}
+\end{lemma}
+\begin{proof}
+The tail is cyclically subadditive by the proof of Proposition~\ref{prop:unsaturatedtail}, since $2/t\le1/m$. Thus $v_s\ge1/m$ by Theorem~\ref{thm:tailmajorization}. A tight triple of regular indices has index sum $t$ or $t+q$. In the latter case replace each index $i$ by $t-i$ to get~\eqref{eq:witnesstriple}. With one tail index $q-s$, the two regular indices sum to $t+s$. Reflecting both gives~\eqref{eq:witnesspair} with value $1+v_s$.
+
+Suppose neither witness exists. All tight regular triples are then tight on the entire chain face. We show that one point on this face shares all remaining tight rows. Two tail indices $q-a,q-b$ require the regular index $a+b-m\ge0$. Three tail indices require $a+b+c=m$. If $a+b=m$ the row is symmetry. For $m=2$ this exhausts the possibilities. For $m=3,4$ put $\alpha=v_{m-1}$, so $v_1=1-\alpha$ and $v_2=1/2$ when $m=4$. The remaining possible slacks are
+\[
+\begin{array}{c|cc|c}
+m&\multicolumn{2}{c|}{\text{two tail indices}}&\text{three tail indices}\\\hline
+3 & p_1+2\alpha-1 & & 2-3\alpha\\
+4 & p_1+\alpha-1/2 & p_2+2\alpha-1 & 3/2-2\alpha .
+\end{array}
+\]
+A zero in the last column forces both applicable earlier slacks to be positive. On the chain, the two-tail slacks vanish together at the lower endpoint and the three-tail slack vanishes at the upper endpoint. Indeed, Lemma~\ref{lem:tailpolytope} gives the intervals
+\[
+ [(1-1/t)/2,2/3]\quad(m=3),\qquad
+ [1/2-1/t,3/4]\quad(m=4).
+\]
+Choose the upper endpoint if the last column vanishes, and the lower endpoint otherwise. For $m=2$ take the unique chain point. The chosen point shares every tight inequality, contradicting Lemma~\ref{lem:obstruction}.
+\end{proof}
+
+\begin{lemma}[Regular coefficients beyond the first]\label{lem:fourfloor}
+Under the hypotheses of Lemma~\ref{lem:fourwitness}, outside the chain face,
+\[
+ tp_1\ge1+1/m,\qquad
+ tp_j\ge B_m\quad(2\le j<t),\qquad
+ (B_2,B_3,B_4)=(3,5/2,2).
+\]
+\end{lemma}
+\begin{proof}
+Write $P_i=tp_i$. Then $P_i\le iP_1\le2i$ on the regular block. Applying the first inequality to either witness gives $P_1\ge1+1/m$.
+
+First let $j=2$ or $3$. If $P_j<B_m$, write $i=kj+r$ with $0\le r<j$. With $\lambda=B_m/j$ we have
+\[
+ P_i\le kP_j+2r\le \lambda i+(2-\lambda)(j-1).
+\]
+For the pair witness this bounds the sum by $\lambda(t-1)+2(2-\lambda)(j-1)$, strictly below $(1+1/m)t$. For the triple it gives at most $\lambda(t-m)+3(2-\lambda)(j-1)<2t$. To see the first comparison, for $j=3$ the bound is at most $t+3$, and for $j=2$ it is respectively $3t/2-1/2$, $5t/4+1/4$ and $t+1$. The second follows from $\lambda\le3/2$ and $t\ge25$. Both contradict Lemma~\ref{lem:fourwitness}.
+
+For $4\le j\le t/2$ write $t=kj+r$ with $0\le r<j$. Then $k(j-3)\ge r$: for $j=4$ we have $k\ge6$, and for $j\ge5$ we have $2(j-3)\ge j-1$. Thus $P_j<3$ would give
+\[
+ t=P_t\le kP_j+2r<3k+2r\le t.
+\]
+Finally let $t/2<j<t$. Symmetry gives $P_j\ge t-2(t-j)=2j-t$. If $P_j<3$, then $2j=t+s$ with $s=1$ or $2$. Since $q$ is odd, $2j\ne q$, so $s<m$. Doubling into the tail gives $2P_j\ge t v_{m-s}\ge t/m>6$, a contradiction.
+\end{proof}
+
+\subsection{Excluding all but one competitor}
+\begin{proposition}\label{prop:fouroutside}
+For prime $q\ge29$, every extreme $\pi$ outside $A_4\cup\{H\}$ satisfies $V(\pi)/V_q<13/25$.
+\end{proposition}
+\begin{proof}
+For fixed $j>1$ the ratio $R_j(q)=A(j)/\prod_{i=2}^j b(q-i)$ decreases with $q$ by the notation and proof of Lemma~\ref{lem:multorder}. Direct substitution at $29$ gives
+\[
+ R_2<0.750,\qquad R_3<0.632,\qquad R_4<0.562,\qquad R_5<0.516 .
+\]
+If every nonzero coefficient is at least $2/(q-1)$, Theorem~\ref{thm:floor} gives a ratio at most $(q-2)/(2(q-3))\le27/52<13/25$. Otherwise choose $x$ below that floor and write $rx=q-1$ with $1\le r<q$. Then $r>(q-1)/2$ and $x=x_m$ for $m=q-r<q/2$. The case $m=1$ contradicts~\eqref{eq:gap-g}. For $m\ge5$ Corollary~\ref{cor:automaticslab} gives a ratio at most $R_5$.
+
+There remain $m=2,3,4$. On the saturated face an extreme point must be an endpoint. Only the lower endpoint for $m=4$ is still eligible. Its two changed factors give ratio
+$R_4\,3t^2/[4(t^2-4)]<13/25$.
+
+Off the face, sort the $t-1$ scaled regular entries $tp_j$, $1\le j<t$. Compare them with the ramp $1,\ldots,t-1$ after replacing its first entries as follows and reflecting the replacements at the upper end by $z\mapsto t-z$.
+\[
+\begin{array}{c|c|c}
+ m & \text{replacement entries} & \text{original product divided by replacement product}\\\hline
+ 2 & 3/2,\ 3,\ 3,\ 3,\ 9/2 & 120/[(3/2)3^3(9/2)]\\
+ 3 & 4/3,\ 5/2,\ 5/2,\ 11/3 & 24/[(4/3)(5/2)^2(11/3)]\\
+ 4 & 5/4,\ 2,\ 11/4 & 6/[(5/4)2(11/4)]
+\end{array}
+\]
+Each row preserves the sum. The ratios use only the lower end. Lemma~\ref{lem:fourfloor} supplies the proper prefixes inside the row. The remaining lower-half prefixes follow from cyclic majorization of the regular block, as in Corollary~\ref{cor:automaticslab}. Symmetry supplies the upper half. The reflected replacement product is at least the original reflected product by Lemma~\ref{lem:prefixproduct}, since reflection preserves the prefix comparisons for equal totals. Thus the same lemma and Proposition~\ref{prop:unsaturatedtail} bound $V(\pi)/V_q$ by $R_m$ times the last column. All three bounds are below $1/2$.
+\end{proof}
+
+\subsection{Two marginal comparisons}
+Write $G_j=\vol(Q_{\pi_{q,j}}\setminus Q(A_4\setminus\{\pi_{q,j}\}))/V_q$ for $j=3,4$.
+
+\begin{lemma}\label{lem:fourmargin}
+For prime $q\ge29$,
+\[
+ G_4>13/25,\qquad G_3>V(H)/V_q.
+\]
+\end{lemma}
+\begin{proof}
+Subtract from $R_j$ the three normalized pair intersections involving $j$. This gives a lower bound for $G_j$. For $29\le q<151$ direct rational evaluation by~\eqref{eq:divided} gives both strict inequalities, using~\eqref{eq:modifiedthree} for $H$.
+
+For $q\ge151$ we bound each intersection by Lemma~\ref{lem:symmetricoverlap}. With $D_{ij}=D(\pi_{q,i},\pi_{q,j})$, the same block summation as in~\eqref{eq:three-distances}, now splitting at $\lfloor rq/4\rfloor$ as well, gives
+\[
+ D_{14}=\frac{q^2(q-5)}{8(q-1)(q-4)},\quad
+ D_{24}=\frac{q^2(2q-9)}{24(q-2)(q-4)},\quad
+ D_{34}=\frac{11q^2(q-7)}{72(q-3)(q-4)}.
+\]
+All five distances needed here exceed $(q-7)/12$. Thus the loss for either cut is below $3e^{-6}<1/100$. Now $R_4\ge32/(3e^3)>53/100$ and $R_3\ge9/(2e^2)>3/5$, using $8/3<e<87/32$. By~\eqref{eq:modifiedthree}, $V(H)/V_q<(9/10)R_3$. This proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+For $q\ge29$, consider any competing extreme subset of size at most four. If it contains a cut outside $A_4\cup\{H\}$, deleting that cut leaves at most $\OPT_3(q)$. Proposition~\ref{prop:fouroutside} and the first inequality of Lemma~\ref{lem:fourmargin} give a strict loss. The same is true for subsets of at most three cuts.
+
+Of the remaining four-element alternatives, one replaces the ordinary third cut by $H$. It loses by the second inequality of Lemma~\ref{lem:fourmargin}. Every other alternative contains both third cuts. Deleting $H$ now loses at most
+\[
+ \frac{\vol(Q_H\setminus Q_{\pi_{q,3}})}{V_q}
+ =R_3(q)\frac{q}{9(q-4)}<\frac1{10}
+\]
+in normalized volume. Indeed the cuts differ only in two coordinates. Fixing the others leaves two triangles with the same residual right-hand side and coefficients $(\alpha,1-\alpha)$ and $(\beta,1-\beta)$, where $\alpha=(q-4)/(2(q-3))$ and $\beta=2/3$. For unit right-hand side the added triangle has vertices $(1,1),(1/\beta,0),(1/\alpha,0)$. Its area divided by that of the $\beta$ triangle is $(\beta-\alpha)(1-\beta)/\alpha$. Scaling and integrating preserves this ratio. Since the remaining triple has volume at most $\OPT_3(q)$, this alternative also loses.
+
+The direct argument below handles $q=7$. Section~\ref{sec:computations} proves the strict extreme comparisons for $q=11,13,17,19,23$. Corollary~\ref{cor:unique} transfers uniqueness to all minimal functions. The limit follows from Theorem~\ref{thm:fixedadditivity}.
+\end{proof}
+
+\paragraph{A direct proof for four cuts at $q=7$.}
+Symmetry gives the row $(x,y,1/2,1-y,1-x,1)$. Subadditivity at $(1,1)$, $(2,2)$, $(5,5)$ and $(4,4)$ gives, respectively,
+\[
+ y\le2x,\qquad y\ge1/3,\qquad x\le3/4,\qquad x+2y\le2.
+\]
+These four halfplanes form a quadrilateral with vertices
+\[
+ (1/6,1/3),\quad (2/5,4/5),\quad (3/4,5/8),\quad (3/4,1/3).
+\]
+The first, second and last rows are the multiplicative cuts of multipliers $1,2,3$. The remaining row is $(6,5,4,3,2,8)/8$. For this row, writing the numerator as $7-i$ for $1\le i\le5$ gives slack $7$ in numerator units for sums below $6$, zero for sums equal to $6$ or greater than $7$, and $7$ for sums equal to $7$. Here both inputs lie between $1$ and $5$. An input of $6$ already contributes $8$, and an input of zero gives equality. Thus all four vertices are feasible. Proposition~\ref{prop:saturation} now proves the four-cut classification without evaluating any four-way intersection.
+
+\subsection{Failure of the rule for large fixed budgets}
+The same triangle that makes $H$ a poor fourth choice gives it a positive limiting gain even after arbitrarily many \emph{fixed} multipliers have been selected.
+
+\begin{theorem}\label{thm:257}
+For each fixed $k\ge257$ and all sufficiently large prime $q$ (depending on $k$), replacing $\pi_{q,k}$ in $A_k$ by $H$ strictly increases union volume. Consequently $A_k$ is not jointly optimal and $\pi_{q,k}$ is not a best addition to $A_{k-1}$.
+\end{theorem}
+\begin{proof}
+For fixed $j\ne3$, $D(H,\pi_{q,j})$ differs from $D(\pi_{q,3},\pi_{q,j})$ by at most two. The latter grows at least linearly in $q$: on $q/(4M)\le i\le q/(2M)$ with $M=\max(3,j)$ both cuts are on their first segment and their difference in absolute value is at least $|3-j|/(4M)$. Lemma~\ref{lem:symmetricoverlap} therefore makes the overlap of $H$ with each such cut negligible relative to $V_q$. The triangle calculation gives
+\[
+ \lim_{q\to\infty}\frac{\vol(Q_H\setminus Q(A_{k-1}))}{V_q}
+ =\frac{c_3}{9}=\frac1{2e^2}.
+\]
+By~\eqref{eq:fixedmarginal}, the ordinary gain tends to $c_k$. Since $c_{k+1}/c_k=b(k)/e<1$ and
+\[
+ c_{257}<\frac1{2e^2}<c_{256},
+\]
+the result follows. For the last comparison put $l=\sum_{i=0}^{12}1/i!$, $u=l+1/(12\cdot12!)$. Direct integer comparisons give $2\cdot257^{257}<257!\,l^{254}$ and $2\cdot256^{256}>256!\,u^{253}$, with $l<e<u$.
+\end{proof}
+This threshold is the crossover for this particular comparison. It need not be the first budget at which the initial multipliers fail for large primes.
+
+\section{Exact finite computations}\label{sec:computations}
+The table below lists the comparisons used in Theorems~\ref{thm:globalpair} and~\ref{thm:globalthree}. The pair proof needs complete vertex lists only through $q=13$, whereas the triple proof needs them through $q=19$. We include some redundant checks to make the transition between methods easier to verify.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Prime order & Pair proof & Triple proof\\
+\midrule
+$5$ & Complete list & Pair saturates the union\\
+$7,11,13$ & Complete lists & Complete lists\\
+$17,19$ & Exact pair gain & Complete lists and bounds below\\
+$23\le q<61$ & Exact pair gain & Outside bound and two pair volumes\\
+$61\le q<101$ & Uniform bound & Outside bound and two pair volumes\\
+$q\ge101$ & Uniform bound & Uniform bound and overlap estimate\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Vertex enumeration and volume evaluation.}
+
+The accompanying implementation uses rational arithmetic throughout. For each prime in Table~\ref{tab:pairs}, it enumerates the complete minimal-function polytope after eliminating symmetry. There are $(q-3)/2$ free coordinates: $\pi(0)=0$, $\pi(q-1)=1$, $\pi((q-1)/2)=1/2$, and the remaining coordinates occur in pairs summing to one.
+
+Enumeration starts from the box $[0,1]^{(q-3)/2}$ and intersects every subadditivity halfspace. At each step, feasible vertices are retained and every crossing edge is intersected with the new hyperplane. Two vertices form an edge exactly when the normals of their common active inequalities have rank one less than the dimension. The reduced all-$1/2$ point strictly satisfies every nonconstant subadditivity inequality, so all intermediate polytopes are full dimensional. This provides complete enumeration rather than a random search for vertices. For $q=5,7,11$, an independent enumeration of all full-rank active constraint sets produces exactly the same vertices. We also compared the full rational vertex sets in Table~\ref{tab:pairs} with an independent conversion of the reduced inequalities using cddlib with GMP arithmetic. All six sets agreed. The script \path{computations/check_vertex_lists.py} reproduces this check. The small-order comparisons require completeness of these lists. Checking feasibility and extremality of the listed points alone would leave open the possibility of a missing competitor.
+
+Pairs are compared using~\eqref{eq:divided}. A pair is discarded without evaluation only when the sum of its individual volumes is strictly below the best known union volume. This is a valid upper bound, so it cannot discard an optimal pair or a tie. For the selected triple problems, inclusion--exclusion uses exact triple intersections computed by support enumeration and pulling triangulation. A vertex of the intersection of $k$ such simplices has at most $k$ positive coordinates: if its support has size $s$, the $d-s$ zero-coordinate constraints must be supplemented by at least $s$ independent tight cut constraints. This gives a complete list of candidate supports and active cut sets. Facets and simplices in the triangulation are recognized with exact rank tests and determinants.
+
+For $17\le q<61$, the pair proof uses only the exact gain of $h_q$ and the explicit bound in Corollary~\ref{thm:uniformoutside}. The closest comparison occurs at $q=17$, where the normalized gain is approximately $0.651300106$ and $R_3(q)$ is approximately $0.650573745$.
+
+% VERIFIED_TABLE_START
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$q$ & Extreme functions & $\OPT_2(q)/V_q$ & $(g_q,h_q)$ optimal \\
+\midrule
+5 & 2 & 1.312500 & yes\\
+7 & 4 & 1.424897 & yes\\
+11 & 18 & 1.554653 & yes\\
+13 & 40 & 1.595650 & yes\\
+17 & 251 & 1.651300 & yes\\
+19 & 726 & 1.670260 & yes\\
+\bottomrule
+\end{tabular}
+\caption{Global pair comparisons using exact rational arithmetic. Ratios are rounded only for display. The extreme-function reduction makes these comparisons valid over all minimal functions.}
+\label{tab:pairs}
+\end{table}
+% VERIFIED_TABLE_END
+
+The volume evaluator is checked against a separate exact geometric calculation on random rational examples in dimensions two through four, including repeated ratios, identical cuts, and nested simplices. For the first pair, the ratio of additional volume to $V_q$ also agrees in the tested cases with the following alternating sum. In particular, writing $q=2n+3$, that expression is
+\[
+ R(n)=\frac{(2n+3)!}{(2n+2)^{2n+1}(n+1)!}
+ \sum_{i=1}^{n}
+ \frac{(-1)^{n-i}i^{2n}}{(2n+1-2i)(2n+2-i)(n-i)!(i-1)!}.
+\]
+The asymptotic proof in Section~\ref{sec:multiplicative} is independent of this expression; its agreement with the evaluator is a cross-check rather than a premise of that proof.
+
+% VERIFIED_TRIPLES_START
+For $q=7,11,13$, exhaustive triple comparisons with safe upper-bound pruning show that $\pi_{q,1},\pi_{q,2},\pi_{q,3}$ attain the global three-cut optimum. The corresponding exact volumes are
+\[
+ \frac{17}{108},\qquad
+ \frac{635727091}{411505920000},\qquad
+ \frac{25058024417}{304185176064000},
+\]
+respectively. At $q=5,7,11,13$ the only winning pair is $\{g_q,h_q\}$ and its value strictly exceeds $V_q$. At $q=7,11,13$ the only winning triple is the proposed one, and its improvement over the optimal pair is, respectively,
+\[
+ \frac7{240},\qquad
+ \frac{149898001}{411505920000},\qquad
+ \frac{382500157}{18776862720000}.
+\]
+The search retains ties. These strict gains exclude tuples with repeated entries.
+% VERIFIED_TRIPLES_END
+
+\paragraph{Independent volume certificates at $q=7$.}
+Lean checks all fifteen nonempty subsets of the four vertices by splitting the nonnegative orthant.
+For distinct coordinates $i,j$ and rational $r>0$, split along $z_i=r z_j$.
+On the side $z_i\ge r z_j$, substitute $z_i=w_i+r w_j$ and $z_\ell=w_\ell$ for $\ell\ne i$.
+This maps the orthant onto that side with determinant one and replaces column $j$ of the coefficient matrix by column $j$ plus $r$ times column $i$.
+For the other side exchange $i,j$ and use $1/r$. The common boundary has measure zero, so the two volumes add.
+At each leaf the checker verifies that one row $a$ is componentwise least. Its simplex contains all the others and has volume $1/(6!\prod_j a_j)$.
+
+The first three multipliers, taken successively, give volumes $9/100$, $277/2160$ and $17/108$.
+The largest competing extreme pair and triple have volumes $103/810$ and $163/1080$, respectively.
+In each case the competitor replaces the last multiplier by $(6,5,4,3,2,8)/8$.
+All four rows together give $59/360$ in eighteen leaves.
+By Proposition~\ref{prop:saturation}, this value is attained at every budget of at least four precisely by tuples containing all four rows.
+
+\paragraph{The pair certificate at $q=11$.}
+Symmetry leaves the four free coordinates $\pi(1),\ldots,\pi(4)$.
+Lean checks that subadditivity at the following twelve pairs implies all the remaining inequalities, including nonnegativity:
+\[
+ (1,1),(1,2),(1,3),(2,2),(2,4),(3,3),(3,9),(4,8),(5,8),(6,6),(6,7),(7,7).
+\]
+To check completeness of the list of eighteen rows, branch on which of these inequalities are tight at a feasible point $v$.
+Linear arithmetic excludes impossible branches. Each surviving branch supplies a listed row $p$ satisfying every equality active at $v$.
+If $p\ne v$, then $(v-tp)/(1-t)$ remains feasible for sufficiently small $t>0$, so $v$ is not extreme.
+Conversely, for each listed row, the sum of its active slacks has that row as its unique minimizer.
+
+Among the $\binom{18}{2}=153$ distinct pairs, the sum of the individual volumes excludes all but five.
+The subdivision above checks the five remaining volumes. The pair of multipliers $1,2$ attains $599789/508032000$.
+For a repeated row the union volume is at most the single-cut optimum $15625/20575296$.
+Corollary~\ref{cor:unique} therefore gives uniqueness up to permutation.
+
+\paragraph{The exceptional comparison at $q=17$.}
+Order the 251 vertices by decreasing volume, breaking ties by their order in \path{exact-q17.json}. Use indices starting at zero. The first three vertices are $g_q,h_q,\pi_{q,3}$. Write $V_i$ and $U_{ij}$ for the corresponding single and pair volumes, and let $T$ denote the exact volume of the proposed triple. Support enumeration and triangulation give
+\[
+ T/V_{17}=160285073501163859/72057594037927936.
+\]
+Since $V_0+V_1+V_9<T$, only triples among the first nine vertices can compete, and every pair falls short. Of the $\binom93$ triples, exactly nine have individual volumes summing to at least $T$. The table lists all nine and the bounds used for the eight alternatives.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Indices & Value or upper bound\\
+\midrule
+$(0,1,2)$ & $T$ (candidate)\\
+$(0,1,k)$, $k=3,4$ & $U_{01}+\min\{U_{0k}-V_0,U_{1k}-V_1\}$\\
+$(0,1,k)$, $5\le k\le8$ & $U_{01}+V_k$\\
+$(0,2,k)$, $k=3,4$ & $U_{02}+V_k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row uses the fact that adding a cut to a pair removes at most what it adds to either member alone. Each of the eight upper bounds is strictly below $T-V_{17}/50$.
+
+\paragraph{The remaining finite comparisons.}
+At $q=19$, let $M$ be the largest individual volume outside the proposed triple in the complete list and $P=U_{gh}$ the optimal pair volume. The exact proposed volume $L$ satisfies
+\[
+ L/V_q\approx2.259121,\qquad (P+M)/V_q\approx2.251471,\qquad
+ (L-P-M)/V_q>7/1000.
+\]
+Only the last comparison is used, with exact arithmetic.
+
+For $23\le q<101$ evaluate the five branches of~\eqref{eq:outside-three-bound} and the two pair volumes in~\eqref{eq:triplelower} by~\eqref{eq:divided}. The normalized margin exceeds $1/1000$ at $q=23$. Among the sixteen remaining primes it is smallest at $q=29$, where it exceeds $2054319/10^8>1/50$. These comparisons require no vertex list.
+
+\subsection*{Four cuts at small orders}
+The fourth-cut proof also uses the complete list at $q=23$ (7,188 vertices), verified independently by the same rational conversion. At $q=7$ the fourth vertex has nonzero coefficients $(6,5,4,3,2,8)/8$. The following are the unique winning extreme subsets. The last column is rounded for display.
+\begin{center}
+\begin{tabular}{rcr}
+\toprule
+$q$ & Multipliers or collection & $\OPT_4(q)/V_q$\\
+\midrule
+7 & all four vertices & 1.820988\\
+11 & $1,2,3,5$ & 2.405014\\
+13 & $1,2,3,4$ & 2.540451\\
+17 & $1,2,3,4$ & 2.701105\\
+19 & $1,2,3,4$ & 2.751405\\
+23 & $1,2,3,4$ & 2.819966\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular at $q=11$ we obtain
+\[
+ \frac{F_4(1,2,3,5)}{V_{11}}=\frac{539812929167}{224453125000}
+ >\frac{170895304039}{71093750000}=\frac{F_4(1,2,3,4)}{V_{11}},
+\]
+where the arguments abbreviate the multipliers. Independent pulling triangulation reproduces both values.
+
+The verifier \path{computations/fourth_exact.py} first checks that the proposed union exceeds the optimal triple. It orders vertices by decreasing individual volume and builds four-element subsets in that order. For a partial subset of size $s$, the current sum of individual volumes plus $4-s$ times the next available volume bounds every completion. For a full subset, subtract from the singleton sum the pair intersections along a spanning tree. This is still an upper bound, since in an order starting at the root each new cut loses at least its overlap with its parent. A further upper bound uses an exact triple union plus the fourth volume minus its largest overlap with a member of that triple. The verifier discards candidates only for strict upper bounds below the target. It evaluates every survivor by exact inclusion--exclusion and checks strict inequality for every alternative.
+
+\paragraph{Exact intersections.}
+For three or four rows, clear denominators to write the intersection as $x\ge0,\ Ax\le b$. We use Lawrence's vertex formula~\cite{Lawrence91}. Replace $b_i$ by $b_i+\epsilon^i$ for $i=1,\ldots,h$ and positive infinitesimal $\epsilon$. Enumerate equal-sized nonempty sets $I,J$ of active rows and positive coordinates, with $M=A_{I,J}$ invertible. Set $x_J=M^{-1}b_I(\epsilon)$ and $x_{J^c}=0$. Check each basic coordinate and unused slack by its first nonzero coefficient in increasing powers of $\epsilon$. Each such polynomial is nonzero by invertibility or by the unused row's own perturbation. Hence the perturbed polytope is simple for sufficiently small $\epsilon$ and each nonzero vertex occurs exactly once.
+
+For a generic linear form $c$, put $y=M^{-\mathsf T}c_J$. The contribution of a feasible basis in the limit is
+\[
+ \frac{(c_J^{\mathsf T}M^{-1}b_I)^d}
+ {d!\,|\det M|\,\prod_{i\in I}y_i
+  \prod_{j\notin J}(A_{I,j}^{\mathsf T}y-c_j)}.
+\]
+Indeed, the incident directions are obtained by increasing one active slack or one zero coordinate by one. Their absolute determinant is $1/|\det M|$ and the denominator factors are the negatives of their slopes under $c$. The implementation checks every slope for nonvanishing, with positive $c$ at the coordinate directions of the origin. The origin contributes zero. Taking the limit termwise is valid because the feasible bases stabilize and the bounded perturbed regions decrease to the original intersection.
+
+\subsection*{Reproducibility and formal verification}\label{sec:leanstatus}
+The accompanying repository contains the source and exact data for these checks. From its root run
+\begin{center}
+\verb|python3 -B -S computations/replay_optimality.py|
+\end{center}
+The replay uses only the Python standard library. It regenerates the lists through $q=13$ and reads the supplied lists for $17,19,23$. Append \verb|--check-lists| to compare all seven lists independently with \verb|cddexec_gmp|.
+
+The Lean project in \path{verification/lean} is separate from this computation. Its \path{README.txt} describes the precise scope, and \path{Audit.lean} records dependencies.
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.1cm}p{10.4cm}@{}}
+\toprule
+Status & Scope\\
+\midrule
+Checked small orders & Under the group conditions, all claims of Proposition~\ref{prop:smallthree}, the unique pair at $q=5$, and all positive budgets at $q=7$. At $q=11$ the vertex list, single-cut and pair optima with equality cases, and saturation at eighteen cuts are checked.\\[4pt]
+Checked ingredients & Proposition~\ref{prop:saturation} for the group model, weighted simplex volume, the gap bounds and single-cut identity in Proposition~\ref{prop:gapclosure}, the ratio and limit in Proposition~\ref{prop:kvolume} in residue coordinates, feasibility of the multipliers, the intersection bound~\eqref{eq:fixedoverlap} and Proposition~\ref{prop:finite-reduction}, Bauer's maximum principle, joint convexity and continuity via~\eqref{eq:slackintegral}, existence of an extreme optimum under the group conditions, and uniqueness transfer given the extreme classification. Also checked are positivity, Theorem~\ref{thm:middleprefix}, regular-index bounds for $j\ge4$ under the stated hypotheses, the tight-inequality obstruction, cyclic majorization, the prefix-product comparison with equality, and selected scalar calculations.\\[4pt]
+Conditional deductions & Sorting from the minimality characterization and BCDSZ rearrangement, grid estimates from bounded-variation quadrature, and uniqueness at any budget given a previous optimum and a gain exceeding the outside bound. For primes $q\ge61$ the pair proof needs only an upper bound of $7V_q/10$ on outside extreme volumes.\\[4pt]
+Not yet formalized end to end & The radial formula~\eqref{eq:radial}, the outside bound for pairs, the sharper third-cut overlap estimates, the triple and quadruple comparisons at $q=11$, and vertex lists and optimality comparisons for $q\ge13$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+No project axioms or placeholder proofs are used. Ordinary theorem hypotheses remain assumptions even when the dependency audit lists only standard logical axioms. Exact rational computation is distinct from Lean verification.
+
+\section{Connection to the infinite-group problem}\label{sec:infinite-connection}
+The finite model is closely related to the infinite group $\mathbb T=\R/\Z$, but its volume criterion requires care when transferred to that setting. Fix $b\in\mathbb T\setminus\{0\}$. An infinite-group valid function $\pi$ satisfies $\sum_x\pi(x)y(x)\ge1$ for every finitely supported $y:\mathbb T\to\Z_+$ with $\sum_x x\,y(x)=b$. Its cut-off region is meaningful on finitely supported nonnegative real vectors, although there is no infinite-dimensional Lebesgue volume available for our objective.
+
+\subsection{Joint optimality on a coordinate section}
+Choose distinct nonzero coordinates $S=(x_1,\ldots,x_d)$ and an admissible family $\mathcal A_b$ of nonnegative valid functions for the same right-hand side $b$. Their coefficient restrictions form
+\[
+ P_S=\{(\pi(x_1),\ldots,\pi(x_d)):\pi\in\mathcal A_b\}.
+\]
+Assume $P_S$ is a nonempty compact subset of $\R_{>0}^d$. Then $\alpha=\min_{a\in P_S}\min_i a_i>0$, so all the section simplices lie in $[0,1/\alpha]^d$. For $K\ge1$ define
+\begin{equation}\label{eq:section-optimality}
+ \operatorname{OPT}_K(S,\mathcal A_b)
+ =\max_{\pi^1,\ldots,\pi^K\in\mathcal A_b}
+ \vol_d\!\left(\bigcup_{\ell=1}^K
+ \left\{z\ge0:\sum_{i=1}^d\pi^\ell(x_i)z_i\le1\right\}\right).
+\end{equation}
+An attaining collection is \emph{jointly optimal on $S$ relative to $\mathcal A_b$}. The maximum exists by continuity of $F_K$ and compactness of $P_S^K$; each maximizing restriction has a representative in $\mathcal A_b$ by definition of $P_S$. If $P_S$ is also a polytope, Corollary~\ref{cor:extreme} applies to its coefficient vertices. Such vertices need not be restrictions of extreme infinite-group functions. A zero coefficient leaves a coordinate ray unrestricted and gives infinite volume. Even pointwise positivity need not suffice for a finite supremum. For example, on a single irrational coordinate $x$ with $b=1/2$, the valid functions $\gmic_b(\{mx\})$ for positive odd $m$ have positive values approaching zero along a subsequence, since $x+2n x$ is dense modulo one. Their section lengths are unbounded.
+
+This definition specifies a finite section of the actual infinite-group cuts. It does not claim that a preferred coordinate section, or an intrinsic volume on the infinite-dimensional orthant, has been selected. If $b$ and the coordinates lie in a finite subgroup of $\mathbb T$, restriction of a valid infinite-group function is valid for the corresponding finite group problem: every integer group solution supported there is also an infinite-group solution. This implication alone does not identify the restricted admissible family with the entire finite minimal-function polytope.
+
+\subsection{Why the single-cut normalization is insufficient}
+The infinite-group single-cut score studied in~\cite{BCDSZ19} can be written
+\[
+ \mathcal G(\pi)=\exp\!\left(-\int_{\mathbb T}\log\pi(x)\,dx\right),
+\]
+when the integral is finite. Its finite-dimensional counterpart is $(d!V(a))^{1/d}$. If $U_d$ is a union volume for $K$ cuts and $V_{\ell,d}$ their individual volumes, then
+\[
+ \max_\ell(d!V_{\ell,d})^{1/d}
+ \le(d!U_d)^{1/d}
+ \le K^{1/d}\max_\ell(d!V_{\ell,d})^{1/d}.
+\]
+These inequalities follow from $\max_\ell V_{\ell,d}\le U_d\le\sum_\ell V_{\ell,d}$. For fixed $K$, the factor $K^{1/d}$ tends to one. Hence whenever the individual dimension-root limits exist, the union has the same limit as the strongest individual cut, regardless of an improvement by a fixed factor in the unrooted volume. Joint selection therefore requires retaining the section volumes or their ratios before taking a dimension root.
+
+\subsection{A fixed-right-hand-side separation result}
+The companion establishes both almost-sure additivity on Haar-sampled sections and a deterministic construction with a common individual-volume benchmark. The latter gives a concrete link to multiplicative cuts. Fix $b=r/s\in(0,1)$ in lowest terms and distinct positive integers $m_1,\ldots,m_K$ with $m_\ell\equiv1\pmod s$. The functions
+\[
+ \varphi_m(x)=\gmic_b(\{mx\})
+\]
+are minimal valid functions for this same infinite-group right-hand side, because multiplication by $m$ preserves addition and sends $b$ to $b$. In particular the pullbacks inherit zero normalization, subadditivity and symmetry. For each compatible grid we take the finite family of these $K$ functions, so its restriction set is compact. On grids of order $N$ divisible by $s$ and coprime to all selected multipliers, put
+\[
+ a^{m,N}=(\varphi_m(i/N))_{i=1}^{N-1},\qquad
+ B_N=V((\gmic_b(i/N))_{i=1}^{N-1}).
+\]
+Multiplication permutes the nonzero grid residues, so every $a^{m,N}$ is positive and has volume exactly $B_N$. The midpoint-simplex argument of Lemma~\ref{lem:fixedoverlap}, applied on the common initial linear branches, gives
+\[
+ 0\le K-\frac{\vol(\bigcup_{m\in M}Q_{a^{m,N}})}{B_N}
+ \le\sum_{\substack{j,m\in M\\j<m}}
+ \left(\frac{2\sqrt{jm}}{j+m}\right)^{\lfloor bN/m\rfloor}
+ \longrightarrow0,
+ \qquad M=\{m_1,\ldots,m_K\}.
+\]
+Indeed, the first $\lfloor bN/m\rfloor$ coordinates of a pair $j<m$ have ratio $m/j$, giving that many identical factors $2\sqrt{jm}/(j+m)<1$ in the overlap bound. Summing pairwise intersections bounds the union deficit. Admissible grids exist, for instance $N=sp$ for primes $p$ larger than all multipliers.
+
+For example, at $b=1/2$ the multipliers $1,3,\ldots,2K-1$ yield a union-volume ratio tending to $K$, while all individual geometric-mean scores equal $e$. Thus the multiplicative construction yields nearly disjoint cuts even with the infinite-group right-hand side held fixed. It asymptotically attains the sum-of-volumes bound for these equal-volume sections; it does not prove unrestricted joint optimality over all infinite-group functions. In particular, the compatible finite grids have composite order, where other valid functions may have zero coefficients and unbounded cut-off regions.
+
+Finally, this fixed-$b$ limit is different from the prime-order limit used earlier: embedding our normalized finite right-hand side into $\mathbb T$ gives $(q-1)/q$, which tends to zero on the torus. The fixed-$b$ construction supplies a separate connection rather than an identification of those two limits. Detailed statements, Haar-sampling hypotheses, and further section geometry are retained in the companion.
+
+\section{Outlook}
+For every prime $q\ge7$ the unique optimal collections are nested through budget four. Two questions now diverge. How long does this nesting persist? And for which budgets do the optimal cuts use the initial multipliers? The example at $q=11$ shows that the second property can fail while the first holds.
+
+For large primes the first unresolved budget is five. The least fixed budget at which the initial multipliers fail for all sufficiently large primes lies between five and $257$ by Theorem~\ref{thm:257}. It leaves open whether a different nested family remains optimal. A proof for larger budgets must account for the additional volume of several cuts on the same chain face, whose dimension grows with the multiplier.
+
+\appendix
+\section{Exact two-cut volume evaluation}\label{sec:exactvolume}
+Let $a,b\in\R_{>0}^d$, put $r_0=0$ and $r_j=b_j/a_j$ for $1\le j\le d$, and define $f_d(t)=(t-1)_+^d$. The standard clipped-simplex formula~\cite{CC01} gives, when the knots are distinct,
+\begin{equation}\label{eq:tail}
+ T(a,b):=\frac{\vol(Q_a\cap\{z:b\cdot z\ge1\})}{V(a)}
+ =\sum_{\substack{1\le i\le d\\r_i>1}}
+   \frac{(r_i-1)^d}{r_i\prod_{\substack{1\le j\le d\\j\ne i}}(r_i-r_j)}.
+\end{equation}
+The factor $r_i$ is contributed by the origin vertex; omitting it changes the answer even in dimension one. The union and intersection volumes are consequently
+\begin{align}
+ \vol(Q_a\cup Q_b)&=V(b)+V(a)T(a,b),\label{eq:pair}\\
+ \vol(Q_a\cap Q_b)&=V(a)(1-T(a,b)).\label{eq:intersect}
+\end{align}
+
+Repeated ratios, which arise naturally for $k$-cuts, are handled without perturbation. In divided-difference notation,
+\begin{equation}\label{eq:divided}
+ T(a,b)=[r_0,\ldots,r_d]f_d.
+\end{equation}
+For sorted knots $t_0\le\cdots\le t_d$, set $D_{i,0}=f_d(t_i)$ and use
+\[
+ D_{i,m}=\begin{cases}
+ \displaystyle\frac{D_{i+1,m-1}-D_{i,m-1}}{t_{i+m}-t_i},&t_{i+m}\ne t_i,\\[6pt]
+ \displaystyle\binom dm(t_i-1)_+^{d-m},&t_{i+m}=t_i.
+ \end{cases}
+\]
+The result is $D_{0,d}$. The origin knot occurs only once, so an equal-knot block has order at most $d-1$. Accordingly no derivative of order $d$ at the kink $t=1$ is needed. The repeated-knot rule is the usual derivative-over-factorial rule for divided differences, obtained by coalescing the corresponding knots. Continuity of volume under positive coefficient changes also follows from the same radial integration argument, with a minimum in place of the maximum for intersections. Thus the limiting formula evaluates the desired volume.
+
+\begin{remark}
+The recursion takes $O(d^2)$ rational arithmetic operations. This statement counts arithmetic operations; it is not a claim that their bit cost is independent of the input encoding. Our separate geometric verification routine enumerates vertices and triangulates faces using rational arithmetic. We do not infer polynomial triangulation size from a bound on the number of vertices.
+\end{remark}
+
+\subsection{What is needed for three cuts}\label{sec:threevolumes}
+For positive vectors $a,b,c$, distinguish the removed union $Q_a\cup Q_b\cup Q_c$ from the intersection
+\[
+ P_{abc}=\{z\ge0:a\cdot z\le1,\ b\cdot z\le1,\ c\cdot z\le1\}.
+\]
+The latter has three cut inequalities in addition to nonnegativity and need not be a simplex. Inclusion--exclusion gives
+\begin{align*}
+ \vol(Q_a\cup Q_b\cup Q_c)
+ &=V(a)+V(b)+V(c)
+   -\vol(Q_a\cap Q_b)\\
+ &\quad-\vol(Q_a\cap Q_c)-\vol(Q_b\cap Q_c)
+   +\vol(P_{abc}).
+\end{align*}
+Omit the nonnegative last term and subtract $\vol(Q_a\cup Q_b)$ to obtain~\eqref{eq:triplelower}. The large-order proof needs only upper bounds on pair intersections, not an exact formula for $\vol(P_{abc})$.
+
+Some small-order computations do evaluate $P_{abc}$ exactly. We enumerate its vertices and triangulate it, summing $|\det(v_1-v_0,\ldots,v_d-v_0)|/d!$ over the resulting full-dimensional simplices. Pulling triangulations and their use in volume computation are standard; see~\cite{DLRS10}. The support bound and exact implementation checks are described in Section~\ref{sec:computations}. The routine \texttt{intersection\_volume} in \texttt{computations/joint\_volume.py} performs this calculation. We do not use a universal three-inequality closed formula, and the citation to Cho and Cho~\cite{CC01} concerns the single-halfspace clipping formula for \emph{pair} volumes in Appendix~\ref{sec:exactvolume}, not a general triple-intersection formula.
+
+\begin{thebibliography}{99}
+\bibitem{Lawrence91}
+J. Lawrence.
+Polytope volume computation.
+\emph{Mathematics of Computation}, 57(195):259--271, 1991.
+\url{https://doi.org/10.1090/S0025-5718-1991-1079024-2}.
+
+\bibitem{MOA11}
+A. W. Marshall, I. Olkin, and B. C. Arnold.
+\emph{Inequalities: Theory of Majorization and Its Applications}, second edition.
+Springer, 2011.
+\href{https://doi.org/10.1007/978-0-387-68276-1}{doi:10.1007/978-0-387-68276-1}.
+
+\bibitem{BCDSZ19}
+A. Basu, M. Conforti, M. Di Summa, and G. Zambelli.
+Optimal cutting planes from the group relaxations.
+\emph{Mathematics of Operations Research}, 44(4):1208--1220, 2019.
+\url{https://doi.org/10.1287/moor.2018.0964}.
+
+\bibitem{CLV03}
+G. Cornu\'{e}jols, Y. Li, and D. Vandenbussche.
+K-cuts: A variation of Gomory mixed integer cuts from the LP tableau.
+\emph{INFORMS Journal on Computing}, 15(4):385--396, 2003.
+\href{https://doi.org/10.1287/ijoc.15.4.385.24893}{doi:10.1287/ijoc.15.4.385.24893}.
+
+\bibitem{DLRS10}
+J. A. De Loera, J. Rambau, and F. Santos.
+\emph{Triangulations: Structures for Algorithms and Applications}.
+Springer, 2010.
+\href{https://doi.org/10.1007/978-3-642-12971-1}{doi:10.1007/978-3-642-12971-1}.
+
+\bibitem{CC01}
+Y. Cho and E. Cho.
+The volume of simplices clipped by a half space.
+\emph{Applied Mathematics Letters}, 14(6):731--735, 2001.
+\href{https://doi.org/10.1016/S0893-9659(01)80034-3}{doi:10.1016/S0893-9659(01)80034-3}.
+
+\bibitem{DM18}
+S. S. Dey and M. Molinaro.
+Theoretical challenges towards cutting-plane selection.
+\emph{Mathematical Programming}, 170:237--266, 2018.
+\href{https://doi.org/10.1007/s10107-018-1302-4}{doi:10.1007/s10107-018-1302-4}.
+
+\bibitem{TKSW23}
+M. Turner, T. Koch, F. Serrano, and M. Winkler.
+Adaptive cut selection in mixed-integer linear programming.
+\emph{Open Journal of Mathematical Optimization}, 4, article 5, 2023.
+\url{https://ojmo.centre-mersenne.org/articles/OJMO_2023__4__A5_0/}.
+\end{thebibliography}
+\end{document}
