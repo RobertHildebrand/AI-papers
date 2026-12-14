@@ -12,6 +12,12 @@ I welcome improvements to the work in this repository through pull requests, inc
 
 [Chained Stewart platforms · Papers, code and 16 videos](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/) · [Source archives](chained-stewart/gallery/code/) · [Interactive design comparison](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/papers/Assembler.html)
 
+## Research catalogue
+
+[Open Problems in Optimization, Discrete Geometry, and Combinatorics](open-problems/) · [PDF](open-problems/main.pdf) · [LaTeX](open-problems/main.tex)
+
+The November 28, 2026 edition collects 174 questions with references, difficulty estimates, and indexes by topic and age. See the [status notes](open-problems/#status-notes) for developments since that edition.
+
 ## Papers
 
 - [Capped tangents for maximum capture](maximum-capture/main.tex) ([PDF](maximum-capture/main.pdf), [code and logs](maximum-capture/replication.zip), [audit](maximum-capture/AUDIT.md)). **AI-generated draft pending independent review.** A two-item reduction for the sharp one-row logit bound, an adaptive search on 621 published cases and repeated tests through 5,000 sites.
@@ -56,6 +62,7 @@ I welcome improvements to the work in this repository through pull requests, inc
 
 To cite an individual preprint, use the BibTeX entry in its directory. Papers with citation metadata provide a copyable citation in its README and a downloadable `citation.bib` file:
 
+- [Open problems catalogue](open-problems/README.md#citation) ([BibTeX](open-problems/citation.bib)).
 - [Chained Stewart platforms](chained-stewart/README.md#citation) ([BibTeX](chained-stewart/citation.bib)).
 - [Slopes and additivity in the infinite group problem](infinite-group/README.md#citation) ([BibTeX](infinite-group/citation.bib)).
 - [Equivariant Perturbation IV](equivariant-perturbation-iv/README.md#citation) ([BibTeX](equivariant-perturbation-iv/citation.bib)).
