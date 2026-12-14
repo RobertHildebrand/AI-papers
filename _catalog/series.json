@@ -1,0 +1,387 @@
+[
+  {
+    "path": "graphic-tsp/main.pdf",
+    "key": "graphic-tsp",
+    "topic": "Graph algorithms",
+    "keywords": [
+      "graphic TSP",
+      "approximation algorithms",
+      "cut LP",
+      "star matchings"
+    ]
+  },
+  {
+    "path": "dfs-leaves/main.pdf",
+    "key": "dfs-leaves",
+    "topic": "Graph algorithms",
+    "keywords": [
+      "depth-first search",
+      "regular graphs",
+      "path TSP",
+      "multi-depot routing"
+    ]
+  },
+  {
+    "path": "scored-dfs/main.pdf",
+    "key": "scored-dfs",
+    "topic": "Graph algorithms",
+    "keywords": [
+      "depth-first search",
+      "graphic TSP",
+      "leaf bounds",
+      "traversal order"
+    ]
+  },
+  {
+    "path": "tutte-four-flow/Descent/main.pdf",
+    "key": "tutte-four-flow",
+    "topic": "Graph algorithms",
+    "keywords": [
+      "Tutte conjecture",
+      "nowhere-zero flows",
+      "Petersen minors",
+      "snarks"
+    ]
+  },
+  {
+    "path": "chained-stewart/main.pdf",
+    "key": "chained-stewart",
+    "topic": "Robotics",
+    "keywords": [
+      "Stewart platforms",
+      "motion planning",
+      "parallel robots",
+      "force bounds"
+    ]
+  },
+  {
+    "path": "chained-stewart/gallery/papers/Stewart-bounds.pdf",
+    "key": "chained-stewart",
+    "topic": "Robotics",
+    "keywords": [
+      "robust pose selection",
+      "force bounds",
+      "Stewart platforms"
+    ]
+  },
+  {
+    "path": "chained-stewart/gallery/papers/Stewart-extension.pdf",
+    "key": "chained-stewart",
+    "topic": "Robotics",
+    "keywords": [
+      "motion planning",
+      "peak force",
+      "Stewart platforms"
+    ]
+  },
+  {
+    "path": "chained-stewart/gallery/papers/Workspace.pdf",
+    "key": "chained-stewart",
+    "topic": "Robotics",
+    "keywords": [
+      "convexity",
+      "reachable workspace",
+      "Stewart platforms"
+    ]
+  },
+  {
+    "path": "chained-stewart/gallery/papers/Assembler.pdf",
+    "key": "chained-stewart",
+    "topic": "Robotics",
+    "keywords": [
+      "payload capacity",
+      "robot design",
+      "Stewart platforms"
+    ]
+  },
+  {
+    "path": "truss-assembly/main.pdf",
+    "key": "truss-assembly",
+    "topic": "Robotics",
+    "keywords": [
+      "truss assembly",
+      "structural rigidity",
+      "crew scheduling",
+      "branch and bound"
+    ]
+  },
+  {
+    "path": "truss-assembly/papers/Planner.pdf",
+    "key": "truss-assembly",
+    "topic": "Robotics",
+    "keywords": [
+      "optimality certificates",
+      "arch bridges",
+      "truss assembly"
+    ]
+  },
+  {
+    "path": "truss-assembly/papers/Robots.pdf",
+    "key": "truss-assembly",
+    "topic": "Robotics",
+    "keywords": [
+      "temporary supports",
+      "team size",
+      "truss assembly"
+    ]
+  },
+  {
+    "path": "truss-assembly/papers/assembly.pdf",
+    "key": "truss-assembly",
+    "topic": "Robotics",
+    "keywords": [
+      "dynamic programming",
+      "structural rigidity",
+      "assembly sequencing"
+    ]
+  },
+  {
+    "path": "open-problems/main.pdf",
+    "key": "open-problems",
+    "topic": "Open problems",
+    "keywords": [
+      "open conjectures",
+      "optimization",
+      "discrete geometry",
+      "combinatorics"
+    ]
+  },
+  {
+    "path": "binary-quotient-cuts/main.pdf",
+    "key": "binary-quotient-cuts",
+    "topic": "Cutting planes",
+    "keywords": [
+      "group cuts",
+      "binary quotients",
+      "separation",
+      "approximation ratios"
+    ]
+  },
+  {
+    "path": "quadratic-free/main.pdf",
+    "key": "quadratic-free",
+    "topic": "Geometry",
+    "keywords": [
+      "quadratic-free sets",
+      "prescribed facets",
+      "null cones",
+      "spherical maps"
+    ]
+  },
+  {
+    "path": "maximum-capture/main.pdf",
+    "key": "maximum-capture",
+    "topic": "Applied optimization",
+    "keywords": [
+      "facility location",
+      "logit choice",
+      "maximum capture",
+      "outer approximation"
+    ]
+  },
+  {
+    "path": "rank-one-iqp/main.pdf",
+    "key": "rank-one-iqp",
+    "topic": "Complexity",
+    "keywords": [
+      "quadratic programming",
+      "parameterized hardness",
+      "k-Clique",
+      "rank one"
+    ]
+  },
+  {
+    "path": "graver-circuit/main.pdf",
+    "key": "graver-circuit",
+    "topic": "Integer programming",
+    "keywords": [
+      "Graver bases",
+      "circuits",
+      "augmentation",
+      "multiple-choice knapsack"
+    ]
+  },
+  {
+    "path": "infinite-group/main.pdf",
+    "key": "infinite-group",
+    "topic": "Cutting planes",
+    "keywords": [
+      "infinite group problem",
+      "extreme functions",
+      "additivity",
+      "slope counts"
+    ]
+  },
+  {
+    "path": "lattice-flags/main.pdf",
+    "key": "lattice-flags",
+    "topic": "Geometry",
+    "keywords": [
+      "lattice polytopes",
+      "vertex bounds",
+      "flag vectors",
+      "normalized volume"
+    ]
+  },
+  {
+    "path": "lattice-flags/andrews-linear.pdf",
+    "key": "lattice-flags",
+    "topic": "Geometry",
+    "keywords": [
+      "polar duality",
+      "vertex bounds",
+      "lattice polytopes"
+    ]
+  },
+  {
+    "path": "lattice-flags/flag-bound.pdf",
+    "key": "lattice-flags",
+    "topic": "Geometry",
+    "keywords": [
+      "polar duality",
+      "flag vectors",
+      "lattice polytopes"
+    ]
+  },
+  {
+    "path": "lattice-flags/sharp-flags.pdf",
+    "key": "lattice-flags",
+    "topic": "Geometry",
+    "keywords": [
+      "octagons",
+      "flag vectors",
+      "lattice polytopes"
+    ]
+  },
+  {
+    "path": "lattice-flags/flags-reviewed.pdf",
+    "key": "lattice-flags",
+    "topic": "Geometry",
+    "keywords": [
+      "simple polytopes",
+      "octagons",
+      "lattice polytopes"
+    ]
+  },
+  {
+    "path": "quantitative-helly/main.pdf",
+    "key": "quantitative-helly",
+    "topic": "Geometry",
+    "keywords": [
+      "Helly numbers",
+      "lattice points",
+      "additive energy",
+      "slicing"
+    ]
+  },
+  {
+    "path": "gradient-polytopes/main.pdf",
+    "key": "gradient-polytopes",
+    "topic": "Cutting planes",
+    "keywords": [
+      "gradient polytopes",
+      "sequential merges",
+      "group cuts",
+      "facets"
+    ]
+  },
+  {
+    "path": "slope-theorem/main.pdf",
+    "key": "slope-theorem",
+    "topic": "Cutting planes",
+    "keywords": [
+      "slope theorem",
+      "group cuts",
+      "subadditivity",
+      "extreme functions"
+    ]
+  },
+  {
+    "path": "triangle-closure/main.pdf",
+    "key": "triangle-closure",
+    "topic": "Cutting planes",
+    "keywords": [
+      "triangle closure",
+      "lattice-free sets",
+      "intersection cuts",
+      "facet bounds"
+    ]
+  },
+  {
+    "path": "cubic-values/main.pdf",
+    "key": "cubic-values",
+    "topic": "Integer programming",
+    "keywords": [
+      "cubic optimization",
+      "integer certificates",
+      "fixed dimension",
+      "encoding length"
+    ]
+  },
+  {
+    "path": "quasiconvex-ip/main.pdf",
+    "key": "quasiconvex-ip",
+    "topic": "Integer programming",
+    "keywords": [
+      "quasiconvex polynomials",
+      "separation oracles",
+      "ellipsoids",
+      "fixed dimension"
+    ]
+  },
+  {
+    "path": "reverse-convex-eth/main.pdf",
+    "key": "reverse-convex-eth",
+    "topic": "Complexity",
+    "keywords": [
+      "exponential time hypothesis",
+      "reverse convexity",
+      "k-Clique",
+      "hyperplane covers"
+    ]
+  },
+  {
+    "path": "euclidean-steinitz-ip/main.pdf",
+    "key": "euclidean-steinitz-ip",
+    "topic": "Integer programming",
+    "keywords": [
+      "Steinitz lemma",
+      "Graver bases",
+      "vector balancing",
+      "lattice counting"
+    ]
+  },
+  {
+    "path": "determinant-packing/main.pdf",
+    "key": "determinant-packing",
+    "topic": "Integer programming",
+    "keywords": [
+      "integer hulls",
+      "determinant bounds",
+      "irreducible points",
+      "lattice packing"
+    ]
+  },
+  {
+    "path": "minkowski-subdivisions/main.pdf",
+    "key": "minkowski-subdivisions",
+    "topic": "Geometry",
+    "keywords": [
+      "Minkowski sums",
+      "polyhedral subdivisions",
+      "tilings",
+      "braid arrangements"
+    ]
+  },
+  {
+    "path": "minkowski-subdivisions/illustrated.pdf",
+    "key": "minkowski-subdivisions",
+    "topic": "Geometry",
+    "keywords": [
+      "Minkowski sums",
+      "polyhedral subdivisions",
+      "tilings",
+      "braid arrangements"
+    ]
+  }
+]
