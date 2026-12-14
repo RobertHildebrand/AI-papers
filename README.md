@@ -8,6 +8,8 @@ These papers are not necessarily intended for publication in a journal. Some are
 
 I welcome improvements to the work in this repository through pull requests, including corrections, clearer proofs, extensions, and formal verifications in Lean. Contributions that identify gaps or verify mathematical claims are especially welcome.
 
+The [mathematical writing guide](skills/write-math-papers/SKILL.md) includes worked examples of comparing bounds, explaining proofs, and documenting what Lean checks. It can also be used as a standalone set of instructions for an AI writing assistant.
+
 ## Robotics
 
 [Chained Stewart platforms · Papers, code and 16 videos](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/) · [Source archives](chained-stewart/gallery/code/) · [Interactive design comparison](https://roberthildebrand.github.io/AI-papers/chained-stewart/gallery/papers/Assembler.html)
