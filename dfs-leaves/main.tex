@@ -12,10 +12,35 @@
 \newcommand{\subh}[1]{\textbf{\color{accent}#1}\enspace}
 \newcommand{\repo}[2]{\href{https://github.com/RobertHildebrand/AI-papers/blob/f240428e4e369dcf192ef6b513514bd2ba0e4d79/#1}{#2}}
 \newtheorem{theorem}{Theorem}
-\begin{document}
-{\color{ink}\sffamily\LARGE\bfseries Greedy depth-first search and graphic routing\par}
-{\small Research direction by Robert Hildebrand. Proposed proofs and text by OpenAI Codex.}
 
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={depth-first search, regular graphs, path TSP, multi-depot routing},pdftitle={Greedy depth-first search and graphic routing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Graph algorithms}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Greedy depth-first search and graphic routing\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand directed the research. OpenAI Codex drafted the text and proposed proofs.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace depth-first search, regular graphs, path TSP, multi-depot routing\par}
+\endgroup
+\vspace{5pt}
+\begingroup\small\setlength{\parskip}{3pt}
 We give a sharp bound on the number of leaves of a greedy search in 4-regular graphs. For graphic routing we extract a polynomial-time guarantee from earlier tour estimates and optimize the cost of restoring depot parities by a perfect matching.
 
 At each step of a depth-first search (DFS), choose an unvisited neighbor with the \emph{most} visited neighbors. Recompute the counts after returning from a child. Allow any root and any tie-breaking. How many vertices can end up without children?
@@ -61,7 +86,7 @@ In a 4-regular graph every leaf has three back edges. Put $f=|F|$. Starting with
 In cubic graphs this method gives $|F|\le(n+2)/6$, recovering the bound in \cite{sw} after allowing for the root. In degree four, counting back edges of leaves alone gives only $3f\le n+1$. The extra $7f/4$ comes from internal vertices that had to compete successfully against other candidates. In the construction on the next page, four leaves force exactly seven such additional back edges per block.
 
 \subh{Scope}The 4-regular bound is sharp for this rule with unrestricted ties. A different tie-breaking or an unrestricted spanning tree might have fewer leaves. If counting degree-one vertices of the tree, add one when the root has exactly one child.
-\newpage
+\par\endgroup\newpage
 \heading{An infinite family attaining equality}
 \subh{Construction}
 For $k\ge1$ take $k$ blocks, each with a path $1,2,\ldots,15$ and four additional vertices $a,b,c,d$. Concatenate the paths in block order by an edge from $15$ to the next $1$. Delete vertex $1$ of the first block, so the path starts at $2$. In every block add the seven chords

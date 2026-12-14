@@ -19,13 +19,34 @@
 \newtheorem{thm}{Theorem}[section]\newtheorem{prop}[thm]{Proposition}\newtheorem{lem}[thm]{Lemma}
 \newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
 \raggedbottom
-\begin{document}\color{ink}
-{\small\sffamily\bfseries\color{sea} OPTIMIZATION \quad / \quad ROBOTICS \hfill AI-GENERATED DRAFT FOR REVIEW}\par
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Stewart platforms, motion planning, force bounds, parallel robots},pdftitle={Pose optimization and motion planning for chained Stewart platforms}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Robotics}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
 \vspace{8pt}
-{\fontsize{23}{27}\selectfont\bfseries Pose optimization and motion planning\\for chained Stewart platforms\par}
-\medskip
-{\large\color{mute}Sharp force bounds, globally optimal paths and locomotion with changing supports\par}
-\bigskip
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Pose optimization and motion planning for chained Stewart platforms\par}
+\vspace{4pt}{\large\color{SeriesText}Sharp force bounds, globally optimal paths and locomotion with changing supports\par}
+\vspace{7pt}
+{\small\color{SeriesText}AI-generated research draft for independent review.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Stewart platforms, motion planning, force bounds, parallel robots\par}
+\endgroup
+\vspace{5pt}
 \textbf{Abstract.} A chain of Stewart platforms can realize a prescribed terminal pose with many different internal configurations. We study when that freedom lowers the largest absolute axial force and when optimal poses can be selected continuously. For symmetric anchors, a sharp inequality for the vertical direction cosines determines the universal bottom-stage bound. Equality fixes the first plate. The remaining horizontal balance equation admits a globally contractive elimination of two coordinates. We construct an explicit six-dimensional region in which a four-stage chain carrying 5 kg admits a smooth globally optimal lift at approximately 102.266 N.
 
 For a compressed two-stage example, interval exclusion and verified witnesses put the 5 kg optimum between 417.227 and 417.228 N. The optimized value is neither convex nor concave in payload. A single pose selected before the payload is known incurs optimal worst regret between 9.86592 and 9.86598 N over 0--10 kg.

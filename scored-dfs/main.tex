@@ -28,13 +28,34 @@
  smalltxt/.style={font=\small,text=ink}}
 \newcommand{\figcap}[2]{\refstepcounter{figure}\label{#1}\par\smallskip
 \noindent\begin{minipage}{.98\linewidth}\small\textbf{\color{ink}Figure \thefigure.} #2\end{minipage}\par}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={graphic TSP, depth-first search, traversal order, leaf bounds},pdftitle={Choosing a depth-first search for graphic TSP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Graph algorithms}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-\noindent{\color{ink}\LARGE\bfseries Choosing a depth-first search for graphic TSP\par}
-\medskip
-\noindent{\color{ink}Research question and direction by \textbf{Robert Hildebrand}\par}
-\smallskip
-\noindent{\small OpenAI Codex wrote this draft and developed the proposed proofs.\par}
-\smallskip
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Choosing a depth-first search for graphic TSP\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand directed the research. OpenAI Codex drafted the text and proposed proofs.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace graphic TSP, depth-first search, traversal order, leaf bounds\par}
+\endgroup
+\vspace{5pt}
 \noindent{\small\itshape Lean checks the nine finite certificates. The graph arguments and the general formula have not been formalized or independently reviewed.\par}
 \smallskip
 \noindent{\small \href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/ScoredDFS.lean}{Lean certificates}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/blob/main/scored-dfs/check_scored.py}{Exact checks}\par}

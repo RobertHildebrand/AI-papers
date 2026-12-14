@@ -8,12 +8,34 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
 \newcommand{\R}{\mathbb R}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Stewart platforms, peak force, motion planning},pdftitle={When can a robot move without raising the peak force on its legs?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Robotics}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-{\small\color{ink} AI-generated research note \quad $\vert$ \quad Preliminary results for independent review}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Companion note}\hfill \par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}When can a robot move without raising the peak force on its legs?\par}
 
-{\LARGE\bfseries When can a robot move without raising\\[3pt] the peak force on its legs?\par}
-
-\medskip
+\vspace{7pt}
+{\small\color{SeriesText}AI-generated research note . Preliminary results for independent review.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Stewart platforms, peak force, motion planning\par}
+\endgroup
+\vspace{5pt}
 A four-stage stack carrying 5 kg can translate its top plate by 16 cm while
 keeping every leg below 102.270 N in the quasi-static model of Beach et al.\ [1].
 No configuration of this stack can bring the peak below 102.26597 N.

@@ -12,11 +12,34 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \DeclareMathOperator{\intr}{int}
-\title{An ETH Lower Bound for Reverse-Convex Integer Feasibility\protect\\with a Boundary Hyperplane Cover}
-\author{Research question and direction: Robert Hildebrand\\AI-assisted mathematical draft}
-\date{October 26, 2026}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={exponential time hypothesis, reverse convexity, k-Clique, hyperplane covers},pdftitle={An ETH lower bound for reverse-convex integer feasibility with a boundary hyperplane cover}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Complexity}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-\maketitle
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill 26 October 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}An ETH lower bound for reverse-convex integer feasibility with a boundary hyperplane cover\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Research question and direction by Robert Hildebrand. AI-assisted mathematical draft.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace exponential time hypothesis, reverse convexity, k-Clique, hyperplane covers\par}
+\endgroup
+\vspace{5pt}
 \begin{abstract}
 We give an elementary reduction from Clique to integer feasibility in a rational box after removing the interiors of bounded, full-dimensional, axis-aligned rational boxes. In dimension $n=k$, the construction for an $N$-vertex graph has a supplied boundary hyperplane cover of size $d=2k(N+1)$ and polynomial encoding length. Consequently, assuming the Exponential Time Hypothesis, there is no deterministic algorithm with running time $f(n)d^{o(n)}L^{O(1)}$, where $L$ is the total input bit length and $f$ is any computable function. The problem is also W[1]-hard parameterized by dimension. This explains why a dimension-linear exponent cannot in general be eliminated from arrangement-based algorithms. It does not require explicit cell enumeration, establish the optimal constant in that exponent, or settle the case of a fixed number of excluded sets.
 \end{abstract}

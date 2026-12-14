@@ -445,7 +445,8 @@ const subjects = {
       "tilings",
       "braid arrangements"
     ],
-    "aliases": "cellular projections infinite group problem"
+    "aliases": "cellular projections infinite group problem",
+    "authors": "Robert Hildebrand"
   }
 }
 

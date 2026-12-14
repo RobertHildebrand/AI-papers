@@ -8,11 +8,34 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
 \newcommand{\R}{\mathbb R}
-\begin{document}
-{\small\color{ink} AI-generated research note \quad $\vert$ \quad Preliminary computational proof, pending independent review}
 
-{\LARGE\bfseries Global force bounds and the cost of fixing\\[3pt] a Stewart platform pose before loading\par}
-\medskip
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Stewart platforms, robust pose selection, force bounds},pdftitle={Global force bounds and the cost of fixing a Stewart platform pose before loading}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Robotics}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Companion note}\hfill \par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Global force bounds and the cost of fixing a Stewart platform pose before loading\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}AI-generated research note . Preliminary computational proof, pending independent review.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Stewart platforms, robust pose selection, force bounds\par}
+\endgroup
+\vspace{5pt}
 The two-stage example of Beach et al.\ [1, Sec.\ 2.5] fixes the top plate at
 $(0,0,0.65)$ m with identity orientation. The stack must bend to fit this height.
 The paper reports local peaks of 457--519 N and difficulty solving the QCQP globally.

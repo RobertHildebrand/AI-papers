@@ -6,6 +6,7 @@ def asset(path):
  return path + "?v=" + sha256(Path(path).read_bytes()).hexdigest()[:10]
 
 from papers import papers
+import re
 import cards
 from indexer import directory,highlights,count
 base='https://github.com/RobertHildebrand/AI-papers'
@@ -26,7 +27,7 @@ insert = next(i for i, p in enumerate(ordered) if p[1] != 'Graph algorithms')
 catalog = ordered[:insert] + cards.entries + ordered[insert:]
 ids = [item['id'] if isinstance(item,dict) else item[0] for item in catalog]
 assert len(ids) == len(set(ids))
-lean_count = len(lean_paths) + sum(any(label.startswith('Lean') for _,label in item['links']) for item in cards.entries)
+lean_count = 1 + len(lean_paths) + sum(any(label.startswith('Lean') for _,label in item['links']) for item in cards.entries)
 out=f'''<!doctype html>
 <!-- Edit _catalog/ and run python3 -B _catalog/build.py. This file is generated. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,7 +89,6 @@ out+=f'''</section>{directory()}</main><footer><div class="wrap"><div><h3>About 
 folder = Path(__file__).parent
 article, group = (folder/'minkowski.html').read_text().split('\n<!-- results -->\n')
 if 'id="minkowski-subdivisions"' not in out:
- import re
  article = re.sub(r'class="number">\d+', f'class="number">{len(catalog)+1:02d}', article)
  out=out.replace('</section><section id="results"',article+'</section><section id="results"',1)
  out=out.replace('</section></main>',group+'</section></main>',1)
@@ -96,7 +96,6 @@ if 'id="minkowski-subdivisions"' not in out:
  out=out.replace(f'Browse the {count} results',f'Browse the {count+4} results')
  out=out.replace(f'lemmas <span>{count}</span>',f'lemmas <span>{count+4}</span>')
  out=out.replace('All papers and notes</option>', 'All papers and notes</option><option value="minkowski-subdivisions">Polyhedral subdivisions closed under Minkowski addition</option>')
-import re
 from collections import Counter
 counts=Counter(re.findall(r'data-kind="([^"]+)"',out))
 for kind,n in counts.items():

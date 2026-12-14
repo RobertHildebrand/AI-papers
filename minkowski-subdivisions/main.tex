@@ -54,14 +54,36 @@
 \setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=4pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Minkowski sums, polyhedral subdivisions, tilings, braid arrangements},pdftitle={Polyhedral subdivisions closed under Minkowski addition}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Geometry}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-\title{\color{ink}Polyhedral subdivisions closed under\\ Minkowski addition%
-\ifguide\\[5pt]{\large\color{sea}An illustrated companion}\fi}
-\author{Robert Hildebrand\\[2pt]
-\small Grado Department of Industrial and Systems Engineering, Virginia Tech\\
-\small\texttt{rhil@vt.edu}}
-\date{}
-\maketitle
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{\ifguide Illustrated companion\else Working paper\fi}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Polyhedral subdivisions closed under Minkowski addition\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}\textbf{Robert Hildebrand}\par
+Grado Department of Industrial and Systems Engineering, Virginia Tech\par
+\texttt{rhil@vt.edu}\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Minkowski sums, polyhedral subdivisions, tilings, braid arrangements\par}
+\endgroup
+\vspace{5pt}
 \begin{abstract}
 Which face-to-face tilings of $\R^k$ by polytopes have the property that
 the Minkowski sum of any two cells is a union of cells? We prove that,

@@ -19,12 +19,34 @@
 \newcommand{\cl}{F^+}
 \DeclareMathOperator{\conv}{conv}
 \setlength{\emergencystretch}{2em}
-\title{\bfseries Capped tangents for maximum capture\\[3pt]\large Sharp one-row bounds and a computational study of logit location}
-\author{\normalsize Research initiated and directed by Robert Hildebrand\\
-\small AI-generated research draft by OpenAI ChatGPT (GPT-6 Codex)}
-\date{\small Revised December 14, 2026 \quad$\cdot$\quad Independent review pending}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={facility location, logit choice, maximum capture, outer approximation},pdftitle={Capped tangents for maximum capture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Applied optimization}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-\maketitle
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill Revised 14 December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Capped tangents for maximum capture\par}
+\vspace{4pt}{\large\color{SeriesText}Sharp one-row bounds and a computational study of logit location\par}
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand initiated and directed the research. OpenAI ChatGPT (GPT-6 Codex) generated this draft.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace facility location, logit choice, maximum capture, outer approximation\par}
+\endgroup
+\vspace{5pt}
 \begin{abstract}
 We study the choice of a fixed number of stores, products or projects when each group benefits from their combined attraction with diminishing returns. When an individual facility has an attraction larger than the load at a tangent point, the usual linearization of logit capture can substantially overprice that facility. We study an upper bound that charges it only the value of opening it alone less the tangent intercept. We derive exact separation by sorting and characterize the bound as an integral of budget-additive relaxations. On the Boolean cube, we reduce the worst ratio of the concave closure to this bound to two facilities for every increasing concave response. For the logit response we certify that the sharp constant lies in $[0.883704089132,0.883704089133)$. Joint rounding with a cardinality constraint has the smaller sharp universal factor $1-1/e$. We apply the bounds in a direct search and in mixed-integer masters. Across 621 public conditional logit instances, direct search completes all cases with retries. Under a short common target, singleton bounds win on one family and a grouped Gurobi master completes more cases on the other. In a separate comparison on the same 621 instances, adaptive search completes 600 within the short-target protocol, versus 546 with singleton pricing and 542 with fixed refinements. We also test this rule on 500 to 5,000 sites. Equal mean attractions expose a limitation of rowwise bounds and motivate a targeted exchange heuristic.
 \end{abstract}

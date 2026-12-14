@@ -8,11 +8,34 @@
 \newcommand{\F}{\mathbb F}
 \newcommand{\wt}{\operatorname{wt}}
 \newcommand{\tagline}[1]{{\small\color{ink} FINITE GROUPS IN INTEGER PROGRAMMING \hfill #1}\par}
-\begin{document}
-\tagline{13 DECEMBER 2026}
-{\huge\bfseries A hierarchy of binary quotient group cuts}\par
-{\small AI-generated mathematical note. Partial bounds, with no claim of publication priority.}
 
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={group cuts, binary quotients, separation, approximation ratios},pdftitle={A hierarchy of binary quotient group cuts}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Cutting planes}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill 13 December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}A hierarchy of binary quotient group cuts\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}AI-generated mathematical note. Partial bounds, with no claim of publication priority.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace group cuts, binary quotients, separation, approximation ratios\par}
+\endgroup
+\vspace{5pt}
 \head{1 \quad Definition and scope}
 Take $G=\F_2^m$, $0\ne b\in G$, labels $g_1,\ldots,g_n\in G$ and weights $w_i\ge0$. A feasible integer vector $z\ge0$ satisfies $\sum_i g_i z_i=b$ in $G$. For a surjection $P:G\to\F_2^k$ with $Pb\ne0$, let $\pi$ be nonnegative and subadditive, $\pi(0)=0$ and $\pi(Pb)=1$. Each such pair gives a valid cut
 \[

@@ -14,16 +14,34 @@
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1em}
 \raggedbottom
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Graver bases, circuits, augmentation, multiple-choice knapsack},pdftitle={Sharp Graver bounds and arithmetic neighborhoods for integer programming}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Integer programming}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-\begin{center}
-{\small\color{sea}\bfseries INTEGER PROGRAMMING \quad / \quad RESEARCH DRAFT \quad / \quad DECEMBER 13, 2026}\par
-\vspace{14pt}
-{\LARGE\bfseries Sharp Graver bounds and arithmetic neighborhoods for integer programming\par}
-\vspace{9pt}
-{\large Robert Hildebrand \quad $\cdot$ \quad Research direction}\par
-{\large Astra 6.3 \quad $\cdot$ \quad AI generation}
-\end{center}
-\noindent\rule{\linewidth}{0.5pt}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill 13 December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Sharp Graver bounds and arithmetic neighborhoods for integer programming\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Research direction by Robert Hildebrand. Astra 6.3 generated the text, proposed proofs and code.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Graver bases, circuits, augmentation, multiple-choice knapsack\par}
+\endgroup
+\vspace{5pt}
 {\small Robert Hildebrand used Astra 6.3 to investigate these questions, develop candidate proofs, formalize results in Lean, implement algorithms, run experiments and prepare this manuscript. Hildebrand directed the investigation and selected the questions and follow-up tests. Astra 6.3 generated the text, proofs and code. This exploratory draft has not been carefully checked by a human or peer reviewed.\par}
 \noindent\rule{\linewidth}{0.5pt}
 \begin{abstract}

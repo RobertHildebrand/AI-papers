@@ -8,14 +8,34 @@
 \newcommand{\bd}{\partial}
 \newcommand{\F}{\mathbb F}
 \setlength{\emergencystretch}{4em}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Tutte conjecture, nowhere-zero flows, Petersen minors, snarks},pdftitle={Four-flows at twenty odd vertices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Graph algorithms}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
 \begin{document}
-\begin{center}
-{\small AI-generated research draft by OpenAI Codex. Independent review pending.}\\[8pt]
-{\Large\bfseries Four-flows at twenty odd vertices}\\[4pt]
-{\large A computer-assisted reduction to the flower snark}\\[4pt]
-Research question and direction by Robert Hildebrand\\
-14 December 2026
-\end{center}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill 14 December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Four-flows at twenty odd vertices\par}
+\vspace{4pt}{\large\color{SeriesText}A computer-assisted reduction to the flower snark\par}
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand directed the research. OpenAI Codex drafted the text and proposed proofs.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Tutte conjecture, nowhere-zero flows, Petersen minors, snarks\par}
+\endgroup
+\vspace{5pt}
 \paragraph{Tutte's four-flow conjecture.}
 Every finite bridgeless graph with no Petersen minor admits a nowhere-zero four-flow. Equivalently, one can orient the edges and give each a value in $\{1,2,3\}$ so that the total entering each vertex equals the total leaving it.
 

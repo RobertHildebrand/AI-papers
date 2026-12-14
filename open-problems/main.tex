@@ -8,18 +8,41 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
 \newcounter{entry}
 \newcommand{\chapterpage}[1]{\clearpage\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
-\newcommand{\entry}[2]{\refstepcounter{entry}\label{cat:\theentry}\medskip\noindent{\large\bfseries\color{pine}\theentry. #1}\quad{\small\itshape #2}\par}
+\newcommand{\entry}[2]{\par\medskip\noindent\refstepcounter{entry}\label{cat:\theentry}{\large\bfseries\color{pine}\theentry. #1}\quad{\small\itshape #2}\par}
 \newcommand{\known}{\textbf{Known.} }
 \newcommand{\try}{\textbf{First investigation.} }
 \newcommand{\src}[3]{\bibitem{#1}\href{#3}{#2}.}
 \newcommand{\tocgroup}[1]{\par\addvspace{5pt}{\color{pine}\bfseries #1}\par\nopagebreak}
 \newcommand{\groupmarker}[1]{\addtocontents{toc}{\protect\tocgroup{#1}}}
-\begin{document}
 \setlength{\emergencystretch}{5em}
-\thispagestyle{plain}
-{\small\color{pine}\bfseries RESEARCH CATALOGUE\hfill 28 November 2026}\par\vspace{12pt}
-{\fontsize{28}{32}\selectfont\bfseries Open Problems in Optimization,\\Discrete Geometry, and Combinatorics\par}
-\vspace{4pt}{\large 174 numbered entries\quad$\cdot$\quad Eighteenth edition}\par\vspace{9pt}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={open conjectures, discrete geometry, combinatorics, optimization},pdftitle={Open Problems in Optimization, Discrete Geometry, and Combinatorics}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Research catalogue}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Research catalogue / Check current status before use}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Eighteenth edition}\hfill 28 November 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Open Problems in Optimization, Discrete Geometry, and Combinatorics\par}
+\vspace{4pt}{\large\color{SeriesText}174 numbered entries in 28 subject areas\par}
+\vspace{7pt}
+{\small\color{SeriesText}AI-assisted research catalogue. See the \href{https://github.com/RobertHildebrand/AI-papers/tree/main/open-problems\#status-notes}{status notes} for developments since this edition.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace open conjectures, discrete geometry, combinatorics, optimization\par}
+\endgroup
+\vspace{5pt}
 This catalogue is for students and researchers looking for an open question they can pick up and share. Each entry gives a precise statement, identifies what is known, and points to the literature. The entry numbers let a reading group or class refer to the same question across editions.
 \par\vspace{4pt}\textbf{Find a question}\par
 Browse the \hyperref[idx:topic]{topic index} for a familiar subject, or use the \hyperref[idx:age]{age index} to trace a longstanding problem. The \hyperref[guide:rating]{reader's guide} explains how dates were assigned and what the difficulty stars mean. The stars estimate the difficulty of a full resolution. A question with five stars can still make a good first reading project.

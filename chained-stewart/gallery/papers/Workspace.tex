@@ -8,11 +8,34 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
 \newcommand{\R}{\mathbb R}
-\begin{document}
-{\small\color{ink} AI-generated research note \quad $\vert$ \quad Preliminary proof for independent review}
 
-{\LARGE\bfseries A convex set of terminal poses admitting\\[3pt] globally force-optimal motion\par}
-\medskip
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Stewart platforms, reachable workspace, convexity},pdftitle={A convex set of terminal poses admitting globally force-optimal motion}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Robotics}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Companion note}\hfill \par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}A convex set of terminal poses admitting globally force-optimal motion\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}AI-generated research note . Preliminary proof for independent review.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Stewart platforms, reachable workspace, convexity\par}
+\endgroup
+\vspace{5pt}
 Consider the gravity-only equilibrium model of Beach et al.\ [1] with four
 stages, a centered 5 kg payload, and the exactly symmetric idealization of the
 anchors. Let $\mathcal W^*$ denote terminal poses admitting a nonsingular
