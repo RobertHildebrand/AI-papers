@@ -1,0 +1,952 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,fancyhdr}
+\definecolor{ink}{HTML}{183A54}\definecolor{teal}{HTML}{08736E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{1.5em}
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={bin packing, pure Nash equilibria, approximation algorithms, cost sharing},pdftitle={One price comparison improves stability in integer-splittable bin packing games}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Applied optimization}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}One price comparison improves stability in integer-splittable bin packing games\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand $\cdot$ OpenAI Codex\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace bin packing, pure Nash equilibria, approximation algorithms, cost sharing\par}
+\endgroup
+\vspace{5pt}
+
+\noindent{\small\itshape AI-generated working draft, pending independent review. Robert Hildebrand
+directed the investigation. OpenAI Codex proposed proofs, prepared the code and wrote
+the draft. The computer-assisted results have no Lean formalization.\par}
+\medskip
+\noindent\textbf{Abstract.}
+When players split integer demands among bins, a minimum-cost packing may
+give some player a reason to move. How much must an algorithm know about
+prices to control that incentive? With a common capacity and just the
+price order, the sharp factor is $17/15$. One additional yes-or-no comparison
+reduces the guarantee to $9/8$, preserving minimum social cost. A shift
+of units out of private bins makes the boundary easier to fill, and an
+integer-set calculation certifies coverage without a capacity cutoff.
+We also give a direct exact algorithm for two residual bins and prove the
+sharp factor $40/37$ for the class of capacities at most twenty.
+
+\sect{1 \quad The game and the main result}
+Player $i$ must distribute $w_i$ positive integer units among $m$ bins of
+common positive integer capacity $u$. Assume $\sum_{i=1}^n w_i\le mu$.
+Prices are positive rationals $c_1\le\cdots\le c_m$. A feasible matrix
+$X$ of nonnegative integers has row sums $w_i$ and loads
+$\ell_j=\sum_i x_{ij}\le u$. Write
+\[
+ C_i(X,c)=\sum_{j:x_{ij}>0} c_j\frac{x_{ij}}{\ell_j},
+ \qquad \BR_i(X,c)=\min_{Y:\,Y_{-i}=X_{-i}}C_i(Y,c)
+\]
+where $Y$ is feasible. An $\alpha$-equilibrium satisfies
+$C_i\le\alpha\BR_i$ for all $i$. The sum of payments equals the total
+price of used bins. We attain its minimum by using the cheapest
+$\lceil\sum_i w_i/u\rceil$ bins. The approximation concerns only stability.
+
+\begin{theorem}[Price information, computer-assisted upper bounds]\label{main}
+Given the price order, there is a polynomial-time algorithm for a socially
+optimal $9/8$-equilibrium using at most one additional comparison
+$10c_i\le7c_{i+1}$. Its index depends only on the demands and capacity.
+If an allocation must work simultaneously for every positive price vector
+in the given order, the sharp universal factor is $17/15$.
+\end{theorem}
+The algorithm asks the question only when reduction leaves five demands of three at capacity seven. The difference $17/15-9/8=1/120$
+is small but strict. Thus exactly one extra bit is necessary and sufficient
+to improve the worst-case guarantee strictly. We count arithmetic on
+binary-encoded data and assume the bins are explicitly listed.
+
+\newpage
+\sect{2 \quad The scope of the improvement}
+Hao and Michini~\cite{hm} show that exact equilibria can fail even for
+identical players and bins. The four-author project draft~\cite{base} gives
+a $5/4$ guarantee for common capacity and arbitrary positive prices.
+Theorem~\ref{main} lowers that factor by $1/8$, or $10\%$, and halves the
+excess over one. It also implies the intermediate $6/5$ and $7/6$
+guarantees obtained while developing the argument. The best factor with
+full price information remains between $40/37$ and $9/8$.
+
+\begin{theorem}[Exact two-bin algorithm]\label{two}
+Let $b_i=w_i\bmod u$. If $\sum_i b_i\le2u$, a socially optimal pure Nash
+equilibrium can be constructed in $O(n^2)$ arithmetic operations plus
+output time. At most one player splits its residue. After sorting, at
+most one comparison of scaled prices suffices.
+\end{theorem}
+\begin{theorem}[Bounded capacities, computer-assisted]\label{finite}
+For $u\le20$ one can compute a socially optimal $40/37$-equilibrium in
+polynomial time using at most one query $4c_i\le3c_j$ with $i<j$ after
+sorting. The factor is sharp over this class. For $u\le7$ one linear
+comparison suffices for exact equilibrium. At $u=8$ the sharp $40/37$
+guarantee needs only the price order.
+\end{theorem}
+
+\paragraph{Two uses of a full bin.}
+In the two-bin proof, the best response to fixed opponents occurs at
+an endpoint. Filling a bin can therefore end the search immediately.
+With more bins, filling the cheapest bins protects the players placed
+entirely there. The difficulty is the next, partially filled bin. We
+raise its load by moving some units from private bins into the full
+prefix. Each private player can afford this move within the target
+factor. Only a bounded number of other players then require a detailed
+share calculation.
+
+\paragraph{Removing full bins.}
+Write $w_i=f_i u+b_i$ with $0\le b_i<u$. Give player $i$ its own $f_i$ full bins
+among the cheapest $\sum_i f_i$. Solve the residual problem on the remaining bins,
+omitting zero residues. If all vanish, stop.
+
+To justify the reduction, suppose a deviation empties $h$ of the player's full private
+bins. At least $h$ previously unused bins must open since the original solution used the
+minimum possible number. Transfer the contents of $h$ new bins to the emptied bins.
+The player alone pays for these bins, so this cannot increase cost. Refill all its
+original private bins using its units elsewhere. Their charges stay fixed and the
+charges at sources weakly decrease. The resulting residual change is feasible. Adding
+the same nonnegative private cost to both sides preserves the approximation guarantee.
+
+For nonzero residual demand write $\sum b_i=(q-1)u+r$ with $1\le r\le u$. Relabel the remaining bins from one.
+All subsequent constructions occupy the cheapest $q$ bins. A player alone in one bin
+with all its demand there is exact, since abandoning that bin requires opening another one. A player
+using only a full initial segment is also exact. Its units there cost $c_j/u$ each,
+no response can put more in any of those bins, and later units cost at least as much.
+
+\newpage
+\sect{3 \quad The price of using only the order}
+On a fixed residual instance, let $\alpha(X,c)$ be the largest current-to-best-response
+ratio and let $X$ range over allocations using the cheapest $q$ bins. Compare
+\[
+ \alpha_{\rm aware}=\sup_c\min_X\alpha(X,c)
+ \quad\text{and}\quad
+ \alpha_{\rm robust}=\min_X\sup_c\alpha(X,c).
+\]
+For a fixed state and response, the stability inequality is linear in $c$.
+Writing $c=\sum_j(c_j-c_{j-1})\mathbf1_{[j,m]}$ with $c_0=0$ shows that checking
+all step vectors is sufficient and, by continuity, necessary for robustness.
+
+\begin{proposition}
+For $u=7$ and five demands of three on three bins,
+$\alpha_{\rm aware}=1$ and $\alpha_{\rm robust}=17/15$.
+\end{proposition}
+\begin{proof}
+Normalize $c_2=1$ and let $\lambda=c_1/c_2$. Use the left allocation when
+$\lambda\le7/10$ and the right one otherwise.
+\[
+ X^-=\begin{pmatrix}
+ 3&0&0\\2&1&0\\1&2&0\\1&2&0\\0&0&3
+ \end{pmatrix},\qquad
+ X^+=\begin{pmatrix}
+ 3&0&0\\3&0&0\\0&3&0\\0&3&0\\0&0&3
+ \end{pmatrix}.
+\]
+The last player is private. Others can only benefit from reducing $c_3$ to one.
+For $X^-$, the first row is exact. A player with $a=1$ or 2 units in bin one
+can retain any $j=0,\ldots,a$ there. It can place all $3-j$ other units in
+bin two, whose opponent load $2+a$ dominates the three in bin three. The
+minimum for fixed $j$ is therefore
+$\lambda j/(7-a+j)+(3-j)/(5+a-j)$.
+For $a=1$, retaining one is optimal up to $\lambda=7/10$.
+For $a=2$, retaining two costs $2\lambda/7+1/5$ versus
+$\lambda/6+1/3$ or $3/7$, so it is also optimal in this range.
+In $X^+$, players using the first two bins can keep their units where they
+are or move one unit to the other of these bins. For any fixed amount in the
+other bin, the home bin weakly dominates bin three for the rest. Moving one
+saves one tenth of the home price and costs one seventh of the other price.
+This cannot help for $\lambda\ge7/10$. The same calculations show $X^-$
+has worst factor $17/15$ at $\lambda=1$.
+
+Suppose a single allocation achieved a strictly smaller factor than
+$17/15$ for all prices, with a uniform strict bound. Consider its last
+bin. If it is shared, at least one earlier bin has space, since the
+total demand is 15. A contributor with $x$ units on this shared bin of
+load $L$ facing a free earlier slot can move one unit there at
+prices $(0,0,1)$. For $x=1$ the paid cost vanishes. For $x=2$ the
+ratio is $2(L-1)/L\ge4/3$. If all contributors have $x=3$ then
+$L\ge6$ and the ratio is at least $5/4$. So the last bin is private.
+It must hold three units, since otherwise its owner pays at least
+$1+1/7$ at equal prices and can consolidate for one.
+
+The first two bins now total 12, and the second is shared. The same
+argument at prices $(0,1,1)$ forces the first full. The second has load five, so some
+contribution is odd. At equal prices a three can move to the last bin, gaining a
+ratio $(3/5)/(3/6)=6/5$. A one can move its two earlier units to
+bin two, giving $(2/7+1/5)/(3/7)=17/15$. Both contradict the bound.
+\end{proof}
+
+\newpage
+\sect{4 \quad Exact equilibrium for two residual bins}
+For Theorem~\ref{two}, one residual bin is immediate. Otherwise write the residual sum as $u+r$ with $0<r\le u$. Normalize the two cheapest
+remaining prices to $t,1$ with $0<t\le1$. A player using a new bin pays
+at least one. All current costs constructed below are at most one.
+
+\paragraph{Endpoint principle.}
+With opponents fixed, the charge on a bin of price $c$ against $a$ other
+units is $cz/(a+z)$ for $z>0$, and zero at zero. This is concave, also
+when $a=0$. A player's best response on the two bins therefore occurs at
+an endpoint of the feasible interval. Both endpoints are integral.
+If the cheaper bin is full, all unsplit players are stable. A player
+wholly there cannot improve on the unit rate $t/u$, and a player wholly
+on the other bin cannot enter the cheaper one. Moreover, a split player
+on a full first bin who is stable at equal prices stays stable as $t$
+decreases. Its current first-bin contribution is maximal, hence it
+receives at least as much of the discount as any alternative.
+
+\paragraph{Start with a partition, or finish immediately.}
+If some demand is at least $r$, put it alone in one bin and all the
+others in the second. Otherwise take players in any order until their
+cumulative demand first reaches $r$. Write $a<r$ for the previous sum
+and $b$ for the crossing demand. If $a+b\le u$, this gives a feasible
+whole partition. If $a+b>u$, keep the preceding and following groups
+on opposite bins and choose an endpoint for $b$. Each endpoint fills
+one bin. At equal prices choose the endpoint putting more of $b$ on
+the full bin, then label that bin cheaper. The split cost at equal
+prices is at most $b/r<1$. The endpoint principle finishes this case.
+
+\paragraph{Increase the larger load.}
+For a whole partition write $A,B$ for the groups, with loads $x\ge y$.
+Repeat the following two steps, independent of prices.
+\begin{enumerate}
+\item Scan $B$ once, moving every player that fits to $A$ as it is encountered.
+\item If some demand $v$ in $A$ satisfies $x-y<v\le u-y$, move it to $B$
+and interchange the group names. Otherwise stop.
+\end{enumerate}
+Each transfer strictly increases the larger load. More importantly, the
+gap $g=x-y$ strictly increases. A swap changes it to $2v-g>v$.
+That demand size can never trigger a swap again. Thus at most $n$ swaps
+and $n+1$ scans suffice, independently of the magnitude of $u$.
+
+\paragraph{Rule out moves from $A$.}
+Label $A$ cheaper. If $x=u$, stop. Otherwise no player in $A$ can profit by
+moving wholly to $B$, since every such move has $y+v\le x$. For $v>e=u-y$
+the opposite endpoint moves $e$ units and fills $B$. Test it at equal prices.
+If
+\[
+       \frac e u+\frac{v-e}{r}<\frac v x,
+\]
+perform this split and label the newly full bin cheaper. Its cost at equal
+prices is below one, and the endpoint principle proves stability. Otherwise
+the current whole assignment in $A$ remains best as $t$ decreases.
+
+\newpage
+\sect{4.1 \quad The single comparison}
+Every player in $B$ has demand $b>d=u-x>0$ because the scan exhausted
+all whole moves. Its only competing endpoint moves $d$ units to $A$,
+giving cost $td/u+(b-d)/r$. The gain from that move is
+\[
+ \frac b y-\frac{td}u-\frac{b-d}r
+ =d\left(\frac{y-b}{yr}-\frac{t}{u}\right).
+\]
+The smallest demand $b$ in $B$ maximizes the gain. Ask whether
+\[
+                 yr\,c_1\le u(y-b)c_2.
+\]
+If yes, move $d$ units of that player. It is now at its preferred endpoint,
+with cost at most its former bill, and the cheaper bin is full. Otherwise
+all players are stable where they are. This completes Theorem~\ref{two}.
+
+\paragraph{The price information can be necessary.}
+For $u=5$ and four demands of two on two bins, an exact solution for all
+ordered prices would fill the cheaper bin. Indeed, if it had slack, the
+other bin would be shared and a contributor could profitably move a unit
+when the first price is sufficiently small. With loads $5,3$ some player
+contributes one to each. At equal prices its cost is $1/5+1/3=8/15$,
+but putting both units on the second bin costs $2/4$. Thus zero extra
+bits do not suffice. In this instance the algorithm compares $6c_1$ and
+$5c_2$ to choose between loads $(5,3)$ and $(4,4)$.
+
+\paragraph{A larger class of exact instances.}
+One may first remove any disjoint groups whose demands sum to multiples
+of $u$. Pour each group into full bins in the cheapest remaining prefix.
+Each such player's contribution to each prefix bin is already the maximum
+allowed by its opponents. Giving up units there and placing them on later
+bins cannot help, since those units cost at least the prefix unit rates.
+Other players cannot enter the prefix. Hence the theorem also applies
+whenever such groups have been exhibited leaving at most $2u$ units.
+For arbitrary $u$ no efficient search for the best such grouping is assumed.
+
+
+\paragraph{An example with no whole partition.}
+At $u=5$ three demands of three cannot occupy two bins without a split.
+Keep one whole demand on each bin. The remaining player puts two on the
+cheaper bin and one on the other. At equal prices the two endpoints
+tie at $2/5+1/4$. The endpoint principle shows that the same assignment
+works at all ordered positive prices. This is why the proof can handle
+a failed partition attempt before any local moves are made.
+
+\newpage
+\sect{5 \quad A finite proof through capacity twenty}
+After taking remainders, repeatedly remove a nonempty subset with sum
+divisible by $u$, as on the preceding page. If at least $u$ demands remain,
+two of the first $u+1$ partial sums, including zero, agree modulo $u$.
+Thus the final multiset has at most $u-1$ elements. The implementation
+maintains a list with no removable subset, adding one player at a time
+and checking possible subset sums modulo $u$. Each removal involves
+the newly added player, so one removal restores the invariant.
+
+\paragraph{Enumerating the cores.}
+Start with the empty list and the residue set $S=\{0\}$. Append any
+$b\in\{1,\ldots,u-1\}$ in nondecreasing order provided $u-b\notin S$.
+Replace $S$ by $S\cup(S+b)$ modulo $u$. This generates every nonempty
+irreducible multiset exactly once. There are 109,194 through capacity 20.
+The tables give one matrix per multiset, except for 21 entries giving two
+matrices and a pair $i<j$. Take the first if $4c_i\le3c_j$ and the
+second otherwise. The indices refer to the remaining price list.
+
+\paragraph{Why finitely many prices suffice.}
+For a fixed matrix and deviation the inequality $37C\le40C'$ is linear
+in prices. The ordered nonnegative cone is generated by suffix indicators
+$e^k=\mathbf1_{[k,q]}$, where $q$ is the minimum number of core bins.
+Indeed the coefficients are successive price increments. For a comparison
+put $f(c)=4c_i-3c_j$. Intersecting the cone with either closed halfspace
+requires checking only the retained indicators and the boundary rays
+\[
+ f(e^b)e^a-f(e^a)e^b,\qquad f(e^a)<0<f(e^b).
+\]
+In increment coordinates, a ray of support at least three has a nonzero
+two-sided perturbation independent of itself, even with one active
+comparison equality. A two-coordinate extreme ray requires that equality
+and opposite signs. This proves sufficiency, including ties.
+
+\paragraph{Checking responses.}
+Append one empty bin at the last used price. Any new bins can be
+consolidated there since core demands are below capacity. With opponents
+$a_j$ fixed, start with $D_0(0)=0$ and infinity for positive arguments.
+For each player of demand $b$ compute for $0\le h\le b$
+\[
+ D_j(h)=\min_{0\le z\le\min(h,u-a_j)}
+ \left\{D_{j-1}(h-z)+\frac{c_j z}{a_j+z}\right\},
+ \qquad 0/0:=0.
+\]
+The checker scales by $\mathrm{lcm}(1,\dots,u)$ and uses only integers.
+It checks feasibility and all players on 385,398 matrix--ray pairs.
+This gives the $40/37$ upper bound in Theorem~\ref{finite}. The tables are
+constants, so lookup and the preceding reduction are polynomial.
+
+
+\newpage
+\sect{6 \quad When one adjacent comparison suffices}
+The $40/37$ construction in Section 5 can ask about nonadjacent prices.
+To prove Theorem~\ref{main} with its restricted query and the exact part
+of Theorem~\ref{finite}, use a separate table through capacity eight.
+Remove divisible groups as before.
+
+There are 171 nonempty irreducible multisets for $2\le u\le7$ and 145
+for $u=8$. The file \texttt{universal/small.json} provides one price-independent
+matrix per multiset except for the five below. The former matrices are
+exact through capacity seven and achieve $40/37$ at capacity eight.
+For the exceptional cases label the remaining prices starting at one.
+Notation $b^n$ denotes $n$ demands of $b$.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$u$ & Demands & Use the first matrix if & Loads of the two matrices\\
+\midrule
+5 & $2^4$ & $6c_1\le5c_2$ & $(5,3)$ or $(4,4)$\\
+7 & $3^4$ & $10c_1\le7c_2$ & $(7,5)$ or $(6,6)$\\
+7 & $2^6$ & $15c_1\le14c_2$ & $(7,5)$ or $(6,6)$\\
+7 & $3^5$ & $10c_1\le7c_2$ & $(7,5,3)$ or $(6,6,3)$\\
+7 & $3^6$ & $4(c_1+c_2)\le7c_3$ & $(7,7,4)$ or $(6,6,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the two-bin rows the second matrix puts half the players wholly on
+each bin. For the first matrix move one unit from a single player on
+bin two to bin one. For $3^5$ use Section 3. For $3^6$ put two whole
+players on each bin in the second matrix. In the first, change one
+$(0,0,3)$ to $(1,1,1)$. Each conditional rule gives an exact equilibrium.
+To get just $9/8$, always take the first matrix except for $3^5$.
+Using the first matrix even there gives $17/15$.
+
+\paragraph{How the finite proof works.}
+The script \texttt{check\_small.py} independently enumerates the
+multisets and checks all response rows. One extra unused bin at the
+last used price suffices because each residual demand is less than $u$
+and any new bin is paid in full. For fixed rows a stability inequality
+is linear in prices. The ordered cone is generated by suffix indicators,
+since the coefficients in this basis are the successive price increments.
+Apply the ray argument of Section 5 to each comparison, including the one involving three prices. This verifies 678 price rays
+across the table. Separate step tests verify the two unconditional
+claims. This finite proof is independent of the symbolic argument below.
+
+
+\paragraph{How the order-only algorithm follows.}
+Use the first matrix in all five cases and the other entries unchanged.
+For $u\ge9$ use the price-independent construction of Sections 7--13.
+Its factor $9/8$ is below $17/15$. Combined with Section 3 this gives
+sharpness once coverage is proved.
+
+\newpage
+\sect{7 \quad The cost of a boundary share}
+Place one player per bin in the last $p=|P|$ used bins, each with $h_i>0$ units there and any remaining units in the full prefix below.
+The preceding bin has load $L=r+\sum_{i\in P}(u-h_i)\le u$, and the earlier
+$q-p-1$ bins are full. Call them the prefix. Write $M=\max_{i\in P}h_i$, or zero
+for $P=\varnothing$, and $S=u-L$. In all share tests $M\le L$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.45cm, font=\small]
+\foreach \x in {0,1.4,2.8}{\fill[ink!22] (\x,0) rectangle +(1,4);}
+\fill[teal!75] (2.8,2.5) rectangle +(1,1.5);
+\fill[ink!22] (4.7,0) rectangle +(1,1.95);
+\fill[teal!75] (4.7,1.95) rectangle +(1,1.05);
+\fill[orange!35] (6.6,0) rectangle +(1,2.15);
+\fill[orange!35] (8,0) rectangle +(1,2.5);
+\foreach \x in {0,1.4,2.8,4.7,6.6,8}{\draw[ink] (\x,0) rectangle +(1,4);}
+\node[white] at (3.3,3.25) {$b-x$};\node[white] at (5.2,2.48) {$x$};
+\node at (5.2,1) {$L-x$};\node at (8.5,1.2) {$M$};
+\node at (1.9,-.7) {full prefix};\node at (5.2,-.7) {boundary};\node at (7.8,-.7) {private};
+\draw[->,ink] (0,-1.4)--(9,-1.4) node[right] {cost order};
+\end{tikzpicture}
+\end{center}
+\noindent
+A player of demand $b$ has $x>0$ units on the boundary and the rest in the prefix.
+Normalize the boundary price to one. If the player moves $D$ units out of the prefix,
+it saves at most $D/u$. Indeed, removing $d$ from a contribution $z$ to a full bin
+saves $c_j d(u-z)/(u(u-d))\le d/u$. The remaining $v=x+D$ units cost at least
+$v/\min(u,A+v)$, where $A=\max(M,L-x)$ bounds the opponent load everywhere
+outside the prefix, including unused bins. Canceling the nonnegative common prefix
+charge bounds the ratio by the maximum of one and
+\begin{equation}\label{ratio}
+ \left(\frac{x}{L}+\frac{v-x}{u}\right)\frac{\min(u,A+v)}{v},\qquad x\le v\le b.
+\end{equation}
+
+\begin{lemma}\label{basic}
+For any $\alpha\ge1$, it suffices to check \eqref{ratio} at $v=x$ and at
+$v=\max(x,\min(b,u-A))$. It is also sufficient to omit the minimum in
+\eqref{ratio}, using $A+v$ throughout, and check $v=x,b$.
+For a simpler bound, the factor is at most
+\[
+ 1+\frac{x(A+b-L)}{Lb}.
+\]
+\end{lemma}
+\begin{proof}
+Up to $u-A$ the expression is a constant plus a linear function and a
+nonnegative multiple of $1/v$, hence convex. Beyond that point it is
+$1+xS/(Lv)$, decreasing. This proves the endpoint tests. For the last bound,
+replace $u$ in the first parenthesis by $\min(u,A+v)$ and bound the resulting
+expression by $1+x(A+v-L)/(Lv)$. This increases with $v$ since $A\le L$.
+\end{proof}
+
+\paragraph{Two useful consequences.}
+If $M\le L-x$, the excess over one is at most $x(b-x)/(Lb)\le b/(4L)$.
+For arbitrary $M\le L$, a sufficient condition for factor $1+\eps$ is
+\begin{equation}\label{tail}
+ M+x\le(1+\eps)L,\qquad (x-\eps L)S\le\eps L\min(x,L-M).
+\end{equation}
+Indeed the first inequality handles $x$, and the second gives
+$xS\le\eps L(u-A)$ at the breakpoint. If $b<u-A$, extend the interval
+to that breakpoint. If $x>u-A$, the first inequality already suffices.
+
+\newpage
+\sect{8 \quad Moving units out of private bins}
+Set $\eps=1/8$, $\alpha=1+\eps$ and $w=\lfloor\eps u\rfloor$.
+A private bin has exactly one contributing player.
+\begin{lemma}[Private bins with a shared prefix]\label{shift}
+A player with its own private bin may have up to $w$ units in earlier full
+bins and still meet the target. If a set $Y$ of $j\le q$ demands larger than
+$w$ satisfies
+\[
+ 0\le E=\sum_{i\in Y} b_i-(j-1)u-r\le jw,
+\]
+the entire instance is solved.
+\end{lemma}
+\begin{proof}
+Retaining any units in the private bin costs its full price. Abandoning
+it requires opening an unused bin costing at least that much. The current
+cost of earlier units is at most $w/u$ times that price.
+For the second claim, put the players in $Y$ alone on the last $j$ bins,
+distributing $E$ units from them among earlier bins with at most $w$ units
+from each. The remaining players also go into these earlier bins, which
+fill exactly. Their units are all in the full prefix.
+\end{proof}
+
+\noindent
+For example, let $u=12$ and $b=(5,5,5,10)$. A private load of five leaves
+eight units on the shared bin. Moving one unit to the first bin raises
+that load to nine, with four units of the private player left on bin three.
+\[
+ \begin{array}{c|rrr}
+ &1&2&3\\\hline
+ 5&1&0&4\\
+ 5&0&5&0\\
+ 5&1&4&0\\
+ 10&10&0&0\\\hline
+ \text{load}&12&9&4
+ \end{array}
+\]
+For the third row, $A=5$ and the two endpoints in Lemma~\ref{basic} give
+$1$ and $19/18$. The second row is exact. The private player's factor is
+at most $13/12$.
+
+\paragraph{Two additional tests.}
+For any shared boundary with $L\ge 8u/9$, even if $M>L$, any fill
+works. In \eqref{ratio} the first parenthesis is at most $v/L$ and the
+second at most $u/v$. For a whole demand $h$ on a boundary of load $L$,
+the condition $M+h\le\alpha L$ suffices by testing $v=h$.
+With unshifted private players one can alternatively use, for $y=L-h$,
+\begin{equation}\label{ret}
+ y\le r,\qquad 1-y/r+(L-r)/u\ge h/(\alpha L).
+\end{equation}
+Opening a bin costs at least one after normalization. Otherwise private
+spare capacity totals $L-r$, so at least $r-y$ units must stay. For $z$
+retained units the cost is at least $z/(y+z)+(h-z)/u$, concave on
+$[r-y,h]$. Its endpoints give \eqref{ret} and $h/L$.
+
+\newpage
+\sect{9 \quad When small demands suffice}
+For the rest of the upper-bound proof assume $u\ge9$.
+Call demands at most $r$ free, with total $F$. The other demands are tight.
+This section handles $F\ge r$, including $q=1$ and $r=u$.
+First use no private bins and fill the boundary from free players in decreasing order.
+Players placed wholly there are exact. For a split player of demand $b$ and share
+$x$, try Lemma~\ref{basic} with factor $9/8$.
+If it succeeds, fill the prefix with the rest and stop.
+
+\begin{proposition}
+If the test fails, a second fill or private bins give factor $9/8$.
+\end{proposition}
+\begin{proof}
+Failure implies $b>r/2$ by the simple bound. Thus precisely one player
+precedes it, of demand $a\ge b$, and $x=r-a$. Put $z=x/r$ and $s=(u-r)/r$.
+With the minimum omitted, the expression in \eqref{ratio} is convex on $[x,a]$.
+At $x$ it is one. At $a$ it must exceed $9/8$, so
+\[
+ 2(1-z+zs)/(1+s)>9/8,\qquad
+ s<(7-16z)/(9-16z)<1.
+\]
+Keep $a$ whole and share $x$ among all remaining players. By \eqref{tail} each
+can contribute up to its demand or $T=\lfloor rs/(8s-1)\rfloor$, whichever
+is smaller. If $8s\le1$, use no limit. The second player's demand exceeds $x$
+and the other players together have at least $u+r-a-b\ge2x$ units, so $2T\ge x$
+suffices. For $8s>1$,
+\[
+ \frac{2s}{8s-1}-z>
+ \frac{14-32z}{47-112z}-z\ge\frac1{112}.
+\]
+The first inequality uses that $2s/(8s-1)$ is decreasing and
+$(7-16z)/(9-16z)>1/8$. The second follows by clearing denominators,
+leaving $(112z-39)^2\ge0$. Thus $r\ge224$ suffices after rounding.
+
+For $r<224$, the loop \texttt{free\_cases} checks $r<u<2r$, $u\ge8$,
+$r-a\le b\le a<r$. It finds 98 tuples $(u,r,a,b)$ with a failed
+endpoint and $2T<x$, including two zero-limit cases.
+If $T\ge1$, it verifies $x=2T+1$ and $r\le u+r-a-b\le r+w$.
+There are at least $2x$ units besides $a,b$. Two or more remaining
+players therefore supply at least $T+1$ units under the caps, in
+addition to $T$ from $b$. With just one remaining player, its demand
+is $u+r-a-b$ because the total exceeds $r$ and the next possible
+demand would exceed $u$. Equality to $r$ would already have filled
+the boundary. Otherwise it can own the bin with at most $w$ earlier
+units.
+
+The only zero-limit tuple with $u\ge9$ is $(10,6,5,5)$, with $x=1$.
+Any smaller free demand can supply that unit by the endpoint test.
+A seven can own the boundary. Otherwise all demands are five, eight
+or nine. The sum of deficits $10-b$ over eights and nines is four
+modulo five, hence at least four. Take eights first, then nines,
+until the deficits sum to four. This works because the deficits
+are twos followed by ones. The selected demands satisfy
+Lemma~\ref{shift} with $E=0$.
+\end{proof}
+
+\newpage
+\sect{10 \quad When small demands do not suffice}
+Assume $F<r$. Write $a_1\le\cdots\le a_k$ for the tight demands, so $k\ge q$.
+With exactly $q$ residual players, put one in each bin. If $q=2$ and
+$k\ge3$, put $a_1$ privately in bin two and all others in bin one.
+Each player there faces at least $a_1$ opponent units, so no move improves
+its denominator. Both cases are exact. If $a_1\le r+w$ let it own the last
+bin with $r$ units and put the remainder in the prefix.
+Thus assume $a_1>r+\eps u$.
+
+\paragraph{Original boundary.}
+Put free players whole on the last bin and fill its remaining $r-F$ units
+from tight players up to the following limits, if sufficient.
+\begin{equation}\label{orig}
+ c_0(b)=\max\left\{\fl{\eps r},\ \fl{r(\alpha u-b-r)/(u-r)}\right\}.
+\end{equation}
+For $x\le\eps r$ use \eqref{tail}. Otherwise put $R=r/u$, $\theta=x/r$,
+$\beta=b/u$. Then $R+\eps\le\beta\le U=\alpha-\theta-(1-\theta)R$.
+The untruncated test at $b$ is
+$(\beta+\theta(1-R))(\beta+(1-\theta)R)-\alpha\beta\le0$.
+It is convex in $\beta$ and at $U$ equals $-\eps\theta R$.
+At $R+\eps$ it is convex in $R$, equals $\eps(\theta-1)$ at zero,
+and is nonpositive at $R=(1-\theta)/(2-\theta)$ where the bounds meet.
+
+\paragraph{Exactly $q$ tight players.}
+If \eqref{orig} fails and $k=q$, place tight players singly in decreasing
+order and pour free units into gaps from left to right. Let $h,G$ be the
+tight and free loads in the last bin receiving free units. Let $n$ count
+bins from there to the end. We have $n\ge2$ since a final tight demand
+exceeds $r$. In this paragraph $n$ counts bins only. Put $L=h+G$, $e=1-G/r$, $H=1-1/n$, $c=8/9$. Averaging gives
+$h\ge Hu+(1-H)er$. A free player with $x$ units here faces $A=L-x$.
+For $v\le\min(b,u-L+x)$,
+$2L\ge u+r+G\ge u+v+x\ge L+2v$.
+The simple bound applied up to $v$ gives excess at most $v/(4L)\le1/8$.
+This covers both endpoints.
+
+If the host fails \eqref{ret}, then using $h/L\le1-G/u$ gives
+\[
+ e+H(1-eR)<c(1-(1-e)R).
+\]
+The difference of the sides is affine in $R$ and nonnegative at $R=1$. It must be negative at zero, so $e<c-H$. For $n\ge5$ this gives
+$e<\eps$, contradicting failure of \eqref{orig} since $r-F\le er$.
+For $n=2,3,4$,
+\[
+ R<\frac{c-H-e}{c-(c+H)e}
+ \le\frac{\alpha-H-e}{1-He}.
+\]
+Both denominators are positive. On cross multiplication the difference
+is $ce^2+Be+C$ with $(B,C)=(-9/16,1/6),(-49/108,5/27),(-115/288,7/36)$ respectively, all positive by discriminants. Since $a_1/u\le H+(1-H)eR$, this yields
+$(\alpha-a_1/u-R)/(1-R)\ge e$.
+Thus even $a_1$ supplies $r-F$ in \eqref{orig}, a contradiction.
+
+\newpage
+\sect{11 \quad Choosing the private bins}
+Suppose $k>q\ge3$. Starting with $L_0=r$, take the smallest remaining
+tight demand $a$ privately while $a\ge L_0$ and fewer than $q-1$ players
+have been taken. Update $L_0\gets L_0+u-a$. If $L_0\ge7u/8$ after
+any update, stop and apply Lemma~\ref{shift} to the selected set,
+since $0\le E=u-L_0\le w$.
+
+Write $P$ for the $p$ selected players and $B$ for the $t=k-p$ remaining
+tight players. Write $z=k-q+1\ge2$. The count limit cannot bind. If
+the largest $q-1$ deficits summed to $D\le u-r$, the total deficit
+would be at most $D(1+z/(q-1))\le z(u-r)<zu-r+F$, contradicting its
+actual value. Thus $1\le p\le q-2$, $z<t$ and $a_p\le a_{p+1}<L_0$.
+
+\paragraph{Shift the private loads.}
+Set $L=L_0+pw$, $M=a_p-w$, $S=u-L$ and $d=L-M$. If $L\ge u$,
+use Lemma~\ref{shift} with $Y=P$. Otherwise move $w$ units of each
+private player into the prefix. The new boundary load is $L$. At
+$9L\ge8u$ fill it arbitrarily from nonprivate demands. They suffice
+because $pw\le u-L_0$ and at least one prefix bin exists.
+Also try $Y=P\cup\{b\}$ whenever $L_0\le b\le L+w$ for $b\in B$.
+In each trial of a different layout start again from the original demands.
+
+\paragraph{Bounds on the number of players.}
+We have $p(u-L_0+1)\le L_0-r$, hence $pS<L$, $p\le6$ and
+$u\le 2L_0-2$. For $p\ge3$, $L_0\ge3u/4+1$ and
+$L\ge3u/4+1+3(u-7)/8\ge8u/9$ since $u\ge9$. Thus $p\le2$.
+
+For $t\ge9$, if $L_0=9$ use the unshifted layout with one unit from
+each of nine remaining tight players, valid by \eqref{tail}.
+Otherwise give nine members of $B$ limits $x=\lceil L/9\rceil$ in
+the shifted layout. For $L_0\ge64$, $x\le L/8$ so \eqref{tail}
+applies. Otherwise \texttt{reductions} loops over $3\le L_0<64$,
+$L_0<u\le2L_0-2$, $u\ge8$, $p=1,2$ subject to the bounds above.
+It verifies $x\le w+2\le a_1$, $8x\le L+8d_0$ and
+$(8x-L)S\le L\min(x,d_0)$ using $d_0=1+(p+1)w\le d$.
+Fill up to the limits in order and put the remaining units in the full prefix.
+
+\medskip
+\noindent\colorbox{teal!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\textbf{What remains.} Only one or two private bins and three to eight
+other tight players require further analysis. There can still be arbitrarily
+many free players and arbitrarily large capacities. From this point onward
+only the total $F$ of the free players matters. They go into the full prefix
+unless we return to the original boundary in Section 10.}}
+
+\newpage
+\sect{12 \quad Computing safe limits}
+Only $p\le2$ and $3\le t\le8$ remain. Try all sets of tight players
+in Lemma~\ref{shift}. Next, for the shifted layout of Section 11, try
+to fill the boundary from $B$ alone. Put the free units in the prefix.
+For each $b\in B$, find the largest integer $x\le\min(b,L)$ satisfying
+$M+x\le\alpha L$ and one of the following three tests.
+\begin{description}
+\item[(A)] $(8x-L)S\le L\min(x,d)$, by \eqref{tail}.
+\item[(D)] Only one prefix bin remains and $8xS\le Lb$.
+Lower all later prices to one, the boundary price. For a fixed response
+the desired inequality is affine in the prefix price. At price zero a
+player with share $y\le x$ must pay at least $y/(A+y)$, with
+$A=\max(M,L-y)$, since it must keep at least $y$ units outside the prefix.
+At price one it pays at least $b/u$ against $(b-y)/u+y/L$.
+Both comparisons follow.
+\item[(Q)] Use the two quadratic tests below. Write
+$h=x/L$, $\mu=M/L$, $\beta=b/L$, $\sigma=S/L>0$. Here $y$ denotes a
+share divided by $L$. Require
+\begin{align*}
+ h(\mu+\beta-1)&\le\eps\beta
+ \quad\text{or}\quad
+ (\beta+h\sigma)(\beta+\mu)\le\alpha\beta(1+\sigma),\\
+ y(\beta-y)&\le\eps\beta &&(0\le y\le\min(h,T)),\\
+ (\beta+y\sigma)(\beta+1-y)&\le\alpha\beta(1+\sigma)
+ &&(T\le y\le h),
+\end{align*}
+where $T=\max(0,\beta-\sigma)$. Ignore empty intervals. Check the last
+two lines by clamping $\beta/2$ and
+$[\sigma(\beta+1)-\beta]/(2\sigma)$ to the intervals.
+\end{description}
+For (Q), the first line covers opponent $\mu$ using the simple or
+untruncated bound in Lemma~\ref{basic}. The other lines cover $1-y$,
+first by the simple bound and then by the untruncated one.
+All three tests hold on initial intervals, so binary search suffices.
+
+\paragraph{Other fills.}
+If the limits do not suffice, try a whole host $b\le L$ with
+$M+b\le\alpha L$ and use the other limits for $L-b$.
+Also try the unshifted layout with a host $L_0-1$ satisfying
+\eqref{ret} and a distinct tight player supplying one unit by
+Lemma~\ref{basic} or (D). More generally, try any unshifted whole
+host satisfying \eqref{ret} with limits $\lfloor L_0/8\rfloor$ on
+the others, which fit since $a_1>u/8$. Finally, for $u\le160$, try individual
+integer shares in the shifted layout by those same endpoint or (D)
+tests, requiring $M+y\le\alpha L$ for share $y$ in units. Starting with
+$\{0\}$, add one allowed share per player in $B$, keeping all totals at
+most $L$. Recover a fill when $L$ is reached. With at most ten tight
+players here and a constant cutoff this is polynomial. The other steps
+use sorting, linear scans, and $O(\log u)$ arithmetic per limit. The
+matrix output is polynomial for explicitly listed bins.
+
+\newpage
+\sect{13 \quad The coverage calculation}
+The following argument describes \texttt{universal/verify.py}. The 42 triples have $p\in\{1,2\}$, $3\le t\le8$,
+$2\le z<t$. Set $k=p+t$, $q=k-z+1$. For each triple, \texttt{init}
+and \texttt{final} start with all integer points satisfying
+\begin{align*}
+ &u\ge8,\quad 0\le F<r,\quad w=\fl{u/8},\quad r+w<a_1\le\cdots\le a_k<u,
+ \quad \sum_i a_i+F=(q-1)u+r,\\
+ &L_0=r+pu-\sum_{i=1}^p a_i,\quad L=L_0+pw,\quad S=u-L,
+ \quad M=a_p-w,\quad d=L-M,\\
+ &8L_0<7u,\qquad 9L<8u,\qquad a_{p+1}<L_0,\qquad x=\lceil L/t\rceil,\\
+ &b\notin[L_0,L+w]\quad(b\in B).
+\end{align*}
+There is no upper bound on $u$. In code $l,m,s,f$ mean $L,M,S,F$,
+and $a_0$ in code is $a_1$ here. The following subtractions use only
+sufficient conditions, and can stop early whenever direct enumeration is
+practical. They need not follow the order of the allocation algorithm.
+
+\paragraph{Equal limits.}
+With $x\le a_{p+1}$, $M+x\le\alpha L$, write $h=8x-L$,
+$j=tx-L$, $v=\min(x,d)$. For (A) the function \texttt{eq}
+uses any of
+\[
+ h\le pv,\quad
+ hS\le gL\ \ (1\le g\le v),\quad
+ 10S\le iL,\ ih\le10v\ \ (1\le i\le9).
+\]
+The first uses $pS<L$. In the middle test the code uses
+$1\le h\le7$. Thus $8x=L+h\le L+8d$ and $x\le w+1<a_{p+1}$. For $t<8$ it also uses
+$(8-t)pS+8j\le tpv$.
+Indeed $th=(8-t)L+8j$ and $jS\le jL/p$.
+For $t=z+1$ the same calculation gives (D) from
+$8pS+8j\le tp a_{p+1}$. The function \texttt{fixed} also uses
+$24S\le iL$ and $8ix\le24a_{p+1}$ for $1\le i\le12$ in this case.
+
+\paragraph{Owners and fixed fractions.}
+The function \texttt{own} uses Lemma~\ref{shift}. For $2\le H\le7$,
+\texttt{nop} tries $\lfloor r/H\rfloor$ for the first $i$ tight players
+and $\lfloor r/8\rfloor$ for the rest. The first limit follows from
+\eqref{orig} if $8Ha_i+8(H-1)r\le(9H-8)u$.
+The function \texttt{host} uses a whole host with $M+b\le\alpha L$
+and limits $\lfloor L/8\rfloor$ on the others. It checks that these
+limits fit. Each test checks the sum of limits.
+
+For $t=4$, \texttt{hosts} also allows $\lfloor L/H\rfloor$ on the
+others for $H=5,6,7$ if fit, $M+L/H\le\alpha L$ and
+$(8-H)S\le\min(L,Hd)$ hold, exactly (A) at $L/H$.
+In the unshifted layout \texttt{extra} tries $b<L_0$ with
+$y=L_0-b\le(t-1)\lfloor L_0/8\rfloor$. If $9y\le(i+1)r$ and
+$9(L_0-r)\ge iu$ for $2\le i\le7$, then \eqref{ret} follows.
+\newpage
+For the first $i$ players of $B$, \texttt{fixed} also tries
+$\lfloor L/H\rfloor$ and for the rest $\lfloor L/8\rfloor$,
+checking the total. With $b$ the largest of the first $i$, require
+\[
+ a_{p+1}\ge L/H,\quad 8b\le4L,\quad
+ 8M+(8-H)b\le8L,\quad M+L/H\le\alpha L.
+\]
+These imply (Q). Indeed $y(\beta-y)\le\beta^2/4\le\eps\beta$
+throughout. When $y\ge T$, the untruncated bound for $1-y$
+is no larger than the simple bound because $\beta+1-y\le1+\sigma$.
+
+\paragraph{Rational boxes.}
+For any remaining unbounded sets, \texttt{choose} proposes rational
+bounds and \texttt{cone} validates them. Choose $m\ge\mu$ with $m\le1$
+and fractions $0\le h_i\le\min(1,\beta_i)$ with
+$m+h_i\le\alpha$, $\sum_i\lfloor h_i L\rfloor\ge L$.
+For each player, apply (A) or (D) with an upper bound on $\sigma$,
+upper bound $m$ and, for (D), a lower bound on $\beta$. Alternatively
+apply (Q) using $\mu=m$, a rational upper bound $B_0$ on $\beta$,
+and a positive lower bound $s$ on $\sigma$.
+
+To justify this last substitution, at fixed share $y$ and opponent $a$
+the untruncated endpoint ratio is
+\[
+ \frac{(\beta+y\sigma)(\beta+a)}{(1+\sigma)\beta}.
+\]
+It decreases weakly with $\sigma$ since $y\le\beta$. It is convex in
+$\beta$ on $[y,B_0]$, so check $B_0$ and $y$.
+At $y$ the ratio is $y+a\le\alpha$ for either opponent, using a limit
+if $y=0$. Both simple bounds are nondecreasing in $\beta$.
+For $a=1-y$, the switch point $\max(0,\beta-\sigma)$ can only decrease
+from the one used for the box. On the intervening interval the
+untruncated bound is dominated by the simple bound as above. This proves
+that the actual binary searches accept the proposed rounded limits.
+All conditions defining a validated box are linear after clearing
+denominators and taking integer floors.
+
+\paragraph{One box from the calculation.}
+For $(p,t,z)=(1,3,2)$ take $\mu\le3/8$, $1/4\le\sigma\le3/8$,
+$5/12\le\beta_1,\beta_2\le1/2$ and $\beta_3\ge9/8$ in the remaining
+list. The limits are $5/12,5/12,1/3$ of $L$, rounded down, provided they
+sum to at least $L$. For the first two, $\mu+\beta_i<1$ and
+$\beta_i/4\le1/8$ give (Q). For the third, (D) holds since
+$8(1/3)(3/8)\le9/8$. At $u=75$ with demands $28,28,28,67$,
+we get $L=57$ and limits $23,23,19$. The file \texttt{boxes.json}
+records every box and the inequalities subtracted.
+
+\paragraph{Reproduction.}
+The calculation used GMP-backed isl 0.27. Restricting a temporary sample
+to $u\ge75$ affects only the choice of boxes. Subtractions apply to all
+capacities. The run used 73 boxes, proved each remainder bounded, then
+checked all 708 remaining points by \texttt{direct}. Their maximum
+capacity was 160. This completes the computer-assisted upper bound,
+which relies on the translation into code and the integer-set library.
+There is no proof-assistant certificate. Separately, \texttt{test\_packing.py}
+checked 173,656 allocations by exact response dynamic programming with an unused bin, using sampled prices through capacity seven and every step price vector above seven. These tests are independent
+of the coverage calculation.
+
+
+This proves Theorem~\ref{main}. The unbounded part depends only on the
+order. The price comparison enters solely through Section 6.
+
+\newpage
+\sect{14 \quad Why the lower bound survives full prices}
+The project's obstruction has five demands of five, capacity eight
+and four unit prices. The following matrix attains the bound.
+\[
+ \begin{array}{c|rrrr}
+  &1&2&3&4\\\midrule
+ 1&5&0&0&0\\
+ 2&3&2&0&0\\
+ 3&0&5&0&0\\
+ 4&0&0&5&0\\
+ 5&0&0&0&5\\\midrule
+ \text{load}&8&7&5&5
+ \end{array}
+\]
+Player three pays $5/7$. Moving two units to bin three and three to bin
+four gives its best response at $2/7+3/8=37/56$. The ratio is exactly
+$(5/7)/(37/56)=40/37$. The four other players are best responding.
+
+\paragraph{A short exhaustive lower-bound proof.}
+There are 11 nonincreasing positive load vectors $L$ with entries at most
+eight and sum 25. For each, enumerate all rows $x\le L$ of sum five.
+Keep a row when its current cost is strictly less than $40/37$ times
+its minimum response cost against $L-x$. Start from $T_0=\{0\}$ and set
+\[
+     T_{i+1}=\{s+x:s\in T_i,\ x\text{ retained},\ s+x\le L\},
+\]
+where the notation means to keep sums satisfying the componentwise
+bound. The opponents of a row matter only through $L-x$. Consequently
+$L\in T_5$ is equivalent to existence of a strictly better allocation.
+The script \texttt{universal/lower.py} finds no such load vector and finds a witness
+with weak inequality. This completes Theorem~\ref{finite}.
+
+
+\paragraph{What the computations certify.}
+The bounded-capacity proof uses the matrices and response checker in
+\texttt{bounded/}. The sharper small rules and the unbounded proof use
+\texttt{universal/}. The scripts that search for matrices are unnecessary
+for verifying the tables. The infinite covering argument also requires
+the handwritten estimates in Sections 7--13 and the exact set operations
+in isl. The separate tests of the two-bin construction cover all 60,056
+sorted games with $2\le u\le17$, two through seven positive residues
+below capacity and sum in $(u,2u]$, plus 5,000 random games. They supplement
+the direct proof. No part has been formalized in Lean.
+
+\paragraph{The remaining gap.}
+Let $\alpha^*$ be the smallest universal guarantee in the sense of an
+infimum over algorithms allowed to use actual prices. Then
+\[
+       \frac{40}{37}\le\alpha^*\le\frac98<\frac{17}{15}.
+\]
+The bounds differ by $13/296$ and apply with or without a polynomial time constraint. A counterexample to the proposed $40/37$
+guarantee must have $u\ge21$ and require at least three residual bins
+after any removal of divisible groups.
+
+\newpage
+\sect{15 \quad Networks and the role of equal capacity}
+\begin{proposition}[Networks with fixed stages]
+Suppose each player must send its integer flow through a prescribed sequence of
+distinct stages. Each stage is a separate bundle of parallel links, internally
+of equal capacity, with arbitrary positive link costs shared proportionally.
+Players can recombine flow freely between stages and may use different sequences.
+Then a socially optimal $9/8$-equilibrium can be computed in polynomial time.
+Capacities may differ across stages. One comparison per stage suffices.
+If every stage satisfies either Theorem~\ref{two} or the capacity bound
+in Theorem~\ref{finite}, the guarantee improves to $40/37$. If all stages
+admit the exact constructions, the result is exact.
+\end{proposition}
+\begin{proof}
+Apply the appropriate theorem independently to the demands at every stage. For each
+player, label successive units in each stage by consecutive blocks of integers
+in $[1,w_i]$ assigned to links. Matching equal labels across stages realizes
+integer paths. The common refinement of the interval partitions has at most one
+more interval than the total number of internal breakpoints. This gives a
+polynomial-size path description. Each deviation projects to a feasible deviation
+in every required stage. Sum the individual inequalities over stages. The stage
+social minima are simultaneously attained by the same construction.
+\end{proof}
+
+\paragraph{Nonuniform capacities within one stage.}
+Even a difference of one can rule out any constant at exact social optimality.
+Take capacities $u$ and $u-1$, costs $C$ and 1, and demands $1,u-1$ for $u\ge2$.
+The unique optimal packing puts both players on the large bin. The unit player
+pays $C/u$ and can instead pay 1. Letting $C$ grow proves the claim.
+The conclusion depends on requiring minimum social cost.
+
+
+\paragraph{Origin of the argument.}
+The working draft of Hao, Lee, Hildebrand and Michini~\cite{base} supplies the
+remainder reduction and the capacity-eight obstruction. The accompanying
+structural notes~\cite{notes} develop private bins, host filling and
+bounds on the cost of a boundary share. The project had already identified
+the $17/15$ example computationally. Here we give the direct separation
+argument, the exact two-bin construction, the two price-dependent tables
+and the coverage proof using shifted private loads. This draft reports
+an extension of that work. The new arguments are presented here for independent review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{hm} B.~Hao and C.~Michini.
+\href{https://optimization-online.org/2025/05/integer-splittable-bin-packing-games/}{Integer-splittable bin packing games}.
+\emph{Web and Internet Economics}, WINE 2025, pp.~323--340.
+Optimization Online version updated October 15, 2025.
+\bibitem{base} B.~Hao, H.~Lee, R.~Hildebrand and C.~Michini.
+\emph{Five-Fourths Approximate Equilibria in Uniform Integer-Splittable
+Bin Packing Games}. Working draft, version 2, September 2026.
+Project revision \texttt{35a2141}, \texttt{papers/five\_fourths/main.tex}.
+\bibitem{notes} Companion notes to~\cite{base}.
+\emph{Structural Coverage for a Uniform $5/4$ Approximate Equilibrium}, revision \texttt{35a2141},
+\texttt{notes/structural\_coverage/structural\_coverage.tex}.
+\end{thebibliography}
+\noindent\small\href{https://github.com/RobertHildebrand/AI-papers/tree/main/splittable-packing}{Manuscript, code, certificates and reproduction instructions}
+\end{document}

@@ -1,4 +1,18 @@
 const subjects = {
+  "splittable-packing": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
+    "topics": [
+      "Applied optimization",
+      "Integer programming"
+    ],
+    "keywords": [
+      "bin packing",
+      "pure Nash equilibria",
+      "approximation algorithms",
+      "cost sharing"
+    ],
+    "aliases": "integer splittable bin packing Nash equilibrium approximation price order network games proportional cost sharing ISBP"
+  },
   "universal-gmi": {
     "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [

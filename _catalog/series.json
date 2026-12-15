@@ -1,5 +1,16 @@
 [
   {
+    "path": "splittable-packing/main.pdf",
+    "key": "splittable-packing",
+    "topic": "Applied optimization",
+    "keywords": [
+      "bin packing",
+      "pure Nash equilibria",
+      "approximation algorithms",
+      "cost sharing"
+    ]
+  },
+  {
     "path": "graphic-tsp/main.pdf",
     "key": "graphic-tsp",
     "topic": "Graph algorithms",

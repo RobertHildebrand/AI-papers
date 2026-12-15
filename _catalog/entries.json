@@ -1,5 +1,39 @@
 [
   {
+    "id": "splittable-packing",
+    "topic": "Applied optimization",
+    "title": "One price comparison improves stability in integer-splittable bin packing games",
+    "credit": "AI-generated working draft, pending independent review · December 2026",
+    "summary": "Players divide integer demands among bins and pay in proportion to their shares. If only the price order is known, the sharp stability factor is 17/15. One more yes-or-no comparison brings it down to 9/8 while keeping total cost at its minimum. Two residual bins admit an exact equilibrium at every capacity.",
+    "links": [
+      [
+        "splittable-packing/main.pdf",
+        "PDF"
+      ],
+      [
+        "splittable-packing/main.tex",
+        "LaTeX"
+      ],
+      [
+        "splittable-packing/computations.tar.xz",
+        "Code and certificates"
+      ],
+      [
+        "splittable-packing/citation.bib",
+        "BibTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/splittable-packing",
+        "Project"
+      ]
+    ],
+    "aside": [
+      "The remaining gap",
+      "Is 40/37 always attainable?",
+      "The draft proves 40/37 for all capacities through 20, sharp at capacity eight. The unrestricted upper bound is 9/8. Both upper bounds use exact computations. The two-bin proof is analytic."
+    ]
+  },
+  {
     "id": "jointly-optimal-cuts",
     "topic": "Cutting planes",
     "title": "Jointly optimal cutting planes for group problems",
