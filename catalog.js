@@ -1,4 +1,18 @@
 const subjects = {
+  "universal-gmi": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
+    "topics": [
+      "Cutting planes",
+      "Integer programming"
+    ],
+    "keywords": [
+      "Gomory cuts",
+      "split closure",
+      "Hilbert bases",
+      "subdeterminants"
+    ],
+    "aliases": "GMI GMIC rank one aggregation multipliers right hand sides universal split directions"
+  },
   "jointly-optimal-cuts": {
     "authors": "Robert Hildebrand · Yuan Zhou",
     "topics": [

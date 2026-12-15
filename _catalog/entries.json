@@ -354,5 +354,31 @@
       "Nine problems",
       "Examples concern discontinuous facets and an infinite set of slopes. The algorithmic question concerns rational one-row input."
     ]
+  },
+  {
+    "id": "universal-gmi",
+    "topic": "Cutting planes",
+    "title": "Universal Gomory mixed-integer cuts for arbitrary right-hand sides",
+    "credit": "AI-generated working draft, pending independent review",
+    "summary": "Can a solver choose its aggregation weights before it knows the right-hand side? For a fixed rational matrix, the draft gives a finite list for all real right-hand sides and bounds the size of split directions.",
+    "links": [
+      [
+        "universal-gmi/main.pdf",
+        "PDF"
+      ],
+      [
+        "universal-gmi/main.tex",
+        "LaTeX"
+      ],
+      [
+        "universal-gmi/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Split directions",
+      "A necessary linear factor",
+      "Two integer variables suffice to show why the bound must grow at least linearly with the largest full-size minor divided by the gcd of all such minors."
+    ]
   }
 ]

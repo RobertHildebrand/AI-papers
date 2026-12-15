@@ -383,5 +383,16 @@
       "tilings",
       "braid arrangements"
     ]
+  },
+  {
+    "path": "universal-gmi/main.pdf",
+    "key": "universal-gmi",
+    "topic": "Cutting planes",
+    "keywords": [
+      "Gomory cuts",
+      "split closure",
+      "Hilbert bases",
+      "subdeterminants"
+    ]
   }
 ]

@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{2pt}
+\newcommand{\ar}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={Gomory cuts, split closure, Hilbert bases, subdeterminants},pdftitle={Universal Gomory mixed-integer cuts for arbitrary right-hand sides}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Cutting planes}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Universal Gomory mixed-integer cuts for arbitrary right-hand sides\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand · OpenAI Codex\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace Gomory cuts, split closure, Hilbert bases, subdeterminants\par}
+\endgroup
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\la}{\lambda}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\pos}[1]{[#1]_+}
+\smallskip
+\noindent{\small\color{SeriesText}AI-generated working draft, pending independent review. Robert Hildebrand
+proposed the connection with counting. OpenAI Codex developed the argument and drafted the text.}
+
+\begin{abstract}
+Can a solver choose all its rank-one Gomory mixed-integer aggregation weights before it knows
+the right-hand side? For a fixed rational matrix in equality form, we give a finite list that
+works for every real right-hand side. With $p$ integer variables, split normals of infinity
+norm at most $p$ times the ratio of the largest absolute maximal minor to their gcd suffice.
+Even with two variables, the dependence on this ratio must be at least linear.
+The proof uses subadditivity to combine cuts whose aggregation residuals have compatible
+signs. It requires no bound on the denominators of the right-hand sides.
+\end{abstract}
+
+\section{What can be fixed in advance?}
+Becu, Dey, Qiu and Xavier \cite[Theorem 1 and conclusion]{BD} prove finite generation
+for right-hand sides in a translate of a rational lattice. They ask whether the lattice
+hypothesis can be dropped. A collection of rational right-hand sides with unbounded
+denominators already lies outside that guarantee. We give an affirmative argument for
+their standard-form model. Only the aggregation weights and split directions are fixed.
+The cuts themselves must be recomputed.
+
+Let $A\in\Z^{m\times n}$ have rank $m$, let $1\le p\le n$, and write
+$P(b)=\{x\in\R^n_+:Ax=b\}$. The first $p$ coordinates are designated integer.
+Clear row denominators first for rational data, transforming $b$ accordingly.
+Write $E\pi=(\pi,0)$ for zero extension and $A_B$ for a nonsingular column basis.
+Set
+\[
+ \Delta=\max_B|\det A_B|,\qquad g=\gcd_B|\det A_B|,\qquad
+ D=\Delta/g,\qquad M=pD.
+\]
+Every nonsingular rational row transformation preserving integrality of the resulting
+matrix scales all maximal minors by the same factor, so $D$ is unchanged.
+
+\begin{theorem}\label{thm}
+For every $b\in\R^m$, the rank-one GMI closure of $P(b)$ is obtained using only
+\[
+ \Lambda=\bigcup_B\{A_B^{-\mathsf T}z:z\in\Z^m,\ \|z\|_\infty\le M,\
+ z_i=0\text{ if the $i$th column of $B$ is continuous}\}.
+\]
+The split closure is obtained using only directions $\pi\in\Z^p$ with
+$0<\|\pi\|_\infty\le M$. In particular, writing $q_B$ for the number of designated
+integer columns in $B$, one has
+$|\Lambda|\le\sum_B(2M+1)^{q_B}\le\binom nm(2M+1)^{\min(m,p)}$.
+\end{theorem}
+
+\section{Reducing a violated cut to a basis}
+For a multiplier $\la\in\R^m$ and $\pi\in\Z^p$, put
+$r=A\T\la-E\pi$, $f=\fr{\la\T b}$, where braces denote fractional part.
+Let $r^+=\pos r$ and $r^-=\pos{-r}$ coordinatewise. Use the inequality
+\begin{equation}\label{cut}
+ (r^+)\T x/f+(r^-)\T x/(1-f)\ge1
+ \qquad (0<f<1).
+\end{equation}
+An integral aggregate right-hand side generates no cut. With $\la$ fixed, minimizing
+each integer-column coefficient over $\pi_j\in\Z$ gives the usual GMI coefficient
+$\min\{\fr{a_j\T\la}/f,(1-\fr{a_j\T\la})/(1-f)\}$, where $a_j$ is column $j$.
+These choices are independent. Thus imposing all versions of \eqref{cut} is equivalent
+to imposing the ordinary GMI cut for each multiplier.
+
+\begin{lemma}\label{basis}
+If $x\in P(b)$ violates \eqref{cut}, it violates one with the same $\pi$ and
+$\la=A_B^{-\mathsf T}(E\pi)_B$ for some basis $B$.
+\end{lemma}
+\begin{proof}
+Fix $x,\pi$, put $s=(E\pi)\T x$, and fix $k=\lfloor\la\T b\rfloor$ at the
+given multiplier. Vary $u$ in the closed region where $A\T u-E\pi$ stays in the
+same closed orthant and $t=u\T b-k\in[0,1]$. Write $P_u,N_u$ for the positive
+and negative residual parts dotted with $x$. Since $P_u-N_u=k+t-s$, the scaled
+violation equals
+\[
+ V(u)=t(1-t)-(1-t)P_u-tN_u=t(1+k-s)-P_u.
+\]
+It is affine on this region, bounded above by $1/4$, and nonpositive at $t=0,1$.
+The region contains no line because $A\T$ is injective. Linear programming therefore
+gives a vertex with positive violation. Neither slab boundary is active there, so
+$m$ independent residual coordinates vanish. This gives the asserted basis.
+\end{proof}
+
+\paragraph{Why this also handles splits.}
+For clarity we prove the equivalence directly, including irrational $b$.
+For fixed $\pi$, the split indexed by $k\in\Z$ retains points with $s\le k$ or
+$s\ge k+1$ and takes their convex hull. Every cut \eqref{cut} with
+$k=\lfloor\la\T b\rfloor$ holds there, since $P_\la-N_\la=k+f-s$.
+Conversely, only $k=\lfloor s\rfloor$ can exclude $x$, and only if $t=s-k\in(0,1)$.
+Membership in this split hull is equivalent to the existence of
+\[
+ 0\le y\le x,\qquad Ay=tb,\qquad (E\pi)\T y\le tk .
+\]
+Indeed, $y/t$ and $(x-y)/(1-t)$ then lie on the two sides. Conversely, on any
+segment joining the two sides through $x$, take the two points at levels $k,k+1$
+and scale the lower one by $t$.
+
+The minimum of $(E\pi)\T y$ over the box and equality constraints exists since
+$tx$ is feasible. Its LP dual value is
+$\max_u\{tu\T b-P_u\}$, by minimizing the Lagrangian over the box.
+Thus exclusion gives $P_u<t(u\T b-k)$ for some $u$. As $P_u\ge0$ and
+$P_u\ge u\T b-s$, this forces $0<u\T b-k<1$. The last inequality on $P_u$
+is exactly $V(u)>0$ above, with the two fractional parts playing different roles.
+This proves the fixed-direction equivalence.
+
+\section{How fractional parts combine}
+Two residuals are sign-compatible if they belong to a common closed orthant.
+The main issue is that the denominators in \eqref{cut} change when we add
+multipliers. The following argument accounts for every carry in that addition.
+
+\begin{lemma}\label{sum}
+Suppose $(\la,\pi)=\sum_i(\la_i,\pi_i)$ with integer directions and all residuals
+$r_i=A\T\la_i-E\pi_i$ in one closed orthant. Then the summand cuts imply
+\eqref{cut} on the nonnegative orthant, omitting summands with integral
+aggregate right-hand side.
+\end{lemma}
+\begin{proof}
+Fix $0<f=\fr{\la\T b}<1$. For $v\in\R$ define
+\[
+ h_f(v)=\max\{v/f,-v/(1-f)\},\qquad
+ \phi_f(v)=\min_{\ell\in\Z}h_f(v-\ell)
+ =\min\{\fr v/f,(1-\fr v)/(1-f)\}.
+\]
+The maximum of these two linear functions is subadditive. Adding minimizing
+integer shifts proves subadditivity of $\phi_f$. Write $f_i=\fr{\la_i\T b}$.
+For $f_i\ne0$, multiplying the summand cut by $\phi_f(f_i)$ yields
+\[
+ (r_i^+)\T x/f+(r_i^-)\T x/(1-f)\ \ge\ \phi_f(f_i),
+\]
+because $\phi_f(f_i)\le f_i/f$ and $\phi_f(f_i)\le(1-f_i)/(1-f)$.
+The displayed bound also holds at $f_i=0$ by nonnegativity. The left sides
+add exactly by sign compatibility. The right sides sum to at least
+$\phi_f(\sum_i f_i)=\phi_f(f)=1$.
+\end{proof}
+
+\paragraph{A carry in two columns.}
+Take $A=(2,1)$ with both columns integer, $b=7/5$, and the first column as basis.
+Two copies of $(\la,\pi)=(1/2,(1,0))$ have residual $(0,1/2)$ and fractional
+part $7/10$. Their sum has fractional part $2/5$. Each summand gives
+$x_2\ge7/5$, whereas the summed pair gives only $x_2\ge2/5$. Here
+$2\phi_{2/5}(7/10)=1$. The example concerns the generalized cuts before
+coordinatewise strengthening.
+
+\section{A determinant bound for the directions}
+Fix $B$ and work in the $p$-dimensional space of directions $v$. Define
+\[
+ u(v)=A_B^{-\mathsf T}(Ev)_B,\qquad R(v)=A\T u(v)-Ev .
+\]
+Choose closed orthants for $v$ and $R(v)$. Their simultaneous preimage
+$K$ is a pointed rational polyhedral cone, possibly of lower dimension.
+We use the Hilbert basis of $K$, namely its nonzero integer points that cannot
+be expressed as a sum of two nonzero integer points of $K$. These generate
+$K\cap\Z^p$ by induction on the one-norm, which adds in a fixed orthant.
+
+\begin{lemma}\label{ray}
+Every primitive integer extreme ray generator of $K$ has infinity norm at most
+$D$. Every Hilbert basis element has infinity norm at most $pD$.
+\end{lemma}
+\begin{proof}
+Lift $K$ to its graph in $(u,v)$ by imposing the $m$ basis equalities
+$(A\T u-Ev)_B=0$. This linear isomorphism preserves rays. At an extreme ray
+select $m+p-1$ independent tight equations, all of the form
+\[
+ a_j\T u-(Ev)_j=0\quad\text{or}\quad v_i=0.
+\]
+The signed maximal cofactors of this row matrix give a nonzero null vector.
+For a $v$ coordinate the deleted column is a $v$ column, so all $m$ multiplier
+columns remain. Expand along any coordinate rows first. Each remaining $v$
+column has at most one nonzero entry, equal to $-1$. Expanding those columns
+leaves zero or a signed maximal minor of $A$. Thus every projected coordinate
+is divisible by $g$ and has absolute value at most $\Delta$. The projection
+cannot vanish because the basis equations determine $u$ from $v$. Orienting
+the vector and dividing by the gcd of its projected coordinates proves the ray bound.
+
+Write an indecomposable integer point as a nonnegative combination of at most
+$p$ independent primitive rays by conic Carath\'eodory. If any coefficient is
+at least one, subtract that generator. The remainder is integral and in $K$,
+so it must vanish. Otherwise all coefficients are below one and the triangle
+inequality gives the claimed bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm}]
+Take any excluded point of $P(b)$. By Lemma~\ref{basis} a violated pair has the
+form $(u(\pi),\pi)$. Choose a cone containing $\pi$ and decompose it into
+Hilbert basis elements $v_i$. Linearity gives the corresponding decomposition
+of $u(\pi)$ and $R(\pi)$. Lemma~\ref{sum} gives a violated summand, and
+Lemma~\ref{ray} puts its direction in the stated box. Its multiplier belongs
+to $\Lambda$. The ordinary GMI cut for that multiplier is at least as strong.
+The fixed-direction equivalence also gives exclusion by a listed split.
+All listed constraints belong to the respective full families, proving equality.
+Counting the possible basis projections proves the cardinality bound.
+\end{proof}
+
+\section{Enumeration, sharpness and scope}
+\paragraph{Enumeration.}
+Loop over column bases and enumerate the integer box in Theorem~\ref{thm}
+on the $q_B$ designated coordinates. Solve $A_B\T\la=z$ exactly, discarding
+zero and optionally identifying opposite multipliers. This requires no
+construction of cones or Hilbert bases. For rational input, computing the minors,
+forming the list and evaluating one cut per entry takes at most
+$\binom nm(2pD+1)^{\min(m,p)}$ times a polynomial in the input length in bit
+operations, using exact rational linear algebra. For real $b$ the assertion is
+structural. The list itself uses only $A$ and the designation of integer columns.
+Only one offset per direction needs testing at a given point. No uniform bound
+on the offsets over all $b$ is implied.
+
+\begin{theorem}
+For each positive integer $d$, a two-variable system with $D=d$ requires a
+split direction of infinity norm at least $d$ to describe its split closure.
+\end{theorem}
+\begin{proof}
+Take both variables integer, $A=(d,1)$ and $b=2d+1/2$.
+The split with normal $(d,1)$ and offset $2d$ removes the entire segment $P(b)$.
+Its midpoint $x$ has first coordinate $1+1/(4d)$. Both $x\pm(1,-d)$ are
+feasible. For an integer normal $(a,c)$ not parallel to $(d,1)$, the values
+at these two points differ from the midpoint value by $\pm(a-dc)$, of magnitude
+at least one. If a split contains the midpoint in its open strip, the two points
+survive on opposite sides. Thus the midpoint survives every such split hull.
+Every nonzero parallel integer normal has norm at least $d$.
+\end{proof}
+
+This example concerns the size of directions, not the number of multipliers.
+It uses an empty integer hull. Whether the enumeration bound can be reduced
+substantially for feasible families remains a separate question.
+
+\paragraph{Related work and priority.}
+The comparison here is with the lattice hypothesis in the November 2024
+preprint \cite{BD}. Mor\'an's 2026 seminar and the conference abstract with
+Angulo and Di Gregorio \cite{M,ADM} announce extensions to other closures.
+Their public abstracts do not specify the full hypotheses or quantitative
+bounds. We make no priority claim over this work. Bhardwaj and Narayanan
+\cite{BN} study split proofs, separation and formulation size in fixed dimension.
+A bound on the size of a direction is compatible with large descriptions of a
+particular closure. The present list can itself be exponential in the input length.
+
+\appendix
+\section{The counting argument that motivated the question}
+The shared observation is that the integral carry can be separated from the
+fractional data. In counting we store carries explicitly. In Lemma~\ref{sum}
+a periodic function eliminates them. We give the counting argument separately
+because its state bound does not imply Theorem~\ref{thm}.
+
+Let $C\in\Z^{s\times d}$ and $h\in\Z^s$. Count integer solutions of $Cy\le h$
+in $[0,2^L-1]^d$. Start with a dictionary of multiplicities $W_0(h)=1$ and
+zero elsewhere. For each occupied key $a$ and digit $r\in\{0,1\}^d$, add
+$W_k(a)$ to the initially zero entry
+\[
+ W_{k+1}\left(\left\lfloor(a-Cr)/2\right\rfloor\right).
+\]
+Return $\sum_{a\ge0}W_L(a)$. Indeed, after $k$ rounds the key of the low
+digits $z\in\{0,\ldots,2^k-1\}^d$ is $\lfloor(h-Cz)/2^k\rfloor$, by substituting
+$y=z+2^k w$ with integral $w$. At termination $w=0$.
+
+\begin{lemma}
+At any depth the number of occupied keys is at most
+\[
+ S(C)=\sum_{j=0}^{\min(s,d)}\ \sum_{|I|=|J|=j}|\det C_{I,J}|,
+\]
+including the empty determinant.
+\end{lemma}
+\begin{proof}
+Perturb $h/2^k$ by a sufficiently small generic positive vector. This preserves
+all floors because there are finitely many prefixes and moves each fractional
+part into $(0,1)$. Each key lies in the corresponding translate of
+$-C[0,1]^d-[0,1]^s$. An integral zonotope tiles into parallelotopes spanned by
+independent generating columns, one per basis, up to shared boundaries
+\cite{S}. For a generic translation no tile boundary meets the lattice.
+Each tile contains its determinant in lattice points, one per coset of the
+sublattice generated by its columns. Expanding the maximal minors of $[C\ I_s]$
+along identity columns gives the stated sum.
+\end{proof}
+
+\paragraph{Preconditioning.}
+Suppose $C$ has rank $d$ and let $\delta$ be the largest absolute maximal minor.
+Choose a row basis $B$ and a unimodular $U$ with $H=BU$ in column Hermite form,
+so entries in each row have absolute value at most its positive diagonal entry.
+Complete a $j$-minor of $CU$ by adjoining complementary unit rows and multiply
+the resulting square matrix on the right by $U^{-1}$. Its last $d-j$ rows
+are selected rows of $H^{-1}B$. Expanding their exterior product gives at most
+$\binom dj$ terms, each a maximal minor of $C$ (or zero for repeated rows)
+times a $(d-j)$-minor of $H^{-1}$. Jacobi's identity expresses the latter in
+absolute value as a complementary $j$-minor of $H$ divided by $\det H$.
+The row bounds and determinant expansion give a ratio at most $j!$. Hence
+\[
+ S(CU)\le\delta\sum_{j=0}^d\binom sj\binom dj^2j!.
+\]
+For a nonempty bounded polytope in real space, apply the substitution $y=Uw$
+before using coordinate LP bounds and an integer translation to enclose its
+integer points in a binary box. Empty relaxations are immediate. Standard
+Hermite form and LP bit bounds give polynomial $L$. There are at most
+$2^d L S(CU)$ transitions with polynomial-bit keys and counts. Balanced
+dictionaries give deterministic time $d^{O(d)}\binom sd\delta$ times a polynomial
+in the input length. The determinant factor can be exponential. Digit automata
+for counting have a long history \cite{BL}. We use this calculation as motivation
+and make no novelty claim for the counting algorithm.
+
+\begin{thebibliography}{9}\small
+\bibitem{BD} B. Becu, S. S. Dey, F. Qiu and A. S. Xavier.
+\emph{Approximating the Gomory Mixed-Integer Cut Closure Using Historical Data}.
+\href{https://arxiv.org/abs/2411.15090}{arXiv:2411.15090}, 2024.
+\bibitem{M} D. Mor\'an. \href{https://archivo.cmm.uchile.cl/?p=65692}{Parametric
+Polyhedra in Mixed-Integer Programming}. CMM seminar abstract, May 6, 2026.
+\bibitem{ADM} D. Mor\'an, G. Angulo and S. Di Gregorio. Parametric Polyhedra
+in Mixed-Integer Programming. \href{https://ios2026.isye.gatech.edu/sites/default/files/2026-03/program-book.pdf}{INFORMS Optimization Society Conference}, session FC07, 2026.
+\bibitem{BN} A. Bhardwaj and V. Narayanan. \emph{Split Cuts in Fixed Integer
+Dimensions}. \href{https://arxiv.org/abs/2611.02169}{arXiv:2611.02169}, 2026.
+\bibitem{S} G. C. Shephard. Combinatorial properties of associated zonotopes.
+\emph{Canadian Journal of Mathematics} 26 (1974), 302--321.
+\bibitem{BL} B. Boigelot and L. Latour. \href{https://orbi.uliege.be/handle/2268/74863}{Counting the solutions of Presburger equations without enumerating them}.
+\emph{Theoretical Computer Science}, 2004.
+\end{thebibliography}
+\end{document}

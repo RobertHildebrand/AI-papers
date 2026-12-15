@@ -26,6 +26,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Universal Gomory mixed-integer cuts for arbitrary right-hand sides](universal-gmi/main.pdf) ([LaTeX](universal-gmi/main.tex), [BibTeX](universal-gmi/citation.bib)). A finite list of aggregation weights covers all real right-hand sides for a fixed rational matrix. The draft gives a determinant bound on split directions and a two-variable lower bound. AI-generated working draft, pending independent review.
+
 - [Jointly optimal cutting planes for group problems](jointly-optimal-cuts/main.pdf) ([LaTeX](jointly-optimal-cuts/main.tex), [Lean](jointly-optimal-cuts/verification/lean/), [code and data](jointly-optimal-cuts/computations.zip)). Robert Hildebrand and Yuan Zhou study which cuts remove the most volume together in finite cyclic groups. AI-assisted working draft with partial Lean verification.
 
 - [Polyhedral subdivisions closed under Minkowski addition](minkowski-subdivisions/main.pdf) ([illustrated edition](minkowski-subdivisions/illustrated.pdf), [LaTeX](minkowski-subdivisions/main.tex), [Lean](minkowski-subdivisions/lean/), [verification notes](minkowski-subdivisions/lean/Coverage.md), [results](https://roberthildebrand.github.io/AI-papers/#minkowski-subdivisions)). Robert Hildebrand’s AI-assisted working draft classifies subdivisions closed under cell sums. Partial Lean verification under explicit geometric hypotheses.
