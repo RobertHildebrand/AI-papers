@@ -108,7 +108,7 @@ assert 'id="minkowski-subdivisions"' in out
 LEAN={
  'graphic-tsp':(3,'Main theorems checked (Theorems 1, 1A and 6)'),
  'slope-theorem':(3,'Main theorem checked from definitions'),
- 'determinant-packing':(3,'Theorem 1 checked; other results unchecked'),
+ 'determinant-packing':(2,'Theorem 1 checked; other results unchecked'),
  'gradient-polytopes':(2,'Merge, counting and parts of the realization argument'),
  'minkowski-subdivisions':(2,'Partial, under explicit geometric hypotheses'),
  'quadratic-free':(2,'Partial: core characterization and selected results'),
