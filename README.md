@@ -30,7 +30,7 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 - [Polyhedral subdivisions closed under Minkowski addition](minkowski-subdivisions/main.pdf) ([illustrated edition](minkowski-subdivisions/illustrated.pdf), [LaTeX](minkowski-subdivisions/main.tex), [Lean](minkowski-subdivisions/lean/), [verification notes](minkowski-subdivisions/lean/Coverage.md), [results](https://roberthildebrand.github.io/AI-papers/#minkowski-subdivisions)). Robert Hildebrand’s AI-assisted working draft classifies subdivisions closed under cell sums. Partial Lean verification under explicit geometric hypotheses.
 
-- [Packing objectives for integer hulls and irreducible points](determinant-packing/main.pdf) ([LaTeX](determinant-packing/main.tex), [Lean](determinant-packing/lean/), [results](https://roberthildebrand.github.io/AI-papers/#determinant-packing)). **AI-generated working draft. Lean checks Theorem 1.** A sharp linear dependence on the largest full minor in fixed dimension, a flatness argument for irreducible points, and a mixed-integer extension. Independent review pending.
+- [Counting and computing integer hulls](determinant-packing/main.pdf) ([LaTeX](determinant-packing/main.tex), [Lean](determinant-packing/lean/), [results](https://roberthildebrand.github.io/AI-papers/#determinant-packing)). **AI-generated working draft. Lean checks Theorem 1.** Exact deterministic enumeration, sharp determinant dependence, convex bodies, mixed-integer extensions and [reference code](determinant-packing/hull.py). The fastest bit bound uses an external preprint. Independent review pending.
 
 - [Four-flows at twenty odd vertices](tutte-four-flow/Descent/main.pdf) ([supporting drafts and verification code](tutte-four-flow/)). Robert Hildebrand posed the research question and directed this investigation. OpenAI Codex drafted a proposed computer-assisted proof of Tutte’s four-flow conjecture for graphs with at most 20 odd-degree vertices, with no limit on even-degree vertices. Independent review is pending.
 
@@ -80,7 +80,7 @@ To cite an individual preprint, use the BibTeX entry in its directory. Papers wi
 
 - [Polyhedral subdivisions closed under Minkowski addition](minkowski-subdivisions/README.md#citation) ([BibTeX](minkowski-subdivisions/citation.bib)).
 
-- [Packing objectives for integer hulls and irreducible points](determinant-packing/README.md#citation) ([BibTeX](determinant-packing/citation.bib)).
+- [Counting and computing integer hulls](determinant-packing/README.md#citation) ([BibTeX](determinant-packing/citation.bib)).
 - [Open problems catalogue](open-problems/README.md#citation) ([BibTeX](open-problems/citation.bib)).
 - [Chained Stewart platforms](chained-stewart/README.md#citation) ([BibTeX](chained-stewart/citation.bib)).
 - [Binary quotient group cuts](binary-quotient-cuts/README.md#citation) ([BibTeX](binary-quotient-cuts/citation.bib)).
