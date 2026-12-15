@@ -414,5 +414,47 @@
       "A necessary linear factor",
       "Two integer variables suffice to show why the bound must grow at least linearly with the largest full-size minor divided by the gcd of all such minors."
     ]
+  },
+  {
+    "id": "coordinate-descent",
+    "topic": "Applied optimization",
+    "title": "Random permutation coordinate descent with low-rank interactions",
+    "credit": "AI-generated working draft, pending independent review · December 2026",
+    "summary": "For a positive diagonal plus one outer product, a random permutation has a strictly smaller asymptotic second-moment factor than independent uniform draws in every dimension above one. A covariance argument extends the comparison to sufficiently large systems with well-spread factors and comparable diagonal entries.",
+    "links": [
+      [
+        "coordinate-descent/main.pdf",
+        "PDF"
+      ],
+      [
+        "coordinate-descent/main.tex",
+        "LaTeX"
+      ],
+      [
+        "coordinate-descent/Permutation35.pdf",
+        "Companion"
+      ],
+      [
+        "coordinate-descent/Spike.lean",
+        "Lean"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/coordinate-descent#readme",
+        "Certificates"
+      ],
+      [
+        "coordinate-descent/citation.bib",
+        "BibTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/coordinate-descent",
+        "Project"
+      ]
+    ],
+    "aside": [
+      "Open question",
+      "Does the ordering hold for every positive definite Hessian?",
+      "The companion covers dimensions through 35. Even in rank two, the large-system theorem needs assumptions on the directions and the diagonal."
+    ]
   }
 ]

@@ -1,4 +1,17 @@
 const subjects = {
+  "coordinate-descent": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
+    "topics": [
+      "Applied optimization"
+    ],
+    "keywords": [
+      "coordinate descent",
+      "random permutations",
+      "spectral radius",
+      "tight frames"
+    ],
+    "aliases": "randomized algorithms Gauss Seidel covariance Hessian sampling without replacement"
+  },
   "splittable-packing": {
     "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [

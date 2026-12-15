@@ -405,5 +405,16 @@
       "Hilbert bases",
       "subdeterminants"
     ]
+  },
+  {
+    "path": "coordinate-descent/main.pdf",
+    "key": "coordinate-descent",
+    "topic": "Applied optimization",
+    "keywords": [
+      "coordinate descent",
+      "random permutations",
+      "spectral radius",
+      "tight frames"
+    ]
   }
 ]

@@ -1,0 +1,114 @@
+2 unrestricted 11 coefficients matched, 7 reverse pivots positive
+3 unrestricted 11 coefficients matched, 9 reverse pivots positive
+4 unrestricted 32 coefficients matched, 20 reverse pivots positive
+5 unrestricted 32 coefficients matched, 22 reverse pivots positive
+6 . 70 coefficients matched, 40 reverse pivots positive
+7 . 70 coefficients matched, 40 reverse pivots positive
+8 . 130 coefficients matched, 63 reverse pivots positive
+9 . 130 coefficients matched, 63 reverse pivots positive
+10 . 217 coefficients matched, 91 reverse pivots positive
+11 . 217 coefficients matched, 91 reverse pivots positive
+12 . 336 coefficients matched, 124 reverse pivots positive
+13 . 336 coefficients matched, 124 reverse pivots positive
+14 . 492 coefficients matched, 162 reverse pivots positive
+15 . 492 coefficients matched, 162 reverse pivots positive
+16 . 690 coefficients matched, 205 reverse pivots positive
+17 . 690 coefficients matched, 205 reverse pivots positive
+18 . 935 coefficients matched, 253 reverse pivots positive
+19 . 935 coefficients matched, 253 reverse pivots positive
+20 . 1232 coefficients matched, 306 reverse pivots positive
+21 . 1232 coefficients matched, 306 reverse pivots positive
+22 . 1586 coefficients matched, 364 reverse pivots positive
+23 . 1586 coefficients matched, 364 reverse pivots positive
+24 . 2002 coefficients matched, 427 reverse pivots positive
+25 . 2002 coefficients matched, 427 reverse pivots positive
+26 . 2485 coefficients matched, 495 reverse pivots positive
+27 refined 2485 coefficients matched, 495 reverse pivots positive
+28 refined 3040 coefficients matched, 566 reverse pivots positive
+29 refined 3040 coefficients matched, 568 reverse pivots positive
+30 . 3672 coefficients matched, 644 reverse pivots positive
+31 . 3672 coefficients matched, 646 reverse pivots positive
+32 . 4386 coefficients matched, 727 reverse pivots positive
+33 . 4386 coefficients matched, 729 reverse pivots positive
+34 . 5187 coefficients matched, 815 reverse pivots positive
+35 . 5187 coefficients matched, 817 reverse pivots positive
+30 6 2 energy boxes
+31 6 2 energy boxes
+32 10 4 energy boxes
+33 16 6 energy boxes
+34 108 37 energy boxes
+35 364 132 energy boxes
+6/125 2867/10500 2053/16800
+1/12 31/120 7/60
+1/2 71/420 377/3360
+least Bernstein coefficient 6601396131326353293927049078275041/2400724398330511424008346651118796800
+Interval count 128 for n >= 64
+minimum ratio over 33..63 1.0007804778314235
+30 negative determinant -1.6645369674771058e-09
+31 negative determinant -5.971099653454887e-09
+32 negative determinant -9.888230320232467e-09
+30 exact agreement
+31 exact agreement
+32 exact agreement
+33 exact agreement
+34 exact agreement
+40 exact agreement
+3 6 orders matched exactly
+4 24 orders matched exactly
+5 120 orders matched exactly
+6 720 orders matched exactly
+7 5040 orders matched exactly
+30 OK 3672 coefficients 1481 equalities 46 blocks 644 positive pivots, min 5.4559127328651024e-05
+31 OK 3672 coefficients 1480 equalities 48 blocks 646 positive pivots, min 9.700157288740676e-05
+32 OK 4386 coefficients 1769 equalities 49 blocks 727 positive pivots, min 8.790106085015673e-05
+33 OK 4386 coefficients 1768 equalities 51 blocks 729 positive pivots, min 1.6078406204516737e-05
+34 OK 5187 coefficients 2092 equalities 52 blocks 815 positive pivots, min 9.70236637032748e-06
+35 OK 5187 coefficients 2091 equalities 54 blocks 817 positive pivots, min 3.2312613082590685e-06
+[Fraction(685, 512) Fraction(0, 1) Fraction(0, 1) Fraction(0, 1)
+ Fraction(0, 1) Fraction(0, 1) Fraction(0, 1) Fraction(0, 1)
+ Fraction(0, 1) Fraction(0, 1) Fraction(0, 1) Fraction(0, 1)
+ Fraction(0, 1) Fraction(0, 1) Fraction(0, 1) Fraction(0, 1)
+ Fraction(0, 1) Fraction(0, 1) Fraction(0, 1) Fraction(0, 1)
+ Fraction(0, 1) Fraction(0, 1)]
+3 3.3306690738754696e-16
+4 4.440892098500626e-16
+5 3.3306690738754696e-16
+6 8.881784197001252e-16
+7 4.440892098500626e-16
+8 4.440892098500626e-16
+9 4.440892098500626e-16
+10 6.661338147750939e-16
+Check.lean
+'certificate' does not depend on any axioms
+'comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bounds.lean
+Six.lean
+Word.lean
+'word' does not depend on any axioms
+extension/Uniform.lean
+'smallEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'smallVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positiveBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'seriesRatio' depends on axioms: [propext, Quot.sound]
+extension/Barrier.lean
+'gap30' does not depend on any axioms
+'gap31' does not depend on any axioms
+'gap32' does not depend on any axioms
+'gap33' does not depend on any axioms
+Checks complete
+original energy 0.42631578987842295 replacement upper bound 0.404916476011427
+shift 99/100 increase 12837398669892802559/300000000000000000000
+shift 1 increase 32631229/750000000
+integral and endpoint identities passed 2
+integral and endpoint identities passed 3
+integral and endpoint identities passed 4
+integral and endpoint identities passed 5
+integral and endpoint identities passed 6
+integral and endpoint identities passed 7
+(Fraction(0, 1), Fraction(3, 5), Fraction(3, 1), Fraction(4, 1)) 129 boxes, gap exceeds 356 / 10^8
+(Fraction(27, 50), Fraction(3, 5), Fraction(14, 5), Fraction(3, 1)) 8 boxes, gap exceeds 753294 / 10^8
+(Fraction(0, 1), Fraction(3, 5), Fraction(4, 1), None) 12 boxes, gap exceeds 180855 / 10^8
+'middle' does not depend on any axioms
+'edge' does not depend on any axioms
+'tail' does not depend on any axioms

@@ -1,0 +1,1179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sym}{\mathbb S^n}
+\title{\bfseries Random permutations in coordinate descent\\and the limits of projection inequalities}
+\author{Research note prepared by ChatGPT for Robert Hildebrand}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the covariance operators for exact coordinate minimization
+with a fresh random permutation and with independent uniform draws.
+For every unit-diagonal positive definite Hessian in dimensions
+$2\le n\le35$ we prove that the permutation spectral radius is strictly
+smaller. The proof combines rational semidefinite certificates with a
+position-dependent test of the energy lost in one sweep. $\lambda_{\max}(A)\le 2.46$ alone suffices in every dimension above one. We also cover every forest and obtain the general estimate
+$p\le r^{\log 2}$. The unrestricted coordinate comparison remains open.
+For positive semidefinite factors of mean at most the identity, the
+upper bound by the identity on the symmetrized full product holds
+universally exactly through five factors. Imposing the individual norm
+cap $n/(n-1)$ moves that threshold to 29. Even scaled orthogonal
+projections violate the latter inequality for every $n\ge33$.
+These counterexamples explain why the geometry of coordinate updates
+matters.
+\end{abstract}
+
+\section{Question and prior results}
+Let $A=A^\top\succ0$, $A_{ii}=1$, $\sigma=\lambda_{\min}(A)$.
+The exact update on coordinate $i$ for $x^\top Ax/2$ is
+$B_i=I-e_i e_i^\top A$. For a word $w=(i_1,\ldots,i_n)$ put
+$T_w=B_{i_n}\cdots B_{i_1}$. The maps on $\sym$ are
+$M(X)=\E T_w X T_w^\top$, with $p=\rho(M_P)$ for a uniform permutation
+and $r=\rho(M_R)$ for independent uniform draws. Epochs are independent.
+We ask whether $p\le r$. For $n=1$ both vanish. Assume $n\ge2$ below.
+
+Lee and Wright \cite{LW} used a two-dimensional invariant space for
+a permutation-invariant worst case of cyclic descent. Kim, Lee and Yun
+\cite{KLY} obtained a strict separation on their structured class.
+In our normalization their Conjecture 4.1 gives the following asymptotic
+upper bound for every nonzero initial point:
+\[
+ b_n(\sigma)=\max\{(1-1/n)^n,(1-\sigma/n)^{2n}\}.
+\]
+Section 2 explains why the uniform rate assertion amounts to $p\le b_n(\sigma)$
+and why $b_n(\sigma)\le r$. Thus our question asks for a weaker bound.
+Li and Sun \cite{LS} prove matching orders of worst-case complexity for
+smooth strongly convex problems. Such an order estimate permits different
+constants and does not compare individual radii.
+
+Recht and R\'e \cite{RR} proposed several product inequalities.
+The relevant one here is the upper side of the symmetrized product bound
+applied to lifted projections. Lai and Lim \cite{LL} prove the degree-three
+case and report failure on the lower side in degree five.
+Recent working papers \cite{E,F} report upper bounds in degrees four and
+five and failures in high degrees for general positive operators.
+We have not independently checked those certificates. Neither a negative
+eigenvalue of a general symmetrized product nor a general positive-operator
+example supplies the structured counterexample sought here.
+Our proofs are independent of those reports. In particular, the discussion
+in \cite{F} lists the upper side for six out of six factors as unresolved.
+Our example addresses that side directly. We found no
+general resolution of the precise comparison in the sources searched as
+of the date above. The arguments below are derived here, without a claim
+of priority for all their consequences.
+
+\section{Reduction and rates}
+Choose $U^\top U=A$, and write $u_i=Ue_i$. Then
+$UB_iU^{-1}=P_i=I-u_iu_i^\top$ is an orthogonal projection.
+Congruence by $U$ intertwines covariance maps and preserves $\sym$.
+In column vectorization the map $X\mapsto P_iXP_i$ has matrix
+$P_i\otimes P_i$. Its restriction $C_i$ to $\sym$ is an orthogonal
+projection for the Frobenius inner product. Write
+\[
+ S=\sum_i C_i,\qquad H=S/n,\qquad q=\|H\|,\qquad
+ W=\frac1{n!}\sum_\pi C_{\pi(n)}\cdots C_{\pi(1)} .
+\]
+Independence gives $H^n$ for replacement. Reversal makes $W$ self-adjoint.
+Both epoch maps preserve the positive semidefinite cone. For either map
+$L$, write $X=X_+-X_-$ using its spectral parts. Nonnegativity of all
+$\ip{X_i}{LX_j}$ for the two parts gives
+$|\ip X{LX}|\le\ip{|X|}{L|X|}$. Hence $\rho(L)=\lambda_{\max}(L)$
+with a positive semidefinite maximizing eigenmatrix. In particular
+$p=\lambda_{\max}(W)$ and $r=q^n$. Strict contraction of $H$ follows
+since the ranges have zero intersection ($Xu_i=0$ for every $i$).
+Testing $H$ on $I$ and $vv^\top$ for a unit bottom eigenvector of
+$UU^\top$ yields
+\[
+ q\ge 1-1/n,\qquad q\ge n^{-1}\sum_i(1-(v^\top u_i)^2)^2
+ \ge(1-\sigma/n)^2.
+\]
+In fact $r>b_n(\sigma)$ if $A\ne I$: equality in the first test would
+require $UU^\top=I$, and equality in the second requires all squared
+overlaps equal to $\sigma/n$ and every $P_i v$ parallel to $v$ by the
+eigenmatrix equation, an impossibility.
+
+For clarity, in transformed coordinates the expected squared norm after
+$K$ epochs is $\tr L^K(zz^\top)$. The upper bound is
+$\sqrt n\,\rho(L)^K\|z\|^2$. Pairing with a positive top eigenmatrix
+$Y$ gives a lower bound $\rho(L)^K z^\top Yz/\|Y\|_{\rm op}$.
+One can choose $z$ with positive pairing. For a fixed $z$ the root
+limit also exists: the trace of a positive matrix lies between its
+Frobenius norm and $\sqrt n$ times that norm, and the root limit for
+the latter follows from self-adjoint spectral expansion. Equivalence
+of norms transfers the rates back to the original coordinates. Even
+allowing nonsymmetric inputs cannot increase the radius: each entry
+of $\E T e_i e_j^\top T^\top$ over $K$ epochs is bounded by
+Cauchy--Schwarz using the two squared-norm estimates.
+
+\section{The transition at six factors}
+For symmetric operators $L_1,\ldots,L_n$ on a finite-dimensional real
+inner product space define
+\[
+ \mathcal W(L)=\frac1{n!}\sum_{\pi} L_{\pi(n)}\cdots L_{\pi(1)}.
+\]
+The distinction between the following two statements is essential.
+
+\begin{theorem}\label{thm:main}
+Suppose $0\preceq L_i\preceq aI$ and $\sum_i L_i\preceq nI$.
+\begin{enumerate}
+\item For $a=n/(n-1)$ and $2\le n\le 29$, one has
+$\mathcal W(L)\preceq I$. Equality in a unit direction $x$ requires
+$L_i x=x$ for every $i$.
+\item Without the individual bound the universal upper inequality
+$\mathcal W(L)\preceq I$ holds exactly for $n\le5$.
+Here the number of factors equals the population size.
+\end{enumerate}
+\end{theorem}
+
+The positive assertions use rational certificates given below. In the second
+assertion $a=n$ is automatic, and $n=1$ is immediate. For coordinate
+descent take $L_i=C_i/q$. Since $q\ge 1-1/n$, the first assertion applies.
+A projection has no eigenvalue $q\in(0,1)$. Thus
+\[
+ \boxed{p<r\quad (2\le n\le29).}
+\]
+This is an upper eigenvalue result. It does not give a two-sided
+operator-norm bound for arbitrary positive factors. Positivity on the
+covariance cone is what makes the upper side sufficient in Section 2.
+
+\subsection{A six-factor counterexample for the unrestricted upper side}
+We give the example independently of the certificates. Let $V$ be the
+zero-sum subspace on six vertices, and let $Z$ consist of real weights
+on the fifteen unordered pairs whose incident sums are zero at each
+vertex. These spaces have dimensions five and nine: the unsigned incidence
+map from vertices to edges has Gram matrix $4I+\one\one^\top$.
+Use $\R\oplus V\oplus Z$ with the usual direct sum norm.
+Write $a_i=e_i-\one/6$, $X_i=I_V-(6/5)a_i a_i^\top$.
+For $v\in V$ put $t=X_i v$ and define $B_i:V\to Z$ locally in this subsection by
+\[
+ (B_i v)_{ij}=t_j,\qquad (B_i v)_{jk}=-(t_j+t_k)/3\quad(j,k\ne i).
+\]
+Indeed $t_i=0$ and $\sum_jt_j=0$, so all incident sums vanish.
+For $z\in Z$ let $z_i$ be its incident vector with a zero at $i$.
+The row equations give $B_i^*z=(4/3)z_i$, hence
+$B_i^*B_i=(4/3)X_i$, and $D_i=(3/4)B_i B_i^*$ is an orthogonal projection.
+Set
+\[
+ L_i=\begin{pmatrix}
+ 1&\sqrt3\,a_i^\top&0\\
+ \sqrt3\,a_i&3a_i a_i^\top+(5/8)X_i&\sqrt{45/128}\,B_i^*\\
+ 0&\sqrt{45/128}\,B_i&(3/4)D_i+(6/5)(I_Z-D_i)
+ \end{pmatrix}.
+\]
+The first summand is the outer product of $(1,\sqrt3 a_i,0)$.
+On $X_iV\oplus D_i Z$ identify the two spaces by $\sqrt{3/4}\,B_i$.
+The remaining coupled block has diagonal $5/8,3/4$ and off-diagonal
+$\sqrt{15/32}$, so it is positive semidefinite of rank one per copy.
+The last orthogonal summand is positive. The first summand already has
+eigenvalue $7/2$, outside the allowed cap $6/5$.
+Now $\sum_i a_i a_i^\top=I_V$, $\sum_i X_i=(24/5)I_V$,
+$\sum_i B_i=0$ by the incident equations and
+$\sum_i D_i=(8/3)I_Z$ by $\sum_i\|z_i\|^2=2\|z\|^2$.
+It follows that $\sum_i L_i=6I$.
+
+Let $e=(1,0,0)$. Permuting the vertices conjugates the family and fixes
+$e$. Every distinct word therefore has the same scalar score on $e$.
+For an easily reproduced calculation conjugate by
+$J=\operatorname{diag}(1,\sqrt3 I_V,\sqrt{135/128} I_Z)$.
+In $J^{-1}L_iJ$ the off-diagonal blocks, in top-to-bottom row order, are
+$3a_i^\top,a_i,(45/128)B_i^*,B_i$.
+The first coordinates starting at $e$ after letters $1,\ldots,6$ are
+\[
+ 1,\quad 1/2,\quad -1/8,\quad -11/32,\quad 23/128,\quad 685/512 .
+\]
+Thus $\ip e{\mathcal W(L)e}=685/512>1$.
+The averaged image is invariant and hence a multiple of $e$.
+The failure persists for all $n>6$ by adjoining identities, since
+the relative order of the original six letters remains uniform. It
+also persists under sufficiently small mixing of every factor with
+the identity, giving positive definite examples by continuity.
+
+\section{A reduction valid in every dimension}\label{sec:transfer}
+The next construction tracks cancellations between subset levels.
+Work with vector-valued functions on subsets of $[n]$ using the sum
+inner product. The unweighted raising operator $U$ and its weighted
+version $M$ act by
+\[
+ (Uh)(S)=\sum_{i\in S}h(S\setminus\{i\}),\qquad
+ (Mh)(S)=\sum_{i\in S}L_i h(S\setminus\{i\}).
+\]
+Write $D=U^*$, $m=\lfloor n/2\rfloor$, $d_j=n-2j$ and
+$\mathcal H_j=\ker D$ on $j$-sets. Denote orthogonal projection
+onto this kernel by $\Pi_j$. The relations on level $j$ are
+\[
+ DU-UD=d_j I,\qquad UM=MU,\qquad
+ DM-MD=\Lambda,\quad \Lambda(S)=\sum_{i\notin S}L_i-\sum_{i\in S}L_i .
+\]
+Each follows by canceling terms for two different indices.
+For $h\in\mathcal H_j$ induction gives
+$DU^b h=b(d_j-b+1)U^{b-1}h$. Thus $U^{d_j+1}h=0$ by taking norms.
+Decomposing each level as $\ker D\oplus\operatorname{im} U$
+and iterating gives the orthogonal strings $U^b\mathcal H_j$,
+$0\le b\le d_j$ (above the middle $D$ is injective by the commutator).
+Set
+\[
+ E_j=\Pi_{j+1}M|_{\mathcal H_j},\qquad
+ F_j=\Pi_j\Lambda|_{\mathcal H_j}/d_j\quad(d_j>0).
+\]
+Set missing blocks to zero, including $F_m$ for even $n$.
+For harmonic $h$ one has $D^2Mh=-2M^*h$ by
+$[D,\Lambda]=-2M^*$, and $M^*h$ is harmonic by commutation.
+Consequently
+\[
+ Mh=E_j h+U F_jh-
+ \frac{U^2 E_{j-1}^*h}{d_{j-1}(d_{j-1}-1)}.
+\]
+Indeed $D^3Mh=0$, so only these three strings can occur. Apply $D$
+and project to $\mathcal H_j$ for the middle coefficient and apply $D^2$
+for the last. The last term is omitted for $j=0$.
+
+\begin{lemma}\label{lem:power}
+On $\bigoplus_{j=0}^m\mathcal H_j$ define $T$ by
+\[
+ T_{jj}=F_j,\quad T_{j+1,j}=E_j/d_j,\quad
+ T_{j,j+1}=-E_j^*/(d_j-1)\quad(j<m)
+\]
+with the diagonal defined for every $j$. Then
+$\mathcal W(L)=(T^n)_{00}$.
+\end{lemma}
+\begin{proof}
+Let $s_j=\prod_{i<j}d_i$. At time $k$, represent a vector $y_j$ by
+$s_j U^{k-j}y_j$ at level $k$, using zero for strings already ended.
+Initially only $y_0=x$ is nonzero. The formula for $Mh$ and commutation
+with $U$ show that one application of $M$ corresponds exactly to $T$
+in these coordinates. Terms with $j>k$ have zero coefficient by
+tridiagonality. Expired strings cause no problem since multiplying a
+zero string by $M$ still gives zero. At $k=n$ only the zeroth string
+survives, with $U^n x=n!x$ at the full set. The weighted sum there is
+$n!\mathcal W(L)x$.
+\end{proof}
+
+Let $w_0=1$, $w_{j+1}=-w_j d_j/(d_j-1)$. Then
+$\operatorname{diag}(w_j I)T$ is self-adjoint. For
+$y_{jt}=(T^t)_{j0}x$ we obtain the signed middle formula
+\begin{equation}\label{eq:middle}
+ \ip x{\mathcal W(L)x}=\sum_{j=0}^m w_j\ip{y_{jm}}{y_{j,n-m}} .
+\end{equation}
+Unlike a product of norms, this formula preserves the negative
+contribution of every odd level in even dimensions.
+
+\section{Semidefinite certificates}\label{sec:cert}
+For $j\le s,t\le m$ form matrices $G_j,A_j,I_j$ with entries
+\[
+ \ip{y_{js}}{y_{jt}},\qquad
+ \sum_{|S|=j}\sum_{i\notin S}\ip{y_{js}(S)}{L_i y_{jt}(S)},\qquad
+ \sum_{|S|=j}\sum_{i\in S}\ip{y_{js}(S)}{L_i y_{jt}(S)}
+\]
+respectively. Here $I_0=0$ and $I_j$ denotes an incident sum, not
+the identity. Define $B_j(s,t)=\ip{E_j y_{js}}{y_{j+1,t}}$.
+Absent time indices are zero. There are $O(n^3)$ scalar entries.
+The recurrence gives linear equalities
+\begin{align}
+ G_j(s,t+1)&=R_j(s,t),\qquad \max(0,j-1)\le t<m,\quad j\le s\le m,\\
+ R_j(s,t)&=\frac{A_j(s,t)-I_j(s,t)}{d_j}
+ +\frac{B_{j-1}(t,s)}{d_{j-1}}-\frac{B_j(s,t)}{d_j-1} .\label{eq:step}
+\end{align}
+Nonexistent terms are omitted before division.
+The expression to certify nonnegative is
+\[
+ \Phi=G_0(0,0)-\sum_j w_j
+ \begin{cases}
+ G_j(m,m)&n=2m,\\
+ R_j(m,m)&n=2m+1.
+ \end{cases}
+\]
+We always have $N_j=nG_j-A_j-I_j\succeq0$. A second pair of
+inequalities comes from evaluating $L_i$ and $aI-L_i$ on linear
+combinations of $y_{js}(S)$ and $y_{j+1,t}(S\cup\{i\})$ over all
+$S,i\notin S$. The mixed unweighted Gram entries vanish by harmonicity.
+It follows that
+\begin{equation}\label{eq:pair}
+ 0\preceq K_j=\begin{pmatrix} A_j&B_j\\B_j^\top&I_{j+1}\end{pmatrix}
+ \preceq a\,\operatorname{diag}((n-j)G_j,(j+1)G_{j+1}).
+\end{equation}
+The lower right block is absent at $j=m$.
+
+\paragraph{Refinement.}
+One may replace the two top left blocks $A_j,(n-j)G_j$ by
+\[
+ A_j-I_j/(d_j+1),\qquad b_jG_j,\qquad
+ b_j=n-j-j/(d_j+1)
+\]
+respectively. Fix $i$. On the other $n-1$ letters restrict a harmonic
+$h$ to sets avoiding $i$ and denote this restriction by $h^-$. Write
+$h^+(S)=h(S\cup\{i\})$. Then $Dh^-=-h^+$ and $Dh^+=0$ for the
+smaller lattice. Hence $h^-+Uh^+/(d_j+1)$ is the harmonic projection
+of $h^-$. The discarded part has squared norm $\|h^+\|^2/(d_j+1)$.
+The same computation holds with weight $L_i$, which commutes with
+the unweighted subset operations. The second family of vectors in
+the mixed block is already harmonic, so this block is unchanged.
+When $d_m=0$ the projected part vanishes and we simply impose $A_m=I_m$.
+
+\begin{proof}[Certificate proof of Theorem \ref{thm:main}, positive assertions]
+Use the basic inequalities for $6\le n\le26$, the refined ones for
+$27\le n\le29$, and the refined ones with $a=n$ for $2\le n\le5$.
+For the two blocks in \eqref{eq:pair} at $j=0$ take a congruence
+replacing the first family by its consecutive differences
+$y_{0,t}-y_{0,t-1}$, $1\le t\le m$. This step only weakens the test.
+List the positive semidefinite forms in increasing $j$ as $N_j$,
+$K_j$, and its upper slack, all divided by $n$. Call them $P_l$.
+The attached rational certificates give the following identities in
+the formal matrix entries, with $e_b$ denoting equality residuals:
+\[
+ \Phi=\sum_b\lambda_b e_b+\sum_l\tr(Z_l P_l),\qquad Z_l\succ0.
+\]
+The verification uses coefficient comparison and positive pivots
+without numerical tolerances. For example, dimension six has 70
+coefficients, 26 equalities, and 12 positive definite multipliers of
+orders $4,6,6,3,5,5,2,3,3,1,1,1$. The file
+\texttt{cert6.json} contains the equality multipliers followed by lower
+triangles in row order. The checker \texttt{exact.py} reconstructs all
+forms, subtracts the stated combination from $\Phi$, and checks
+every coefficient is zero. On each multiplier it checks a positive
+first pivot and recurses on the exact Schur complement. The supplement
+contains the same check for every dimension claimed. A separate standard-library
+checker, \texttt{verify.py}, assembles the coefficients independently
+and eliminates in reverse order. Across the 28 files it verifies
+26,516 coefficients and 6,252 positive pivots. The largest
+instance, $n=29$, compares 3,040 coefficients and checks 568 pivots.
+
+Thus $\Phi\ge0$. If $\Phi=0$, all the positive semidefinite forms
+vanish since every multiplier is positive definite. Adding the two
+congruent blocks for $j=0$ forces $y_{01}=x$ and $y_{11}=0$.
+By the first step these say $n^{-1}\sum_i L_i x=x$ and
+$\Pi_1(L_i x)_{i=1}^n=0$. The latter says that all $L_i x$ coincide.
+This proves the equality condition and finishes the proof.
+\end{proof}
+
+\subsection{What the refined program can decide for general factors}
+The refined constraints without the difference congruence have a useful
+converse. We include it to specify precisely what generalization is at stake.
+
+\begin{theorem}\label{thm:realize}
+For fixed $n,a$, the supremum of $\lambda_{\max}(\mathcal W(L))$
+over arbitrary finite-dimensional families satisfying the two bounds
+in Theorem \ref{thm:main} equals the optimum of the following SDP.
+Maximize $1-\Phi$ with $G_0(0,0)=1$, $G_j\succeq0$, the recurrence,
+$N_j\succeq0$ and the full refined constraints. The unrefined
+constraints need not be imposed. This concerns general positive factors
+and does not characterize the narrower coordinate-descent class.
+\end{theorem}
+\begin{proof}
+Necessity has been proved. To see sufficiency, realize each $G_j$
+by spanning vectors $z_{jt}$ in a space $V_j$. All the block forms
+descend to these spans since each refined block is bounded above by
+a multiple of its Gram matrix. At $d_m=0$ use $A_m=I_m$.
+For each $j$ with $b_j>0$ the refined block therefore defines an
+operator $0\preceq Q_j\preceq aI$ on $V_j\oplus V_{j+1}$ when
+evaluated on $\sqrt{b_j}z_{jt}$ and $\sqrt{j+1}z_{j+1,t}$ in the
+respective summands. Omit absent summands.
+
+Let $H_j$ be the scalar harmonic space on $n$ letters and put
+$r_j=\dim H_j$. Take the ambient space $\mathcal V=\bigoplus_j H_j\otimes V_j$.
+For each distinguished letter $i$ use the orthogonal splitting of
+$H_j$ into the harmonics of degrees $j$ and $j-1$ on the other letters.
+The isometry to these two spaces is
+\[
+ h\longmapsto
+ \left(h^-+\frac{Uh^+}{d_j+1},\
+       \sqrt{\frac{d_j+2}{d_j+1}}h^+\right).
+\]
+This follows from the preceding norm computation, and reversing the
+formula gives surjectivity. Missing spaces are zero. Thus $\mathcal V$
+splits, for this letter, into scalar harmonics of degree $j$ on $n-1$
+letters tensored with $V_j\oplus V_{j+1}$. Define $L_i$ on each such
+summand as identity tensored with $Q_j$. This construction is equivariant
+under simultaneous permutation of all labels.
+
+Here are details verifying the normalization. The scalar harmonic
+spaces are pairwise inequivalent, and their equivariant endomorphisms
+are scalars. Indeed on the middle level an invariant matrix depends
+only on intersection size, giving dimension $m+1$ for this algebra.
+The $m+1$ projections onto the orthogonal strings already span that
+dimension. Transporting maps along the strings proves the assertion.
+In particular every equivariant harmonic array of degree $j$ with
+values in $\mathcal V$ is of the form
+\[
+ h_z(S)=r_j^{-1/2}\Pi_j{\bf e}_S\otimes z,\qquad z\in V_j,
+\]
+where here $\Pi_j$ is the scalar projection. This identification
+is isometric for the sum norm.
+
+For fixed $i$, the projected restriction of this array is the
+reproducing array of the smaller harmonic space of degree $j$ in
+the first summand, scaled by $1/\sqrt{r_j}$. For an array of degree
+$j+1$ the incident restriction is the same reproducing array in the
+second summand scaled by $\sqrt{(d_j-1)/d_j}/\sqrt{r_{j+1}}$
+when $j+1\le m$. These formulas follow by taking adjoints of the two
+components of the displayed isometry. Summing squared norms over $i$
+gives exactly $b_j$ and $j+1$ for unit vectors, by the restriction
+calculation above. Both scales are positive, so the mixed factor is
+$\sqrt{b_j(j+1)}$. Accordingly the refined forms for these arrays
+are precisely the prescribed blocks. Restoring the discarded parts
+recovers $A_j,I_j,B_j$.
+
+The sum $\sum_i L_i$ is equivariant, hence is identity on each
+$H_j$ tensored with its compression tested on the arrays $h_z$.
+The inequalities $N_j\succeq0$ give $\sum_i L_i\preceq nI$.
+Starting with $z_{00}$, the recurrence preserves equivariance.
+Its equations test every computed next array against a spanning set
+of equivariant arrays at that level. By induction the computed arrays
+are exactly $h_{z_{jt}}$ up to time $m$. Formula \eqref{eq:middle}
+now gives the proposed objective, also for odd $n$ by the final
+bilinear step. This realizes every feasible value as a Rayleigh
+quotient. The construction has bounded dimension for fixed $n$, so
+compactness gives attainment.
+\end{proof}
+
+\section{The sharp limit of the bounded-factor argument}\label{sec:threshold}
+
+The cap $n/(n-1)$ was sufficient through 29. We next show that it
+cannot prove the full conjecture on its own.
+
+\begin{theorem}\label{thm:barrier}
+For every $n\ge30$ there are positive semidefinite $L_i$ with
+$\sum L_i\preceq nI$, $\|L_i\|\le n/(n-1)$, and
+$\lambda_{\max}(\mathcal W(L))>1$. For every $n\ge33$ one can take
+$L_i=P_i/q$ for orthogonal projections with
+$q=\|\sum P_i/n\|=1-1/n$. In this case the ratio exceeds $1.0007$.
+\end{theorem}
+
+\begin{proof}
+We work before scaling, with $q=1-1/n$. The following details
+also give an explicit construction independent of any numerical optimizer.
+Use scalar harmonics $H_0,H_1,H_2$ as in Theorem \ref{thm:realize},
+with multiplicities $l,1,1$. Thus the space is $\R^l$ plus
+zero-sum vertex vectors and edge vectors with zero incident sums.
+For each distinguished letter $i$, split into harmonics on $n-1$
+letters using the isometry proved above. On degrees zero, one, two
+of this smaller lattice, respectively, use identity tensored with
+\[
+ Q_0=\begin{pmatrix}D&b\\ b^\top&r_0\end{pmatrix},\qquad
+ Q_1=\begin{pmatrix}1-s&\sqrt{s(1-s)}\\\sqrt{s(1-s)}&s\end{pmatrix},
+ \qquad Q_2=1 .
+\]
+Call the resulting operators $P_i$, and set $L_i=P_i/q$.
+The letter $r_0$ here denotes a scalar entry, independent of the
+replacement rate $r$.
+
+For $n\ge33$ take $l=1$, $D=(q)$, $r_0=1/n$,
+$b_1^2=q/n$, $s=7/n$, using positive square roots throughout.
+Both small matrices are projections. For $30\le n\le32$ take
+\[
+ l=2,\quad r_0=1/8,\quad s=3/14,\quad D=\operatorname{diag}(q,1-r_0),
+ \quad b_1=1/1000,\quad b_2^2=(999/1000)r_0(1-r_0).
+\]
+Now $0\preceq Q_0\preceq I$, since the two Schur tests reduce to
+$b_1^2/q\le r_0/1000$ and $b_1^2/(1-q)\le(1-r_0)/1000$.
+The eigenvalues of the mean are those of $D$ together with
+\[
+ \frac{(n-c_1)(1-s)+c_1 r_0}{n},\qquad
+ \frac{n-c_2+c_2 s}{n},\qquad
+ c_1=\frac n{n-1},\quad c_2=\frac{2(n-2)}{n-3}.
+\]
+Indeed the incident component of degree $j$ has total squared
+weight $c_j=j(d_j+2)/(d_j+1)$ by the restriction isometry.
+Both scalars are at most $q$ by substitution, so the mean norm is $q$.
+
+To compute the compression of $\mathcal W(P)$ to the trivial
+summands, apply Lemma \ref{lem:power} on the equivariant arrays
+from Theorem \ref{thm:realize}. The diagonal blocks of $T$ are
+$D$, $(n(1-s)-r_0)/(n-1)$ and $(n-1-2s)/(n-3)$.
+The mixed blocks of $E_j$ are $\sqrt{b_j^{\rm wt}(j+1)}$ times the
+off-diagonal blocks of $Q_j$, with $b_j^{\rm wt}=n-j-j/(d_j+1)$
+(the earlier weight, unrelated to the column $b$).
+Scale the trivial coordinates by $1/b_i$ and the other two coordinates
+so that the downward entries in the displayed matrix are one.
+This gives the similar matrix
+\[
+ T_*=\begin{pmatrix}
+ D&-(b_i^2)_{i=1}^l/(n-1)&0\\
+ \one^\top&\dfrac{n(1-s)-r_0}{n-1}&
+ -\dfrac{2ns(1-s)}{(n-1)(n-3)}\\
+ 0&1&\dfrac{n-1-2s}{n-3}
+ \end{pmatrix}.
+\]
+In particular, the top $l$ by $l$ block $J$ of $T_*^n$ is similar
+to a symmetric compression, even though $T_*$ need not be symmetric.
+For $30,31,32$ the determinants $\det(q^n I-J)$ are strictly negative.
+Their approximate values are $-1.665\cdot10^{-9}$,
+$-5.971\cdot10^{-9}$ and $-9.888\cdot10^{-9}$.
+They are verified as integer inequalities in \texttt{Barrier.lean}.
+This proves the claim for these three cases.
+
+For $33\le n\le63$ repeated rational matrix-vector multiplication
+gives $J/q^n>10007/10000$; the minimum is at 33 and is approximately
+$1.0007804778$. For a uniform proof for the infinite tail,
+put $t=1/n$, $h=(1-t)^{-1}$, $k=(1-3t)^{-1}$. After a further diagonal
+similarity, $T_*/q=I+tB(t)$ with
+\[
+ B(t)=\begin{pmatrix}
+ 0&-h^2&0\\
+ 1&(-5-2t)h^2&-\frac72(1-7t)h^3k\\
+ 0&4&(3-17t)hk
+ \end{pmatrix}.
+\]
+Here and below an equality after similarity leaves the first diagonal
+entry of a power unchanged. On $[0,1/64]$ the maximum absolute row
+sum is below 11. The binomial expansion through degree 64 applied to
+$e_1$ is evaluated by $v_{64}=e_1$ and
+\[
+ v_j=e_1+\frac{1-jt}{j+1} B(t)v_{j+1},\qquad j=63,\ldots,0.
+\]
+The omitted norm is bounded by $2\cdot11^{65}/65!<10^{-18}$
+because each binomial coefficient after scaling is at most $1/j!$.
+The outward interval calculation in \texttt{all.py} verifies
+$(v_0)_1>1001/1000$ over the whole interval. It starts with
+$[0,1/64]$, bisects only when this test is inconclusive, and uses
+128 terminal intervals. Every endpoint is an integer multiple of
+$10^{-20}$, rounding down for lower bounds and up for upper bounds.
+The test handles $t=0$ as well. This completes the proof.
+\end{proof}
+
+The scalar projection construction thus has limiting ratio
+$(\exp B(0))_{11}$ on the invariant vector. The example is
+incompatible with coordinate descent: equality $q=1-1/n$ forces
+$A=I$ by the test on $I$ in Section 2. For the two-dimensional
+trivial summand the mean likewise has this extremal norm.
+An independent check in \texttt{orbit.py} evaluates a single ordered
+product on vertex and edge arrays for $n=30,31,32,33,34,40$.
+All its trivial-to-trivial entries are independent of the ordering
+by relabeling. The direct calculation agrees exactly with $J$.
+
+\section{Passing the barrier for coordinate descent}\label{sec:energy}
+Set $\delta=n(1-q)$, so $0<\delta\le1$ and $r=(1-\delta/n)^n$.
+The preceding examples force a change of argument. We split at a
+dimension-dependent threshold and exploit the coordinate geometry for
+larger $\delta$.
+
+\begin{theorem}\label{thm:cd}
+For every admissible Hessian in dimensions $2\le n\le35$ one has
+$p<r$. For $n\ge36$ the same conclusion holds if
+$(n-1)(1-\delta)\le 5/4$.
+\end{theorem}
+
+\subsection{A spectral test forced by replacement sampling}
+Let $E=A-I$ and $u=\lambda_{\max}(E)$, $v=-\lambda_{\min}(E)$.
+Denote the eigenvalues of $E$ by $e_i$.
+Since $\sum_i(I-C_i)\succeq\delta I$ as operators on $\sym$,
+testing on matrices diagonal in an eigenbasis of $UU^\top$ gives
+\[
+ \sum_i(2+2e_i-\delta)x_i^2
+ \ \ge\ \frac1n\left(\sum_i(1+e_i)x_i\right)^2 .
+\]
+Indeed the left quadratic form before rearrangement is obtained from
+$2\tr(X^2 UU^\top)-\sum_i(u_i^\top X u_i)^2$, and the sum of
+squares is at least the square of its sum divided by $n$.
+Every coefficient on the displayed left side is strictly positive.
+By a rank-one Schur complement, for
+$f_d(e)=(1+e)^2/(2+2e-d)$ we obtain
+\[
+ \sum_i f_\delta(e_i)\le n,\qquad
+ f_\delta(u)+f_\delta(-v)+(n-2)
+ f_\delta\left(\frac{v-u}{n-2}\right)\le n. \tag{S}
+\]
+The second inequality uses $\sum e_i=0$ and convexity.
+Using just one extreme $e$ and replacing all remaining eigenvalues by
+their mean similarly yields, after clearing positive denominators,
+\begin{equation}\label{eq:roots}
+ e^2-\frac{2(n-2)(1-\delta)}{2-\delta}\,e
+ -(n-1)(1-\delta)\le0.
+\end{equation}
+The zero diagonal of $E$ gives a further useful constraint:
+$\operatorname{diag}(E^2)\preceq uvI$, by taking diagonals in
+$(uI-E)(E+vI)\succeq0$.
+
+\subsection{Testing the sweep by position}
+For an order let $K=I+L$ with $L$ the strict lower part of $E$ in that
+order, expressed back in the original labeling. Starting at $x$, the
+decrease in $x^\top A x$ is $\|K^{-1}Ax\|^2$. For any trial vector
+$y$, possibly depending on the order, it is at least
+\[
+ 2y^\top Ax-\|K^\top y\|^2 .
+\]
+This follows by completing a square. Use $y_i=w_k z_i$ if coordinate
+$i$ has position $k$, indexed from zero. Normalize $\sum_k w_k=n$.
+For $W_k=\sum_{j>k}w_j/(n-1)$ define
+\[
+ a=\frac1n\sum_k w_k^2-1,\quad
+ b_0=\frac1n\sum_k W_k^2,\quad
+ c=\frac{\sum_k k w_k^2/n-(n-1)b_0}{n-2},\quad b=b_0-c/(n-1).
+\]
+The identity
+\[
+ \E\|K^\top y\|^2
+ =z^\top\big(A+a(I-E/(n-1))+b E^2+c\operatorname{diag}(E^2)\big)z
+\]
+is a sampling-without-replacement variance calculation. Given position
+$k$ for $i$, the other coordinates receive a random assignment of
+the later weights and $k$ zeros. The conditional mean of component
+$i$ is $w_k z_i+W_k(Ez)_i$. Its variance is
+\[
+ \frac{\sum_{j>k} w_j^2-(n-1)W_k^2}{n-2}
+ \left(\sum_{j\ne i}E_{ij}^2z_j^2-\frac{(Ez)_i^2}{n-1}\right).
+\]
+The mixed coefficient in the squared mean is
+$2\sum_k w_k W_k/n=(n^2-\sum_k w_k^2)/(n(n-1))=1-a/(n-1)$.
+
+One may choose a different weight profile on each spectral band of
+$E$: decompose $z$ into its orthogonal band components and add the
+corresponding trials. In the variance term first replace
+$\operatorname{diag}(E^2)$ by $uv I$. This is valid jointly, since
+the matrix of polarized variance coefficients $c$ over the profiles
+is positive semidefinite by its conditional variance formula. All
+remaining cross terms vanish by spectral orthogonality. Thus a
+sufficient test is, on each band,
+\[
+ a(1-e/(n-1))+be^2+cuv<\frac{r}{1-r}(1+e). \tag{P}
+\]
+Indeed the expected cost of the trial is then strictly below
+$z^\top A z/(1-r)$ for $z\ne0$. Taking $z=(1-r)x$ gives expected
+decrease strictly above $(1-r)x^\top A x$. Compactness and iteration
+give $p<r$.
+
+\subsection{Exact finite tests}
+\begin{proof}[Proof of Theorem \ref{thm:cd} for $30\le n\le35$]
+The two arguments meet at the following rational thresholds.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&$d_0$&SDP coefficients&positive pivots&energy boxes\\
+\midrule
+30&0.983&3672&644&2\\
+31&0.974&3672&646&2\\
+32&0.956&4386&727&4\\
+33&0.941&4386&729&6\\
+34&0.928&5187&815&37\\
+35&0.915&5187&817&132\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If $\delta\le d_0$, use the refined SDP certificate of Section
+\ref{sec:cert} with the smaller cap $a=n/(n-d_0)$.
+Indeed $1/q\le a$. The equality argument is unchanged.
+For example, the dimension-34 certificate uses 2,092 linear equalities
+and 52 positive definite multipliers. The exact verifier is
+\texttt{extension/checklow.py}. This step does not assert the original
+cap at these dimensions.
+
+For $\delta\ge d_0$ use (S) and (P). The files
+\texttt{extension/boxes*.json} encode a binary tree of rectangles
+in $(u,v)$. The following details specify the verification completely.
+By (S), $v<1-d_0/2<3/5$ and $u<8$ (test $u=8$,
+$v=8/(n-1)$). Start with $[0,8]\times[0,3/5]$.
+On each rectangle discard impossible ratios $u>(n-1)v$ or
+$v>(n-1)u$. Tighten its lower corner $(l,k)$ to
+$(\max(l,k/(n-1)),\max(k,l/(n-1)))$ for the spectral test.
+On the admissible wedge the expression on the left of the second
+inequality in (S) is increasing in each extreme and in $d$ when
+$\delta$ is replaced by $d$. Indeed the mean of the remaining
+eigenvalues is between $-v$ and $u$, so both partial derivatives
+in the extremes are nonnegative by convexity. The wedge is convex,
+so the lower corner comparison follows by integrating along a segment.
+Failure of the denominator test $2(1-v)>d$ also excludes a point.
+Discard rectangles excluded at $d_0$. For each remaining rectangle
+use 12 bisections of $[d_0,1]$ to get an upper bound $d_+$ on
+$\delta$ by rejecting impossible values at the lower corner.
+
+A null node splits the rectangle at the midpoint, alternating coordinates
+starting with $u$. A leaf gives one integer weight list per band, each
+rescaled to sum to $n$. For upper corner $(U_+,V_+)$, use bands
+$[-V_+,0]$, $[0,U_+/2]$, $[U_+/2,U_+]$. At $n=35$ instead split the
+nonnegative range into three equal bands. Substitute $U_+V_+$
+for $uv$ and $(1-d_+/n)^n$ for $r$ in (P). The verifier checks
+$b,c\ge0$ and the strict inequalities at both endpoints of each
+band. Convexity then proves (P) throughout. These are rational
+operations. The weight search, unlike verification, uses floating point.
+Together with Theorem \ref{thm:main} this proves the finite assertion.
+\end{proof}
+
+\subsection{A dimension-independent test on the Hessian}
+The sufficient condition below uses only a spectral upper bound and
+sums of squared entries of the given Hessian. It permits arbitrarily
+small minimum eigenvalues.
+
+\begin{theorem}\label{thm:uniform}
+In every dimension $n\ge2$, $p<r$ provided that
+\[
+ \lambda_{\max}(A)\le4,\qquad
+ D_*=\max_i\sum_{j\ne i} A_{ij}^2\le4/3 .
+\]
+The simpler condition $\lambda_{\max}(A)\le 2.46$ alone also suffices.
+\end{theorem}
+\begin{proof}
+For the first assertion we may
+assume $n\ge30$ by Theorem \ref{thm:main}.
+Assign independent uniform times $t_i$ on $[0,1]$ and sweep in
+increasing order. Use a trial weight $w(t_i)$ of integral one.
+For $W(t)=\int_t^1 w(s)\,ds$, the analogue of (P) is
+\[
+ a+be^2+cD_*<\frac{r}{1-r}(1+e),\qquad
+ a=\int_0^1 w^2-1,\quad b=\int_0^1 W^2,\quad
+ c=\int_0^1 tw(t)^2\,dt-b.
+\]
+In fact, given $t_i=t$ the later weights on all other coordinates
+are independent with mean $W(t)$ and variance
+$\int_t^1w(s)^2\,ds-W(t)^2$. The mixed coefficient is
+$2\int wW=1$. Polarization gives the same simultaneous band argument,
+using the bound $\operatorname{diag}(E^2)\preceq D_* I$ directly.
+With $s=1-t$ use the following profiles:
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+band&$w(t)$&$a$&$b$&$c$\\\midrule
+$(-1,0]$&$7/10+3s/10+9s^2/20$&$6/125$&$2867/10500$&$2053/16800$\\
+$[0,3/2]$&$1/2+s$&$1/12$&$31/120$&$7/60$\\
+$[3/2,3]$&$1/2-3s/2+15s^2/4$&$1/2$&$71/420$&$377/3360$\\
+\bottomrule\end{tabular}
+\end{center}
+At shared endpoints either profile works. On $[-1/2,3]$ direct
+substitution at the band endpoints (starting at $-1/2$) gives
+$a+be^2+4c/3<(14/25)(1+e)$, hence the same holds within each band.
+Also $r\ge(29/30)^{30}>14/39$.
+
+For $-1<e<-1/2$ let $x=1+e$, so $\sigma\le x<1/2$.
+Section 2 gives $r\ge(1-x/12)^{24}=:R(x)$ by monotonicity.
+Use the first row of the table and put $f(x)=a+b(1-x)^2+4c/3$.
+The polynomial
+\[
+ g(x)=R(x)-f(x)(1-R(x))/x=\sum_{j=0}^{25}g_j x^j
+\]
+is positive on $[0,1/2]$. For a short rational check its degree-25
+Bernstein coefficients on that interval are
+$\sum_{j=0}^i g_j\binom{i}{j}/(2^j\binom{25}{j})$,
+$0\le i\le25$, all greater than $1/400$ by substitution
+(\texttt{uniform.py}). Thus $f(x)<xR(x)/(1-R(x))$ as required.
+
+The second assertion has a proof that requires no SDP
+certificates. Use the elementary argument of Section
+\ref{sec:small} for $n\le3$ and suppose $n\ge4$, $u\le1.46$.
+Then $D_*\le uv\le1.46v$ and $r/(1-r)\ge81/175$.
+The second profile in the table passes both endpoint tests on
+$[0,1.46]$ with $D_*=1.46$ and right-hand coefficient $81/175$.
+For negative $e$ the worst point is $e=-v$ since the numerator
+increases with $|e|$ and $1+e$ decreases. If $v\le1/2$, the first
+profile gives $a+bv^2+1.46cv\le0.206<(81/175)(1-v)$.
+Otherwise $\sigma=1-v<1/2$ and
+\[
+ a+bv^2+cD_*\le a+b(1-\sigma)^2+1.46c(1-\sigma)
+ <\tfrac12-\tfrac9{16}\sigma .
+\]
+The last comparison follows by convexity and substitution at 0 and
+$1/2$. Finally $r\ge(1-\sigma/4)^8$, and the positive-degree
+coefficients of $(1-\sigma/4)^{-8}$ start at 2 with successive ratios
+at most $9/8$. Thus $r^{-1}-1\le2\sigma/(1-9\sigma/8)$, proving the test.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{thm:cd}]
+For $n\ge36$ and $h=(n-1)(1-\delta)\le5/4$, the two roots
+in \eqref{eq:roots} have product $-h$, so $D_*\le uv\le h$.
+Since $(n-2)(1-\delta)/(2-\delta)\le h$, substitution at 3
+into the quadratic shows $u\le3$. Apply Theorem \ref{thm:uniform}.
+\end{proof}
+
+\section{Consequences in unbounded dimension}
+\begin{theorem}
+If every connected component of the off-diagonal support graph of $A$
+has order at most 35, then $p<r$ for $n\ge2$.
+\end{theorem}
+\begin{proof}
+Permute into diagonal blocks. The relative order within each block
+is uniform. Squared norms add, so Section 2 gives $p=\max_b p_b$
+for the separate permutation rates. For a block of size $s$ with
+single-step replacement rate $q_b$, restricting the full one-step
+map to covariances supported on that block gives
+$r\ge (1-s(1-q_b)/n)^n\ge q_b^s$ by concavity of the logarithm
+(or directly when $q_b=0$). Each nonsingleton block satisfies
+$p_b<q_b^s$. Singleton blocks have $p_b=0$ and $r>0$.
+\end{proof}
+
+There is also a partial-epoch consequence. If $k$ divides $n$ and
+$2\le k\le29$, the symmetrized average of $k$ distinct lifted
+projections has largest eigenvalue at most $q^k$. Partition the
+letters uniformly into $k$ equal groups and replace each group by
+its average divided by $q$. The resulting factors sum to at most
+$kI$ and have norm at most $1/q\le k/(k-1)$. Apply Theorem
+\ref{thm:main} to these factors and expand. Each ordered distinct
+$k$-tuple has identical probability. The unscaled average also
+preserves the covariance cone, so its radius satisfies the same bound.
+Consecutive parts of a full permutation are dependent, preventing
+direct iteration of this estimate.
+
+\subsection{Weak interactions between blocks}
+The block consequence is stable with explicit constants. Given a
+partition into blocks of size at most 35, let $A_0$ be the matrix obtained
+by deleting all interactions between blocks. Let $s_b,p_b,q_b$ denote
+the size, permutation rate and single-step replacement rate on block $b$.
+Define
+\[
+ \gamma=\max_b(1-s_b(1-q_b)/n)^n-\max_b p_b>0.
+\]
+The inequality follows by taking a block attaining the second maximum
+and using Theorem \ref{thm:cd} (if all are singletons use $n\ge2$).
+All norms below are operator norms unless marked otherwise. Set
+\[
+ U=A^{1/2},\quad V=A_0^{1/2},\quad
+ \eta=\|U-V\|,\qquad \tau=\|\,|A-A_0|\,\|.
+\]
+Absolute values inside the last norm are entrywise.
+\begin{theorem}
+For any such partition, including when $A$ is connected,
+\[
+ r-p\ \ge\ \gamma-2\tau-4(1+\|U\|+\|V\|)\eta .
+\]
+\end{theorem}
+\begin{proof}
+In any common order let $K$ and $K_0$ be identity plus the strict
+lower parts of $A$ and $A_0$ in that order. In energy coordinates
+the epoch product is $T=I-UK^{-1}U^\top$ by forward substitution,
+and similarly for $T_0$. The subtracted coefficients $K^{-1}U^\top x$
+have squared norm $\|x\|^2-\|Tx\|^2$ by orthogonal projection at
+each step. Thus $\|K^{-1}U^\top\|\le1$ and reversing order also gives
+$\|UK^{-1}\|\le1$. The analogous bounds hold for $V,K_0$.
+Expand the difference of the two subtracted operators as
+\[
+ UK^{-1}(U-V)^\top+UK^{-1}(K_0-K)K_0^{-1}V^\top
+ +(U-V)K_0^{-1}V^\top .
+\]
+Since $\|K_0-K\|\le\tau$, this bounds $\|T-T_0\|$ by $2\eta+\tau$.
+Both products are contractions, so their tensor squares differ by
+at most $4\eta+2\tau$ and the same bound holds for the difference
+of the permutation radii.
+
+For a symmetric $X$ of unit Frobenius norm,
+\[
+ n\ip X{(I-H)X}=2\|XU\|_F^2-\sum_i (u_i^\top Xu_i)^2.
+\]
+Changing $U$ to $V$ changes the first term by at most
+$2(\|U\|+\|V\|)\eta$. For the second term the vector of diagonal
+entries has norm at most $\|XU\|_F$ by unit column norms.
+The difference of the diagonal vectors has norm at most $2\eta$,
+by inserting $v_i^\top Xu_i$ in each difference and applying the
+same column bound to $X(U-V)$. Thus $n|q-q_0|\le
+4(\|U\|+\|V\|)\eta$, which also bounds $|r-r_0|$ by the power rule.
+Combining with $r_0-p_0\ge\gamma$ proves the claim.
+\end{proof}
+For example, repeat a fixed nonsingleton block $B$ of order $s\le35$
+along the diagonal and allow arbitrary symmetric interblock couplings
+with absolute row sums at most $\epsilon<\lambda_{\min}(B)=\mu$.
+Then $\tau\le\epsilon$, $\gamma\ge q_B^s-p_B>0$, and
+$\eta\le\epsilon/(\sqrt{\mu-\epsilon}+\sqrt\mu)$.
+The latter follows by solving $U(U-V)+(U-V)V=A-A_0$ by integration
+of $e^{-tU}(A-A_0)e^{-tV}$ from zero to infinity.
+Also $\|U\|\le\sqrt{\|B\|+\epsilon}$. Hence a fixed sufficiently small
+positive tolerance works independently of the number of blocks, even
+with all interblock entries nonzero.
+\section{An alternative elementary proof through dimension five}\label{sec:small}
+\begin{theorem}
+For any $n$ orthogonal projections on a finite-dimensional real Hilbert
+space with $1-1/n\le q<1$ and $2\le n\le5$,
+$\lambda_{\max}(W)<q^n$. Consequently $p<r$ in those dimensions.
+\end{theorem}
+\begin{proof}
+For $n=2$ the average is $(S^2-S)/2$. Its scalar polynomial
+$2h^2-h$ on $0\le h\le q$ has maximum strictly below $q^2$.
+For $n=3$, excluding repeated adjacent letters and then equal endpoints gives
+$6W=S(S-I)^2-\sum_i C_i(S-I)C_i$.
+Since $\E_i C_i S C_i\succeq HSH$ by expanding around $H$,
+$W\preceq H(3H^2-3H+I)$. The scalar polynomial has derivative
+$(3h-1)^2$ and is strictly below $h^3$ at $h=q\in[2/3,1)$.
+
+For the other two cases fix a unit vector $x$ and let
+$v_{ij}=(C_i C_j+C_j C_i)x/2$. On the six pairs of any four-element
+set decompose $v$ orthogonally in the uniform mean-square norm as
+\[
+ v_{ij}=m+a_i+a_j+z_{ij},\qquad
+ \sum a_i=0,\quad \sum_{j\ne i}z_{ij}=0.
+\]
+Here $m$ is the mean and $a_i$ is $3/2$ times the difference between
+the incident mean and $m$. Complementation preserves $m,z$ and
+negates the additive term (sum the row equations for $z$).
+For any orthogonal projection $D$ on the value space this gives
+\[
+ \E_{ij}\ip{v_{ij}}{D v_{\{i,j\}^c}}
+ \le \|Dm\|^2+\E_{ij}\|z_{ij}\|^2.
+\]
+For $n=4$ take $D=I$. For $n=5$ first fix the middle letter $k$,
+take $D=C_k$ on the four remaining indices and then average in $k$.
+In both cases the left side after averaging is $\ip x{Wx}$ by
+independent ordering within each pair.
+
+Put $U_i=C_i-H$ and $V=H-H^2=\E U_i^2\preceq I/4$.
+Replacing $C_i,C_j$ by $U_i,U_j$ in $v_{ij}$ changes only constant
+and additive terms. Dropping the residual projection, using convexity
+and allowing equal indices thus bounds the averaged residual by
+\[
+ \E\|z_{ij}\|^2\le\frac n{n-1}\E_{i,j\ {\rm iid}}\|U_i U_j x\|^2
+ \le\frac n{4(n-1)}\ip x{Vx}.
+\]
+For $n=4$, $m=(S^2-S)x/12$, so $W\preceq f_4(H)$ where
+$f_4(h)=[h(4h-1)/3]^2+h(1-h)/3$.
+
+For $n=5$ let $B=(S-I)(S-2I)$, $D_k=I-C_k$.
+The mean excluding $k$ satisfies
+\[
+ 12C_k m_k=C_k[(S-C_k)^2-(S-C_k)]x
+ = C_k Bx+C_k S D_k x .
+\]
+The squared norm of the last term averages to at most
+$(25/4)\ip x{(I-H)x}$ by subtracting $(5/2)I$ from $S$.
+Also $\E C_k S D_k=SV-K$, where
+$K=\E U_k S U_k$ satisfies $0\preceq K\preceq 5V$.
+The cross term involving $K$ is bounded by
+\[
+ -2\ip{Bx}{Kx}\le \tfrac1{12}\ip{(B-6I)x}{K(B-6I)x},
+\]
+since the difference is the quadratic form of $(B+6I)K(B+6I)/12$.
+Thus $W\preceq f_5(H)$ with $v=h(1-h)$, $b=(5h-1)(5h-2)$ and
+\[
+ f_5(h)=\frac{hb^2+10bhv+5v(b-6)^2/12+25(1-h)/4}{144}
+          +\frac5{16}v .
+\]
+The following integer certificate finishes the scalar step.
+For $a=(n-1)/n$ substitute $h=at$ on the left interval and
+$h=a+(1-a)t$ on the right. Multiply $\max(a,h)^n-f_n(h)$ by
+the listed scale. Its coefficients in $t^j(1-t)^{6-j}$, $j=0,\ldots,6$,
+are given below (no binomial multipliers). Expansion verifies the
+identities. Positivity holds for $0\le h<1$, proving the result.
+\begin{center}\scriptsize
+\begin{tabular}{crrrrrrrr}\toprule
+Case&Scale&0&1&2&3&4&5&6\\\midrule
+4L&3840&1215&6330&13905&18060&13665&4410&15\\
+4R&34560&135&2430&9255&14640&10560&2880&0\\
+5L&16200000&4605291&23184246&49841865&52982820&53668365&24522246&253791\\
+5R&64800000&1015164&9633564&29927400&42091500&27787500&6997500&0\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\section{Two classes in all dimensions}
+\begin{theorem}
+Put $c=\rho(|I-A|)$ with entrywise absolute value. If $c<1$, then
+$p\le c^2(1+c^2)/2$. In particular $p<b_n(\sigma)$ if a diagonal
+sign change makes the off-diagonal entries nonpositive. This includes
+forests and normalized positive definite diagonal-minus-rank-one matrices.
+\end{theorem}
+\begin{proof}
+For $c<d<1$ choose $w=(I-|I-A|/d)^{-1}\one>0$ by the Neumann
+series. In coordinates $y_i=x_i/w_i$ the absolute row sum of the
+replacement row $i$ is at most $d$. Write its absolute coefficients
+as $d\,a_{ij}$ with $\sum_j a_{ij}\le1$ and $a_{ii}=0$.
+Starting with all absolute coordinates at most one, each updated value
+is at most $d$ in absolute value. More precisely, the absolute row
+sum $s_i$ of the epoch matrix in these coordinates obeys
+\[
+ s_i^2\le d^2\sum_j a_{ij}
+ \big(\one_{\{j\text{ later than }i\}}+d^2\one_{\{j\text{ earlier than }i\}}\big)
+\]
+by weighted Cauchy--Schwarz. Thus $\E s_i^2\le d^2(1+d^2)/2$.
+Each output covariance entry in absolute value is bounded by the largest
+absolute input entry times $\E s_i s_j$. Cauchy--Schwarz and $d\downarrow c$
+give the claim. Under the sign condition $c=1-\sigma$ by the nonnegative
+matrix spectral theorem. Now
+\[
+ (1+c)^4-8c^2(1+c^2)=(1-c)(1+5c+3c^2+7c^3)>0.
+\]
+Consequently $p< (1-\sigma/2)^4\le (1-\sigma/n)^{2n}$,
+using monotonicity of $(1-\sigma/t)^t$ for $t\ge2$ (differentiate).
+On a forest choose signs recursively from each root. For a diagonal
+minus $uu^\top$ choose the signs of $u$. Positive diagonal normalization
+preserves off-diagonal signs.
+\end{proof}
+
+\begin{theorem}
+Let $E=A-I$, $G=E^2/3+\operatorname{diag}(E^2)/6$, where the diagonal
+is retained as a matrix. With $g=\|A^{-1/2}GA^{-1/2}\|$,
+$p\le g/(1+g)$. In particular $p<r$ whenever
+$\|E\|_{\rm op}\le(\sqrt7-1)/3$.
+\end{theorem}
+\begin{proof}
+Let $L_{ij}=E_{ij}$ when $j$ precedes $i$, zero otherwise. The vector
+of amounts subtracted is $(I+L)^{-1}Ax$ by forward substitution.
+Each step decreases the squared energy norm by its squared amount.
+Since $(I+L)(I+L)^\top=A+LL^\top$, the expected decrease is at least
+$x^\top A(A+\E LL^\top)^{-1}Ax$ by convexity of inversion
+(equivalently maximize $2b^\top y-y^\top My$ for $b^\top M^{-1}b$).
+A common predecessor has probability $1/3$ for distinct rows and
+$1/2$ for one row, giving $\E LL^\top=G$. This proves the rate bound
+by iteration. For $\epsilon=\|E\|<1$ one has
+$g\le\epsilon^2/[2(1-\epsilon)]$. The displayed threshold gives
+$g\le1/3$, hence $p\le1/4\le b_n(\sigma)$, with strict comparison to
+$r$ also at $A=I$ since $p=0$ there.
+\end{proof}
+
+\section{A dimension-free comparison}
+\begin{theorem}
+Let $\delta=n(1-q)\in(0,1]$, $\ell=\lfloor n/2\rfloor$.
+Then
+\[
+ p\le \beta_n(\delta):=
+ \begin{cases}
+ q\prod_{j=\ell+1}^{n-1}(1-\delta/j),&n\text{ odd},\\
+ q^2\prod_{j=\ell+1}^{n-1}(1-\delta/j),&n\text{ even}.
+ \end{cases}
+\]
+In particular $p\le r^{\log 2}$, $1-p\ge(\log 2)(1-r)$ and
+$p/r\le(1-1/n)^{1-n}/2<e/2$.
+\end{theorem}
+\begin{proof}
+Factor the unnormalized sum over paths through edges of the Boolean
+lattice. On edge $(J\setminus\{i\},J)$ keep the sum of ordered products
+ending with $i$ on $J$, applied to the input. It lies in $\operatorname{ran} C_i$.
+At $J$ the incoming vectors $y_i$ become outgoing vectors
+$(C_j\sum_{i\in J}y_i)_{j\notin J}$. Equip each edge level with the
+direct sum norm. The initial fan-out and final sum each have norm
+$\sqrt{nq}$ by adjointness. At level $k$ the operator is block diagonal
+over $|J|=k$. Put $D=\sum_{i\in J}C_i$, $F=S-D$. The squared block
+norm is $\|D^{1/2}FD^{1/2}\|$, since the incoming summation times its
+adjoint is $D$ and the outgoing analysis has Gram operator $F$.
+It is symmetric in $D,F$. Choose $D$ to be the smaller side of size
+$s=\min(k,n-k)$, $m=n-s$. Then
+\[
+ D^{1/2}FD^{1/2}\preceq D((n-\delta)I-D),\qquad 0\preceq D\preceq sI .
+\]
+If $s<m$, the scalar quadratic is increasing up to $s$, giving
+$s(m-\delta)$. If $s=m$ use $(n-\delta)^2/4$.
+Divide the product of norms by $n!=n\prod_{k=1}^{n-1}\sqrt{k(n-k)}$
+and pair complementary levels to obtain $\beta_n$.
+
+Concavity gives $\log(1-\delta/j)\le(n/j)\log q$.
+The resulting exponent on $r$ is $\sum_{j=\ell+1}^n1/j$ for odd $n$,
+and this sum plus $1/n$ for even $n$. For odd $n$ integrate $1/t$
+from $\ell+1$ to $n+1$ to get $\log 2$. For even $n$ use
+$\sum_{j=\ell}^{n-1}1/j\ge\log 2$ and $1/\ell=2/n$.
+The tangent bound at one gives the gap statement.
+Finally $\beta_n/q^n$ increases with $\delta$: each factor
+$(1-\delta/j)/q^2$ has nonnegative logarithmic derivative
+$2/(n-\delta)-1/(j-\delta)$ since $2j\ge n+1$.
+At $\delta=1$ telescoping gives $\beta_n=q/2$.
+The strict exponential bound follows from $\log(1+t)<t$.
+\end{proof}
+This argument uses only the projection structure and the lower bound
+on $q$. It loses information by optimizing different levels independently.
+At $A=I$, for example, its upper bound is positive while $p=0$.
+
+\section{An exact obstruction to a stronger inequality}
+Take $n=3$, $A=(I+\one\one^\top)/2$ and $z=U\one$.
+The eigenvalues of $A$ are $2,1/2,1/2$. For $X=zz^\top$,
+\[
+ \ip X{WX}=1>8/9=\ip X{H^3X}.
+\]
+Indeed the score of a word is $(\one^\top A T_w\one)^2$.
+Starting from $(1,1,1)$ replace the chosen component by the negative
+sum of the other two and double both other components. After three
+steps this is $8T_w\one$. The squared sum divided by 16 equals the score.
+The six distinct words have total squared sum 96, the 27 unrestricted
+words 384. This also refutes a pointwise comparison of projected
+variances after one epoch. Theorem \ref{thm:main} still gives $p<r$.
+
+\section{Numerical search and verification scope}
+For each subset $J$ store the average product $F_J$ with $F_\emptyset=I$.
+Conditioning on the last letter gives
+$F_J=|J|^{-1}\sum_{i\in J} C_i F_{J\setminus\{i\}}$.
+In an orthonormal symmetric basis of size $d=n(n+1)/2$, dense arithmetic
+takes $O(n2^nd^3)$ operations and two consecutive levels take
+$O(\binom n{\lfloor n/2\rfloor}d^2)$ storage. The implementation uses
+a Cholesky factor and batches the products by last letter.
+The table reports floating-point evaluations including optimizer calls.
+Each maximum is over the recorded trials only.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$n$&Evaluations&$\max(p-r)$&$\min (r-p)/\sigma$\\\midrule
+3&8471&$-7.024\,10^{-9}$&0.29927\\
+4&6256&$-6.744\,10^{-9}$&0.31963\\
+5&4701&$-5.906\,10^{-9}$&0.33091\\
+6&2446&$-7.963\,10^{-9}$&0.33874\\
+7&1420&$-7.071\,10^{-7}$&0.30345\\
+8&835&$-3.536\,10^{-7}$&0.29385\\
+9&541&$-1.063\,10^{-6}$&0.24447\\
+10&398&$-8.611\,10^{-7}$&0.21384\\\bottomrule
+\end{tabular}
+\end{center}
+Seeds are $4000+n$. We used Gaussian Gram matrices, diagonal plus
+low-rank terms, absolute Gaussian factors, paths and stars, rescaled
+along rays from $I$ to sample prescribed minimum eigenvalues.
+Nelder--Mead on normalized unit lower triangular factors maximized
+$p-r$ directly and, at fixed $\sigma=0.12$, maximized $p-b_n$ or
+minimized $(r-p)/\sigma$. No recorded trial violated either bound.
+The direct objective tends to zero near singularity, so tiny negative
+values provide little evidence of sharpness. An initial star generator
+with a nonunit diagonal was discarded and all runs repeated.
+The audit checks all input diagonals and spectra and compares three
+cases per dimension through six with direct enumeration in original
+coordinates. It tests projection identities on samples through ten.
+
+\texttt{Check.lean} kernel-checks the scaled integer enumeration and
+proves the scalar comparisons for forests and dimension three over rationals.
+\texttt{polys.py} derives the four scalar certificates by exact rational
+interpolation (both sides have degree at most six).
+\texttt{Bounds.lean} verifies the resulting monomial-to-positive-basis
+identities over rationals. The same coefficient identities hold over
+the reals. The translation to polynomial inputs, matrix arguments,
+and spectral conclusions have not been formalized in Lean.
+
+\paragraph{Checks for the new results.}
+The file \texttt{Six.lean} checks 70 cleared coefficient identities and
+40 positive pivots using integer arithmetic. It uses the given scaled
+coefficient arrays and does not derive them from the subset operators.
+The file \texttt{Word.lean} checks the first-coordinate score for the
+representative word after clearing denominators. The independent script
+\texttt{six\_example.py} verifies positive semidefiniteness in the rational
+weighted inner product, the sum and all 720 products. The file
+\texttt{audit\_ladder.py} constructs harmonic bases by singular value
+decomposition. For 80 test families in dimensions three through ten it
+compares both transfer formulas with the original subset computation.
+The maximum entry discrepancy was below $9\cdot10^{-16}$ on this run.
+These numerical checks are separate from the exact certificate proof.
+
+\paragraph{New arithmetic checks.}
+The directory \texttt{extension} contains exact certificates and checkers
+for the additional dimensions. \texttt{Barrier.lean} checks scaled integer
+power inequalities at 30, 31, 32 and 33. The file \texttt{Uniform.lean} checks the scalar inequalities
+for the $2.46$ threshold over rationals. The Lean proofs do not formalize
+the representation, the interval tail bound, or the energy argument. \texttt{audit\_energy.py} also checks
+the position-weight identity by exact direct enumeration for one example
+in each dimension from three to seven.
+
+\paragraph{Remaining question.}
+The first unresolved dimension of the coordinate comparison in this
+work is 36. Extending the earlier bounded-factor SDP without change
+is impossible by Theorem \ref{thm:barrier}. The split in Section
+\ref{sec:energy} shows why this need not obstruct the original claim:
+when the replacement radius is small enough the spectrum of the
+Hessian is constrained, and otherwise the smaller cap suffices in
+the tested dimensions. We have no uniform proof that the ranges
+overlap. The estimate $e/2$ is an upper bound with no claim of sharpness.
+
+\begin{thebibliography}{9}
+\bibitem{KLY} D. Kim, J. Lee and C. Yun.
+\href{https://proceedings.mlr.press/v267/kim25x.html}{Provable benefit of random permutations over uniform sampling in stochastic coordinate descent}.
+ICML, PMLR 267, 30480--30547, 2025.
+\bibitem{LW} C.-P. Lee and S. J. Wright.
+\href{https://doi.org/10.1093/imanum/dry040}{Random permutations fix a worst case for cyclic coordinate descent}.
+IMA J. Numer. Anal. 39, 2019.
+\bibitem{RR} B. Recht and C. R\'e.
+\href{https://proceedings.mlr.press/v23/recht12.html}{Toward a noncommutative arithmetic-geometric mean inequality: conjectures, case-studies, and consequences}.
+COLT, PMLR 23, 2012.
+\bibitem{LL} Z. Lai and L.-H. Lim.
+\href{https://proceedings.mlr.press/v119/lai20a.html}{Recht--R\'e noncommutative arithmetic-geometric mean conjecture is false}.
+ICML, PMLR 119, 2020.
+\bibitem{LS} X. Li and R. Sun.
+\href{https://arxiv.org/abs/2612.09654}{Tight complexity of randomly permuted coordinate descent}.
+arXiv:2612.09654, 2026.
+\bibitem{E} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-19FR723G7D8K9VWA/versions/v1/}{Complete resolution of the Recht--Re noncommutative arithmetic-geometric mean conjecture at degrees four and five}.
+AIRR working paper, 2026.
+\bibitem{F} AIRR working paper
+\href{https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/versions/v1/}{ARR-2026-361KBXV4HJ99VSD5},
+Exact phase transitions and constructive upper-bound refutations, 2026.
+\end{thebibliography}
+\end{document}

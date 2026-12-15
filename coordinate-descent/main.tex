@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,hyperref,microtype}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={coordinate descent, random permutations, spectral radius, tight frames},pdftitle={Random permutation coordinate descent with low-rank interactions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Applied optimization}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Working draft / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Random permutation coordinate descent with low-rank interactions\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand $\cdot$ OpenAI Codex\par AI-generated working draft, pending independent review. Robert Hildebrand directed the research. OpenAI Codex proposed the proofs, wrote the code and drafted the manuscript.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace coordinate descent, random permutations, spectral radius, tight frames\par}
+\endgroup
+\vspace{5pt}
+\begin{abstract}
+Does one random permutation contract second moments at least as
+fast asymptotically as the same number of independent coordinate
+updates? We prove a strict comparison for positive diagonal plus
+rank one, and for sufficiently large systems with well-spread
+low-rank factors and comparable diagonal entries. The latter result
+is uniform as the smallest diagonal entry tends to zero. The key is
+to use the covariance attaining the spectral radius to bound the
+state at the beginning of a sweep by its value at the end.
+For equal-norm tight frames we compute the first finite-size
+correction. The unrestricted comparison remains open.
+\end{abstract}
+\section{Question and results}
+For a real positive definite symmetric unit-diagonal Hessian $A$,
+minimize $x^\top Ax/2$ by exact coordinate updates
+$I-e_i e_i^\top A$. Let $T$ be their product over an epoch of $n$
+updates, first update on the right. Write $p,r$ for the spectral
+radii of $X\mapsto\E TXT^\top$ on symmetric matrices under a uniform
+permutation and independent uniform draws, respectively. Epochs are
+independent. We ask if $p\le r$ always holds. Set
+\[
+ b_n(s)=\max\{(1-1/n)^n,(1-s/n)^{2n}\},\quad
+ \sigma=\lambda_{\min}(A).
+\]
+The envelope conjectured by Kim, Lee and Yun \cite[Conjecture 4.1]{KLY}
+amounts to $p\le b_n(\sigma)$, which implies the comparison since
+$b_n(\sigma)\le r$. Li and Sun \cite{LS} compare worst-case complexity
+orders, leaving room for different factors on individual matrices.
+Our companion study \cite{prior} proves $p<r$ for $2\le n\le35$
+and several classes in unbounded dimension. Here we consider
+\[
+ A=\diag(d_i)+V^\top V,\quad V=[v_1,\dots,v_n]\in\mathbb R^{m\times n},
+ \qquad c_i=\|v_i\|^2=1-d_i,\quad 0<d=\min_i d_i\le d_i\le1.
+\]
+\begin{theorem}\label{dense}
+Fix $\alpha>0$ and $K\ge1$. For all sufficiently large $n$ depending
+only on $\alpha,K$, if
+\[
+ VV^\top\succeq \alpha n I_m,\qquad d_i\le Kd\quad(1\le i\le n),
+\]
+then $p<b_n(d)\le b_n(\sigma)\le r$.
+\end{theorem}
+Here $1\le m\le1/\alpha$ by trace. For example take $v_i$ of length
+$\sqrt{1-d}$ at angles $2\pi i/n$ in the plane with $0<d\le 1/2$.
+The theorem applies with $\alpha=1/4$, even for $d=e^{-n}$.
+It supplies no numerical cutoff or assertion for directions approaching
+a common line arbitrarily fast.
+\begin{theorem}\label{main}
+For $m=1$ and every $n\ge2$, we have $p<r$ without the two additional
+hypotheses of Theorem~\ref{dense}.
+\end{theorem}
+This covers $\diag(b_i)+zz^\top$ with $b_i>0$ after normalization,
+by taking $v_i=z_i/\sqrt{b_i+z_i^2}$. Constant loadings give the
+structured examples studied in \cite{LW,KLY}. The rank-one proof
+uses the dimension and row bounds of \cite{prior}, together with
+a new scalar integral estimate and finite rational checks.
+Theorem~\ref{dense} is independent of these certificates.
+
+\paragraph{Spectral justification.}
+Conjugation by $A^{1/2}$ gives projections $P_i=I-u_i u_i^\top$,
+$u_i=A^{1/2}e_i$. On symmetric matrices the transformed replacement
+operator is $H^n$, where $H(X)=\sum_i P_iXP_i/n$ is self-adjoint
+positive semidefinite in Frobenius inner product. Test $I$ and
+$vv^\top$ for a unit bottom eigenvector of $A$ and apply Jensen to
+$(1-(u_i^\top v)^2)^2$ to get $r\ge b_n(\sigma)\ge R:=b_n(d)$. The permutation operator
+is self-adjoint by reversal and preserves the positive semidefinite
+cone. Its radius is attained on a positive semidefinite eigenmatrix,
+since replacing a symmetric input by its matrix absolute value
+bounds the absolute Rayleigh quotient from above by the new quotient
+(expand the positive and negative parts). Congruence carries this
+eigenmatrix back to the original variables. Thus for any positive
+definite quadratic $V$, showing $\E V(Tx)<R V(x)$ for every nonzero
+$x$ suffices by decomposing that eigenmatrix into rank-one terms.
+
+For completeness, the uniform expected objective bound with base
+$b_n(\sigma)$ follows from $p\le b_n(\sigma)$ by the transformed
+operator norm. Conversely a positive semidefinite eigenmatrix is a
+finite sum of rank-one inputs, so a smaller exponential base valid
+for every input would also bound its trace trajectory.
+
+\section{The covariance at the beginning of a sweep}
+Write $g_i=v_i x_i$ for the original input, $G=\sum_i g_i$, and
+let $b$ be minus the current product of $V$ with the iterate.
+Initially $b=-G$. If $b_i$ is the state before visiting $i$, then
+\[
+ x'_i=v_i^\top(b_i+g_i),\quad b'=D_i b_i+d_i g_i,\qquad
+ D_i=I-v_iv_i^\top .
+\]
+Because $D_i^2+(1+d_i)v_iv_i^\top=I$, summation yields
+\begin{equation}\label{tel}
+ \sum_i(1+d_i)(x'_i)^2+\|b_{\rm end}\|^2
+ =\sum_i c_i x_i^2+\|G\|^2+2\sum_i\langle b_i,g_i\rangle .
+\end{equation}
+Take $x$ independent of the order with second moment the positive
+semidefinite eigenmatrix for $p$, normalized by $\E\|x\|^2=1$.
+Consequently $\E\|b_{\rm end}\|^2=p\E\|G\|^2$.
+Put $B=\E\|G\|^2$, $h_i=d_i-d$, $H=\sum_i h_i\E x_i^2$,
+$C=1-d$ and $Q=\E\sum_i\langle b_i,g_i\rangle$. Then
+\begin{equation}\label{eig}
+ p(1+d)-C+(1+p)H=(1-p)B+2Q .
+\end{equation}
+
+\paragraph{Short intervals.}
+All implicit constants below depend only on $\alpha,K$ and, when
+assuming $p\ge p_0>0$, on $p_0$. Write $M_k=D_{i_k}\cdots D_{i_1}$
+for a uniform ordered sample of $k$ distinct indices. We can exclude
+up to two specified labels from this population. There are constants
+$L_0,\gamma>0$ such that
+\[
+ (\E\|M_k\|_{\rm op}^2)^{1/2}
+ \le L_0\exp[-\gamma\min(k,\alpha n/4)] .
+\]
+Indeed, in the first $\lfloor\alpha n/4\rfloor$ steps the sum of
+remaining $v_iv_i^\top$ is at least $\alpha n I/2$ for large $n$.
+As $D_i^2\preceq I-v_iv_i^\top$, each conditional squared norm
+contracts by at least a fraction $\alpha/2$. Sum over an orthonormal
+basis and use nonexpansion thereafter. Choose $L=\lceil a\log n\rceil$
+with $a$ large enough that the bound for $k\ge L$ is $O(n^{-10})$.
+
+In the terminal recursion each impulse $d_jg_j$ with $k$ later visits
+has root mean square after propagation at most
+$Kd L_0\exp[-\gamma\min(k,\alpha n/4)]/\sqrt n$, by conditioning
+on the label $j$. The initial state contributes $O(n^{-10})\sqrt B$.
+The triangle inequality in $L^2$ gives
+$\sqrt{pB}\le O(n^{-10})\sqrt B+O(d/\sqrt n)$.
+In particular $B=O(d^2/n)$ if $p\ge p_0$.
+
+\begin{lemma}\label{pairs}
+Whenever $\E\|x\|^2=1$ and $B=O(d^2/n)$, even without the eigenmatrix
+condition, setting $W=VV^\top/n$ gives
+\[
+ Q=-\frac1n\sum_i d_i\E[g_i^\top W^{-1}g_i]
+   +O\left(\frac{dL^3}{n^2}+\frac{L^2\sqrt{dH}}{n}\right).
+\]
+\end{lemma}
+\begin{proof}
+Condition on the ordered list of $k$ intervening labels, with set $J$.
+Write $u=\sum_{i\notin J}g_i$, $w=\sum_{i\notin J}d_i g_i$.
+The initial-state contribution at position $k+1$ is
+$-\E[u^\top M_k G]/(n-k)$. For pairs at separation $k+1$, there
+are $n-k-1$ possible locations and the two endpoints are distinct
+uniform labels outside $J$. Thus their total contribution is
+\[
+ \frac1{n-k}\E\left[u^\top M_k w-
+              \sum_{i\notin J}d_i g_i^\top M_k g_i\right].
+\]
+This holds for $k\le n-2$. Long intervals $k\ge L$ contribute
+$O(d n^{-7})$ in total, by conditioning on the endpoints, using
+the product bound and $\sqrt B=O(d/\sqrt n)$ for the initial term.
+For $k<L$ the $L^2$ norms of $u,w$ are bounded respectively by
+\[
+ O((1+k)/\sqrt n),\qquad O(d(1+k)/\sqrt n+\sqrt{nKdH}).
+\]
+Indeed the removed labels are uniform, and
+$\|\sum h_i g_i\|^2\le nKd\sum h_i x_i^2$.
+Cauchy therefore bounds both non-diagonal terms by the stated error
+after summation. For the diagonal sum, conditioning on $i\notin J$
+cancels the factor $(n-k)^{-1}$ to $1/n$. Its mean product differs
+from $(I-W)^k$ in norm by $O((k+1)^2/n)$, by coupling independent
+draws until a collision or a draw of $i$. Summing the geometric
+series gives $W^{-1}$, with the omitted tail absorbed by enlarging
+$a$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+Suppose $p\ge b_n(d)$, so $p\ge1/4$ and $1-p\le2d$.
+Since $W\preceq I$ and $\sum\E\|g_i\|^2=C-H$, the lemma and
+$2ab\le a^2+b^2$ give
+\[
+ 2Q\le -2d(C-H)/n+H/2+O(dL^4/n^2).
+\]
+Consequently \eqref{eig} implies
+$p(1+d)-C\le -2Cd/n+O(d^3/n+dL^4/n^2)$.
+If failure occurs along a sequence with $n\to\infty$, pass to a
+subsequence with $d\to d_0$. For $d_0>0$ we obtain
+$e^{-2d_0}\le(1-d_0)/(1+d_0)$, impossible by the logarithm series.
+For $d_0=0$ the upper bound is $(-2+o(1))d/n$, whereas
+\[
+ (1-d/n)^{2n}\ge e^{-2d-d^2/(n-d)}
+ \ge C/(1+d)-d^2/(n-d)
+\]
+gives a lower bound $-o(d/n)$. This also contradicts failure.
+\end{proof}
+
+\section{A finite-size correction for tight frames}
+\begin{theorem}
+Suppose $m$ and $0<d<1$ are fixed, $d_i=d$ for every coordinate
+and $VV^\top=nC I_m/m$, $C=1-d$. Then uniformly over these frames
+\[
+ p=\frac{C}{1+d}+\frac{m}{n(1+d)}
+ \left(-2d+\frac{2d^3}{C(1+d)}\right)+o(n^{-1}).
+\]
+\end{theorem}
+\begin{proof}
+First test the transformed permutation operator on the orthogonal
+projector onto $\ker V$. Since $A$ equals $dI$ there and leaves its
+orthogonal complement invariant, the quotient is
+$\E\|\Pi_{\ker V}Tx\|^2$ for $x$ uniform on the unit sphere in
+$\ker V$. For this input $G=0$, so the terminal estimate gives
+$\E\|b_{\rm end}\|^2=O(1/n)$ and Lemma~\ref{pairs} gives $Q=O(1/n)$.
+By \eqref{tel}, $\E\|Tx\|^2=C/(1+d)+O(1/n)$. Projecting away the
+row space costs only $m\E\|b_{\rm end}\|^2/(nC)$. Thus $p$ is bounded
+away from zero. Returning to the eigenmatrix input gives $B=O(1/n)$,
+$Q=-md/n+o(1/n)$ and by \eqref{eig}, $p=C/(1+d)+O(1/n)$.
+
+Expand the terminal state into impulses, retaining only the last
+$L$ by the product bound. For the impulse with $k<L$ later visits,
+condition on its label and couple the remaining product to independent
+draws as in Lemma~\ref{pairs}. Each independent step multiplies
+the expected squared norm by $z=1-(1+d)C/m$ since
+$\sum_i D_i^2/n=zI$. The diagonal terms therefore sum to
+$d^2(C/n)\sum_{k<L}(z^k+O((k+1)^2/n))$.
+For a mixed term condition on $x$ and the entire ordered suffix
+following the earlier impulse. Its label is uniform on the complement,
+and its conditional mean input $g_i$ has $L^2$ norm
+$O((1+L)n^{-3/2})$ by the estimate on $u$ in Lemma~\ref{pairs}.
+The later impulse has $L^2$ norm $O(n^{-1/2})$, and the intervening
+maps are contractions. Thus all mixed terms together are
+$O(L^3/n^2)$. We conclude $pB=md^2/((1+d)n)+o(1/n)$.
+Substitution in \eqref{eig} gives the formula.
+\end{proof}
+
+\paragraph{Numerical check.}
+Repeat three planar directions at angles $0,2\pi/3,4\pi/3$ equally
+often. The table gives $n(p-C/(1+d))$ by floating-point averaging.
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$d$ & $n=24$ & $48$ & $96$ & $144$ & predicted limit\\\midrule
+$1/4$ & $-.74103$ & $-.74430$ & $-.74559$ & $-.74597$ & $-.74667$\\
+$3/4$ & $-.15988$ & $.05357$ & $.21630$ & $.29065$ & $.48980$\\\bottomrule
+\end{tabular}
+\end{center}
+The second row still has substantial finite-size error.
+The code \texttt{frame.py} averages by visited counts in the three
+groups. Symmetry reduces a positive semidefinite top eigenmatrix
+to the span of the identity, the within-group ones matrix and the
+all-ones matrix. For each such input, the recursion stores second
+moments of $b$, the three output sums and three remaining input sums,
+plus total output squares. Conditional on the counts, the last
+group has probability its count divided by total visits.
+Within a group the next coordinate has conditional mean the remaining
+average given the unordered remaining values and the history.
+Its unconditional second moment given the type order is one.
+These facts close the recursion by linearity. The three output
+inner products determine the restricted operator via its Gram matrix.
+
+\section{The rank-one setting}
+We now prove Theorem~\ref{main}. Write $a_i=v_i$ for the scalar
+loadings and reuse $V(x)$ for a quadratic energy in the remainder.
+We use two results of \cite{prior} as inputs, namely $p<r$ for
+$n\le35$ ($n\ge2$), and for
+$\lambda_{\max}(A)\le4$ with $\max_i\sum_{j\ne i}A_{ij}^2\le4/3$.
+The new part concerns the remaining cases.
+
+Set $c_i=a_i^2$, $d_i=1-c_i$, $C=\max c_i$, $d=1-C$,
+$S=\sum c_i$. The identity case is immediate. Henceforth $C>0$.
+We use the target
+\[
+ R=\max\{(1-1/n)^n,(1-d/n)^{2n}\}.
+\]
+Since $\sigma=\lambda_{\min}(A)\ge d$, this is at least the
+Kim--Lee--Yun envelope at $\sigma$. Our new energy estimate will
+give $p<R$ in the remaining cases, which implies the stronger
+envelope there. The theorem as a whole only asserts $p<r$.
+
+\subsection{A scalar recursion and a signed integral}
+Denote the initial coordinates by $x_i$, put $g_i=a_ix_i$,
+$G=\sum g_i$, and let $b$ be minus the current inner product with
+$a$. Initially $b=-G$. When $i$ is visited its original coordinate
+is still present. With $b_i$ the value just before that visit,
+\[
+ x'_i=a_i(b_i+g_i),\qquad b'=d_i(b_i+g_i).
+\]
+Let $\beta=1/R-1$ and take
+\[
+ V(x)=\sum_i(2-c_i)x_i^2+(1+\beta)G^2
+     =x^\top(A+I+\beta aa^\top)x .
+\]
+Because $d_i^2+(2-c_i)c_i=1$, telescoping the part with coefficient
+one on $b^2$ gives the exact identity
+\begin{equation}\label{key}
+ \E V(Tx)-R V(x)=
+ \sum_i [c_i-R(2-c_i)]x_i^2+2\E\sum_i b_i g_i+\beta\E b_{\rm end}^2 .
+\end{equation}
+The cancellation uses $R(1+\beta)=1$.
+
+\begin{lemma}\label{cross}
+Write $q_i(t)=1-tc_i$, $P(t)=\prod_i q_i(t)$, and
+$p_i=\int_0^1 P/q_i$. Then
+\[
+ 2\E\sum_i b_i g_i
+ \le \frac12\sum_i(C-c_i)x_i^2
+ -2\sum_i d_i c_i x_i^2 \int_0^1\frac{(1-t)P}{q_i^2}\,dt .
+\]
+\end{lemma}
+\begin{proof}
+Use independent uniform visit times. An initial contribution survives
+to visit $i$ with mean multiplier $p_i$. For $j$ preceding $i$ with
+time separation $t$, the intervening factors have conditional mean
+product $P/(q_i q_j)$. Integrating over the earlier time gives density
+$1-t$ on this ordered event. Define
+\[
+ H=\sum_i g_i/q_i,\quad J=\sum_i d_i g_i/q_i,\quad
+ L=J-dH=\sum_i(C-c_i)g_i/q_i .
+\]
+The recursion therefore gives
+\[
+ \E\sum_i b_i g_i
+ =\int_0^1 P\left[-GH+(1-t)JH
+ -(1-t)\sum_i d_i g_i^2/q_i^2\right]dt.
+\]
+Since $G=(1-t)H+tJ$, the first two terms become
+$-[C(1-t)+dt]H^2+(1-2t)LH$, bounded by
+$L^2/(4w)$ for $w=C(1-t)+dt$. Cauchy gives
+\[
+ L^2\le \left(\sum_i(C-c_i)x_i^2\right)
+           \sum_i (C-c_i)c_i/q_i^2 .
+\]
+Fix $m$ with $c_m=C$. For $i\ne m$ we have
+$(C-c_i)/q_i\le C$.
+Then $w\ge C q_m$ since $w-Cq_m=d^2t$. Hence
+\[
+ \frac{P}{w}\sum_i\frac{(C-c_i)c_i}{q_i^2}
+ \le\sum_{i\ne m}c_i\prod_{j\ne i,m}q_j
+ =-\frac{d}{dt}\prod_{j\ne m}q_j .
+\]
+Its integral is at most one, proving the assertion.
+\end{proof}
+
+\section{Terminal cancellation and a two-endpoint test}
+Let $D=\prod_i d_i$, $F=D(1+\sum_i c_i/d_i)$, and
+$B=\beta(1-F)$. Thus $F$ is the probability of at most one success
+in independent Bernoulli trials of parameters $c_i$.
+\begin{lemma}
+We have $\beta\E b_{\rm end}^2\le
+ B\sum_i d_i^2(p_i-D/d_i)x_i^2$.
+\end{lemma}
+\begin{proof}
+For each realized order let $z_i$ be the product of the $d_j$ after
+$i$. Substituting the initial condition before estimating yields
+\[
+ b_{\rm end}=\sum_i d_i(z_i-D/d_i)a_ix_i,\qquad
+ z_i-D/d_i\ge0,\qquad \sum_i c_i(z_i-D/d_i)=1-F .
+\]
+The last equality telescopes. Weighted Cauchy and $\E z_i=p_i$
+give the claim, including zero loadings.
+\end{proof}
+
+Assume $S-C>1$ and set
+\[
+ k=2(1-1/(S-C)),\qquad N(c)=B(1-c)^2-kc(1-c),\quad
+ U=1-e^{-S}.
+\]
+The density proportional to $P/q_i$ on $[0,1]$ has mean at most
+$1/(S-c_i)$, since its logarithmic derivative is at most
+$-(S-c_i)$ (integrate $-t(P/q_i)'$). Consequently the integral in
+Lemma~\ref{cross} is at least $kp_i/2$. Also
+\[
+ 1/n\le p_i\le U/(S-c_i)
+\]
+by comparison with $(1-t)^{n-1}$ and $\exp(-(S-c_i)t)$.
+Thus \eqref{key} is bounded by $\sum_i f(c_i)x_i^2$, where
+\[
+ f(c)=c-R(2-c)+(C-c)/2-BD(1-c)+Z(c).
+\]
+We use either of two convex upper bounds on $p_iN(c_i)$,
+\[
+ Z_1(c)=\max\{N(c)/(S-c),N(c)/n\},\qquad
+ Z_2(c)=\max\{0,UN(c)/(S-c)\}.
+\]
+Indeed $N(c)/(S-c)$ has second derivative
+$2N(S)/(S-c)^3\ge0$, and $N$ is convex.
+In either version only the endpoints $0,C$ need be tested.
+
+\section{Closing the parameter ranges}
+We may assume $n\ge36$. If $S\le3$ and $C(S-C)\le4/3$, the
+earlier result applies because $\lambda_{\max}(A)\le1+S$ and
+$\sum_{j\ne i} A_{ij}^2=c_i(S-c_i)$. For $S<2$ the latter is at most
+$S^2/4$, and for $S\ge2$ it is at most $C(S-C)$.
+Thus the following ranges suffice.
+\subsection{Large loadings}
+Suppose $C\ge3/5$. It suffices to treat $S\ge5/2$ when
+$C\le7/10$, and $S\ge7/3$ when $C\ge7/10$, by the preceding
+row bound. Use $Z_1$. We can drop
+$-BD(1-c)$ and increase $B$ to $\beta$.
+
+First let $1/20\le d\le2/5$. Then $R\ge C/(1+d)$, since
+\[
+ 2n\log(1-d/n)\ge-2d-d^2/(n-d)
+ >-2d-2d^3/3\ge \log((1-d)/(1+d)).
+\]
+Thus $\beta\le 2d/C$. At zero it suffices that
+$2C/(2-C)-C/2-2d/(CS)>0$. This increases with $C$ for fixed $S$
+and holds at $(C,S)=(3/5,5/2),(7/10,7/3)$.
+At $C$ it suffices that $kC>\beta d$.
+For $3/5\le C\le7/10$, $kC\ge(8/9)(3/5)=8/15$
+and $\beta d\le8/15$, with equality impossible simultaneously.
+For $7/10\le C\le4/5$, $kC\ge(16/23)(7/10)>2(3/10)^2/(7/10)$.
+For $C\ge4/5$, $kC\ge2/5>2(1/5)^2/(4/5)$.
+
+If $0<d<1/20$, then $R\ge1-2d>9/10$, $\beta<1/9$,
+so zero is immediate. The same logarithm bound and $e^{-x}\ge1-x$
+give $C-R(1+d)\le d^2/(n-d)$. At $C$ the negative branch contributes
+at most $-d(2/5-1/180)/n$, strictly outweighing this error.
+
+\subsection{Moderate and small loadings}
+For $C\le3/5$ use $Z_2$. For a rectangle
+$[l,h]\times[u,v]$ in $(C,S)$ use
+\[
+ r_0=\max\{(35/36)^{36},(1-(1-l)/36)^{72}\},\quad
+ y=u-h,\quad B_0=(1/r_0-1)(1-F_0).
+\]
+Here $R\ge r_0$ by monotonicity in $n$.
+Put $j=\lfloor v/h\rfloor$, $t=v-jh$ and
+\[
+ D_0=(1-h)^j(1-t),\quad F_0=(1-h)^j(1+jh(1-t)/(1-h)),
+ \qquad e_0=(1-v/100)^{100}.
+\]
+For $v=\infty$ take all three lower bounds zero.
+The finite ranges have $v\le4$, so $e^{-S}\ge e_0$.
+For $D$ the lower bound $D_0$ follows by concentrating a fixed sum
+into entries $h$ and one remainder. We justify the analogous bound
+for $F$ below.
+The two sufficient strict tests are
+\begin{align*}
+ 2r_0-h/2&> B_0((1-e_0)/u-D_0),\\
+ r_0(2-h)-h&>\max\{0,B_0(1-l)^2-2(1-h)l(1-1/y)\}/y .
+\end{align*}
+These use the cancellation at zero, dropping it at $C$.
+
+For $F$, increase the total to $v$ by adding entries as necessary,
+which can only decrease the probability of at most one success.
+For two entries $a,b$ with sum fixed and all others held constant,
+that probability is
+$P_0(1-ab)+P_1(1-a-b+ab)$, where $P_i$ is the probability
+of $i$ successes among the others. Here $P_1/P_0$ is at least
+$v-2h>1$ throughout the rectangles. Decreasing $ab$ by moving
+toward the endpoints therefore decreases the probability. Iteration
+gives the stated packed lower bound.
+
+\begin{center}
+\begin{tabular}{ccc}\toprule
+$C$ & $S$ & rational subrectangles\\\midrule
+$[0,3/5]$ & $[3,4]$ &129\\
+$[27/50,3/5]$ & $[14/5,3]$ &8\\
+$[0,3/5]$ & $[4,\infty)$ &12\\\bottomrule
+\end{tabular}
+\end{center}
+The remaining small-$S$ regions satisfy the earlier row bound,
+since $(27/50)(3-27/50)<4/3$ and $(3/5)(14/5-3/5)<4/3$.
+The table is reproducible by \texttt{certify.py} with rational
+arithmetic. Accept a rectangle when both tests hold, otherwise bisect
+$C$ if $v=\infty$ or $4(h-l)\ge v-u$, and bisect $S$ otherwise.
+The separate \texttt{Spike.lean} checks all three covers with the
+Lean 4 kernel using fixed-point integer arithmetic at scale $10^{12}$,
+rounding lower bounds down and $B_0$ up. The analytic inequalities,
+their translation and the cited earlier theorems are outside this
+formal verification. This proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Why two general energy arguments fail}
+\paragraph{The objective energy itself.}
+Set $n=100$, $A=(1-c)I+c\mathbf1\mathbf1^\top$, $c=1/10$,
+$d=1-c$, $L=d+nc$. Starting at $\mathbf1$, successive step sizes
+are $L d^j$ for $0\le j<n$, as all untouched gradients shrink by
+$d$ at each step. For every order the final squared $A$-norm
+divided by the initial one is
+\[
+ 1-\frac{L}{n}\sum_{j=0}^{n-1}d^{2j}>0.42.
+\]
+In contrast, $r<(1-0.9/n)^n<0.405$.
+Indeed a positive semidefinite top eigenmatrix of $H$ can be averaged
+over coordinate permutations without vanishing (its trace is positive).
+In the orthonormal basis of the constant-direction projector and
+the complementary projector divided by $\sqrt{n-1}$, $n(I-H)$ has matrix
+\[
+ \diag(2L,2d)-\frac1n
+ \binom{L}{d\sqrt{n-1}}\begin{pmatrix}L&d\sqrt{n-1}\end{pmatrix}.
+\]
+This follows by expanding $P_iXP_i$ and using equal squared components
+of $u_i$ in the two spaces. Both leading principal minors after
+subtracting $0.9I$ are positive. Thus even an optimal trial for the
+original one-sweep loss cannot establish a uniform energy ratio below
+$r$ here. Theorem~\ref{main} still gives $p<r$.
+
+\paragraph{A natural extension of the modified energy.}
+For general $A$ one might replace $aa^\top$ by $A-\sigma I$ and use
+the target $R_\sigma=\max\{(1-1/n)^n,(1-\sigma/n)^{2n}\}$.
+After scaling, the metric becomes $A+tI$ with
+$t=R_\sigma-(1-R_\sigma)\sigma$. Take
+\[
+ A=\begin{pmatrix}1&0&.707\\0&1&.707\\.707&.707&1\end{pmatrix},
+ \qquad x=(-2,-2,3)^\top.
+\]
+Here $0<\sigma=1-.707\sqrt2<1/1000$, hence $.99<t<1$.
+At both $t=.99$ and $t=1$, direct averaging over the six orders gives
+$\E\|Tx\|_{A+tI}^2-\|x\|_{A+tI}^2>1/25$.
+The difference is affine in $t$. This example also embeds in any
+larger dimension by adjoining independent coordinates initially zero,
+as the relative order remains uniform and $R_\sigma\ge1-2\sigma$.
+The graph is a tree, a class covered by the earlier spectral result.
+The obstruction concerns the choice of metric alone.
+
+\paragraph{What remains open.}
+For $A=\diag(1-\|v_i\|^2)+V^\top V$ with columns $v_i$ of $V$,
+set $b=-Vx$ and $g_i=v_ix_i$. A visit replaces $b$ by
+$(I-v_i v_i^\top)(b+g_i)$ and $x_i$ by $v_i^\top(b+g_i)$.
+The telescoping identity still holds with inner products and squared
+norms, since $(I-v_iv_i^\top)^2+(2-\|v_i\|^2)v_iv_i^\top=I$.
+The intervening matrix products now depend on order. In particular
+the terminal proof would need a substitute for nonnegative scalar
+weights after subtracting the full product. The three-coordinate
+example rules out a universal contraction for the choice
+$V^\top V=A-\sigma I$. Theorem~\ref{dense} bypasses this issue using the eigenmatrix. Its short-interval argument loses uniformity when the smallest eigenvalue of $VV^\top/n$ tends to zero. Even the general rank-two case remains open here.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{LS} X. Li and R. Sun. Tight complexity of randomly permuted coordinate descent. arXiv:2612.09654, 2026.
+\bibitem{prior} ChatGPT, \emph{Random permutations in coordinate descent
+and the limits of projection inequalities}, accompanying research
+manuscript \texttt{Permutation35.pdf}, 2026.
+\bibitem{KLY} D. Kim, J. Lee and C. Yun.
+Provable benefit of random permutations over uniform sampling in
+stochastic coordinate descent. ICML, PMLR 267, 30480--30547, 2025.
+\bibitem{LW} C.-P. Lee and S. J. Wright.
+Random permutations fix a worst case for cyclic coordinate descent.
+IMA J. Numer. Anal. 39, 2019.
+\end{thebibliography}
+\end{document}

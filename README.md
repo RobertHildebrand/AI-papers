@@ -26,6 +26,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Random permutation coordinate descent with low-rank interactions](coordinate-descent/main.pdf) ([LaTeX](coordinate-descent/main.tex), [code and certificates](coordinate-descent/), [BibTeX](coordinate-descent/citation.bib)). Robert Hildebrand · OpenAI Codex. For a positive diagonal plus one outer product, a random permutation has a strictly smaller asymptotic second-moment factor than independent uniform draws in every dimension above one. A covariance argument extends the comparison to sufficiently large systems with well-spread factors and comparable diagonal entries. AI-generated working draft, pending independent review.
+
 - [One price comparison improves stability in integer-splittable bin packing games](splittable-packing/main.pdf) ([LaTeX](splittable-packing/main.tex), [code and certificates](splittable-packing/computations.tar.xz), [BibTeX](splittable-packing/citation.bib)). Robert Hildebrand · OpenAI Codex. One price comparison improves the sharp order-only stability factor from 17/15 to 9/8 at minimum social cost. Two residual bins admit exact equilibria, and the sharp guarantee over capacities through 20 is 40/37. AI-generated working draft, pending independent review.
 
 - [Universal Gomory mixed-integer cuts for arbitrary right-hand sides](universal-gmi/main.pdf) ([LaTeX](universal-gmi/main.tex), [BibTeX](universal-gmi/citation.bib)). A finite list of aggregation weights covers all real right-hand sides for a fixed rational matrix. The draft gives a determinant bound on split directions and a two-variable lower bound. AI-generated working draft, pending independent review.
