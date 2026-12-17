@@ -114,7 +114,7 @@ r=group('determinant-packing')
 # The index source button is pinned to the combined draft. Link the revised statements directly.
 def hull(slug,title,body,lines,section,current):
  link=f'https://github.com/RobertHildebrand/AI-papers/blob/main/determinant-packing/{section}.tex#L{current.replace("-", "-L")}'
- r('packing-'+slug,'Theorem',title,body+f' <a href="{link}">Current statement</a> · Source links to the earlier draft.',lines)
+ r('packing-'+slug,'Theorem',title,body+f' <a href="{link}">Current statement</a> (Source opens the earlier draft).',lines)
 hull('linear','Theorem 2 · No row-count factor','The elementary estimate bounds all irreducible points linearly in Δ, uniformly in the right-hand side and number of rows.','95-99','packing','12-39')
 hull('separation','Theorem 5 · Exponential separation','The revised construction lowers the example dimension from 29 to 26 and raises the asymptotic lower base from 5/4 to 3/2.','515-525','layers','3-13')
 hull('sharp','Theorem 4 · Dimension dependence','The universal bound (22.8√n)ⁿ Δ improves to (18.75√n)ⁿ Δ with the symmetric Mahler inequality.','122-147','scale','45-59')
