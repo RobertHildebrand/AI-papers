@@ -1,0 +1,24 @@
+\section{Open questions}
+\paragraph{The leading constant.}
+Does $C_n^{1/n}/\sqrt n$ converge to $\frac32\sqrt{2\pi/e}$?
+Call a sequence of systems near-extremal if its vertex counts $v_n=|\V(P_I)|$ satisfy
+$v_n/\Delta_n\ge e^{-o(n)}C_n$, where $\Delta_n=\Delta(A)$. We round the right-hand sides down before computing multiplicities.
+
+The choice of family matters. For a single basis $B$ and any fixed $\epsilon>0$, the injective slack map and Theorem~\ref{weighted} give
+\[
+ \frac{\#\{x\in\V(P_I):m_B(x)\le e^{\epsilon n}\}}{v_n}
+ \le \frac{e^{2\epsilon n}(3/2)^n|\det B|}{v_n}
+ \le \left(\frac{3e^{2\epsilon}}{2c\sqrt n}\right)^n .
+\]
+Indeed, $v_n/\Delta_n\ge(c\sqrt n)^n$ for some fixed $c>0$ and all large $n$ by Theorem~\ref{main}. Thus even the best single basis captures a vanishing fraction at this threshold.
+
+For every near-extremal sequence, can one choose an admissible family $\mathcal B_n$ in each dimension and numbers $r_n\ge0$ with $r_n=o(n)$ such that
+\[
+ \#\{x\in\V(P_I):m_*(x)\le e^{r_n}\}\ge e^{-r_n}v_n\,?
+\]
+Each such vertex contributes at least $e^{-2r_n}$ to the weighted count. A positive answer would give $e^{-3r_n}v_n/\Delta_n\le W_n$. Taking systems within a factor two of the supremum would then yield
+$W_n\le C_n\le 2e^{3r_n}W_n$, proving the proposed limit by Theorem~\ref{transfer}.
+\paragraph{Corners.}
+Does $|V_t|\le D(3/2)^n$ hold in every finite abelian group? A single counterexample would raise the limiting base by direct products. For polyhedra, does the binary base $5/4$ persist without \eqref{slack}?
+\paragraph{Enumeration.}
+Can the bit bound of Theorem~\ref{derand} be obtained without assuming a single-exponential feasibility routine? Can the dependence on the number of irreducible points or facets be replaced by linear dependence on the number of vertices up to dimension and input factors?

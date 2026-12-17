@@ -1,0 +1,26 @@
+check.py
+2 1.25 1.0
+3 1.2222223333333333 1.0000001111111112
+4 1.375 1.0
+5 1.37 1.0
+6 1.4652786666666666 1.0
+7 1.4654211428571429 1.000000469387755
+8 1.486245 1.0000018333333334
+9 1.485769111111111 1.0000019290123456
+None 1.6797307866937157 1.0000000588922924
+Fourier and 7.5 percent checks passed.
+check29.py
+Expected count lower bound: 896785146308/228324159
+Conservative squared ratio: 1.0495825416703484
+check_radial.py
+959192618806361/17592186044416
+1.0670541132526543 1.0329831137306429
+check_parity.py
+Expected supports per selected vertex = 9430598535/2097152
+Lower bound for squared ratio exceeds 1.115 (exact check).
+Integer hull vertex count exceeds 1.05 times the proposed bound.
+check_layers.py
+3 [2, 4] 512 matrices, 5312 exposure and rank checks passed
+2 [4, 8] 1024 matrices, 19328 exposure and rank checks passed
+test_hull.py
+100 randomized planar instances in both modes and 8 targeted cases passed

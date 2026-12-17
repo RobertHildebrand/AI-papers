@@ -1,0 +1,72 @@
+\section{Dependence on the determinant and the dimension}\label{budgets}
+\subsection{Every determinant budget in dimension at least two}
+For any integer $t\ge1$ impose
+\[
+ 0\le x\le2t,\quad y\le t^2+1,\quad y\ge ix-i^2\quad(0\le i\le t,\ i\in\Z).
+\]
+The maximum absolute full minor is exactly $t$. At $x=2i+1$ the lines indexed by $i,i+1$ tie strictly above the others, since the maximizing index is nearest to $x/2$. Figure~\ref{fig:budget} shows the case $t=4$. This gives $t$ distinct integer vertices $(2i+1,i(i+1))$, $0\le i<t$. Taking the product with $[0,1]^{n-2}$ gives at least $2^{n-2}t$ vertices with the same maximum determinant. Thus the fixed-dimensional worst case is $\Theta_n(\Delta)$ for every $n\ge2$. In dimension one at most two points are irreducible.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.82\linewidth,height=5.5cm,xmin=-.3,xmax=8.4,ymin=-1,ymax=18,
+axis lines=left,axis line style={SeriesText},tick label style={font=\small},xtick={0,...,8},ytick={0,2,6,12,17},
+xlabel={$x$},ylabel={$y$},clip=false]
+\addplot[fill=Sea!9,draw=Sea,thick] coordinates {(0,0)(1,0)(3,2)(5,6)(7,12)(8,16)(8,17)(0,17)} \closedcycle;
+\foreach \i in {0,...,4}{
+\edef\temp{\noexpand\addplot[thin,dashed,SeriesText!75,domain=\i:8,samples=2] {\i*x-\i*\i};}\temp}
+\addplot[very thick,SeriesBlue] coordinates {(0,0)(1,0)(3,2)(5,6)(7,12)(8,16)};
+\addplot[only marks,mark=*,mark size=2.7pt,Rust] coordinates {(1,0)(3,2)(5,6)(7,12)};
+\node[Sea,font=\sffamily\small] at (axis cs:2,12) {Feasible region};
+\node[anchor=east,font=\footnotesize] at (axis cs:4.8,6.3) {$(5,6)$};
+\node[anchor=east,font=\footnotesize] at (axis cs:6.8,12.3) {$(7,12)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The determinant-budget construction for $t=4$. The blue lower boundary is the maximum of five affine functions. Each red point is an integral vertex at a change of slope. The construction only counts these four vertices.}
+\label{fig:budget}\end{figure}
+
+\paragraph{The coefficient as dimension grows.}
+Write $C_n$ for the supremum of $|\V(\conv S)|/\Delta$ over all rank-$n$ systems. Take the convex hull of permutations of $(1,\ldots,n+1)$ and drop its last coordinate, an affine isomorphism on its affine hull. It has $(n+1)!$ integral vertices. For completeness its description before projection consists of the total sum equation and the lower bound $k(k+1)/2$ on each sum over $k$ coordinates. To see sufficiency, sort any objective in descending order. Its value is the last coefficient times the total sum plus a nonnegative combination of the sums over successive prefixes, so a permutation simultaneously minimizes all terms. Eliminating the last coordinate leaves rows that are signed subset indicators. Hadamard's inequality gives $\Delta\le n^{n/2}$. Combining this example with the symmetric Mahler version of Theorem~\ref{sharp} gives
+\[
+ (n+1)!/n^{n/2}\le C_n\le (18.75\sqrt n)^n,\qquad
+ \log C_n=\tfrac12 n\log n+O(n).
+\]
+The same conclusion holds for the supremum using $|X|$. For each $n\ge3$ the product of the projected permutohedron in dimension $n-2$ and the planar example allows the same order up to exponential factors along arbitrarily large determinants, by block diagonality. This does not give the optimal constant or this dimension lower bound at every prescribed small $\Delta$.
+
+\subsection{Finite and asymptotic constants}
+For the systems of Section~\ref{packing}, set $P_I=\conv S$ and define
+\[
+ C_n=\sup_{A,b}\frac{|\vertx P_I|}{\Delta},\qquad
+ I_n=\sup_{A,b}\frac{|X|}{\Delta},\qquad
+ \kappa_j=\frac{\pi^{j/2}}{\Gamma(1+j/2)}.
+\]
+For $n=1$ both constants equal two. Our aim is to narrow the gap in higher dimensions.
+
+\begin{theorem}\label{constants}
+For $n\ge2$, let $D_n=\sqrt n(n/(n-1))^{(n-1)/2}$. Using the symmetric Mahler bound \cite{mahler}, we have
+\[
+ \boxed{\frac{2(n-1)!\,\kappa_{n-1}}{D_n}
+ \le C_n\le I_n\le
+ (n!)^2\kappa_n^3 g_n
+ \le (18.75\sqrt n)^n.}
+\]
+In particular,
+\[
+ \tfrac32\sqrt{2\pi/e}\le\liminf_{n\to\infty}\frac{C_n^{1/n}}{\sqrt n}
+ \le\limsup_{n\to\infty}\frac{I_n^{1/n}}{\sqrt n}
+ \le \frac{9(2\pi)^{3/2}}{8\sqrt e}.
+\]
+\end{theorem}
+
+The two asymptotic bounds are approximately $2.28052$ and $10.74670$. The finite lower bound uses integral polytopes. The stronger asymptotic lower bound uses Theorem~\ref{main} and allows fractional LP vertices.
+The finite upper bound follows from Theorem~\ref{sharp}, and the finite lower bound follows by dilation in Lemma~\ref{grid}.
+
+\paragraph{Comparison with continuous polytopes.}
+Bludov et al.~\cite[Theorem 1]{blu} bound the number of vertices of the original relaxation by $n!\kappa_n\Delta$ for integral normals, since the average nonzero basis determinant in their estimate is at least one. For integral polytopes our lower coefficient divided by this upper coefficient is
+\[
+ \frac{2\kappa_{n-1}}{n\kappa_n D_n}
+ \sim\frac{1}{n}\sqrt{\frac{2}{\pi e}}.
+\]
+Thus the exponential base for the subclass of integral polytopes is determined exactly. Theorem~\ref{main} below proves a strictly larger lower base for general systems. The grid proof of the integral lower bound is shared with Lemma~\ref{grid}.
+
+\input{dimension-plot}

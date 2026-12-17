@@ -1,0 +1,60 @@
+\begin{abstract}
+How many vertices can an integer hull have if the absolute full minors of its constraint matrix are at most $\Delta$? In dimension $n$ the supremum of the vertex count divided by $\Delta$ is $n^{n/2}2^{O(n)}$. The upper bound counts even the lattice points that admit no nonzero symmetric integer step. It depends on neither the number of inequalities nor their right-hand sides. A construction using congruences modulo powers of two exceeds the continuous vertex bound already in dimension 26. It gives the exact exponential base $3/2$ for a related weighted count relative to $n!\kappa_n\Delta$, where $\kappa_n$ is unit ball volume. For rational polyhedra we give an exact vertex enumeration algorithm whose cost is linear in the smaller of the determinant bound and the number of feasible lattice points, up to dimension and input-length factors.
+\end{abstract}
+\section{Counting vertices without counting all feasible points}
+The box $[0,M]^n$ has $(M+1)^n$ lattice points and just $2^n$ vertices for every positive integer $M$. Its largest absolute full minor is one. Can the minors alone control the number of integer hull vertices, even if the description has arbitrarily many rows?
+
+Let $P=\{x\in\R^n:Ax\le b\}$, where $A\in\Z^{m\times n}$ has rank $n\ge1$. Set
+\[
+ S=P\cap\Z^n,\quad P_I=\conv S,\quad
+ \Delta=\max_{|I|=n}|\det A_I|,\quad N=|S|.
+\]
+We allow $N=\infty$. Call $x\in S$ \emph{irreducible} if $x+u,x-u\in S$ forces $u=0$, and write $X$ for these points. Every vertex of $P_I$ is irreducible. The converse fails even in the triangle with vertices $(1,0),(0,1),(-1,-1)$. The origin is their average, yet the triangle contains no opposite pair of nonzero lattice points.
+
+\begin{theorem}[Main bounds]\label{headline}
+For every such system,
+\[
+ |\V(P_I)|\le |X|\le (22.8\sqrt n)^n\Delta .
+\]
+With the symmetric Mahler inequality \cite{mahler}, $18.75$ replaces $22.8$.
+For every $n\ge2$ the dependence on $\Delta$ is sharp. As $n$ grows there are bounded full-dimensional examples with
+\[
+ |\V(P_I)|\ge (3/2-o(1))^n n!\kappa_n\Delta .
+\]
+For rational input of bit length $L$ after integral conversion, we can list $X$ and mark the vertices of $P_I$ in $n^{O(n)}(1+\min\{N,\Delta\})\operatorname{poly}(L)$ bit operations.
+\end{theorem}
+\noindent For the upper bound see Theorem~\ref{sharp}. Section~\ref{budgets} treats each determinant budget and Theorem~\ref{main} gives the growing-dimension construction. The algorithm is Theorem~\ref{search}.
+\clearpage
+\subsection*{Why the continuous bound fails}
+Bludov et al.~\cite[Theorem 1]{blu} give $n!\kappa_n\Delta$ for the vertices of the full-dimensional relaxation with integral normals. This controls $P_I$ when $P$ is integral. For a general input, one vertex of $P$ can give rise to many vertices of $P_I$. Theorem~\ref{main} exhibits a ratio exceeding $1.03$ in dimension 26. In growing dimension even a polynomial correction to the continuous bound fails.
+
+The construction starts with simple vertices whose active rows form lattice bases. At each such vertex every small nonnegative integral slack vector is feasible after dilation. We then restrict the lattice by the same congruences at every vertex. Requiring one more binary digit of a slack costs a factor two in the determinant and another two in the probability of satisfying the congruences. There are $2^{j-1}$ choices with $j$ digits. Combining these factors gives the sum $1+\sum_{j\ge1}2^{j-1}4^{-j}=3/2$. A matching upper bound holds when the vertices are weighted by the inverse square of a residue multiplicity (Theorem~\ref{transfer}). Whether the unweighted count has this base remains open.
+
+\subsection*{Why the counting proof also suggests an algorithm}
+At a feasible point $x$, divide each normal $a_i$ by one plus its integral slack $s_i(x)$. Irreducibility makes the resulting inequalities exclude nonzero lattice steps. The same rows describe objectives for which $x$ is within a controlled distance of the optimum. Figure~\ref{fig:ideas} illustrates the two uses of this fact. Integrating over these objectives bounds $|X|$. To find $X$ we must instead construct a finite list of objectives before any of the points are known.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=5.2cm] (o) at (0,0) {\textbf{Normalized rows at $x$}\\$r_i(x)=a_i/(1+s_i(x))$};
+\node[box,text width=5.55cm] (a) at (-3.38,-1.65) {\textbf{Count by integration}\\Weight each objective by volume};
+\node[sea,text width=5.55cm] (b) at (3.38,-1.65) {\textbf{Find points by optimization}\\Hit each region with a shifted lattice};
+\node[box,text width=5.55cm] (c) at (-3.38,-3.12) {Theorem~\ref{sharp}\\A bound on all irreducible points};
+\node[sea,text width=5.55cm] (d) at (3.38,-3.12) {Theorem~\ref{derand}\\A list of points with vertex labels};
+\draw[edge] (o.west) -| (a.north);
+\draw[edge] (o.east) -| (b.north);
+\draw[edge] (a)--(c);\draw[edge] (b)--(d);
+\end{tikzpicture}
+\caption{Two uses of the same geometry. The counting proof integrates over objectives. The search needs an explicit finite list that reaches every unknown point.}
+\label{fig:ideas}\end{figure}
+
+
+\noindent An objective need not expose the desired point. The triangle in Figure~\ref{fig:triangle} explains why the search tests extremality separately.
+\paragraph{Other parameters.}
+For bounded convex sets, Theorems~\ref{mass} and~\ref{convexmain} use the lattice count and volume. For Euclidean balls these give the correct exponent uniformly in the center. The mixed-integer case, where full minors alone no longer suffice, is developed separately in \emph{The complexity of mixed-integer hulls}.
+\clearpage
+\tableofcontents
+\medskip
+\paragraph{Related bounds.}
+The classical encoding-size results of Cook et al.~\cite{cook} and B\'ar\'any et al.~\cite{bhl} concern a different parameter. Chirkov and Zolotykh \cite{cz} study the same irreducibility notion and give a radius and row-count estimate. Chirkov \cite{ch} uses modular averaging in lower bounds. Veselov and Chirkov \cite[eqs.~(22),(23)]{vc} project mixed faces and use simplex covers. Hildebrand, Oertel and Weismantel \cite{how} give mixed hull algorithms for both input descriptions. Gribanov, Malyshev and Shumilov \cite{gms} compare an augmented-minor bound, a sensitivity-based estimate and $2\binom mn\Delta^{n-1}$ for integer vertices. Bludov et al.~\cite{blu} control continuous vertices via normal cones. We use their volume inequality. The projection search uses the fixed-dimensional machinery of \cite{bw}. The volume inequality, midpoint criterion, projection onto injective faces and optimization-oracle baseline all have precedents.
+
+\clearpage

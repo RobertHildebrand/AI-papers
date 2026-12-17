@@ -1,0 +1,82 @@
+\section{Proof verification and computational scope}\label{verification}
+The formalization uses Lean 4 and Mathlib with the versions fixed in the accompanying \texttt{lean/} directory. Run \texttt{bash verify.sh} there. The audited declarations use at most propositional extensionality, classical choice and quotient soundness. We distinguish three levels of verification. A \emph{fully verified} result uses Lean and Mathlib alone. A result \emph{verified relative to cited literature} takes the indicated prior theorems as explicit arguments. A \emph{partial} result has steps of the present argument still outside Lean. The file \texttt{Literature.lean} lists the geometric inputs as propositions. The axiom report alone cannot detect hypotheses in a theorem statement.
+
+\paragraph{Geometric packing.}
+In \texttt{LinearDelta.lean}, \texttt{Delta.linear\_delta} proves Theorem~\ref{lean}, including finiteness of the irreducible and extreme point sets. Its inputs are integral. A nonzero full minor witnesses rank and a real upper bound controls all absolute full minors. For real $b$, \texttt{Delta.round\_rhs} proves that rounding down preserves the feasible lattice set. The declaration \texttt{Delta.real\_delta} gives finiteness and the vertex bound in this setting. In dimension one, \texttt{Delta.endpoints} proves $|X|\le2$ without a rank hypothesis. It distinguishes the two possible endpoints by testing feasibility of the forward unit step.
+
+\paragraph{Grid and layered restrictions.}
+Lemmas~\ref{grid} and~\ref{layered} are partially verified.
+In \texttt{Grid.lean}, \texttt{Grid.support}, \texttt{Grid.plane\_affine} and \texttt{Grid.tight} prove the supporting inequality, the affine identity and equality exactly along the selected chain. Both sides are doubled to count ordered pairs. The permutation records the rank of a coordinate in the chain. The declaration \texttt{Grid.unimodular} proves that the chain rows with final coordinate $+1$ give a unique integral solution for every integral right-hand side.
+
+For the layered restriction, \texttt{Layers.from\_binary} and \texttt{Layers.lift} derive divisibility from the binary kernel tests. The declaration \texttt{Layers.exposure} proves strict optimality for the single weighted objective. The declaration \texttt{Layers.retained\_vertex} transfers the result to a finite retained set with an affine slack map, assuming no other point has the candidate's slack vector. Finally, \texttt{Layers.occupancy} proves $m(s)=1$ when any collision of the residue map implies agreement of the modular checks. The global grid construction, the probabilities and the lattice change of coordinates remain outside these proofs.
+
+\paragraph{Group corners.}
+\texttt{Corners.midpoint} in \texttt{Cover.lean} proves the unrounded injectivity criterion using addition on nonnegative vectors. In \texttt{Dyadic.lean}, \texttt{Dyadic.weighted} proves the finite version of Theorem~\ref{weighted} for arbitrary enclosing dyadic boxes with heights bounded by $b$ and positive occupancy bounds. In \texttt{Corner.lean}, \texttt{Dyadic.full\_fiber} proves summability and the full bound for any assignment of enclosing boxes, with the actual maximum occupancy. Take the smallest enclosing boxes to obtain the stated theorem. The map is the restriction of $\phi$ to nonnegative vectors. The declaration \texttt{Dyadic.injective\_count} specializes the finite bound to injective boxes.
+
+For $2G=0$, the finite-dimensional bound and vertex characterization in Theorem~\ref{count} are fully verified. In \texttt{Binary.lean}, \texttt{Binary.vertices} proves that the extreme points of the convex hull of the entire fiber are exactly the irreducible points in real coordinates. The first minimization forces zero slack off the support. Reduction modulo two then bounds each remaining coordinate from below, and the face argument extends these inequalities to the convex hull. The declaration \texttt{Binary.count} proves finiteness and the bound $(5/4)^n|G|$. The matching asymptotic lower bound is separate.
+
+\paragraph{Passing to a family of corners.}
+In \texttt{Transfer.lean}, \texttt{Transfer.families} sums the group estimates on finite subsets given injective maps into the prescribed fibers and an attained choice of occupancy at each point. The declaration \texttt{Transfer.threshold} converts any inverse-square bound into a bound on the number of points below a multiplicity threshold. The construction of the slack maps, determinant volume estimate and full lower construction in Theorem~\ref{transfer} are mathematical steps outside Lean.
+
+\paragraph{Weighted packing.}
+The declarations \texttt{Radial.mahler\_delta} and \texttt{Radial.kuperberg\_delta} in \texttt{Formulas.lean} prove the two exact coefficients of $\Delta$ in Theorem~\ref{sharp} relative to three geometric inputs from \texttt{Literature.lean}. For the ball volume parameter $\kappa_n$ and the corresponding $M_n$, the hypotheses are
+\begin{enumerate}
+\item \texttt{LowerProduct}, the inequality $|B||B^\circ|\ge M_n$ for origin-symmetric convex bodies, with $M_n$ chosen as in \cite{mahler} or \cite{kup}.
+\item \texttt{UpperProduct}, finiteness of the polar volume and the Blaschke--Santal\'o bound $|B||B^\circ|\le\kappa_n^2$ for origin-symmetric compact convex sets of positive volume \cite{san}.
+\item \texttt{BodyVolume}, the bound $|B|\le\kappa_n D$ for origin-symmetric convex bodies whose $n$-row determinants have absolute value at most $D$ \cite[Corollary 19]{blu}.
+\end{enumerate}
+The first two suffice for \texttt{Radial.geometric\_count}, which retains $|K|$ in the answer. Lean proves that $K$ contains a neighborhood of zero and that the minor bound extends to arbitrary rows in $K$ by multilinearity (\texttt{signed\_nhds} and \texttt{signed\_det}). The numerical estimates $18.75$ and $22.8$ remain outside Lean.
+
+\paragraph{Why reflection costs at most $2^n$.}\label{reflected-check}
+Here is the proof of the Rogers--Shephard inequality \cite{rsh} verified in
+\texttt{Radial.reflected\_volume}. Take $L=L_x$ and $H=\conv(L\cup(-L))$.
+The normalized rows span $\R^n$, so $|L|>0$ even when zero lies on its boundary.
+For $B=L,H$ and $z\in B$, put $\rho_B(z)=\min\{t\in[0,1]:z\in tB\}$.
+Compactness gives the minimum. The sublevel set at $t\in[0,1]$ is $tB$, so integration gives
+\[
+ \int_B (1-\rho_B(z))^n\,dz
+ = |B|\,n\int_0^1 t^n(1-t)^{n-1}\,dt
+ = \frac{|B|}{\binom{2n}{n}} .
+\]
+This is \texttt{cone\_moment} with exponent $n$.
+
+Consider $T=\conv((L\times\{0\})\cup(\{0\}\times L))$. A point $(u,v)$ belongs to $T$
+exactly when $u\in tL$ and $v\in(1-t)L$ for some $t\in[0,1]$.
+At fixed $u\in L$ the possible $v$ form $(1-\rho_L(u))L$.
+Thus $|T|=|L|^2/\binom{2n}{n}$.
+
+Now fix $z=u-v$ instead. The image of $T$ under subtraction is $H$.
+Write $z=tw$ with $t=\rho_H(z)$ and $w\in H$. Choose $(a,b)\in T$ with $a-b=w$.
+For every $y\in L$, the midpoint $(y/2,y/2)$ belongs to $T$, and hence so does
+\[
+ t(a,b)+(1-t)(y/2,y/2).
+\]
+Its difference is $z$. Thus the possible first coordinates contain $ta+(1-t)L/2$.
+The change from $(u,v)$ to $(u,u-v)$ preserves volume, so
+\[
+ \frac{|L|^2}{\binom{2n}{n}}
+ =|T|\ge \frac{|L|}{2^n}\int_H (1-\rho_H(z))^n\,dz
+ =\frac{|L||H|}{2^n\binom{2n}{n}} .
+\]
+Cancelling proves $|H|\le 2^n|L|$. The formal proof uses just the upper estimate
+on the first family of sections and the lower estimate on the second.
+
+\paragraph{From one point to one objective.}
+The proof constructs $L_x$ from the input rows and slacks. It uses strict inequalities for the open polar and proves equality of its volume with the closed polar volume in \texttt{dual\_volume}. The declaration \texttt{unit\_volume} derives $|U_x|\le 2^n$ from irreducibility and Minkowski's theorem. The weight uses the volume of $L_x\cap(2c-L_x)$, a translate of $C_x(c)$. The declaration \texttt{supply} computes its integral.
+
+For the reverse estimate, \texttt{support} constructs the common polar vector and \texttt{height\_bounds} proves the range of $t_x$ using the supremum over $S$. The declarations \texttt{tile\_disjoint} and \texttt{fit} prove disjointness and containment. With \texttt{UpperProduct}, \texttt{geometric\_pack} gives the polynomial bound for each threshold. The declarations \texttt{polynomial} and \texttt{weighted\_count} sum and integrate the bounds, using Theorem~\ref{lean} for finiteness.
+
+\paragraph{Exact radial integral.}
+The files \texttt{BetaMoment.lean}, \texttt{GaugeMoment.lean} and \texttt{Profile.lean} prove the gauge sublevel volumes, the beta integral recurrence, the expansion and the exact formula for $g_n$. The result \texttt{Radial.radial\_integral} holds for every compact convex body with zero in its interior. The gauge is clipped at one off the body. The separate declaration \texttt{Radial.radial\_majorant} bounds the radial integrand by $3n(n+1)(9/8)^{n-1}$.
+
+\paragraph{Convex sets and ellipsoids.}
+Lemma~\ref{cosets} is fully verified by \texttt{Residue.cosets}. The statement requires only convexity and finitely many feasible lattice points. It uses the rank of their difference span as the affine dimension. Mathlib supplies the affinely independent convex representation. Lean proves that its largest coefficient allows a nonzero symmetric integral step. In \texttt{Ellipsoid.lean}, \texttt{Residue.parity\_max} proves Theorem~\ref{ellipsoid} even for a positive semidefinite matrix. The declaration \texttt{Residue.symmetric\_step} gives the exact quadratic test for both neighbors. The estimates for the number of points in Theorems~\ref{mass} and~\ref{convexmain} remain separate.
+
+\paragraph{Other partial checks.}
+\texttt{Corners.cover} checks the finite summation of product tests given the per-test inequalities and the lower coverage condition. The interval and Fourier proofs of those hypotheses are external. In \texttt{Arithmetic.lean}, \texttt{Arithmetic.mean26} and \texttt{Arithmetic.ratio26} check the rational expectation and the final squared inequality of Section~\ref{layers}. The declaration \texttt{Arithmetic.proportion} checks the integer comparison for the $7.5\%$ threshold. These calculations do not formalize the random construction.
+
+\paragraph{Exact labels for finite input sets.}
+In \texttt{Listing.lean}, \texttt{Delta.projection} proves the signed-coordinate test for an arbitrary system. If the feasible lattice set is finite, \texttt{Delta.bounded\_listing} proves that the surviving points generate the hull and that removing each point lying in the convex hull of the others gives exactly its vertices. The proof uses \texttt{Candidates.generate} and \texttt{Candidates.prune} in \texttt{Prune.lean}. It includes empty inputs and requires no rank assumption. This certifies the mathematical tests, leaving implementation, complexity and recession handling outside Lean.
+
+\paragraph{Reproducible arithmetic.}
+Run the Python scripts listed in \texttt{REPRODUCE.md} with assertions enabled. In particular, \texttt{check.py} reads the 68 triples in \texttt{giant.txt} and checks all 2,584 rational inequalities, the tail mass and the short-order estimates. The optional numerical search is separate. The outstanding volume estimates, asymptotic conclusions, geometric parts of the transfers and running-time bounds remain outside the formal proof. The planar implementation tests exercise projection and scanning only.

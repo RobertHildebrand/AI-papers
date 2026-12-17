@@ -1,0 +1,53 @@
+\section{Sampling objectives}\label{samples}
+Both methods here can miss points. An incomplete list with correct labels may define a strict subset of the hull. The deterministic algorithm of Theorem~\ref{derand} requires neither method.
+\subsection{Sampling in cells of a row lattice}
+Under the fast feasibility hypothesis of Section~\ref{model}, for any integer $s\ge1$ a randomized search takes
+\[
+ 2^{O(n)}\operatorname{poly}(L,s)
+ \left(1+\min\{N,n^{n/2}\Delta\}\right)\quad\text{bit operations}.
+\]
+It never reports a false point or a wrong vertex label. Its probability of omitting any point of $X$ is at most $2^{-s}$. This sampling bound does not require the flatness estimate. We resume the notation of Section~\ref{alg}.
+\begin{proof}
+Choose any nonsingular row basis $B$ and write $D=|\det B|$. Tile objective space by the half-open cells
+\[
+ B^\top z+F,\qquad F=B^\top[-1/2,1/2)^n,\qquad z\in\Z^n.
+\]
+Enumerate all centers $B^\top z$ in $(3n/2)K$ by bisection in $z$ with the assumed oracle. Since $F\subseteq(n/2)K$, the selected cells cover $nK$ and lie in $2nK$. If there are $J$ cells, then
+\[
+ JD\le (2n)^n|K|\le(2n)^n\kappa_n\Delta.
+\]
+Computing either $\Delta$ or a maximum basis is unnecessary.
+
+For each $x\in X$ the set $nE_x$ from Lemma~\ref{smallcaps} lies in this cover. Every objective therein recovers $x$ using LP gap $n$ and cap cutoff $40^n$, by the proof of Lemma~\ref{caps} with a real objective. Use the truncated cap for scanning and the original system to test irreducibility. The volume estimate in Lemma~\ref{smallcaps} gives
+\[
+ |nE_x|\ge n^n\kappa_n^2/16^n\ge4^{-n}.
+\]
+A homothetic copy of ratio $1/2$ about the center of an inscribed ball has volume at least $8^{-n}$. Call this copy the core.
+
+\paragraph{Finite precision.}
+Use $r=2^{-\ell}$ from Lemma~\ref{prec} and the corresponding infinity ball in each $nE_x$.
+Subdivide the parameter cube of every cell into dyadic subcubes of side $2^{-a}$ with $nB_{\max}2^{-a}\le r/2$. Sampling a uniform subcube center uses $na$ bits. Every subcell meeting the core has its center in $nE_x$, by convexity and the inscribed ball. Consequently the sum over cells of their individual hit probabilities for $x$ is at least $8^{-n}/D$.
+
+\paragraph{Repetition and costs.}
+In each cell independently draw $D8^n(s+n\lceil\log_2(2R+1)\rceil+1)$ samples. The product of the miss probabilities for a fixed $x$ is at most $\exp(-s-n\lceil\log_2(2R+1)\rceil-1)$. A union bound over at most $(2R+1)^n$ points suffices. The total number of trials is bounded using $JD$ above. The cap cutoff, the oracle cost per test and the other dimension factors together contribute only $2^{O(n)}$ beyond the objective count, with polynomial overhead in $L,s$. Interleave with the exact point search, keeping only the first completed output. A failure then requires a miss in the full sampling experiment.
+\end{proof}
+
+This guarantee concerns completeness with high probability. A deterministic check of every facet of the sampled hull may cost more and does not certify that every nonvertex irreducible point has been found. The earlier unconditional Theorem~\ref{search} remains available for exact results.
+\subsection{Sampling in a single box at fixed dimension}
+For fixed $n$, all irreducible points can be listed with no false positives and failure probability at most $\eta\in(0,1)$ using
+\[
+ O_n\bigl(\Delta(\log(2\Delta)+\log(1/\eta))\bigr)
+\]
+trials, each of polynomial bit cost. This is determinant-sensitive. A large $\Delta$ does not imply a large output. The guarantee is for a given input, not simultaneous over all right-hand sides.
+
+Use $B$, $r$ and $M$ from the proof of Theorem~\ref{lean}. Sample an objective $c=B^\top w$ from a sufficiently fine grid in $[-2n,2n]^n$ as specified below. If the LP maximum $h_P(c)$ is finite and attained, enumerate up to $M+1$ integer points of
+\[
+ P\cap\{y:c^\top y\ge h_P(c)-2n\}.
+\]
+Otherwise skip the trial. Discard overflowing trials. For each retained point test irreducibility by integer feasibility of $x\pm u\in P$ with $u_j\ge1$ or $u_j\le-1$ for some $j$ and remove duplicates. For $c\in Q_x$, \eqref{gap} ensures that $x$ belongs to the cap, and every cap point satisfies $c^\top(x-y)\le 2n$. The proof of Theorem~\ref{lean} bounds \emph{all} lattice points in the cap by $M$. Thus a hit always recovers $x$. Enumeration up to a fixed cutoff uses fixed-dimensional feasibility and recursive coordinate splits. At any returned point $z$, partition the remaining solutions by their first coordinate differing from $z$ and the sign of the difference, using at most $2n$ subproblems. The cutoff bounds recursion depth even for unbounded inputs. Fixed-dimensional rational IP feasibility returns witnesses of polynomial bit length. Finitely many successive calls at fixed dimension preserve polynomial bit length.
+
+\paragraph{Finite precision.}
+In $w$ coordinates the hit region is $W[1,2]^n$ with $W=B^{-\top}B_x^\top$. Its entries have absolute value at most one, and $|\det W|\ge r^n/\Delta$. Cofactor expansion gives $\|W^{-1}\|_\infty\le n!\Delta/r^n$ in the induced maximum norm. Partition each side of the sampling cube into equally many dyadic-count intervals with mesh at most $r^n/(2n!\Delta)$ and sample a uniform cell center. Any cell meeting $W[5/4,7/4]^n$ has center in the hit region, by the inverse norm bound. Thus the probability of hitting any fixed $x$ is at least
+$p_0=r^n/((8n)^n\Delta)$. The coefficients need only $O_n(1+\log\Delta)$ bits in $w$ coordinates. Take at least $p_0^{-1}\log_e(M(4n)^n r^{-n}\Delta/\eta)$ independent trials and apply the union bound. A maximum determinant basis can be found by enumerating row subsets for fixed $n$.
+
+For bounded $P$ one may seed the deterministic procedure with the sample hull and its extreme points, even if the sample misses vertices. A point extreme in that sample might cease to be extreme in the final hull. Verify affine span and facets as in Section~\ref{alg}, prune at the end, and use the deterministic method directly on an empty sample. This certifies the vertices, not completeness of a sample of nonvertex irreducible points.

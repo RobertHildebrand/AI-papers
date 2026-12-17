@@ -1,0 +1,306 @@
+\section{Exact algorithms for rational polyhedra}\label{alg}
+All searches in this section are deterministic and exact. We return vertices and a description of the recession cone. Appendix~\ref{samples} treats sampling separately. A sample can miss vertices even when every reported label is correct. We keep a recession cone in its original inequality description. A facet list of the integer hull or a list of all recession rays is a separate output task. Write $L$ for the input bit length after clearing denominators and rounding pure integer right-hand sides. In this section $P$ uses those integral data. Write $N=|S|$, possibly infinite, and $h=|X|$. All polynomial factors in the next theorem have absolute degree.
+
+\begin{theorem}[Two deterministic searches]\label{search}
+For a rank-$n$ system one can list $X$ and mark exactly the vertices of $P_I$ in
+\[
+ n^{O(n)}\operatorname{poly}(L)\,(1+\min\{N,\Delta\})
+\]
+bit operations. In particular, the output gives $P_I=\conv(\V(P_I))+\{r:Ar\le0\}$ when nonempty. No value of $N$ or $\Delta$ need be supplied. For fixed $n$ a separate projection algorithm takes $(1+h)\operatorname{poly}_n(L)$ time.
+\end{theorem}
+
+The uniform bound uses deterministic fixed-integer-dimension feasibility with its dimension dependence displayed, for instance Lenstra's method with Kannan's improvements \cite{len,kannan}. We give a reduction using only pure integer feasibility, rational LP and strong separation. The projection result has a dimension-dependent polynomial exponent. Fixed-dimensional polynomial-time integer hull computation is classical \cite{cook,how}. Our purpose is to exhibit the linear dependence on each of two different parameters, even when the dimension varies.
+
+{\large\sffamily\bfseries\color{SeriesInk}Choosing a search method}\par\smallskip
+\noindent For a rational pointed input, write $h$ for the number of irreducible points, $v$ for the number of vertices and $f$ for the number of relative facets. Each of the first four searches can list all irreducible points and mark the vertices.
+\begin{center}\small
+\begin{tabular}{@{}p{.25\linewidth}p{.33\linewidth}p{.32\linewidth}@{}}
+\toprule
+Approach & Cost & When it helps\\
+\midrule
+Point search & $(1+N)n^{O(n)}\mathrm{poly}(L)$ & Few feasible points\\[4pt]
+Objective search & $\Delta n^{O(n)}\mathrm{poly}(L)$ & Large or infinite lattice sets\\[4pt]
+Shifted objectives & $(C\sqrt n)^n\Delta\,\mathrm{poly}(L)$ calls & Deterministic, Theorem~\ref{derand}\\[4pt]
+Step projection & $(1+h)\mathrm{poly}_n(L)$ & Fixed dimension\\[4pt]
+Facet certification & $O_n(1+v+f)$ optimization calls & Bounded, few faces\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For $[0,M]^n$ the point search visits $(M+1)^n$ points. The objective search depends only polynomially on the bit length of $M$ for fixed $n$. The third row counts feasibility calls, with the bit-cost hypothesis stated in Theorem~\ref{derand}.
+\subsection{Preprocessing and a local vertex test}
+Write $C=\{r:Ar\le0\}$. Assume $P$ is nonempty and pointed. Set $B_{\max}=B=\max(1,\max|A_{ij}|,\max|b_i|)$ and $H=n!B^n$, $R=(n+1)H$. Every LP vertex and a primitive integral generator of each extreme ray have infinity norm at most $H$ by Cramer's rule and cofactors. By Minkowski--Weyl and conic Carath\'eodory, each $x\in S$ is a convex combination of LP vertices plus a sum of at most $n$ such rays with nonnegative coefficients. If any coefficient is at least one, adding and subtracting that ray shows reducibility. Subtracting all integer parts gives
+\[
+ X\subset S_0=S\cap[-R,R]^n,\qquad P_I=\conv(S_0)+C .
+\]
+For the reverse inclusion, every translate of a feasible integer point by a nonnegative real combination of integral rays is a convex combination of integer translates, by rounding the coefficients independently up and down. Thus $P_I$ is a pointed polyhedron when nonempty, and its vertices belong to $X$. This proves the stated representation and detects emptiness from the vertex list. The search for $X$ always tests steps in the original system, since truncation can introduce spurious points.
+
+\paragraph{Testing extremality without pairwise comparisons.}
+Given $x\in S_0$, seek a vector $c$ satisfying
+\begin{equation}\label{vertex-test}
+ c^\top(x-y)\ge1\quad(y\in S_0\setminus\{x\}),\qquad
+ c^\top r\le-1\quad(r\text{ a primitive extreme ray of }C).
+\end{equation}
+The system is feasible exactly at a vertex, by strict exposure and scaling over finite sets. For the second family one may equivalently use $c=A^\top w$, $w_i\ge1$, together with the first family. Indeed the new condition forces strict negativity on every nonzero recession direction by full rank. Conversely a strictly negative objective belongs to the interior of the polar cone $\{A^\top w:w\ge0\}$. Subtract a small positive multiple of $A^\top\mathbf1$ in that cone, then scale up. This works also for $C=\{0\}$.
+
+The master problem is an LP in $m$ continuous multipliers $w$. Its separation subproblems have only $n$ integer variables. Given a rational trial $w$ satisfying the lower bounds, test for a violating $y$ by integer feasibility in $S_0$ with $c^\top(x-y)<1$ and one of $y_j\ge x_j+1$ or $y_j\le x_j-1$. Clear denominators to implement strict inequalities. If the oracle only decides feasibility, keep a feasible half at each coordinate split of $[-R,R]^n$ to recover a witness in $O(n\log(2R))$ further calls. A witness supplies a separating row. The coefficients of every defining row have polynomial bit length independently of $N$. The strong separation algorithm for rational polyhedra \cite{gls} decides feasibility in polynomially many such calls, with polynomial bit lengths. Equivalently one can first bound $w$ by the Cramer bound for a basic feasible solution, since $w\ge\mathbf1$ makes the system pointed. Scaling a feasible solution by two gives strict margins. Thus the test uses $\operatorname{poly}(L)$ integer feasibility calls per candidate, independently of the number of other candidates.
+
+\paragraph{Lineality.}
+If the rank is $r<n$, a polynomial-bit unimodular column transformation gives $AT=[A'\ 0]$ by Hermite reduction. In these coordinates the hull is the product of the rank-$r$ hull and $\R^{n-r}$. Return generators lifted at zero and the original recession inequalities. There are no extreme or irreducible points in a nonempty product with a free coordinate. For rank zero check the constant inequalities directly. Apply the parameter bound to the reduced instance.
+
+\subsection{The point search}
+Visit the integer points of $S_0$ by bisecting coordinate intervals, pruning empty boxes by integer feasibility. The depth is $O(n\log(2R))$ and every occupied node has an output descendant. Thus there are $O(1+|S_0|n\log(2R))$ tests, including empty children. At each leaf test $A(x\pm u)\le b$ for an integral $u$ with one signed coordinate at least one, in $2n$ calls. If no such step exists, report $x$ and apply \eqref{vertex-test}. This gives the $N$ bound. In particular there is no quadratic pruning step.
+
+\subsection{A deterministic list of objectives}\label{hit}
+The counting proof allows a point to contribute arbitrarily little weight at a particular objective. To find every point we need a region in which \emph{each} objective gives a short list of candidates. Figure~\ref{fig:objective} shows how a region of objectives yields a short list. The lemma uses Kuperberg’s volume bound.
+\input{objectives}
+
+\begin{lemma}[Small caps]\label{smallcaps}
+For each $x\in X$ there is a body $E_x=(p_x+L_x)/2\subseteq K$ with $p_x\in L_x$ and $|E_x|\ge\kappa_n^2/16^n$. For every $c\in E_x$ the optimum $h_P(c)$ is finite and
+\[
+ x\in\{y\in S:c^\top y\ge h_P(c)-1\},\qquad
+ |\{y\in S:c^\top y\ge h_P(c)-1\}|\le40^n .
+\]
+\end{lemma}
+\begin{proof}
+Fix $x\in X$ and abbreviate
+\[
+ L=\conv(\{0\}\cup\{r_i(x)\}),\qquad H=\conv(L\cup(-L)),\qquad U=H^\circ .
+\]
+These bodies are full dimensional. The interior of $U$ contains no nonzero lattice point by the same integral slack argument. Hence $|U|\le2^n$. Kuperberg's reverse volume product bound \cite{kup} and Rogers--Shephard \cite{rsh} give
+\[
+ 2^{-n}\kappa_n^2\le |U||H|,\qquad
+ |H|\le2^n|L| \quad(0\in L).
+\]
+Thus $|L|\ge\kappa_n^2/8^n$. Choose the Santal\'o point $p$ of $L$, and put $T=(L-p)^\circ$. By Blaschke--Santal\'o \cite{san},
+\[
+ |T||L|\le\kappa_n^2,\qquad |T|/|U|\le 4^n.
+\]
+The set of objectives is $E_x=(p+L)/2\subset L\subset K$, with volume at least $\kappa_n^2/16^n$.
+
+Take $c=(p+w)/2\in E_x$. For $y\in P$ write $v=y-x$. Every $\ell\in L$ satisfies $\ell^\top v\le1$. Consequently $c^\top v\le1$. If also $c^\top v\ge-1$, then $p^\top v\ge-3$ since $w^\top v\le1$. Hence $(\ell-p)^\top v\le4$ for all $\ell\in L$, or $v\in4T$.
+
+The upper inequality implies $h_P(c)\le c^\top x+1$. Every lattice point $y$ in the cap satisfies the lower inequality, so $y-x\in4T$. Since $L\subseteq H$ and $p\in H$, we have $U/2\subseteq T$. Translates of $\operatorname{int}(U/2)$ by distinct lattice differences are disjoint and lie in $5T$. Their number is at most $10^n|T|/|U|\le40^n$.
+\end{proof}
+
+For the second search, let $K=\conv\{\pm a_i\}$. Recall the body $L$ of normalized rows in Lemma~\ref{smallcaps}, here written $L_x$ to distinguish it from input length. Its width in every nonzero integer direction $u$ is at least one. Indeed some row has $|a_i^\top u|\ge1+s_i(x)$ by irreducibility, and $0\in L_x$. Consequently $E_x=(p_x+L_x)/2$ from that proof has minimum lattice width at least $1/2$. If an integer $t>2F_n$ is specified for a flatness bound $F_n$, every $tE_x$ contains an integer vector. No Santal\'o point needs to be computed.
+
+\begin{lemma}[An objective list with bounded caps]\label{caps}
+There are at most $\kappa_n(t+n/2)^n\Delta$ integer vectors in $tK$. For each $x\in X$ at least one such vector $z$ has finite LP optimum $h_P(z)$ and
+\[
+ x\in P_z=\{y\in P:z^\top y\ge h_P(z)-t\},\qquad
+ |P_z\cap\Z^n|\le40^n .
+\]
+\end{lemma}
+\begin{proof}
+A centered fundamental cell of the sublattice spanned by any $n$ independent rows lies in $(n/2)K$. A measurable fundamental domain of $\Z^n$ can be chosen inside this cell, by selecting one representative of each coset modulo $\Z^n$ there (reduce $[0,1)^n$ by the sublattice). Its translates at the listed vectors have disjoint interiors up to null sets and total volume equal to their number. They lie inside $(t+n/2)K$. Use $|K|\le\kappa_n\Delta$.
+
+Take $z\in tE_x\cap\Z^n$. Then $c=z/t$ satisfies $c^\top(y-x)\le1$ throughout $P$, and $c^\top(y-x)\ge-1$ on $P_z$. The proof of Lemma~\ref{smallcaps} puts every such difference in $4T$ and packs the translates of $U/2$ there inside $5T$. The packing uses integrality of the differences alone. Thus it counts all cap lattice points, including reducible ones.
+\end{proof}
+
+\paragraph{A fully explicit implementation with pure IP.}
+Here is a version avoiding both an unspecified flatness constant and the need to describe $K$ by facets. Start from any nonsingular row basis $B_0$ and replace a row whenever the absolute determinant more than doubles. Each scan takes polynomial time by row replacement, and there are at most $\log_2\Delta$ improvements. For the final basis $B_*$ every row has coefficients bounded by two in this basis. Use the following procedure.
+\begin{center}\fbox{\begin{minipage}{.92\linewidth}
+\textbf{Integer objective search.} Set $t=4n^2$ and $M=((5n+1)(2n+2))^n$.
+\begin{enumerate}
+\item List $z\in\Z^n$ with $\|B_*^{-\top}z\|_\infty\le4nt$ by box bisection and feasibility.
+\item Skip infeasible or unbounded-above LPs. Otherwise scan at most $M+1$ points of $S_0$ with $z^\top y\ge h_P(z)-2nt$. Discard the cap on overflow.
+\item For each remaining point test the original midpoint condition, deduplicate, and mark vertices using \eqref{vertex-test}.
+\end{enumerate}
+\end{minipage}}\end{center}
+To verify this variant use $Q_x=B_x^\top[1,2]^n$ of Theorem~\ref{lean}. The shortest length of $B_x\Z^n$ is at least $1/\sqrt n$ by \eqref{control} and irreducibility. Euclidean transference \cite{ban} gives covering radius at most $n\sqrt n$ for $B_x^{-\top}\Z^n$. The cube $t[1,2]^n$ therefore contains a point of this dual lattice. Its image under $B_x^\top$ is integral and belongs to $tQ_x$, hence to the search box by the row coefficient bound. Equation~\eqref{gap} and the cube packing in Theorem~\ref{lean} guarantee a hit with at most $M$ points. In the coordinates $B_*^{-\top}z$ there are $|\det B_*|$ cosets modulo $\Z^n$, each contributing at most $(8nt+1)^n$ vectors. All boxes have polynomial-bit endpoints by the determinant bounds. For $J$ hits, sort the coordinate records lexicographically by sequential merge sort and remove adjacent duplicates. Each record has polynomial bit length and $\log(2+J)$ is polynomial in $L$ by the preceding bounds. Thus sorting costs $J\operatorname{poly}(L)$ bit operations. This proves the $\Delta$ bound. Running the two searches in alternating bit steps and stopping at the first completion gives the minimum in Theorem~\ref{search}.
+
+\paragraph{Sharper oracle count.}
+Lemma~\ref{caps} instead permits $O((t+n)^n\kappa_n\Delta\,40^n\operatorname{poly}(L))$ feasibility calls, up to an additive polynomial. Use $z=\sum_i\alpha_i a_i$ with $\sum_i|\alpha_i|\le t$ to test membership in $tK$ during bisection. These are mixed feasibility calls with only $n$ integer variables. With the flatness estimate of \cite{lrr} the number of calls is $(O(\sqrt{n\log(2n)}))^n\Delta\operatorname{poly}(L)$. This counts oracle calls before charging for the oracle.
+
+\subsection{Feasibility model and a flatness benchmark}\label{model}
+Count a decision query on a compact rational polyhedron in $\R^n$ as one operation. The query supplies a Euclidean outer radius and a polynomial-time strong separation algorithm. Empty and lower-dimensional sets are allowed. In addition to counting these calls we bound the bit cost outside them.
+
+\paragraph{Fast feasibility hypothesis.}
+Three recent preprints give different feasibility guarantees. Reis, Letwin and Rothvoss \cite{rlr} give two randomized algorithms. Aggarwal and Morolia \cite{am} give a deterministic algorithm for sets described by separation oracles. Luo \cite{luo} gives a deterministic bound for explicitly described mixed-integer linear programs. Our objective regions admit both descriptions.
+
+For the conditional bit estimates, either of two guarantees suffices. The first is that of Aggarwal and Morolia \cite[Theorem~1.3, version 1]{am} for the lattice basis $I_n$. The routine decides intersection with $\Z^n$ in deterministic $2^{O(n)}\operatorname{poly}(L)$ time for the queries here. We may enlarge each integer outer radius to at least $2^L$ so its encoding also covers the input length. Our separation replies have length polynomial in $L$ and the trial point length. Polynomial-time separation on queries of length $2^{O(n)}\operatorname{poly}(L)$ still costs $2^{O(n)}\operatorname{poly}(L)$.
+
+The second is Luo's deterministic feasibility bound for explicit rational mixed-integer systems \cite[Theorem~1.1, version 1]{luo}. For example, at a node of the coordinate search in Theorem~\ref{derand}, retain the node's bounds on $z$ and express $z+\sigma\in nK$ by
+\[
+ z+\sigma=\sum_{i=1}^m(\lambda_i^+-\lambda_i^-)a_i,\qquad
+ \sum_{i=1}^m(\lambda_i^++\lambda_i^-)\le n,\qquad
+ \lambda^\pm\in\R^m_{\ge0},\quad z\in\Z^n .
+\]
+This is exact since $0\in K=\conv\{\pm a_i\}$. More generally, replace $z+\sigma$ by the rational affine expression being tested and $n$ on the right by the scale of $K$. Only $z$ is integral. Point, cap, midpoint and vertex separation queries are explicit integer systems in at most $n$ variables. The master LP for vertex testing still uses polynomial-time strong separation with these integer subproblems. All formulations have polynomial encoding length, so the second guarantee also gives $2^{O(n)}\operatorname{poly}(L)$ bit operations per feasibility query. We use both preprints conditionally and have not independently verified their proofs.
+
+\begin{theorem}[Flatness benchmark]\label{fast}
+Under the fast feasibility hypothesis and the flatness estimate of \cite{lrr}, the output of Theorem~\ref{search} can be computed deterministically in
+\[
+ 2^{O(n)}\bigl(1+\min\{N,(n\log(2n))^{n/2}\Delta\}\bigr)\operatorname{poly}(L)
+\]
+bit operations.
+\end{theorem}
+\begin{proof}
+All midpoint tests have bounded step sets by full column rank. Polynomial-bit bounding boxes for them follow by inverting independent rows. All point and vertex-test queries already use $S_0$. For an objective region described by a scaled copy of $K$, strong separation follows by rational LP over the listed signed rows, also after intersection with coordinate boxes or an invertible linear transformation. In particular, the auxiliary continuous coefficients of a convex combination do not count toward the oracle dimension. Bisection may use the entry bounds of the rows for an outer box. Thus the deterministic claim follows from Lemma~\ref{caps} with an integer $t>2F_n$ of order $n\sqrt{\log(2n)}$, the point search, and $\kappa_n\le (C/\sqrt n)^n$. Take an absolute upper constant in the flatness estimate.
+\end{proof}
+
+\subsection{A common list of shifts}\label{shifts}
+The next construction removes the logarithmic loss in the flatness benchmark. It uses neither a flatness estimate nor an integer feasibility algorithm. The geometric estimate controls the mass of the Fourier coefficients, allowing us to test many frequencies with one short list.
+
+\begin{theorem}[Simultaneous hitting by translates]\label{shift}
+For $n\ge1$ and an integer $b\ge0$ one can deterministically construct a list $\mathcal S\subset[0,1)^n\cap\mathbb Q^n$ in $2^{O(n)}\operatorname{poly}(1+b)$ bit operations such that every convex body $W$ satisfying
+\[
+ \min_{0\ne u\in\Z^n}\bigl(\max_{w\in W}u^\top w-\min_{w\in W}u^\top w\bigr)\ge n/2,
+ \qquad a+[-2^{-b},2^{-b}]^n\subset W\quad\text{for some }a
+\]
+meets $\Z^n+\sigma$ for some $\sigma\in\mathcal S$. The construction takes only $n,b$ as input.
+\end{theorem}
+
+\begin{lemma}[Overlap estimate]\label{overlap}
+For an origin-symmetric convex body $H$ with $\operatorname{int}(H^\circ)\cap\Z^n=\{0\}$,
+\[
+ |nH\cap\Z^n|\le C_0^n n^n |H|
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+Milman's ellipsoid theorem \cite[Theorem 1.1]{bobkov} gives a centered ellipsoid $E=T B_2^n$ with $|E|\le C^n |H|$ such that $H$ is covered by $C^n$ translates of $E$ and $E^\circ$ by $C^n$ translates of $H^\circ$. Indeed both sum-to-intersection volume ratios in that formulation are bounded by an absolute constant to the power $n$. A maximal disjoint packing by translates of the half-sized covering body with centers in the body to be covered gives the stated covers, enlarging $C$.
+
+For $y\in\R^n$, bound the indicator of $y+nE$ by $e^{\pi n}\exp(-\pi\|T^{-1}(z-y)\|_2^2/n)$ at each $z\in\Z^n$. Gaussian Poisson summation and the triangle inequality give
+\[
+ |(y+nE)\cap\Z^n|\le e^{\pi n}n^{n/2}|\det T|
+ \sum_{u\in\Z^n}\exp(-\pi n\|T^\top u\|_2^2).
+\]
+For each integer $j\ge0$, the points with $j\le\|T^\top u\|_2<j+1$ lie in $(j+1)E^\circ$, covered by $C^n$ translates of $(j+1)H^\circ$. In each translate, disjoint open translates of $H^\circ/2$ at its lattice points fit in a translate of $(j+3/2)H^\circ$. Hence the sum is at most
+\[
+ C^n\sum_{j\ge0}(2j+3)^n e^{-\pi n j^2}
+ \le \left(C\sum_{j\ge0}(2j+3)e^{-\pi j^2}\right)^n .
+\]
+Finally $|\det T|=|E|/\kappa_n$ and $\kappa_n\ge(2/\sqrt n)^n$. Sum over the cover of $nH$ by translates of $nE$. For example, for $C$ bounding both covering bases and the volume ratio base, one may use $C_0=\lceil 10 e^\pi C^3\rceil$ since the scalar series is less than four. No ellipsoid is required as algorithmic input.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shift}]
+Put $H=2(W-W)/n$. The width hypothesis makes $H$ satisfy Lemma~\ref{overlap}. Rogers--Shephard \cite{rs} gives $|H|\le(8/n)^n|W|$. Put $A=(W-a)/4$ and on the unit torus periodize its normalized indicator,
+\[
+ f(t)=|A|^{-1}\sum_{z\in\Z^n}\mathbf1_A(t+z).
+\]
+This function has integral one. If the sum is nonempty, subtracting any one of its contributing points injects the others, together with that point, into $(A-A)\cap\Z^n\subset nH\cap\Z^n$. Thus
+\[
+ \|f\|_\infty\le |nH\cap\Z^n|/|A|\le (32C_0)^n,\qquad
+ \sum_{k\in\Z^n}|\widehat f(k)|^2=\|f\|_2^2\le D^n
+\]
+by Parseval, for a fixed integer $D\ge\max(2,32C_0)$. Here and below constants in the construction can be taken from any absolute upper bound in Milman's theorem.
+
+Write $r=2^{-b}$ and let $g$ be the periodized uniform density on $[-r/2,r/2]^n$. Translate the torus convolution $f*f*g$ by $a$ to obtain $p$. It is continuous, nonnegative and has mean one. Its support is contained in the image of $W$ modulo $\Z^n$, since
+\[
+ a+A+A+[-r/2,r/2]^n\subset W
+\]
+by convexity. Moreover $|\widehat p(k)|=|\widehat f(k)|^2|\widehat g(k)|$, where
+$|\widehat g(k)|\le\min(1,1/(r\|k\|_\infty))$ for $k\ne0$, by integration in a largest coordinate. Thus the Fourier series converges absolutely and for $M=\lceil4D^n/r\rceil$ its tail outside the frequency cube of radius $M$ has absolute sum at most $1/4$.
+
+For background on small bias see Naor and Naor \cite{nn}. We adapt the polynomial test of Alon et al.~\cite{aghp} to integer frequencies by averaging over primes. The application here uses the Fourier mass bound above to control the error uniformly over convex bodies. We seek a probability measure $\nu$ on finitely many rational shifts with
+\[
+ |\widehat\nu(k)|\le\epsilon=(4D^n)^{-1}
+ \qquad(0<\|k\|_\infty\le M).
+\]
+Take the first $J=\lceil2\log_2(2M)/\epsilon\rceil$ primes exceeding $2n/\epsilon$. For each prime $q$ take all shifts
+\[
+ \sigma=\frac{s}{q}(1,t,t^2,\ldots,t^{n-1})\pmod1,\qquad
+ s,t\in\{0,\ldots,q-1\}.
+\]
+Give primes equal weight and pairs within a prime equal weight. For fixed $k$, at most $\log_2 M$ primes divide every coordinate, by considering one nonzero coordinate. At any other prime, averaging the character over $s$ gives zero unless $\sum_i k_i t^{i-1}=0\bmod q$. At most $n-1$ choices of $t$ survive. This proves the bias bound. The exceptional primes contribute at most $\log_2(M)/J\le\epsilon/2$ and the other primes at most $\epsilon/2$. If $Q$ is the largest prime used, its index is at most $J+\lceil 2n/\epsilon\rceil$. There are at most $JQ^2$ entries before removing duplicates. Keep the weights above for the averaging argument. The elementary polynomial bound on the $j$th prime (or the prime number theorem) permits deterministic sieving and explicit listing in the stated time. One can round the logarithm up using bit lengths. Thus a fixed upper bound $C$ in Lemma~\ref{overlap} determines $C_0$, then $D$, $M$, $\epsilon$, $J$ and the list. The time bound is asymptotic. We have not calibrated $C$ for numerical use.
+
+The total contribution of the nonzero low frequencies to $\int p\,d\nu$ has magnitude at most $\epsilon D^n=1/4$, and the remaining tail contributes at most $1/4$. Consequently $\int p\,d\nu\ge1/2$. Some listed shift belongs to the image of $W$. This holds for every admissible body with the same list.
+\end{proof}
+
+Figure~\ref{fig:search} shows where the common shifts enter the search.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=5.75cm] (o) at (0,0) {\textbf{Preprocess the pointed system}\\Bound the search for $x$ by $[-R,R]^n$};
+\node[box,text width=5.4cm] (a) at (-3.5,-1.72) {\textbf{Point search}\\Bisect the search box.\\Prune empty cells.};
+\node[sea,text width=5.4cm] (b) at (3.5,-1.72) {\textbf{Objective search}\\Choose the shifts.\\List $c=z+\sigma\in nK$.};
+\node[box,text width=5.4cm] (c) at (-3.5,-3.65) {List every lattice point in $S_0$};
+\node[sea,text width=5.4cm] (d) at (3.5,-3.65) {Scan caps for finite optima.\\Stop at $40^n+1$ points.};
+\node[box,text width=10.4cm] (e) at (0,-5.27) {\textbf{Each search keeps its own list}\\Test steps in the original $P$, remove duplicates and test extremality};
+\node[sea,text width=10.4cm] (f) at (0,-6.85) {\textbf{Return the first completed list}\\Keep recession inequalities for the unbounded case};
+\draw[edge] (o.west)-|(a.north);\draw[edge] (o.east)-|(b.north);
+\draw[edge] (a)--(c);\draw[edge] (b)--(d);
+\draw[edge] (c)--(c.south |- e.north);\draw[edge] (d)--(d.south |- e.north);
+\draw[edge] (e)--(f);
+\end{tikzpicture}
+\caption{Deterministic enumeration in Theorem~\ref{derand}. Alternate operations between the two searches. Neither $N$ nor $\Delta$ must be known in advance. An overflowing cap discards only that objective.}
+\label{fig:search}\end{figure}
+\subsection{The deterministic algorithm}
+
+\begin{lemma}[Common precision]\label{prec}
+Set $U=1+(nR+1)B_{\max}$ and
+\[
+ \ell=\left\lceil\log_2(4n!B_{\max}^{n-1}U)\right\rceil .
+\]
+For each $x\in X$, the body $nE_x$ contains a translate of $[-2^{-\ell},2^{-\ell}]^n$. The integer $\ell$ is polynomial in $L$.
+\end{lemma}
+\begin{proof}
+Choose any nonsingular row basis $B_0$. Since $x\in S_0$, its augmented slacks $h_i$ are at most $U$. Let $G=\operatorname{diag}(1/h_i)B_0$ on these rows. Then $G^\top$ maps the standard simplex into $L_x$. The inverse transpose $\operatorname{diag}(h_i)B_0^{-\top}$ has absolute row sums at most $n!B_{\max}^{n-1}U$ by cofactors and $|\det B_0|\ge1$. The simplex contains the infinity ball about $\mathbf1/(2n)$ of radius $1/(2n)$. Apply $G^\top$ and scale by $n/2$. Translation to $nE_x$ preserves the resulting radius. Only the radius is needed.
+\end{proof}
+
+\begin{theorem}[Deterministic enumeration at the counting scale]\label{derand}
+For the rank-$n$ systems of Theorem~\ref{search}, listing all irreducible points and labeling the vertices deterministically requires at most
+\[
+ 2^{O(n)}\bigl(1+\min\{N,n^{n/2}\Delta\}\bigr)\operatorname{poly}(L)
+\]
+bounded, $n$-dimensional integer feasibility calls with polynomial-time strong separation, and the same order of additional bit operations. Under either fast feasibility guarantee of Section~\ref{model}, this is also a bit complexity bound for the full algorithm.
+\end{theorem}
+\begin{proof}
+\textbf{Construction.} Run the point search and the following procedure on separate work tapes. Retain the output of the first procedure to finish.
+\begin{enumerate}
+\item Construct the shifts of Theorem~\ref{shift} with precision $\ell$ from Lemma~\ref{prec}. For each $\sigma$ enumerate the integer vectors $z$ with $c=z+\sigma\in nK$.
+\item Maximize $c^\top y$ over $P$. Skip the objective unless its optimum $h_P(c)$ is finite. Search
+\[
+ S_0\cap\{y:c^\top y\ge h_P(c)-n\}
+\]
+until exhausted or $40^n+1$ points are found. Discard an overflowing cap.
+\item In every remaining cap test each point for a nonzero symmetric integer step in the original $P$. Record every survivor. After processing all shifts, sort the records, remove duplicates and mark each distinct point by \eqref{vertex-test}.
+\end{enumerate}
+
+\textbf{Completeness.} For $x\in X$, Section~\ref{hit} gives minimum lattice width at least $n/2$ for $nE_x$. Lemma~\ref{prec} gives the other hypothesis of Theorem~\ref{shift}. Thus some enumerated $c$ belongs to $nE_x\subseteq nK$. For this $c$, $(c/n)^\top(y-x)\le1$ throughout $P$, so $x$ is in the cap. Conversely each cap point satisfies $(c/n)^\top(y-x)\ge-1$. The packing in Lemma~\ref{smallcaps} bounds all the lattice points in this cap by $40^n$, since the differences $y-x$ are integral even for rational $c$. The cap survives. The last step excludes all false positives and tests extremality in the full hull.
+
+\textbf{Cost per shift.} Put $Z=nB_{\max}+1$. The objective search lies in $[-Z,Z]^n$. For a trial $z$, maximize $d^\top(z+\sigma)-t$ subject to $\|d\|_\infty\le1$ and $t\ge\pm n d^\top a_i$ for all $i$. A positive optimum gives the separator $d^\top z'\le t-d^\top\sigma$ for the queried set. Otherwise separation of a point from a compact convex set gives membership. Rational basic solutions have polynomial encoding length. Check coordinate restrictions directly. No convex combination variables enter the integer dimension.
+
+The fundamental domain in Lemma~\ref{caps} translates with the lattice. Its copies at the objectives fit in $(3n/2)K$, so their number is at most $(3n/2)^n\kappa_n\Delta$. Bisection has depth $O(n\log(2Z))$. At each depth every occupied node has a listed descendant and each visited empty node has an occupied parent, except possibly the root. This charges polynomially many calls per objective plus one initial call.
+
+\textbf{Cost per objective.} One rational LP gives the gap inequality with polynomial bit length. A depth-first search of depth $O(n\log(2R))$ uses $O(1+(40^n+1)n\log(2R))$ calls even on overflow, by charging visited nodes to completed leaves or the current path. A step $u$ satisfies $|B_0u|\le U\mathbf1$, hence $\|u\|_\infty\le n!B_{\max}^{n-1}U$. All queries therefore admit integer outer radii at most
+\[
+ 2^L+n\max\{Z,R,n!B_{\max}^{n-1}U\}.
+\]
+The $2n$ signed step tests, the master LP separation and witness recovery cost $\operatorname{poly}(L)$ calls and additional bit operations per occurrence. Use sequential merge sort as in the first objective search. The logarithm of the number of records is polynomial in $L$ by the bounds on shifts, objectives and cap sizes, so the amortized cost per occurrence is polynomial even on sequential tapes.
+
+\textbf{Combining costs.} Multiply the per-shift bound by the list size and the per-objective cost, using $\kappa_n\le(C/\sqrt n)^n$. This gives $2^{O(n)}(1+n^{n/2}\Delta)\operatorname{poly}(L)$ operations when a decision call costs one. In the same model the point search costs $(1+N)\operatorname{poly}(L)$ for finite $N$. Alternate one operation at a time, buffering both outputs until one search finishes. This proves the minimum without knowing either parameter. Charging each query the conditional cost from Section~\ref{model} preserves the displayed order.
+\end{proof}
+
+This proves a bound on oracle calls independently of the recent integer programming preprints. Either \cite{am} or \cite{luo} suffices for the conditional bit bound. It needs neither a linear flatness conjecture nor the symmetric Mahler conjecture. The lower bounds in Sections~\ref{budgets}--\ref{separation} concern explicit listing. They do not establish the same cost for returning only the number of vertices or a matching lower bound at each pair $(n,\Delta)$.
+
+\subsection{Project out the step before enumeration}
+For fixed $n$, intersect $S_0$ with a query box $D$. The points to remove are the union of $2n$ projections onto $x$ of integer points in
+\[
+ x\in P\cap[-R,R]^n\cap D,\qquad A(x\pm u)\le b,\qquad \epsilon u_j\ge1
+ \quad(\epsilon\in\{-1,1\}).
+\]
+Each polytope is bounded since $x$ is bounded, $|Au|\le b-Ax$, and $A$ has full column rank. Barvinok--Woods projection and Boolean operations \cite{bw} give a short generating function for the difference and its exact cardinality in polynomial time for fixed $n$. Projection counts the image without multiplicities. Bisect as in the point search, now pruning boxes with zero surviving count. Rebuilding from the original data at each node keeps bit costs polynomial. This gives polynomial delay for $X$ and proves the last assertion of Theorem~\ref{search} by the vertex test. There may be many rejected points between vertices.
+
+\paragraph{Reference implementation.}
+The accompanying \texttt{hull.py} implements the projected midpoint predicate by exact Presburger set operations in isl \cite{isl}. It quantifies the step directly on the original unbounded system after removing lineality, since $X$ itself is finite. A second mode scans bounded inputs. Both use the finite list $X$ in place of $S_0$ in \eqref{vertex-test}, valid because $P_I=\conv X+C$. Positive rational multipliers can be scaled to integers. This transparent implementation builds all pairwise tests and has no claim to the bit complexity of the separation or generating-function algorithms.
+
+\subsection{Comparison with earlier enumeration algorithms}
+Let $m$ count inequalities and $\varphi$ denote the largest binary row length including the right-hand side. The following distinctions matter when comparing algorithms.
+
+\paragraph{Reflection and oracle methods.}
+Cook, Hartmann, Kannan and McDiarmid \cite[Remarks 2.4 and 2.5]{cook} give two algorithms. The first uses reflecting sets, credits Hartmann \cite{hart} for details and gives a polynomial bound in $m\varphi$ for fixed $n$ with exponent depending on $n$. A cell with two integer points can be discarded when either point reflects the other to a feasible point in both orders. The second method optimizes successive facet normals, as in our baseline below. Its $O_n(1+v+f)$ call count with permanent certification does not include the cost of maintaining the intermediate hulls. Neither the use of reflection nor the oracle reconstruction is a novelty claim.
+
+A fixed-dimensional polynomial in encoding length can be much smaller than a linear dependence on $N$ or $\Delta$, both of which can grow exponentially in the encoding. Conversely, Theorem~\ref{search} has an absolute polynomial degree in $L$, allows zero full minors, and also reports nonvertex irreducible points. Even the projection bound $(1+|X|)\operatorname{poly}_n(L)$ can be absorbed into an unspecified fixed-dimensional polynomial for polyhedra by the reflecting-set decomposition. Its value is in giving a direct search predicate. None of these statements establishes a uniformly fastest method.
+
+\paragraph{Specific regimes.}
+Harvey \cite{harvey} constructs the minimal inequality description in dimension two in $O(m\log A_{\max})$ operations for coefficient magnitude bound $A_{\max}\ge2$, including unbounded polygons. This is a different output and cost model. For $m=n+k$, Gribanov et al.~\cite{gsmp} give integer vertex enumeration with the bound summarized in \cite[p.~12]{blu} as $(kn\log\Delta)^{O(k+\log\Delta)}$ operations (use logarithms bounded below by one and $k\ge1$). For fixed $\Delta$ and every full minor nonzero, Jiang and Basu \cite{jb} obtain polynomial time in dimension and encoding length for polytopes. For standard form with few equations and small entries, Berndt, Jansen and Klein \cite{bjk} give a support-based enumeration algorithm. Their coefficient parameter measures entries, whereas $\Delta$ here measures full minors. Theorem~6 of \cite{blu} enumerates continuous vertices. Applying it directly to $P$ cannot list newly created integer vertices.
+
+\paragraph{Mixed input.}
+Hildebrand, Oertel and Weismantel \cite{how} distinguish inequality input with fixed total dimension from vertex input with only the integer dimension fixed. The pure integer estimates charge for finding vertices and retain recession inequalities, without enumerating integer-hull facets.
+
+\subsection{Facet certification}
+
+For a bounded rational input in fixed dimension, optimization over $S$ is available by fixed-dimensional integer programming \cite{len}, with ties resolved by lexicographic optimization, so each nonempty call returns a vertex. A standard oracle hull construction uses $O_n(1+v+f)$ calls for $v$ vertices and $f$ relative facets of $\conv S$. Find the affine hull by testing both signs of a basis of normals to the current affine span and adding a point on failure. Once the span is complete, maintain the convex hull of known vertices. Maximize the outer normal of any unverified relative facet. Either add a new vertex beyond it, or certify the inequality permanently. Each certified facet remains a facet because it already contains affinely independent points spanning a relative hyperplane. When all pass, the two hulls coincide. The empty and singleton cases finish during initialization. Arithmetic and hull maintenance are polynomial in input and output size at fixed dimension, even with recomputation. This baseline uses no determinant bound. For bounded polyhedra the same algorithm works with fixed-dimensional mixed-integer optimization, retaining lexicographic tie breaking.

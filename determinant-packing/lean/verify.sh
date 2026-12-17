@@ -16,7 +16,7 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build:$LEAN_PATH"
 lean --version
-for f in Imports Base Local Pack LinearDelta; do
+for f in Imports Base Literature Local Pack LinearDelta Dyadic Corner Cover Arithmetic Transfer Radial Prune Listing Levels Objective Polar BetaMoment GaugeMoment Profile Supply Weighted Endpoints Support UnitBody Tiles Lens GeometricPack Signed Boundary HullDet Scale ConeMoment JoinBody Sections Reflected Sharp Formulas Residue LayerRank Expose LayerVertex Grid BoxRank Binary Ellipsoid; do
   echo "$f"
   lean -DwarningAsError=true -o "$build/$f.olean" "$f.lean"
 done

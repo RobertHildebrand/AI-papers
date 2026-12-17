@@ -1,0 +1,178 @@
+\section{Exponential separation by layered congruences}\label{separation}
+We now compare the two hulls using the determinant of the \emph{same input matrix}. The construction has two independent ingredients. A grid supplies many unimodular corners. Modular restrictions turn their nearby lattice points into exposed points of a single integer hull.
+\begin{theorem}\label{main}
+There is a bounded full-dimensional system with $A,b$ integral in dimension $26$ satisfying
+\[
+ |\vtx P_I|>1.03\cdot 26!\,\kappa_{26}\Delta(A).
+\]
+In fact, with $C_n^{\rm bd}=\sup_{A,b}|\vtx P_I|/\Delta(A)$ restricted to bounded full-dimensional systems with integral data,
+\[
+ \boxed{\liminf_{n\to\infty}\left(\frac{C_n^{\rm bd}}{n!\kappa_n}\right)^{1/n}\ge\frac32.}
+\]
+Equivalently, $\liminf (C_n^{\rm bd})^{1/n}/\sqrt n\ge(3/2)\sqrt{2\pi/e}=2.28052\ldots$.
+\end{theorem}
+
+Thus no fixed polynomial in $n$ multiplying the continuous bound suffices. The result leaves intact the continuous theorem and the fixed-dimensional linear dependence on $\Delta$. The counterexample is an existence proof by finite averaging.
+
+\paragraph{Idea.}
+First construct a polytope with many simple vertices whose active row matrices are unimodular. Dilate until a small neighborhood in the slack coordinates of each such vertex is feasible and these neighborhoods are disjoint. Restrict the lattice to a single coset defined by $r$ parity checks. This costs a factor at most $2^r$ in the determinant. Each selected vertex gives many opportunities for new integer hull vertices, one for each independent support representing the target syndrome. A single choice of the parity checks works in aggregate. For sufficiently dilated simple systems we prove the upper factor $1.679731^n$, improved to $(5/4)^n$ when every corner group is binary. The latter base is sharp in the pointed class. Section~\ref{layers} strengthens the lower bound by imposing checks modulo several powers of two, allowing slacks beyond the binary range.
+
+\paragraph{Notation.}
+For $1\le r\le n$ put
+\[
+ E(n,r)=\frac1{2^r-1}\sum_{k=1}^r\binom nk
+                 \prod_{j=0}^{k-1}(1-2^{j-r}).
+\]
+This is the expected number of independent supports representing a prescribed nonzero vector for a uniformly random binary $r$ by $n$ matrix.
+
+\subsection{A parity restriction at many vertices}
+\begin{lemma}\label{par}
+Let $Q=\{y:Ay\le b\}$ be a bounded full-dimensional polytope with integral data and $V>0$ selected vertices. Suppose each has exactly $n$ active rows with determinant $\pm1$. For each $1\le r\le n$ there is a bounded full-dimensional polytope $P$ with integral data, constraint matrix $A'$, and
+\[
+ |\vtx P_I|\ge V E(n,r),\qquad \Delta(A')\le2^r\Delta(A).
+\]
+\end{lemma}
+\begin{proof}
+For each selected vertex $v$, denote its active matrix by $B_v$. In particular $v$ is integral. Choose the even integer $M=2(n\Delta(A)+1)$. For every $s\in\{0,1\}^n$ set
+\[
+ y(v,s)=Mv-B_v^{-1}s.
+\]
+This point is integral. For the rows active at $v$, the slack vector at this candidate in $MQ$ is exactly $s$. Each other slack exceeds one. Indeed, an inactive row $a^\top$ had integral slack at least one at $v$. Each entry of $a^\top B_v^{-1}$ has magnitude at most $\Delta(A)$ by row replacement, so the new slack is at least $M-n\Delta(A)>1$. Thus all candidates lie in $MQ$, and the indices of the slacks at most one recover the active set of $v$. This proves distinctness across vertices. Within one vertex it follows from invertibility.
+
+Fix $0\ne t\in\F^r$. Choose $H\in\F^{r\times n}$ uniformly and retain just $y\in MQ\cap\Z^n$ with $Hy=t$ modulo two. At $v$, the matrix $G_v=HB_v^{-1}$ is uniform over all binary $r$ by $n$ matrices, because $B_v$ is invertible modulo two. The candidate with $s=\mathbf1_J$ survives precisely when $G_v\mathbf1_J=t$, since $Mv$ is even.
+
+Suppose also that the columns of $G_v$ indexed by $J$ are independent. Over all retained points minimize
+\[
+ \sum_{i\in J} s_i(y)+(n+1)\sum_{i\notin J}s_i(y),
+ \qquad s(y)=B_v(Mv-y).
+\]
+These are nonnegative integer slacks. The candidate has value $|J|\le n$, so any competitor of no greater cost has zero slacks off $J$. Independence forces all slacks on $J$ to be odd. Hence the candidate is the unique minimizer, and is exposed in the convex hull of all retained points.
+
+For a fixed $k$-set with $1\le k\le r$ the probability of independence is $\prod_{j<k}(1-2^{j-r})$ with $j$ starting at zero. Given independence the sum is uniform among nonzero vectors by invertible row transformations. Linearity of expectation gives a single $H$ with at least $VE(n,r)$ distinct exposed points. No independence between vertices is needed.
+
+The retained coset is nonempty. Choose an integral representative $y_0$ and an integer basis matrix $T$ for the kernel lattice. Its index is $|\det T|=2^{\operatorname{rank} H}\le2^r$. Substitute $y=y_0+Tx$ to get $P=\{x:ATx\le Mb-Ay_0\}$. This affine bijection sends its integer points exactly to the retained points. Every full minor scales by $|\det T|$.
+\end{proof}
+
+\subsection{A grid of unimodular corners}
+\begin{lemma}\label{grid}
+Let $d=n-1\ge1$, $R>\sqrt d$, and $D_n=\sqrt n(n/d)^{d/2}$. There is a polytope as in Lemma~\ref{par} with
+\[
+ V\ge2d!\kappa_d(R-\sqrt d)^d,\qquad \Delta(A)\le D_nR^d.
+\]
+\end{lemma}
+\begin{proof}
+Let $G=\{z\in\Z^d:\|z\|_2\le R\}$. Use the rows $(z^\top,\pm1)$ for $z\in G$. To bound a full minor, flip row signs to make the final entries one and scale the final column by $R/\sqrt d$. All resulting rows have norm at most $R\sqrt{n/d}$. Hadamard's inequality and reversing the scaling give the claimed bound.
+
+Consider
+\[
+ f(z)=\sum_i z_i^2+\sum_{i<j}(z_i-z_j)^2 .
+\]
+Take any cube $p+[0,1]^d$ with $p\in\Z^d$ contained in the radius-$R$ ball. Each permutation $\sigma$ gives a chain $p,p+e_{\sigma(1)},\ldots,p+\sum_{j=1}^d e_{\sigma(j)}$.
+
+There is an affine function $\ell(z)=u^\top z+v$ with integral coefficients below $f$ on $\Z^d$, tight exactly on the chain. Indeed, each form $w=z_i$ or $z_i-z_j$ takes two consecutive values $h,h+1$ on the chain. In its square term substitute
+\[
+ (2h+1)w-h(h+1)\le w^2\qquad(w\in\Z).
+\]
+Equality requires $w=h$ or $h+1$. The coordinate terms force $z-p$ to be binary. The difference terms force its coordinates in the order $\sigma$ to be nonincreasing. Exactly the chain meets all these conditions.
+
+Choose an integer $B$ larger than every $|v|$ for this finite family. Impose, in variables $(x,a)\in\R^d\times\R$,
+\[
+ z^\top x\pm a\le B+f(z)\qquad(z\in G).
+\]
+The origin satisfies all inequalities strictly. The rows for $0,\pm e_i$ ensure boundedness. Each chain yields the two points $(u,\pm(B+v))$. At each, exactly the chain rows with the matching sign are tight. Subtract consecutive rows to obtain a signed coordinate basis in the first $d$ columns and a final pivot $\pm1$. Thus each point is a simple unimodular vertex. The tight rows recover the sign, the starting point (the coordinatewise minimum) and the permutation, so all these vertices are distinct.
+
+The cubes cover the ball of radius $R-\sqrt d$, because their diameter is $\sqrt d$. There are therefore at least $\kappa_d(R-\sqrt d)^d$ cubes. Each yields $2d!$ selected vertices.
+\end{proof}
+
+\paragraph{Integral lower bound at a given budget.}
+Dilate the grid polytope by a common denominator of its vertices to make every vertex integral without changing its matrix. For $T>D_nd^{d/2}$ take $R=(T/D_n)^{1/d}$. Lemma~\ref{grid} gives
+\[
+ \sup_{\Delta\le T}|\V(P_I)|\ge
+ \frac{2d!\kappa_d}{D_n}T\left(1-\sqrt d(D_n/T)^{1/d}\right)^d .
+\]
+Taking $T\to\infty$ proves the promised integral lower coefficient.
+
+Combining the lemmas gives an integer system with matrix $A'$ satisfying
+\begin{equation}\label{ratio}
+ \frac{|\vtx P_I|}{n!\kappa_n\Delta(A')}
+ \ge \frac{2\kappa_{n-1}}{n\kappa_nD_n}
+ \left(1-\frac{\sqrt{n-1}}R\right)^{n-1}
+ \frac{E(n,r)}{2^r}.
+\end{equation}
+
+
+\subsection{The binary benchmark}\label{binary}
+For the binary estimate let $R\to\infty$ for each fixed $n$. By the gamma ratio asymptotic and $(1+1/(n-1))^{n-1}\to e$,
+\[
+ \frac{2\kappa_{n-1}}{n\kappa_n D_n}\sim
+ \frac{1}{n}\sqrt{\frac{2}{\pi e}}.
+\]
+The term $k=r$ in the expectation gives
+\[
+ \frac{E(n,r)}{2^r}\ge
+ \frac{\binom nr}{4^r}\prod_{i=1}^r(1-2^{-i})
+ \ge\frac14\frac{\binom nr}{4^r}.
+\]
+Indeed, separate the first factor and bound the remaining product below by $1-\sum_{i=2}^r2^{-i}\ge1/2$. Choose $r$ maximizing $\binom{n}{r}4^{-r}$ for $0\le r\le n$. For $n\ge5$ a maximizer is positive, and the binomial theorem gives
+\[
+ \max_r\binom{n}{r}4^{-r}\ge \frac{(5/4)^n}{n+1}.
+\]
+Consequently $C_n^{\rm bd}/(n!\kappa_n)=\Omega((5/4)^n/n^2)$. 
+
+The finite binary examples in dimensions 30 and 29 are in Appendix~\ref{binaryexamples}. To obtain both a larger asymptotic factor and a smaller dimension, we use several digits per coordinate.
+\subsection{Several layers of congruences}\label{layers}
+We now allow slacks larger than one. In this subsection $m$ denotes the number of layers. A coordinate of bit length $j$ can take $2^{j-1}$ values. Its cost in the determinant and in the probability of passing the checks is $2^j$ each. The resulting sum of contributions per coordinate is
+\[
+ 1+\sum_{j\ge1}2^{j-1}4^{-j}=\frac32 .
+\]
+The difficulty is to certify that each retained point is exposed. A succession of binary rank tests gives this certificate.
+
+\begin{lemma}[Layered restriction]\label{layered}
+Use the input $Q$ and the $V$ selected vertices of Lemma~\ref{par}. Choose $r_1\ge\cdots\ge r_m\ge0$, with $r_{m+1}=0$. Use $r_j-r_{j+1}$ rows modulo $2^j$, so their product group $G$ has order $D=2^{\sum_j r_j}$. For $s\in\{0,\ldots,2^m-1\}^n$ put
+\[
+ S_j(s)=\{i:s_i\ge2^{j-1}\},\quad k_j=|S_j(s)|,\quad k_{m+1}=0,
+ \qquad p(r,k)=\prod_{i=0}^{k-1}(1-2^{i-r}).
+\]
+There is an integral description with matrix $A^\prime$ of a bounded full-dimensional $P$ with
+\[
+ \frac{|\V(P_I)|}{\Delta(A^\prime)}
+ \ge \frac{V}{\Delta(A)}\frac{1}{D^2}
+ \sum_{s:\ k_j\le r_j\ \forall j}
+ \prod_{j=1}^m\frac{p(r_j,k_j)}{p(r_j,k_{j+1})}.
+\]
+Here $\Delta(A^\prime)$ refers to the constructed matrix.
+\end{lemma}
+\begin{proof}
+Take a sufficiently large dilation $M$ divisible by $2^m$. As in Lemma~\ref{par}, at each selected $v$ all $y=Mv-B_v^{-1}s$ are feasible and have inactive slacks greater than $2^m-1$. It suffices that $M>(n\Delta(A)+1)(2^m-1)$. The small slacks identify the corner.
+
+Take a uniform homomorphism $H:\Z^n\to G$ by independent uniform row entries and an independent uniform $t\in G$. Keep $Hy=t$. At $v$ the matrix $F=HB_v^{-1}$ is uniform because $B_v$ is unimodular. Require for each $j$ that the columns $S_j$ on the $r_j$ rows of modulus at least $2^j$ have full column rank modulo two. Test from $m$ down to one. At stage $j$, fix the entries of the $k_{j+1}$ columns indexed by $S_{j+1}$, assuming the higher tests passed. Those tests inspect only these columns. They already have full column rank on the $r_{j+1}$ rows of modulus at least $2^{j+1}$, so adjoining the other $r_j-r_{j+1}$ rows preserves their rank. The additional $k_j-k_{j+1}$ columns have fresh independent uniform bits. Thus the conditional probability is $p(r_j,k_j)/p(r_j,k_{j+1})$. Survival costs exactly $1/D$ by the independent target.
+
+\paragraph{Exposure.}
+For another retained point let $s'$ be its nonnegative integral slacks on the same active rows. Then $F(s'-s)=0$ in $G$. Put $S_0=\{1,\ldots,n\}$ and $S_{m+1}=\varnothing$. Lexicographically minimize the sums of slacks on $S_j\setminus S_{j+1}$ for $j=0,\ldots,m$ in that order. The zeroth sum forces zero off $S_1$. Inductively suppose the coordinates outside $S_j$ agree and all remaining differences are divisible by $2^{j-1}$. Restrict to the $r_j$ rows, divide by $2^{j-1}$ and reduce modulo two. The rank test forces divisibility by $2^j$ on $S_j$. On $S_j\setminus S_{j+1}$ each $s_i$ is below $2^j$, so $s'_i\ge s_i$ and equality of the sums forces coordinatewise agreement. This proves uniqueness. A single positive objective suffices, using weights $(1+n2^m)^{m-j}$ on the successive groups. A unit loss at the first differing sum outweighs all possible savings on the candidate's later sums.
+
+Taking expectations now counts distinct exposed points over all corners. Choose a realization attaining at least the mean. Its coset is nonempty. Passing to a basis of the kernel as in Lemma~\ref{par} multiplies every full minor by the index, at most $D$. This accounts for the second factor $D$.
+\end{proof}
+
+\paragraph{Asymptotic lower bound in Theorem~\ref{main}.}
+For example, slack values $0,1,2,3$ have lengths $0,1,2,2$ and total one-coordinate weight $1+1/4+2/16=11/8$. For a fixed $m$, partition all slack vectors by the tuple $(k_1,\ldots,k_m)$. Give each vector weight $4^{-\sum k_j}$. Their total weight is $(3/2-2^{-m-1})^n$. Some tuple has at least this weight divided by $(n+1)^m$. Set $r_j=k_j$ for that tuple. Each rank factor is at least $1/4$ by the binary product estimate above. Applying Lemma~\ref{layered} to Lemma~\ref{grid} and sending $R$ to infinity gives
+\[
+ \frac{C_n^{\rm bd}}{n!\kappa_n}\ge
+ \frac{2\kappa_{n-1}}{n\kappa_nD_n}
+ \frac{(3/2-2^{-m-1})^n}{[4(n+1)]^m}.
+\]
+Take $n$th roots first, then let $m$ increase. Alternatively $m=\lceil\log_2 n\rceil$ loses only $\exp(O(\log^2 n))$ relative to $(3/2)^n$.
+
+\paragraph{A finite example in dimension 26.}
+Take $r_1=7,r_2=2$, so $G=(\Z/2\Z)^5\times(\Z/4\Z)^2$. For $a=k_1,b=k_2$ there are $\binom{26}a\binom ab2^b$ choices. The multiplier in Lemma~\ref{layered} is
+\[
+ T=4^{-9}\sum_{a=0}^7\sum_{b=0}^{\min(a,2)}
+ \binom{26}a\binom ab2^b p(2,b)\frac{p(7,a)}{p(7,b)}
+ =\frac{959192618806361}{17592186044416}.
+\]
+For $R=100000$ in the grid, $\kappa_{25}/\kappa_{26}=4^{13}/(\pi\binom{26}{13})$. Thus the squared ratio to the continuous estimate is at least
+\[
+ \left(\frac{2T}{26}\frac{7\cdot4^{13}}{22\binom{26}{13}}\right)^2
+ \frac1{26}\left(\frac{25}{26}\right)^{25}
+ \left(\frac{99995}{100000}\right)^{50}>1.03^2.
+\]
+This proves the finite assertion by averaging. The script \texttt{check\_radial.py} verifies the arithmetic. No minimal dimension is claimed.

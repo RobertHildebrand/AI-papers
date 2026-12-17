@@ -1,4 +1,4 @@
-"""Rational check of the cyclic run count in Section 4. Standard library only."""
+"""Rational check of the cyclic run count in Appendix A. Standard library only."""
 from fractions import Fraction as F
 from math import comb, prod
 

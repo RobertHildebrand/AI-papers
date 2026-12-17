@@ -9,4 +9,4 @@ rev = "85e3a25e006c35636f0e53b0e9296caca2685bc0"
 
 [[lean_lib]]
 name = "LinearDelta"
-roots = ["Imports", "Base", "Local", "Pack", "LinearDelta"]
+roots = ["Imports", "Base", "Literature", "Local", "Pack", "LinearDelta", "Dyadic", "Corner", "Cover", "Arithmetic", "Transfer", "Radial", "Prune", "Listing", "Levels", "Objective", "Polar", "BetaMoment", "GaugeMoment", "Profile", "Supply", "Weighted", "Endpoints", "Support", "UnitBody", "Tiles", "Lens", "GeometricPack", "Signed", "Boundary", "HullDet", "Scale", "ConeMoment", "JoinBody", "Sections", "Reflected", "Sharp", "Formulas", "Residue", "LayerRank", "Expose", "LayerVertex", "Grid", "BoxRank", "Binary", "Ellipsoid"]

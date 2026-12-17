@@ -1,0 +1,161 @@
+\section{Lattice counts, volume and balls}\label{convex}
+The preceding bounds use a linear description. We now ask what survives if we know only the number of feasible lattice points or the volume of the body. Flatness gives an explicit dimension factor. A second argument gives a sharper exponent for fixed dimension.
+\subsection{An explicit bound from flatness}\label{flat}
+The size of the feasible lattice set gives another way to bound the same points. For instance, a box $[0,N]^n$ has $\Delta=1$ and $(N+1)^n$ lattice points. Conversely the interval $[0,1/t]$ has one lattice point and maximum full minor $t$ in the description $-x\le0$, $tx\le1$ for integral $t>1$. Thus the two parameters can behave quite differently.
+
+Let $F\ge1$ bound the flatness constants in dimensions $1,\ldots,n$. This means that every convex body of minimum lattice width greater than $F$ contains a lattice point in its interior, as does every translate. Letwin, Reis and Rothvoss \cite[Corollary~1.4]{lrr} give $F=O(n\sqrt{\log(2n)})$. The companion note \cite{helly} uses this fact to bound vertices by slicing in a narrow direction and averaging over lattice cosets in the wide case. We adapt the averaging step to force a nontrivial arithmetic progression. An interior lattice point alone could still be irreducible.
+
+\begin{theorem}\label{mass}
+Let $P$ be any nonempty lattice polytope in $\R^n$, $N=|P\cap\Z^n|$, and $X$ its irreducible lattice points. Then
+\[
+ |X|\le 4nF N^{1-1/n}.
+\]
+If $P$ has full dimension and minimum lattice width $w>N^{1/n}-1$, the same bound counts lattice points failing to lie at the center of a three-term progression in $P$ along a \emph{single} common nonzero integral direction chosen for $P$.
+\end{theorem}
+\begin{proof}
+Induct on $n$. In dimension one at most two endpoints are irreducible. A singleton is immediate. For smaller positive affine dimension, translate by a lattice point and use a basis of the lattice in the resulting linear span. This preserves all midpoint tests and the bound follows by monotonicity in dimension.
+
+In full dimension put $L=N^{1/n}$ and let $w$ be the minimum width over nonzero integral directions. If $w+1\le L$, slice in a primitive minimizing direction. Take the convex hull of the lattice points in each occupied layer. There are $s\le L$ such layers, with counts $N_i$ summing to $N$. An irreducible point is irreducible in its layer. Induction and concavity give
+\[
+ |X|\le4(n-1)F\sum_i N_i^{1-1/(n-1)}
+ \le4(n-1)F s^{1/(n-1)}N^{1-1/(n-1)}
+ \le4nF N^{1-1/n}.
+\]
+
+Suppose $w+1>L$. If $w\le3F$, then $L<3F+1\le4F$ and the trivial bound suffices. Otherwise fix $F/w<\alpha<1/3$. Every coset of $\Z^n$ meets $\alpha P$. Moreover $|\alpha P|>1$, where bars denote volume here. Indeed, the same covering holds for $\beta P$ with $F/w<\beta<\alpha$. Integrating its coset counts over $[0,1)^n$ gives $|\beta P|\ge1$. Consequently some coset contains two distinct points $a,b$ of $\alpha P$. Fix $u=a-b\in\Z^n\setminus\{0\}$.
+
+Let $R_u$ count lattice points $z$ with $z,z\pm u\in P$. For each coset $\xi+\Z^n$ choose $t\in\alpha P$ with $t\equiv-\xi-a-b\bmod\Z^n$. Translation by $a+b+t$ takes every point $y$ of this coset in $(1-3\alpha)P$ injectively to a point counted by $R_u$. Indeed its two neighbors are
+\[
+ y+2a+t,\qquad y+2b+t,
+\]
+both in $P$ by convexity. Conversely translating all $N$ lattice points by a representative of $\xi$ in $\alpha P$ puts them in that coset in $(1+\alpha)P$. Integrating the pointwise count inequalities gives
+\[
+ (1-3\alpha)^n|P|\le R_u,\qquad N\le(1+\alpha)^n|P|.
+\]
+Thus
+\[
+ \frac{|X|}{N}\le\frac{N-R_u}{N}
+ \le1-\left(\frac{1-3\alpha}{1+\alpha}\right)^n
+ \le\frac{4n\alpha}{1+\alpha}.
+\]
+The direction may depend on $\alpha$. Minimize $N-R_u$ over nonzero integral $u$ before letting $\alpha\downarrow F/w$. This yields $4nF/(w+F)\le4nF/L$ as required.
+\end{proof}
+
+Apply the result to the integer hull of a bounded system with $N\ge1$ feasible lattice points. Its lattice set is unchanged. Together with Theorem~\ref{sharp} and the symmetric Mahler bound this gives
+\[
+ |X|\le\min\left\{(18.75\sqrt n)^n\Delta,\;
+ C n^2\sqrt{\log(2n)}\,N^{1-1/n}\right\}
+\]
+for an absolute $C$. The single-exponential IP preprint \cite{rlr} concerns lattice feasibility and covering. The second term uses only the flatness corollary of \cite{lrr} and the geometric argument given here. Using Kuperberg in the first term replaces $18.75$ by $22.8$.
+
+\paragraph{Sharpness for a common direction.}
+For fixed $n\ge2$ and integer $M\ge2$, cut off the origin from the cube by taking
+\[
+ P_M=[0,M]^n\cap\{x:\textstyle\sum_i x_i\ge1\}.
+\]
+The cut replaces the origin by the unit vectors, so $P_M$ is a lattice polytope with $N=(M+1)^n-1$. It retains a full edge parallel to each coordinate axis. Thus every nonzero integral functional has width at least $M$, and a coordinate functional gives equality. In particular $w=M>N^{1/n}-1$.
+
+For any nonzero integral step $u$, choose $j$ with $u_j\ne0$. Every lattice point on either layer $x_j=0$ or $x_j=M$ loses at least one of its two neighbors. These layers contain $2(M+1)^{n-1}-1$ points in total, proving sharpness of the exponent $1-1/n$ in Theorem~\ref{mass} for a common direction. In contrast, the only irreducible points are the $2^n-1+n$ vertices. Every other lattice point has coordinate sum at least two and some coordinate strictly between $0$ and $M$, so both unit steps in that coordinate are feasible.
+
+\subsection{A sharper exponent for bounded convex sets}
+Let $K\subset\R^n$ be bounded and convex. In the rest of this section $P=\conv(K\cap\Z^n)$ denotes its integer hull. Write $N=|K\cap\Z^n|$ and $X$ for the irreducible lattice points. These are unchanged on replacing $K$ by $P$.
+\begin{theorem}\label{convexmain}
+For fixed $n\ge2$, put $p_n=(n-1)/(n+1)$. Then
+\[
+ |\vtx P|\le |X|=O_n(N^{p_n}).
+\]
+If $\dim P=n$, then also $|X|=O_n(\operatorname{vol}_n(P)^{p_n})$, hence $|X|=O_n(\operatorname{vol}_n(K)^{p_n})$. Uniformly over the centers of Euclidean balls of radius $R\to\infty$,
+\[
+ |\vtx P|=\Theta_n(R^{n(n-1)/(n+1)}),\qquad
+ |X|=\Theta_n(R^{n(n-1)/(n+1)}).
+\]
+\end{theorem}
+
+The vertex bounds follow from prior work. Andrews gives the volume bound for lattice polytopes \cite{andrews}, and B\'ar\'any--Larman \cite[Theorem 1]{ball} give the matching order for balls. The argument here transfers the vertex estimates to the larger set $X$. It requires no inequality description, smoothness or strict convexity.
+
+\subsection{From irreducibility to vertices}
+\begin{lemma}\label{cosets}
+Suppose $\dim P=d\ge1$. For any integer $q\ge d$, every $x\in X$ is a vertex of
+\[
+ \conv\bigl(K\cap(x+q\Z^n)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Otherwise write $x=\sum_{i=1}^m\lambda_i y_i$ with $m\le d+1$ by Carath\'eodory, where $y_i$ are other feasible points of that coset. Take $\lambda_1\ge1/(d+1)$ and put $u=(y_1-x)/q\in\Z^n\setminus\{0\}$. The point $x+u$ lies in $[x,y_1]$. Also
+\[
+ x-u=\frac{q+1}{q}\sum_i\lambda_i y_i-\frac{y_1}{q}
+\]
+is a convex combination since $(q+1)\lambda_1\ge1$. This contradicts irreducibility.
+\end{proof}
+
+\subsection{Transferring the two estimates}
+\paragraph{Number of feasible points.}
+Write $P_a=\conv(K\cap(a+q\Z^n))$ and $N_a=|K\cap(a+q\Z^n)|$ for representatives $a\bmod q$. Under $x\mapsto(x-a)/q$ each nonempty $P_a$ becomes a lattice polytope with exactly $N_a$ lattice points, by convexity. The vertex estimate in the proof of Averkov et al.~\cite{ag} gives $|\vtx P_a|\le B_n N_a^{p_n}$ for some constant $B_n$. Indeed their estimate controls the vertices in terms of the number of nonvertex lattice points, which is at most $N_a$. With $q=n$, Lemma~\ref{cosets} and concavity yield
+\[
+ |X|\le B_n\sum_a N_a^{p_n}\le B_n q^{2n/(n+1)}N^{p_n}.
+\]
+Empty sets and singletons are immediate. For $1\le d<n$ one may instead translate into the affine lattice of $P$ and use its lattice coordinates to get the exponent $(d-1)/(d+1)$, with at most two points in dimension one.
+
+\paragraph{Volume.}
+Suppose $\dim P=n$ and write $V=\operatorname{vol}_n(P)$. Blichfeldt's inequality gives $N\le n!V+n$. Indeed, triangulate $P$ using all its lattice points as vertices. Order the maximal simplices along a spanning tree of their facet adjacency graph, parents first. The first simplex has $n+1$ vertices and each subsequent simplex adds at most one. Thus there are at least $N-n$ simplices, each of volume at least $1/n!$. Since $n!V\ge1$, we get $N\le(n+1)n!V$. The preceding count now gives $|X|=O_n(V^{p_n})$, and $P\subseteq K$ gives the bound for $K$.
+
+\paragraph{Why dimension matters.}
+An ambient-volume estimate alone can fail even for full-dimensional $K$ if $P$ has smaller dimension. In dimension three take $K=[-R^{-2},R^{-2}]\times R B_2^2$, with $R>1$. Its volume is $2\pi$ while its lattice points form a single planar layer with $\Theta(R^{2/3})$ hull vertices. An intrinsic volume bound still applies in the affine lattice of that layer.
+
+\subsection{Ellipsoids and balls}
+\begin{theorem}\label{ellipsoid}
+Let $K=\{x:(x-c)^\top Q(x-c)\le R^2\}$, with $Q$ symmetric positive definite. Every irreducible point $x$ uniquely maximizes the linear form $y\mapsto (x-c)^\top Qy$ on $K\cap(x+2\Z^n)$.
+\end{theorem}
+\begin{proof}
+If a different feasible $y=x+2u$ has value at least that of $x$, then $(x-c)^\top Qu\ge0$. The midpoint $x+u$ is feasible. The squared $Q$-distance of $x-u$ to $c$ is at most that of $x+u$, so $x-u$ too is feasible. Both are integral, a contradiction.
+\end{proof}
+Thus only $2^n$ classes are needed. In the lattice-count estimate the extra multiplier over the vertex bound becomes $2^{2n/(n+1)}<4$. For balls with $R\ge\sqrt n+2$ every parity class affinely spans $\R^n$, since each contains a point within $\sqrt n$ of $c$ and all its forward steps of length two along the coordinate axes. Let $C_n^{\mathrm{And}}$ be the constant in Andrews' bound of $C_n^{\mathrm{And}}v^{p_n}$ vertices for a full-dimensional lattice polytope of volume $v$ \cite{andrews}. After translation and division by two each parity hull has volume at most $\kappa_n R^n/2^n$. Summing over the classes gives
+\[
+ |X|\le 2^{2n/(n+1)}C_n^{\mathrm{And}}(\kappa_nR^n)^{p_n},\qquad
+ \kappa_j=\operatorname{vol}_j(B_2^j).
+\]
+The matching lower bound follows from \cite[Theorem 1]{ball} and $\vtx P\subseteq X$. The uniformity in the center is noted in \cite{chz} and proved directly below. In particular the exponents of both $N$ and volume are sharp because both grow on the order of $R^n$ for these balls.
+
+\paragraph{A necessary boundary shell.}
+For an arbitrary center, put $r=\|x-c\|_2$ and $s=R^2-r^2$. Reducibility is equivalent to the existence of a nonzero $u\in\Z^n$ with
+\[
+ \|u\|_2^2+2|(x-c)^\top u|\le s.
+\]
+For $R>0$ consider the cylinder of tangential radius $\sqrt{s/2}$ and axial half-length $s/(4R)$ directed along $x-c$ (any direction if $r=0$). On this cylinder the squared length plus the linear term is at most $s/2+s^2/(16R^2)+rs/(2R)\le s$, since $s/R^2=1-(r/R)^2\le 2(1-r/R)$. Thus irreducibility and Minkowski's theorem imply
+\[
+ \kappa_{n-1}(s/2)^{(n-1)/2}\frac{s}{2R}\le 2^n,\qquad
+ R-r\le 2\left(\frac{2^n}{\kappa_{n-1}}\right)^{2/(n+1)}
+ R^{-(n-1)/(n+1)}.
+\]
+This is a localization result. Counting lattice points by the volume of a thin shell alone would require an additional argument.
+
+\subsection{A short lower bound uniform in the center}
+Here is a proof of the vertex lower bound using the classical flatness theorem. We use the fact that a convex body disjoint from $\Z^n$ has width at most a constant $F_n$ in some nonzero integral direction. Write $\sigma$ for normalized surface measure on the unit sphere.
+
+For a unit vector $v$ consider the cap
+\[
+ C_v=\{y\in c+RB_2^n:\ v^\top(y-c)\ge R-h\},\qquad
+ h=L R^{-(n-1)/(n+1)},
+\]
+where $L$ is a large constant depending only on $n$. Take $R$ large enough that $h\le R$. The cap contains the cylinder in Figure~\ref{fig:cylinder}, consisting of points $c+(R-t)v+z$ where $h/2\le t\le h$, $z\perp v$, and $\|z\|\le\sqrt{Rh}/2$, since $2Rt-t^2\ge Rh/2$.
+\input{cylinder}
+
+If $C_v$ contains no lattice point, flatness applied to this cylinder supplies $0\ne w\in\Z^n$ with
+\[
+ (h/2)|w^\top v|+\sqrt{Rh}\,\|w-(w^\top v)v\|\le F_n .
+\]
+In particular $\|w\|\le 3F_n/h$. For fixed $w$ the possible directions $v$ lie in two spherical caps about $\pm w/\|w\|$ of combined measure at most
+$O_n((\|w\|\sqrt{Rh})^{-(n-1)})$, by the sine of the angle in the last inequality. Here we use that a spherical cap of angular radius $\alpha\le\pi/2$ has measure $O_n(\alpha^{n-1})$, by integrating $\sin^{n-2}$.
+
+The number of lattice vectors of norm in $[j,j+1)$ is $O_n(j^{n-1})$ for integers $j\ge1$, by enclosing their disjoint unit cubes in a shell of bounded thickness. Summing gives
+\[
+ \sigma\{v:C_v\cap\Z^n=\varnothing\}
+ \le O_n\left(\frac{1}{h(Rh)^{(n-1)/2}}\right)
+ = O_n(L^{-(n+1)/2}).
+\]
+Choose $L$ so this is at most $1/2$. For every remaining direction a maximizing vertex $x$ of $P$ lies in $C_v$. For each fixed $x$ the angle between $x-c$ and $v$ has cosine at least $1-h/R$, hence these directions have measure $O_n((h/R)^{(n-1)/2})$. Covering measure at least $1/2$ requires
+\[
+ |\vtx P|\ge \Omega_n((R/h)^{(n-1)/2})
+ =\Omega_n(R^{n(n-1)/(n+1)}).
+\]
+All estimates are independent of $c$. This completes the proof of Theorem~\ref{convexmain}.

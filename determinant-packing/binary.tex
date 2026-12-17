@@ -1,0 +1,43 @@
+\section{Two finite examples using parity}\label{binaryexamples}
+We give the arithmetic for two applications of \eqref{ratio}. The first uses independent columns. The second correlates the labels around a cycle.
+\subsection{Independent checks in dimension 30}
+Take $n=30$, $r=6$, $R=2000$. The finite sum gives
+\[
+ E(30,6)=\frac{9430598535}{2097152}=4496.8598\ldots,
+ \qquad
+ \frac{\kappa_{29}}{\kappa_{30}}=\frac{4^{15}}{\pi\binom{30}{15}}.
+\]
+Using $\pi<22/7$, $\sqrt{29}<6$ and $D_{30}^2=30(30/29)^{29}$, the square of the right side of \eqref{ratio} exceeds
+\[
+ \left(\frac{2}{30}\frac{7\cdot4^{15}}{22\binom{30}{15}}
+ \frac{9430598535}{64\cdot2097152}\right)^2
+ \frac1{30}\left(\frac{29}{30}\right)^{29}
+ \left(\frac{1994}{2000}\right)^{58}
+ >\frac{1115}{1000}>(1.05)^2.
+\]
+All arithmetic after the substitutions is rational. The accompanying Python script checks these inequalities. The existence of $H$ follows from averaging and requires no numerical search.
+
+\subsection{A smaller counterexample in dimension 29}
+The grid permits a correlated choice of checks. Here $n=29$, $d=28$, $r=6$, $q=2^r=64$ and $R=10000$. Choose the first $d$ columns of $H$ uniformly without replacement from the nonzero vectors of $\F^r$ and set its last column to zero. Fix a nonzero target $t$.
+
+Order the rows of a selected basis along its chain, starting at index zero. For $B_v^{-1}s=(w,a)$ we have $w_{\sigma(i)}=s_i-s_{i-1}$ for $1\le i\le d$, by consecutive subtraction. Thus the columns of $HB_v^{-1}$ modulo two are the successive differences on the cycle
+\[
+ 0,\ H_{\sigma(1)},\ldots,H_{\sigma(d)},\ 0 .
+\]
+This holds at both signs and independently of the cube location. Equivalently, assign uniformly random distinct labels to the $n$ cycle vertices and take edge differences. Translating every label to make the first one zero preserves all differences.
+
+For $1\le k\le6$, a choice of $k$ edges forms $c$ disjoint paths. Let $\ell=(\ell_1,\ldots,\ell_c)$ list their positive lengths in cyclic order, starting at a marked run. We count by compositions of $k$. For each composition there are $n\binom{n-k-1}{c-1}$ marked configurations, by choosing the initial edge and the positive gaps. Divide by $c$ in the sum, since each set permits $c$ marks.
+
+Write $m_i$ for the path sizes $\ell_j+1$ rearranged in decreasing order, $h_i=\sum_{j<i}m_j$, and $(q)_s=q(q-1)\cdots(q-s+1)$. There are $\prod_{j=0}^{k-1}(q-2^j)$ ordered independent edge labelings, and exactly a fraction $1/(q-1)$ have sum $t$ by symmetry. For each such labeling, fixing a starting vertex label determines a whole path. Independence prevents repetitions within a path. Each previously occupied label excludes at most $m_i$ translations of the next path. Among the $(q)_{k+c}$ injective labelings on the involved vertices, the favorable fraction is therefore at least
+\[
+ \frac{\prod_{j=0}^{k-1}(q-2^j)}{q-1}
+ \frac{\prod_{i=1}^c\max\{0,q-m_i h_i\}}{(q)_{k+c}}.
+\]
+Summing this expression with the multiplicities above gives at least $896785146308/228324159>3927$ expected candidates per selected vertex. The script \texttt{check29.py} verifies the sum using rational arithmetic. The feasibility, exposure and change of lattice in Lemma~\ref{par} apply unchanged. Since $\kappa_{28}/\kappa_{29}=15\binom{30}{15}/4^{15}$ and $\sqrt{28}<6$, the squared ratio in \eqref{ratio}, using the new expectation, exceeds
+\[
+ \left(\frac{2}{29}\frac{15\binom{30}{15}}{4^{15}}
+ \frac{3927}{64}\left(\frac{9994}{10000}\right)^{28}\right)^2
+ \frac{1}{29}\left(\frac{28}{29}\right)^{28}
+ > (1.02)^2 .
+\]
+This is an existence argument over finitely many labelings. The smallest dimension of failure remains undetermined.

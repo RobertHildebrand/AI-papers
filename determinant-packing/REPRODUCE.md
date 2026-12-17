@@ -1,8 +1,6 @@
 # Counting and computing integer hulls
 
-Build the manuscript with `latexmk -pdf main.tex`. The TeX source is self-contained.
-Section 4 gives the deterministic search algorithms and the fixed-dimensional projection method.
-The flag algorithm for mixed inputs appears in Section 11.
+Build the manuscript with `latexmk -pdf main.tex`. Keep the section files beside main.tex. The source uses pdfLaTeX, TikZ, PGFPlots 1.18, caption and float. Section 7 treats deterministic enumeration and Appendix C sampling.
 
 ## Exact pure integer reference code
 
@@ -19,10 +17,23 @@ For a nonempty pointed instance take the convex hull of vertices and add the con
 
 This small reference program uses exact isl projection and finite pairwise exposure tests. It does not implement the paper's objective search, ellipsoid separation, Barvinok-Woods generating functions or mixed-integer algorithms. Its running time is not covered by the theoretical bounds. The Presburger sets and pairwise systems may be expensive. Tests compare both methods against independent midpoint and monotone-chain computations on 100 small random planar inputs, plus eight special cases including a box with side length 10^12.
 
-## Additional checks
+## Checks
 
-Run python3 on check29.py, check_parity.py, check_weights.py and check_pell.py. The weight file must be beside the script. These four checks use the standard library. make_weights.py is an optional numerical search using SciPy. The packaged certificate is verified with exact rational arithmetic.
+Run the following from the directory containing main.tex.
 
-The lean subdirectory contains the earlier formal proof of Theorem 1. See lean/README.md. No other theorem or algorithm is covered by that proof. Independent review and priority checks remain pending.
+```sh
+bash check-all.sh
+(cd lean && bash verify.sh)
+```
 
-The revised manuscript compares earlier enumeration methods in Section 4.7. The conditional refinements in Sections 4.4 and 4.5 are theoretical only.
+The first command runs the exact rational checks and the implementation tests. Only test_hull.py requires isl. See checks.log for the recorded output. The second command uses the pinned Lean and Mathlib versions. The local cached-package option is documented in lean/README.md.
+
+- check.py reads giant.txt, which contains triples of trapezoid parameters and integer weight numerators with denominator 10^12. It checks the 2,584 inequalities, tail, short-order weights and Fourier estimates. Comparisons use rational arithmetic. Printed decimals are approximate. The optional search giant.py needs NumPy and SciPy and writes candidate.txt separately.
+- check_radial.py checks the uniform bounds for dimensions 2 through 99 and the dimension-26 squared ratio. The latter certifies an expectation. No particular check matrix is needed.
+- check_layers.py exhausts 1,536 matrices in two small groups and checks the rank and exposure calculations.
+- check_parity.py and check29.py check the independent and cyclic examples in Appendix A.
+- plot_values.py regenerates constants.csv for Figure 3. Coordinates rounded to six decimals are embedded in dimension-plot.tex.
+
+## Additional arithmetic check
+
+Run python3 crosscheck.py from this directory. It uses dynamic programming to recompute the 175,712 separated sums, compares them to the closed formula, checks coverage with rational arithmetic and recomputes the dimension-26 multiplier by choosing the two-bit coordinates first. The radial maxima are floating-point diagnostics. See crosscheck.log for sample output.

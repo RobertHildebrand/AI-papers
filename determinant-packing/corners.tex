@@ -1,0 +1,105 @@
+\section{Finite-group corners}\label{corners}
+At a simple vertex with integral active matrix $B$, an integral slack vector $s$ determines an integral point precisely when $s$ has the prescribed residue modulo $B\Z^n$. Dropping the inactive inequalities gives a group corner \cite{corner}. We first study this problem on its own.
+For a finite abelian group $G$ of order $D$, let $\phi:\Z^n\to G$ be a homomorphism and $S_t=\{s\in\Z_{\ge0}^n:\phi(s)=t\}$. Write $V_t=\V(\conv S_t)$ and let $X_t$ be the points of $S_t$ which are never midpoints of distinct points of $S_t$. Put
+\[
+ G_n=\sup_{G,\phi,t}|V_t|/D,\qquad A_n=\sup_{G,\phi,t}|X_t|/D .
+\]
+If $N_i$ is the order of $\phi(e_i)$, then $s_i\ge N_i$ permits the symmetric step $N_i e_i$. Thus $s_i<N_i$ for every $s\in X_t$. In particular $V_t\subset X_t$ and both are finite.
+
+The basic test uses the integer box $[0,s]$. The map $\phi$ is injective on this box exactly when the feasible point $s$ is irreducible. Indeed a collision gives a nonzero difference $u$ with $|u_i|\le s_i$ and $\phi(u)=0$. Conversely the positive and negative parts of any such $u$ collide. In particular $\prod_i(1+s_i)\le D$ on $X_t$.
+\begin{theorem}[Corner counts]\label{count}
+For every dimension, $|X_t|\le 1.679731^n D$. If $2G=0$ then $X_t=V_t$ and $|X_t|\le(5/4)^nD$.
+The limits $\gamma=\lim G_n^{1/n}$ and $\alpha=\lim A_n^{1/n}$ exist and
+\[
+ 3/2\le\gamma\le\alpha<1.679731.
+\]
+Both limits are $3/2$ when only points whose rounded boxes are injective are counted as defined below. Restricting instead to groups annihilated by $2,3,4$ gives the following exact limits, respectively.
+\[
+\begin{array}{c|ccc}
+ \text{annihilator}&2&3&4\\ \hline
+ \text{vertex and irreducible bases}&5/4&11/9&11/8
+\end{array}
+\]
+Even allowing different column orders up to nine gives an upper base below $1.48625$.
+\end{theorem}
+The direct product of two instances has product solution set, product convex hull and product vertex set. A symmetric step exists precisely when some factor admits one. The group orders multiply. Thus $G_n,A_n$ are supermultiplicative and at least one. Apply Fekete's lemma to their logarithms, using the bounds below. In particular, a single finite example exceeding $(3/2)^nD$ vertices would disprove $\gamma=3/2$.
+
+\subsection{Rounded boxes and a sharp weighted bound}\label{rounded}
+Write $h_i=\lceil\log_2(s_i+1)\rceil$, $L_i=2^{h_i}$ and
+\[
+ B(s)=\prod_i\{0,\ldots,L_i-1\},\qquad
+ m(s)=\max_{u\in G}|B(s)\cap\phi^{-1}(u)|.
+\]
+
+Rounding each side length up to a power of two makes the boxes tile one another whenever they are nested. The price is that a residue may occur several times. For example, $s=2$ is a vertex in the fiber of $2$ modulo three, but $0$ and $3$ in its rounded box have the same residue.
+\begin{theorem}\label{weighted}
+For the entire fiber, including reducible points,
+\[
+ \boxed{\displaystyle\sum_{s\in S_t}m(s)^{-2}\le D(3/2)^n.}
+\]
+If only points with $s_i<2^b$ in all coordinates are included, the base improves to $3/2-2^{-b-1}$.
+\end{theorem}
+\begin{proof}
+
+For $j\in\{0,\ldots,b\}^n$ set $Q_j=\prod_i\{0,\ldots,2^{j_i}-1\}$ and $q=|Q_j\cap S_t|$. Fix $s$ in this intersection. Each of the $|Q_j|/|B(s)|$ translates of $B(s)$ in the tiling contains at most $m(s)$ points of $S_t$, since translation changes only the target. Thus $q|B(s)|\le m(s)|Q_j|$. Divide by $q\,m(s)$ and sum over the $q$ choices of $s$ to obtain
+\[
+ \sum_{s\in Q_j\cap S_t}\frac{|B(s)|}{m(s)}\le |Q_j|.
+\]
+This also holds if $q=0$. Choose $w_j=4^{-j}-4^{-j-1}$ for $j<b$ and $w_b=4^{-b}$. These weights satisfy
+\[
+ \sum_{j=h}^b w_j=4^{-h},\qquad
+ \sum_{j=0}^b 2^jw_j=\tfrac32-2^{-b-1}.
+\]
+Multiply the box inequality by $\prod_i w_{j_i}$ and sum over $j$. A fixed $s$ occurs exactly when $j_i\ge h_i$ for all $i$, so the sum of its box weights is $|B(s)|^{-2}$. Multiplication by $|B(s)|/m(s)$ gives the contribution $1/(m(s)|B(s)|)$. Consequently
+\[
+ \sum_{s_i<2^b,\ s\in S_t}\frac{1}{D m(s)^2}
+ \le\sum_{s_i<2^b,\ s\in S_t}\frac1{m(s)|B(s)|}
+ \le (\tfrac32-2^{-b-1})^n ,
+\]
+where the first inequality uses $|B(s)|\le Dm(s)$. Monotone convergence gives the result.
+\end{proof}
+\paragraph{Implication for a possible counterexample.}
+At most $M^2D(3/2)^n$ points have $m(s)\le M$. Thus if $|V_t|/D\ge c^n$ for $c>3/2$, the fraction with $m(s)\le e^{\epsilon n}$ is at most $(3e^{2\epsilon}/(2c))^n$. This tends to zero exponentially whenever $2\epsilon<\log(2c/3)$. Products of the one-dimensional example above show why bounding the largest multiplicity alone would fail.
+
+\subsection{When rounding costs nothing}
+The lower construction in Lemma~\ref{layered} has an additional property. Every successful slack vector has $m(s)=1$ in its local group.
+Suppose $z,z'\in B(s)$ have equal image. Their difference vanishes outside $S_1$. At stage $j$, it vanishes outside $S_j$ and is divisible by $2^{j-1}$. Divide the surviving equations by $2^{j-1}$ and reduce modulo two. Rank forces divisibility by $2^j$. Coordinates of height exactly $j$ now agree since their absolute difference is below $2^j$. This inductively gives $z=z'$.
+
+For one corner alone take a uniform map into the product group and a uniform independent target. The rank tests and the exposing objective from Lemma~\ref{layered} apply to the whole nonnegative fiber. The same choice of a tuple of support sizes as in Section~\ref{layers} gives at least
+\[
+ D\,\frac{(3/2-2^{-b-1})^n}{[4(n+1)]^b}
+\]
+exposed points with $m(s)=1$ for some instance of depth $b$. Take $n$th roots after dividing by $D$, then let $b$ grow. Theorem~\ref{weighted} supplies the matching upper bound.
+
+If $2G=0$, all irreducible slacks are binary. Their support columns are independent over $\mathbb F_2$, since any dependence would give a nonzero step. Minimizing first the sum off the support and then total slack exposes the point. Indeed the first minimum is zero, and independence forces the supported entries to be odd. The first sum can be given weight $n+1$.
+
+\paragraph{Groups annihilated by four or three.}
+For exponent four, each coordinate is below four. In a rounded box a difference of magnitude three at $s_i=2$ can be replaced by its opposite unit representative modulo four. Thus irreducibility implies rounded injectivity. For exponent two this is immediate. Taking $b=2,1$ in Theorem~\ref{weighted} proves the respective upper bounds. For the matching lower bounds take the same depths in the one-corner construction above. Its product group is killed by $2^b$, and the loss $[4(n+1)]^b$ has $n$th root tending to one at fixed $b$. 
+
+For exponent three use $r$ uniform ternary checks and require independence on the support of size $r$. Each choice of nonzero entries is exposed by minimizing off-support slacks first, then total slack. The probability of full rank is $\prod_{i=1}^r(1-3^{-i})\ge1/2$. Averaging over a uniform target and dividing by $3^r$ gives a constant times $\binom nr2^r/9^r$. The largest term is at least the sum $(11/9)^n$ divided by $n+1$, giving the lower base $11/9$. Appendix~\ref{fourier} gives its upper bound.
+
+\subsection{An upper bound without rounding}\label{tests}
+We use interval covers to avoid a potentially exponential penalty for repeated residues. For a first estimate, group $k_i=s_i+1$ by $2^{j_i}\le k_i<2^{j_i+1}$. If a box contains $s\in X_t$, two distinct solutions in that box would differ by a nonzero step bounded coordinatewise by $s$. Thus each box contains at most one irreducible point. Since $\prod_i k_i\le D$, summing $D\prod_i2^{-j_i}$ gives $2^nD$. Overlapping intervals with fractional weights improve this estimate.
+For a nonnegative finitely supported function $f$ on positive integers, let $c_k(f)$ be the largest sum of $f$ over indices at pairwise distance at least $k$. For $s\in X_t$ put $k_i=s_i+1$. We have $\prod k_i\le D$. For any choice of nonzero functions $f_i$,
+\[
+ Z=\sum_{y\in X_t}\prod_i f_i(y_i+1)\le\prod_i c_{k_i}(f_i).
+\]
+Indeed $f$ is covered by a weighted sum of length-$k$ intervals of total mass $c_k(f)$. To see this let $d_j$ be the maximum separated sum through $j$, zero for $j\le0$. Then $d_j=\max(d_{j-1},d_{j-k}+f(j))$. Give the interval starting at $j$ mass $d_j-d_{j-1}$. The intervals containing $j$ have total mass $d_j-d_{j-k}\ge f(j)$. Taking products gives a cover in $n$ dimensions. Each resulting box contains at most one solution since a collision would contradict irreducibility of the fixed $s$.
+
+It follows from $1/\prod_i c_{s_i+1}(f_i)\le 1/Z$ for every $s$ when $Z>0$ (with the zero case immediate) that
+\[
+ \sum_{s\in X_t}\prod_i \frac{f_i(s_i+1)}{c_{s_i+1}(f_i)}\le1.
+\]
+Consequently any nonnegative weights satisfying $\sum_f w_f f(k)/c_k(f)\ge 1/k$ give $|X_t|\le D(\sum_f w_f)^n$, as follows. Choose one test $f_i$ in each coordinate, multiply the preceding inequality by $\prod_i w_{f_i}$, and sum over all choices. For a fixed $s$, the left side contributes at least $\prod_i(1/k_i)\ge 1/D$, while the right side sums to $(\sum_f w_f)^n$. Infinite nonnegative sums follow by monotone convergence.
+
+\paragraph{Trapezoids.}
+For $a\ge b\ge1$ take $f(k)=\max(0,\min(k,b,a+b-k))$. Then, with $r=a\bmod k$ and $s=b\bmod k$,
+\[
+ c_k(f)=(ab-rs)/k+\min(r,s).
+\]
+Indeed $f$ is unimodal. A separated set maximizing its weight may be chosen with all gaps equal to $k$. At a larger gap, shift the prefix right if its endpoint is before a mode, or the suffix left otherwise, without losing weight. This decreases total span. We can now sum a whole residue class. Since $f$ counts representations of $k-1$ as a sum from $[0,a-1]$ and $[0,b-1]$, convolution modulo the separation length gives the formula. The two residual intervals contribute at most their smaller length, attained by aligning them after reflection.
+
+\paragraph{Rational certificate.}
+The 68 rows of \texttt{giant.txt} give $(a,b,10^{12}w_f)$. The standard-library script \texttt{check.py} checks the inequalities for $1\le k\le2584$. Starting at $L=2585$, use indicators of $[L,2L-1]$ of weight $1/L$ and repeatedly double $L$. Each such interval has cost one at each index it covers. The full mass including $2/2585$ is below $1.679731$, proving the desired strict bound.
+
+Appendix~\ref{fourier} proves the short-order estimates of Theorem~\ref{count}.

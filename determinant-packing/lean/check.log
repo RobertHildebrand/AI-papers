@@ -1,8 +1,135 @@
 Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
 Imports
 Base
+Literature
 Local
 Pack
 LinearDelta
 'Delta.linear_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dyadic
+'Dyadic.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Corner
+'Dyadic.full_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dyadic.injective_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cover
+'Corners.midpoint' depends on axioms: [propext, Quot.sound]
+'Corners.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic
+'Arithmetic.mean26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ratio26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer
+'Transfer.families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial
+'Radial.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.radial_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prune
+'Candidates.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Candidates.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Listing
+'Delta.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delta.bounded_listing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Levels
+'Radial.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Objective
+'Radial.objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Polar
+'Radial.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.shifted_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+BetaMoment
+'Radial.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.beta_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaugeMoment
+'Radial.section_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Profile
+'Radial.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.radial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Supply
+'Radial.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Weighted
+'Radial.mahler_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.packed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoints
+'Delta.round_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delta.real_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delta.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support
+'Radial.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.inside_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitBody
+'Radial.unit_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.unit_cv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.polar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.unit_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.unit_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tiles
+'Radial.tile_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.tile_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lens
+'Radial.lens_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.lens_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.lens_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeometricPack
+'Radial.positive_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.geometric_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed
+'Radial.signed_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.signed_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.signed_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary
+'Radial.dual_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+HullDet
+'Radial.signed_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scale
+'Radial.small_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConeMoment
+'Radial.cone_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+JoinBody
+'Radial.join_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sections
+'Radial.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reflected
+'Radial.reflected_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.signed_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp
+'Radial.local_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.geometric_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.sharp_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Formulas
+'Radial.mahler_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.kuperberg_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Residue
+'Residue.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerRank
+'Layers.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Expose
+'Layers.exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerVertex
+'Layers.from_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.retained_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid
+'Grid.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.plane_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.unimodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxRank
+'Layers.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary
+'Binary.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ellipsoid
+'Residue.symmetric_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue.parity_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 PASS

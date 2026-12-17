@@ -1,0 +1,91 @@
+\section{Two ways to pass from corners to polyhedra}\label{passage}
+We can always count with multiplicity weights. Counting every vertex with weight one by the second argument requires a condition on inactive rows.
+\subsection{Weighted counts without a slack condition}\label{families}
+Let $P=\{x:Ax\le b\}$ with integral data, $\operatorname{rank} A=n$ and $P_I=\conv(P\cap\Z^n)$. For each nonsingular row basis $B$ let $b_B$ be its right-hand side. For each integer point $x$ compute $m_B(x)$ as in Section~\ref{rounded} for $s=b_B-Bx$ and the map $\Z^n\to\Z^n/B\Z^n$. We use a family $\mathcal B$ of bases whose positive cones of rows have disjoint interiors. For example, triangulate the full-dimensional vertex normal cones with their extreme rays when $P$ is full dimensional. For lower-dimensional inputs a small generic positive perturbation of $b$ preserves the integer points and gives a full-dimensional relaxation when the integer hull is nonempty. The slacks in $m_B$ always use the original integral right-hand sides.
+\begin{theorem}\label{transfer}
+For any such nonempty family put $m_*(x)=\min_{B\in\mathcal B}m_B(x)$. Then
+\[
+ \sum_{x\in P\cap\Z^n}m_*(x)^{-2}\le (3/2)^n n!\kappa_n\Delta ,
+\]
+where $\kappa_n$ denotes unit ball volume. Let $W_n$ denote the supremum of the left side restricted to vertices, divided by $\Delta$, over systems and families. The same definition with only vertices satisfying $m_*(x)=1$ gives $W_n^0$. Then
+\[
+ \lim_{n\to\infty}\frac{(W_n^0)^{1/n}}{\sqrt n}
+ =\lim_{n\to\infty}\frac{W_n^{1/n}}{\sqrt n}
+ =\frac32\sqrt{\frac{2\pi}{e}} .
+\]
+\end{theorem}
+\begin{proof}
+Here the suprema range over the system and the choice of a nonempty admissible family together. To bound the sum, first restrict to a finite subset of feasible lattice points. For each $B$ the slack map is injective into the fiber at $b_B\bmod B\Z^n$. Sum Theorem~\ref{weighted} over bases, bounding a maximum of weights by their sum. The simplices formed by the rows of $B$ and zero have disjoint interiors and lie in $\conv\{\pm a_i\}$. Hence $\sum_B|\det B|\le n!\kappa_n\Delta$ by \cite[Corollary 19]{blu}. Take the supremum over the finite subsets, since the summands are nonnegative. This argument permits ordinary corner reducibility and arbitrarily small inactive slacks.
+
+For the reverse estimate use the selected corners in Lemma~\ref{grid} after the common restriction of Lemma~\ref{layered}. Their normal cones still have disjoint interiors under the invertible change of coordinates. If $B_0$ is the old unimodular active matrix and the columns of $T$ form a basis for the kernel of the check map $H$, then
+\[
+ B=B_0T,\qquad B\Z^n=\ker(HB_0^{-1}).
+\]
+Thus the quotient and the local check map have the same collisions. By Section~\ref{rounded} and the rank argument following it, every successful point has $m_*(x)=1$. The lower estimate for Theorem~\ref{main} therefore applies to $W_n^0\le W_n$. Stirling's formula gives the common limit.
+\end{proof}
+\paragraph{A necessary obstruction.}
+For $M\ge1$ let $B_n(M)$ be the supremum, divided by $\Delta$, of the number of integer hull vertices with $m_*(x)\le M$, using the families of Section~\ref{families}. Theorem~\ref{transfer} gives $W_n^0\le B_n(M)\le M^2(3/2)^n n!\kappa_n$, since each counted vertex contributes at least $1/M^2$. Thus for every $M_n\ge1$ with $\log M_n=o(n)$,
+\[
+ \lim_{n\to\infty}\frac{B_n(M_n)^{1/n}}{\sqrt n}
+ = \frac32\sqrt{\frac{2\pi}{e}} .
+\]
+In particular a strict gap in the lower and upper limits of $C_n^{1/n}/\sqrt n$ would force an infinite subsequence beating this constant by a fixed amount. Along near-extremizers on that subsequence, for some $\epsilon>0$ all but an exponentially small fraction of the vertices must have $m_*(x)>e^{\epsilon n}$ for any one chosen family. Indeed, if $|\V(P_I)|/\Delta\ge(c\sqrt n)^n$ for $c>(3/2)\sqrt{2\pi/e}$, choose $\epsilon>0$ so that $e^{2\epsilon}(3/2)\sqrt{2\pi/e}<c$ and apply the preceding bound with $M=e^{\epsilon n}$. \par Likewise, failure of the $3/2$ conjecture for corners requires high multiplicity and more than $7.5\%$ of columns of order at least ten. Indeed the product cover permits the short-order weights on $n-h$ coordinates and the unrestricted weights on the other $h$. For $h/n\le3/40$ the normalized upper bound is below $(3/2)^n$, since $1.48625^{37}1.679731^3<1.5^{40}$.
+\subsection{From corners to polyhedra}
+Assume $A,b$ are integral and $P$ is full-dimensional, pointed, and each vertex $v$ has exactly $n$ active rows with matrix $B_v$. Put $D_v=|\det B_v|$ and $G_v=\Z^n/B_v\Z^n$. Call the following the slack condition. At every vertex and every inactive row $a^\top y\le b_i$ require
+\begin{equation}\label{slack}
+ b_i-a^\top v\ge (D_v-1)\|a^\top B_v^{-1}\|_\infty.
+\end{equation}
+For a fixed such system this holds after any sufficiently large positive integer dilation, because all inactive slacks are strictly positive and the right side of \eqref{slack} is unchanged. If $2G_v=0$, the sufficient right side $ \|a^\top B_v^{-1}\|_1$ can also be used, by binarity.
+
+\begin{theorem}\label{poly}
+Under \eqref{slack}, $|\vtx P_I|\le1.679731^n n!\kappa_n\Delta(A)$. If also $2G_v=0$ for every vertex, the factor $1.679731^n$ can be replaced by $(5/4)^n$.
+\end{theorem}
+\begin{proof}
+Choose a generic objective uniquely maximizing at a given integer-hull vertex and at a unique LP vertex $v$. This is possible since the nonempty rational integer hull has the same recession cone as $P$ (use integral generators) and the interior of the vertex normal cone is open. In the coordinates $s=B_v(v-y)$, maximizing is minimizing a strictly positive linear combination of the slacks. Dropping inactive rows gives exactly a corner system with target $B_vv$ modulo $B_v\Z^n$ and standard coordinate generators. A minimizing vertex of the corner hull exists since positive sublevel sets are bounded. At such a vertex, $\sum_i s_i\le\prod_i(1+s_i)-1\le D_v-1$. Condition \eqref{slack} therefore ensures feasibility in $P$. Uniqueness for the original objective identifies this point with the given integer-hull vertex. Thus we may sum the corner bounds over $v$.
+
+The simplices formed by zero and each active basis have disjoint interiors by the normal fan. They lie in $K=\conv\{\pm a_i\}$, so $\sum_v D_v\le n!|K|\le n!\kappa_n\Delta(A)$ by \cite[Corollary 19]{blu}. Apply Theorem~\ref{count}.
+\end{proof}
+\subsection{The binary upper bound has the correct exponential base}
+Let $J_n$ be the supremum of $|\vtx P_I|/(n!\kappa_n\Delta(A))$ for the pointed systems satisfying Theorem~\ref{poly} with $2G_v=0$ everywhere. We allow unbounded polyhedra in this definition.
+
+\begin{theorem}
+$\displaystyle\lim_{n\to\infty}J_n^{1/n}=5/4$.
+\end{theorem}
+\begin{proof}
+Only the lower bound remains. We need a construction in which \emph{every} LP vertex meets the binary hypothesis. Fix $d=n-1$, a large $R$, and the lattice polytope $L=\conv(RB_2^d\cap\Z^d)$. By the Knudsen--Mumford--Waterman theorem \cite{kmw}, some integer dilation $hL$ has a regular unimodular triangulation. Choose integer lifting heights $b_z$ inducing it on the lattice points of $hL$. Indeed the strict supporting-plane inequalities admit a rational solution, which can be scaled to integers. Every lattice point occurs since each unimodular simplex has no other lattice points.
+
+Use only the upper rows $z^\top x+a\le b_z$, $z\in hL\cap\Z^d$. This defines a full-dimensional pointed polyhedron, unbounded downwards. Its vertices correspond exactly to full-dimensional lower simplices of the lifting, since a tight set specifies a supporting affine function from below, and full rank is equivalent to affine spanning. All active determinants have magnitude one, and there are $d!h^d|L|$ vertices. The same determinant estimate as in Lemma~\ref{grid} gives $\Delta\le D_n(hR)^d$.
+
+Apply Lemma~\ref{par} to all vertices. Its proof uses only local slacks and global nonnegativity of the active slacks, so it applies unchanged to this pointed polyhedron. We may choose the even dilation $M$ arbitrarily large before the parity restriction. After the substitution the active matrix is $B_vT$ and $2\Z^n\subseteq B_vT\Z^n$ since $B_v$ is unimodular and $T\Z^n$ contains $2\Z^n$. The inactive slacks are multiplied by $M$, while each row product $a^\top T(B_vT)^{-1}=a^\top B_v^{-1}$ is unchanged. Thus \eqref{slack} holds for large $M$ uniformly over all the checks, using $D_v'\le2^r$.
+
+As $R\to\infty$, $|L|/R^d\to\kappa_d$ by the unit-cube argument of Lemma~\ref{grid}. We obtain
+\[
+ J_n\ge\frac{\kappa_d}{n\kappa_nD_n}\frac{E(n,r)}{2^r}.
+\]
+The binomial estimate in the binary benchmark gives the desired lower limit.
+\end{proof}
+
+\paragraph{What remains open.}
+The proof counts every integer-hull vertex through a feasible corner optimum. A short inactive slack can invalidate that step. For arbitrary groups the lower base $3/2$ applies even in the pointed class satisfying \eqref{slack}. Indeed start with the same pointed triangulation above and use Lemma~\ref{layered} in place of Lemma~\ref{par}. Its proof only uses nonnegative slacks, and its explicit objective works also on an unbounded set. Choose $M$ arbitrarily large and divisible by $2^m$. After substitution the active determinants are at most $D$ and all inactive row products are unchanged, so the slack condition holds. The one-sided grid loses only a factor two.
+
+\subsection{Comparison at the continuous scale}
+Each entry bounds the lower or upper limit of the $n$th root of the extremal ratio $|\V(P_I)|/(n!\kappa_n\Delta)$.
+\[
+\begin{array}{lll}
+\text{Systems} & \text{Lower base} & \text{Upper base here}\\ \hline
+\text{Pointed, slack condition, binary groups} & 5/4&5/4\\
+\text{Pointed, slack condition, arbitrary groups} &3/2&1.679731\\
+\text{Unrestricted bounded systems}&3/2&9\pi/4
+\end{array}
+\] The unrestricted upper entry uses symmetric Mahler and divides $9(2\pi)^{3/2}/(8\sqrt e)$ by $\sqrt{2\pi/e}$.
+
+The first two lower bounds allow pointed unbounded systems. The last lower bound comes from the bounded grid.
+\subsection{Why direct products do not settle convergence}
+The general product construction gives $C_{p+q}\ge C_p C_q$. In a block diagonal system a nonsingular full minor has to use precisely the correct number of rows from each block. Thus the determinant parameter multiplies exactly. But the normalized quantity $C_n/\sqrt{n!}$ incurs a loss $\binom{p+q}p^{1/2}$ in this argument.
+
+\paragraph{Why the available inequalities alone cannot settle convergence.}
+Take integers $N_1=4$ and $N_{j+1}=N_j^2$. Give a part of size $k$ a score of $k^{k/2}$, multiplied by $2^k$ if $k$ is one of the $N_j$. Let $a_n$ be the maximum product of scores over partitions of $n$. Concatenation gives supermultiplicativity, and
+\[
+ 1\le a_n^{1/n}/\sqrt n\le2 .
+\]
+The upper bound is attained at each $N_j$. At $n=N_{j+1}-1$ every exceptional part has $2\sqrt k\le2\sqrt{N_j}\le\sqrt n$ for large $j$, so the normalized value is exactly one. This example concerns scalar sequences only.

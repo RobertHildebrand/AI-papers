@@ -111,12 +111,16 @@ r('perturb','Lemma','The finite perturbation criterion','On a finite quotient a 
 r('rank','Corollary','A matrix with 9q² unknowns','In the standard two-dimensional setting the rank test at refinement three uses (3q)² perturbation values. For rational vertex values its bit complexity is polynomial in q and the input bit length.','1691-1711')
 
 r=group('determinant-packing')
-r('packing-linear','Theorem','Theorem 1 · No row-count factor','At fixed dimension, the vertex bound is linear in the largest absolute full minor and uniform in the row count and right-hand side. Lean checks this elementary bound for integral data.','95-99')
-r('packing-enumeration','Theorem','Theorem 8 · Deterministic search','A list of rational shifts gives (C√n)ⁿ Δ poly(L) integer feasibility calls. The same bit bound assumes the single-exponential oracle guarantee of Aggarwal and Morolia.','338-351')
-r('packing-sharp','Theorem','Theorem 2 · Dimension dependence','There are at most (1280√n)ⁿ Δ irreducible points. Section 5 shows the dimension coefficient has logarithm (n/2) log n + O(n).','122-147')
-r('packing-shifts','Theorem','Theorem 6 · One list of shifts','A deterministic list of 2<sup>O(n)</sup> poly(1+b) rational shifts hits every convex body of lattice width at least n/2 containing a translate of the infinity ball of radius 2<sup>−b</sup>, modulo the integer lattice.','272-279')
-r('packing-separation','Theorem','Theorem 10 · Separation from continuous vertices','A parity restriction produces a bounded example in dimension 29 exceeding the continuous benchmark. The asymptotic lower base relative to that benchmark is at least 5/4.','515-525')
-r('packing-flatness','Theorem','Theorem 16 · Counting by feasible lattice points','Among N lattice points of a lattice polytope at most 4nF N<sup>1−1/n</sup> are irreducible, where F bounds flatness through dimension n.','798-804')
-r('packing-balls','Theorem','Theorem 17 · Balls and convex sets','For fixed n the irreducible point count is O<sub>n</sub>(N<sup>(n−1)/(n+1)</sup>) for bounded convex sets. Balls attain the exponent.','849-860')
-r('packing-mixed','Theorem','Theorem 20 · Mixed-integer hulls','With n integer variables in fixed total dimension the count is O(Δ(1+log δ)<sup>n−1</sup>), where δ is the largest absolute full minor of the continuous block.','967-972')
-r('packing-pell','Example','Unbounded counts at determinant two','Two integer variables and one continuous variable allow arbitrarily many mixed hull vertices with Δ equal to two.','1019-1029')
+# The index source button is pinned to the combined draft. Link the revised statements directly.
+def hull(slug,title,body,lines,section,current):
+ link=f'https://github.com/RobertHildebrand/AI-papers/blob/main/determinant-packing/{section}.tex#L{current.replace("-", "-L")}'
+ r('packing-'+slug,'Theorem',title,body+f' <a href="{link}">Current statement</a> · Source links to the earlier draft.',lines)
+hull('linear','Theorem 2 · No row-count factor','The elementary estimate bounds all irreducible points linearly in Δ, uniformly in the right-hand side and number of rows.','95-99','packing','12-39')
+hull('separation','Theorem 5 · Exponential separation','The revised construction lowers the example dimension from 29 to 26 and raises the asymptotic lower base from 5/4 to 3/2.','515-525','layers','3-13')
+hull('sharp','Theorem 4 · Dimension dependence','The universal bound (22.8√n)ⁿ Δ improves to (18.75√n)ⁿ Δ with the symmetric Mahler inequality.','122-147','scale','45-59')
+hull('enumeration','Theorem 21 · Deterministic search','Listing irreducible points and labeling vertices takes 2<sup>O(n)</sup>(1 + min{N, n<sup>n/2</sup> Δ}) poly(L) feasibility calls. The corresponding bit estimate assumes fast feasibility.','338-351','search','243-277')
+hull('shifts','Theorem 18 · One list of shifts','For every convex body of lattice width at least n/2 containing a translate of the infinity ball of radius 2<sup>−b</sup>, one of 2<sup>O(n)</sup> poly(1+b) prescribed rational shifts of the integer lattice hits the body.','272-279','search','146-153')
+hull('flatness','Theorem 22 · Counting by feasible lattice points','Among N lattice points of a lattice polytope at most 4nF N<sup>1−1/n</sup> are irreducible, where F bounds flatness through dimension n.','798-804','convex','8-43')
+hull('balls','Theorem 23 · Balls and convex sets','In fixed dimension n ≥ 2 the irreducible point count is O<sub>n</sub>(N<sup>(n−1)/(n+1)</sup>) for bounded convex sets. Balls attain the exponent.','849-860','convex','62-72')
+r('packing-mixed','Theorem','Archived combined draft · Theorem 20 · Mixed-integer hulls','With n integer variables in fixed total dimension the count is O(Δ(1+log δ)<sup>n−1</sup>), where δ is the largest absolute full minor of the continuous block.','967-972')
+r('packing-pell','Example','Archived combined draft · Unbounded counts at determinant two','Two integer variables and one continuous variable allow arbitrarily many mixed hull vertices with Δ equal to two.','1019-1029')

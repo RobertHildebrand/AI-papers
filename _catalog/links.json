@@ -58,5 +58,15 @@
       "https://github.com/RobertHildebrand/AI-papers/blob/main/slope-theorem/lean/README.md",
       "Lean · proof scope"
     ]
+  ],
+  "determinant-packing": [
+    [
+      "determinant-packing/PureHulls-Lean8.zip",
+      "Source and checks · ZIP"
+    ],
+    [
+      "https://github.com/RobertHildebrand/AI-papers/blob/main/determinant-packing/lean/COVERAGE.md",
+      "Lean coverage"
+    ]
   ]
 }

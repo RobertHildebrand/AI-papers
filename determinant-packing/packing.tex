@@ -1,0 +1,140 @@
+\section{Packing objectives}\label{packing}
+\subsection{The lattice separation test}
+\input{geometry}
+Write $a_i^\top$ for row $i$. In the pure problem round $b$ down entrywise, preserving $S$. Every extreme point of $\conv S$ lies in its generating set and cannot be a nontrivial midpoint. To exploit this fact we first use boxes, for which all volumes are products of lengths. The sharper argument then replaces each box by a weight that depends on the distance of an objective from the boundary of the signed row hull.
+
+Write $s_i(x)=b_i-a_i^\top x$, $h_i(x)=1+s_i(x)$ and $r_i(x)=a_i/h_i(x)$. Let $B_x$ have as rows $n$ of the normalized rows maximizing the absolute determinant $D_x$. By replacing one row at a time in the determinant, every normalized row is a combination of the chosen rows with coefficients of absolute value at most one. In particular,
+\begin{equation}\label{control}
+ |a_i^\top u|\le h_i(x)\|B_x u\|_1.
+\end{equation}
+If $x\in X$ and $u\in\Z^n$ has $\|B_xu\|_1<1$, then $|a_i^\top u|<1+s_i(x)$, so $|a_i^\top u|\le s_i(x)$ by integrality. This forces $u=0$. This separation statement applies to the difference of \emph{any} two distinct lattice points, using one fixed $B_x$.
+
+\begin{theorem}[Elementary determinant bound]\label{lean}
+Put $r=1/(2n+2)$, $R=5n$ and $M=((R+1)/r)^n$. Then
+\[
+ |\V(\conv S)|\le |X|\le M(4n)^n r^{-n}\Delta .
+\]
+\end{theorem}
+\begin{proof}
+The body $\{u:\|B_xu\|_\infty\le r\}$ contains no nonzero lattice point since $nr<1$. Its volume is $(2r)^n/D_x$, so Minkowski's theorem gives $D_x\ge r^n$. Associate to $x$ the parallelotope $Q_x=B_x^\top[1,2]^n$ of volume $D_x$.
+
+If $c\in Q_x$, write $c=\sum_{i\in I_x}t_i r_i(x)$ with $1\le t_i\le2$. For $y\in P$,
+\begin{equation}\label{gap}
+ c^\top(y-x)=\sum_{i\in I_x}t_i\frac{s_i(x)-s_i(y)}{h_i(x)}\le2n.
+\end{equation}
+If $c^\top(x-y)\le2n$, rearranging gives $\sum_{i\in I_x}s_i(y)/h_i(x)\le4n$, hence $\|B_x(y-x)\|_1\le5n$. In particular this holds whenever $c\in Q_y$ as well, by applying \eqref{gap} at $y$. Fix just one $x$ with $c\in Q_x$. All transformed points $B_x(y-x)$ for which $c\in Q_y$ belong to $[-R,R]^n$. Cubes of radius $r$ around them are disjoint by the separation statement since $2nr<1$. They lie in $[-R-1,R+1]^n$. Thus the multiplicity is at most $M$.
+
+Let $B$ be an unnormalized row basis with $|\det B|=\Delta$. The same determinant replacement argument yields $Q_x\subset B^\top[-2n,2n]^n$. For any finite $F\subset X$, integrating multiplicity yields
+\[
+ |F|r^n\le\sum_{x\in F}D_x\le M(4n)^n\Delta .
+\]
+This also establishes finiteness.
+\end{proof}
+
+\paragraph{A variant with cross-polytopes.}
+One can also use $D_x\ge1/n!$, which follows by putting the open $\ell_1$ unit ball in the same Minkowski argument. Once $B_x$ is fixed, every pair is already separated by one in the transformed $\ell_1$ norm. The differences lie in the ball of radius $5n$ by \eqref{gap}. Packing disjoint open balls of radius $1/2$ bounds the multiplicity by $(1+10n)^n$. The cube version in Theorem~\ref{lean} instead makes every volume calculation a product of interval lengths. Neither argument assumes a normalized objective exposes the point, or that a point has any exactly tight rows.
+
+\subsection{Counting by weighted packing}\label{weights}
+Let $K=\conv\{\pm a_i\}_i$. Although the number of rows can be arbitrarily large, the signed row hull satisfies $|K|\le\kappa_n\Delta$ by \cite[Corollary 19]{blu}. Indeed its largest absolute determinant is $\Delta$ by multilinearity. The idea is to give each irreducible point a weight function supported in $K$. A lower bound on the integral of each function and an upper bound on their sum will give the count.
+
+\begin{theorem}[Weighted determinant bound]\label{sharp}
+For $n=1$ we have $|X|\le2$ directly. For $n\ge2$ define
+\[
+ g_n=\sum_{j=0}^n\frac{(j+1)2^j\binom nj}{\binom{n+j}j}.
+\]
+With the symmetric Mahler bound \cite{mahler},
+\[
+ \boxed{|\V(P_I)|\le |X|\le (n!)^2\kappa_n^2 g_n |K|
+ \le (n!)^2\kappa_n^3g_n\Delta\le (18.75\sqrt n)^n\Delta.}
+\]
+Using only Kuperberg's volume product estimate \cite{kup} in place of symmetric Mahler gives
+\[
+ |X|\le 4^n\binom{2n}{n}^{\!2}g_n\Delta/\kappa_n\le(22.8\sqrt n)^n\Delta .
+\]
+These bounds also hold for unbounded polyhedra.
+\end{theorem}
+\begin{proof}
+Write $|\,\cdot\,|$ for volume on bodies and cardinality on finite sets. For a body $B$ containing zero let $B^\circ=\{v:\sup_{b\in B}b^\top v\le1\}$. Suppose every origin-symmetric convex body in dimension $n$ satisfies $|B||B^\circ|\ge M_n$. For each $x\in X$ put
+\[
+ s_i=b_i-a_i^\top x,\quad L_x=\conv\bigl(\{0\}\cup\{a_i/(1+s_i)\}_i\bigr),
+ \quad H_x=\conv(L_x\cup(-L_x)),\quad U_x=H_x^\circ .
+\]
+If $u\in\Z^n\cap\operatorname{int}U_x$, integrality gives $|a_i^\top u|<1+s_i$, hence $x\pm u\in S$ and $u=0$. Minkowski gives $|U_x|\le2^n$. The Rogers--Shephard reflected-hull inequality \cite{rsh} gives $|H_x|\le 2^n|L_x|$, since $0\in L_x$. We give the verified slicing argument in Appendix~\ref{verification}. Hence $|L_x||U_x|\ge 2^{-n}M_n$.
+
+\paragraph{How much weight does one point supply?}
+We need a lower bound on the mass assigned to each $x$ and an upper bound on the mass received by each objective. The intersection below lets us estimate both using polar bodies.
+Define $C_x(c)=(L_x-c)\cap(c-L_x)$ and $w_x(c)=|U_x||C_x(c)|$. Under $(c,d)\mapsto(c+d,c-d)$ the absolute Jacobian is $2^n$, so
+\[
+ \int_{\R^n} w_x(c)\,dc=2^{-n}|U_x||L_x|^2
+ \ge \frac{M_n^2}{16^n}.
+\]
+The weight is supported on $L_x$. At a fixed objective we retain only points with positive weight, for which $C_x(c)$ is a full-dimensional origin-symmetric convex body.
+
+\paragraph{Translation by a polar vector.}
+Fix a finite $F\subset X$ and $c$ with some positive weight. Retain only points of positive weight at $c$. Write $r=\|c\|_K\in[0,1]$ for the gauge of the signed row hull. Choose $u\in K^\circ$ with $c^\top u=r$. For every retained $x$, all $y\in P$ and all $\ell\in L_x$ we have
+\[
+ \ell^\top(y-x+u)\le1.
+\]
+Indeed $a_i^\top(y-x)\le s_i$ and $a_i^\top u\le1$. The same $u$ works for all rows and all points. This is where the extra unit in the normalization pays off. We translate a set of differences, so the vector $u$ need not be integral.
+
+We need the objective only on lattice points. Taking $\ell=c$ shows that
+\[
+ c^\top x\le h:=\sup_{y\in S}c^\top y\le c^\top x+1-r.
+\]
+Thus $h$ is finite even if $P$ is unbounded, and
+$t_x=1-r+c^\top x-h\in[0,1-r]$. Write $q(z)$ for the number of retained points with $t_y\ge z$. Fix $x$ and $0\le z\le t_x$. With $C=C_x(c)$, applying the translated inequality to $c\pm d$ for $d\in C$ gives
+\[
+ |d^\top(y-x+u)|\le1-r+t_x-t_y\le1-r+t_x-z
+ \quad(t_y\ge z).
+\]
+Since $d=((c+d)-(c-d))/2\in H_x$, we have $U_x\subset C^\circ$. At the $q(z)$ centers $y-x+u$ place translates of $\operatorname{int}(U_x/2)$. They are disjoint because distinct centers differ by a nonzero lattice vector and $\operatorname{int} U_x$ contains none, and all fit in $(3/2-r+t_x-z)C^\circ$. Comparing volumes and using Blaschke--Santal\'o gives, for $b_r=3-2r$,
+\[
+ q(z)w_x(c)\le(b_r+2(t_x-z))^n|C||C^\circ|
+ \le b_r^n\kappa_n^2\exp\bigl(2n(t_x-z)/b_r\bigr).
+\]
+
+\paragraph{Nested upper sets.}
+Put $\lambda=2n/b_r$. Multiply by $e^{-\lambda(t_x-z)}$, sum over $t_x\ge z$ and cancel $q(z)$ when positive. Thus
+\[
+ \sum_{t_x\ge z} w_x(c)e^{-\lambda(t_x-z)}\le b_r^n\kappa_n^2 .
+\]
+Here is a finite way to remove the exponential weights. Set $C=b_r^n\kappa_n^2$ and $T=1-r$. Start at threshold zero and raise it through the distinct heights in increasing order. At each height freeze the terms that reach their original weights. Between successive thresholds $a\le b$, the unfrozen sum at $b$ is at most $C$, and their sum at $a$ was $e^{-\lambda(b-a)}$ times their sum at $b$. The increase is at most
+\[
+ C(1-e^{-\lambda(b-a)})\le C\lambda(b-a).
+\]
+The starting sum is at most $C$. All terms are frozen by $T$, so their final sum is at most $C(1+\lambda T)$. This also covers ties and zero heights.
+
+\paragraph{Radial integration.}
+The objectives of gauge at most $r$ have volume $r^n|K|$. Consequently
+\[
+ \frac{|F| M_n^2}{16^n}\le |K|\kappa_n^2 g_n,\qquad
+ g_n=n\int_0^1 r^{n-1}\bigl[b_r^n+2n(1-r)b_r^{n-1}\bigr]\,dr .
+\]
+To see the finite sum directly, set $u=1-r$. The bracket in the integral is the derivative of $u(1+2u)^n$ with respect to $u$. Hence the coefficient of $u^j$ is $(j+1)2^j\binom nj$. The average of $u^j$ over $K$ is $1/\binom{n+j}{j}$. Indeed the case $j=0$ is immediate, and for $j\ge1$ integration over the gauge sublevel sets gives
+\[
+ \frac1{|K|}\int_K (1-\|c\|_K)^j\,dc
+ =j\int_0^1 s^n(1-s)^{j-1}\,ds=\frac{n!j!}{(n+j)!}.
+\]
+The last identity follows by integration by parts. Multiplying the coefficients by these averages gives the stated sum. The bound holds for every finite $F$. Substitute $M_n=4^n/n!$ from \cite{mahler} or $M_n=2^n\kappa_n^2/\binom{2n}{n}$ from \cite{kup}. This proves the two formulas. We check the numerical bounds next.
+\end{proof}
+\subsection{Evaluating the two constants}
+The maximum of $r(3-2r)$ on $[0,1]$ is $9/8$, attained at $r=3/4$. Integrating over a small fixed interval about $3/4$ and then shrinking the interval gives $\liminf g_n^{1/n}\ge 9/8$ by continuity. Conversely $2(1-r)\le b_r\le3$, so $g_n\le3n(n+1)(9/8)^{n-1}$. This proves the limit. Without the translation, $b_r$ would be $3$ at every radius. Thus the translation saves a factor $(8/3)^{n+o(n)}$ in the counting bound.
+
+For $2\le n<100$, \texttt{check\_radial.py} squares the two estimates and checks them by rational arithmetic using alternating bounds for $\pi$ from Machin's formula. In dimension one $|X|\le2$. For $n\ge100$ use $\binom{2n}{n}\le4^n/\sqrt{3n+1}$ by induction and the Stirling estimates
+\[
+ n!\le\sqrt{2\pi n}(n/e)^n e^{1/(12n)},\qquad
+ \frac{e^{-1/(6n)}}{\sqrt{\pi n}}\le
+ \frac{\kappa_n}{(2\pi e/n)^{n/2}}\le\frac1{\sqrt{\pi n}}.
+\]
+For $g_n$ the expansion uses $n\int_0^1 r^{n-1}(1-r)^j\,dr=1/\binom{n+j}j$. Let $a_n$ denote the coefficient of $\Delta$ in either formula. Then $a_n^{1/n}/\sqrt n$ tends respectively to
+\[
+ b_{\rm M}=\frac{9(2\pi)^{3/2}}{8\sqrt e},\qquad
+ b_{\rm K}=\frac{72}{\sqrt{2\pi e}}.
+\]
+For the corresponding $b$, the ratio $a_n/(b\sqrt n)^n$ is at most
+\[
+ \frac83 n(n+1)e^{1/(6n)}
+ \max\left\{\frac{2}{\sqrt{\pi n}},\frac{\sqrt{\pi n}}{3n+1}\right\}
+ \le 4 n^{3/2}.
+\]
+The $n$th root of the last expression decreases for $n\ge100$ and is below $1.09$. This proves the uniform constants. Figure~\ref{fig:bases} plots the exact formulas.

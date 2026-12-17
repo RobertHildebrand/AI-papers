@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[scale=3.5]
+\filldraw[draw=SeriesBlue,fill=SeriesBlue!7,thick] (0,0)--(1,0)--(0,1)--cycle;
+\filldraw[draw=Sea,fill=Sea!24,thick] (1/6,1/6)--(2/3,1/6)--(1/6,2/3)--cycle;
+\fill[Rust] (1/3,1/3) circle (.022) node[right=2pt] {$p$};
+\node at (.26,.48) {$E_x$};
+\node at (.075,.65) {$L$};
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$e_1$};
+\node[left] at (0,1) {$e_2$};
+\end{scope}
+\draw[edge] (4.25,1.8)--node[above] {$c=p$} (5.95,1.8);
+\begin{scope}[shift={(10,3.5)},scale=.87]
+\fill[SeriesBlue!6] (-4,-4) rectangle (0,0);
+\fill[Sea!20] (-3,0)--(0,0)--(0,-3)--cycle;
+\draw[SeriesBlue,thick] (-4.25,0)--(0,0)--(0,-4.25);
+\draw[Sea,thick] (-3,0)--(0,-3);
+\foreach \i in {0,...,4}\foreach \j in {0,...,4}{
+\ifnum\numexpr\i+\j\relax<4 \fill[Sea] (-\i,-\j) circle (2.3pt);
+\else \fill[SeriesText!50] (-\i,-\j) circle (1.4pt);\fi}
+\fill[Rust] (0,0) circle (2.8pt) node[right] {$x=0$};
+\node[above] at (-3,0) {$(-3,0)$};
+\node[right] at (0,-3) {$(0,-3)$};
+\end{scope}
+\end{tikzpicture}
+\caption{From an objective to a short list. For $P=\R^2_{\le0}$ and $x=0$, the normalized row hull $L$ is a triangle with Santal\'o point $p=(1/3,1/3)$. The smaller triangle is $E_x$. Choosing $c=p$ cuts out the cap $y_1+y_2\ge-3$ on the right. Its ten lattice points include $x$.}
+\label{fig:objective}
+\end{figure}
