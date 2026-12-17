@@ -1,0 +1,1054 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\nf}{n_{\mathrm f}}
+
+
+\tikzset{
+  fc/.style={font=\small, align=center},
+  proc/.style={fc, rectangle, draw, rounded corners=2pt, minimum height=8mm, inner sep=4pt},
+  dec/.style={fc, diamond, draw, aspect=2.4, inner sep=1.5pt},
+  term/.style={fc, rectangle, draw, rounded corners=4mm, minimum height=8mm, inner sep=5pt},
+  arr/.style={-{Stealth[length=2mm]}, semithick}
+}
+
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfauthor={Robert Hildebrand},pdfkeywords={lot streaming, hybrid flow shops, scheduling, makespan, computational complexity},pdftitle={Lot streaming in a 1+m hybrid flow shop: convexity, integer deadlines, and the complexity of multiple products}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Applied optimization}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Preprint / Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Preprint}\hfill December 17, 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Lot streaming in a $1+m$ hybrid flow shop:\\convexity, integer deadlines, and the complexity of multiple products\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand \textperiodcentered{} OpenAI Codex\par}\vspace{3pt}
+{\footnotesize\color{SeriesText}Robert Hildebrand directed the research. OpenAI Codex assisted with the manuscript, proofs and Lean formalization.\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace lot streaming, hybrid flow shops, scheduling, makespan, computational complexity\par}
+\endgroup
+\vspace{5pt}
+\noindent{\small\href{https://github.com/RobertHildebrand/AI-papers/tree/main/lot-streaming/lean}{Lean proofs}\quad$\cdot$\quad
+\href{https://github.com/RobertHildebrand/AI-papers/tree/main/lot-streaming}{Code and data}\quad$\cdot$\quad
+\hyperref[sec:formal]{Verification scope}\par}
+
+\begin{abstract}
+How many items can reach a deadline? Grouping the final sublots by machine
+gives a capacity bound that a cyclic assignment attains. For one product and real
+sizes this yields a closed form and proves the convexity conjecture of Singh,
+Sarin and Cheng \cite{SSC24}. For integer sizes, a single backward pass tests a
+deadline for \emph{all} allowed sublot counts. We prove unimodality of the
+padded objective and obtain an exact $O(N\log(1+aU))$ algorithm in integer
+operations for $N=\min\{U,\bar n\}$ and $p=a/D$, $t=b/D$. The additive
+integrality gap is strictly less than $p$, with best possible universal
+coefficient. For several products, even real splitting leaves the problem
+NP-hard on two second-stage machines and strongly NP-hard when their number
+is part of the input.
+\end{abstract}
+
+\section{Introduction}
+
+A lot of $U$ identical items is processed first on a single machine (stage~1, one time unit per
+item) and then on one of $m$ identical parallel machines (stage~2, $p$ time units per item). The
+lot may be split into sublots. After a sublot finishes on the stage-1 machine a removal time $t$
+is incurred, and the sublot is then available for stage~2, where it is processed without
+interruption on one machine. The decisions are the number of sublots, their sizes, and their
+stage-2 machines; the objective is the makespan. An instance consists of the four numbers
+$(U,m,p,t)$, possibly with a cap $\bar n$ on the number of sublots.
+
+\paragraph{What improves on prior work?}
+Singh, Sarin and Cheng \cite{SSC24} show that for a fixed number $n$ of sublots and real-valued sizes,
+the optimal sizes solve a linear recurrence and the sublots rotate over the machines
+(their Theorem~1). They find the best $n$ by a linear search, state as a conjecture that the
+makespan is convex in $n$, and handle integer sizes by a branch-and-bound heuristic. The
+case $m=2$ is in~\cite{CSS16}.
+
+We prove their convexity conjecture on the no-wait range and give a
+stopping rule. For real sizes, each additional count costs a constant
+number of arithmetic operations. For integer sizes, we replace the
+heuristic with an exact algorithm. A single deadline test covers every
+allowed count, so we can certify optimality by showing that a schedule
+fits and that one tick less is impossible. For example, with
+$(U,m,p,t)=(1000,5,5,0.2)$ and at most 500 sublots, the heuristic in
+\cite{SSC24} stopped at 1051.2. We certify 1037.6 using 163 sublots.
+
+On the 90 integer instances of~\cite{SSC24}, the median solve time was
+$17.7$ microseconds. Sharing the search across counts gave a median
+$2.31\times$ speedup over our own count-by-count exact implementation
+(Section~\ref{sec:num}). We compare solution quality with the published
+heuristic and measure running times locally.
+
+\paragraph{Prior work and scope.}
+There are three distinct precedents. Liu~\cite{Liu08} studied the reverse
+machine layout. Zhang, Liu and Linn~\cite{ZLL} treated integer sizes in
+that layout, solving an equal-size variant and developing heuristics for
+general sizes. Alfieri, Glass and van de Velde~\cite{AGV} gave a cubic
+dynamic program for discrete two-machine streaming with attached setups.
+These results make it important to specify both the placement of the setup
+and the number of parallel machines. Here the single first machine pays
+$t$ on every sublot, and the second stage can have any number of identical
+machines. The contribution for real sizes is the proof over arbitrary
+assignments, the convexity result and the quantitative bounds. For integers
+it is the exact deadline test with free sizes and free assignments.
+
+Cheng and Sarin~\cite{CS13} already considered multiple lots in a $1+2$
+shop and developed mathematical programming heuristics. The result in
+Section~\ref{sec:map} concerns the restrictive case of one unit per product,
+one common removal time and arbitrary real splitting. We found no earlier
+proof for these precise restrictions in the literature reviewed. This
+assessment is limited by access to some abstracts and by the range of
+terminology used for splitting and batching.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{lot_streaming_schedules.pdf}
+\caption{An example with $U=50$ items, $m=3$ machines, $p=2$ and $t=2$; sublots are numbered in
+the order in which stage~1 processes them. (a) The optimal schedule with real-valued sizes
+(Theorem~\ref{thm:fixedn}) uses $\nf=7$ sublots, rotates over the machines, and has makespan $65.1$.
+(b) An optimal schedule with integer sizes has sizes $15,13,9,7,4,2$ and makespan
+$66.0$, within $p$ of (a) as Theorem~\ref{thm:gap} guarantees. (c) Optimal makespan for each number
+of sublots: $M_n$ for real sizes, defined up to $\nf$, and $U+kt+\eta_k$ for integer sizes.}
+\label{fig:example}
+\end{figure}
+
+Figure~\ref{fig:example} shows what optimal schedules look like on a small example.
+
+\paragraph{Results.} Write $M_n$ for the optimal makespan with exactly $n$ sublots and real sizes.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{A window inequality} (Lemma~\ref{lem:window}) bounds what the last $i$ sublots can
+hold in any schedule. It yields the lower bound and the optimal schedule of \cite{SSC24}, Theorem~1,
+for all assignments at once (Theorem~\ref{thm:fixedn}).
+\item \emph{Closed form.} With $\alpha_0=1$, $\alpha_i=\frac1p\sum_{j=\max(0,i-m)}^{i-1}\alpha_j$ and
+$P_n=\sum_{i=1}^{n}\alpha_i$,
+\[
+M_n = U+nt+y_n,\qquad y_1=pU,\qquad y_{n+1}=\frac{P_n}{P_{n+1}}\,(y_n-t),
+\]
+and the no-wait formula applies exactly when $y_n\ge 0$ (Proposition~\ref{prop:rec}).
+\item \emph{Convexity and the optimal number of sublots.} $M_n$ is nonincreasing and convex on the
+range of the no-wait formula $\{1,\dots,\nf\}$, and $M_{\nf}$ is the optimum over all schedules
+(Theorem~\ref{thm:convex}). This settles the conjecture of \cite{SSC24} and gives a stopping rule for their linear
+search by computing $\nf$.
+\item \emph{Integer sizes.} One backward pass tests all permitted counts at a
+fixed deadline. The padded objective is unimodal (Theorem~\ref{thm:deadline}),
+and a single bisection finds the optimum.
+\item \emph{Integrality gap.} The integer optimum differs from the continuous optimum by less than $p$,
+the stage-2 time of one item, and one pass gives a schedule within $p$ of optimal
+(Theorem~\ref{thm:gap}).
+\item \emph{How many sublots.} Bounds on $\nf$ and on the loss from using only $n$ sublots in each
+of the regimes $m>p$, $m=p$, $m<p$; for $p\ne m$, $O(m\log(1/\varepsilon))$ sublots give a
+$(1+\varepsilon)$-approximation (Proposition~\ref{prop:count}).
+\item \emph{Where hardness begins.} With several products that differ in stage-2 time and integer
+sublots, the problem is NP-hard for $m=2$ and strongly NP-hard for general $m$
+(Theorem~\ref{prop:hard}). The same hardness holds for real sizes, and the structure of the
+single-lot optimum no longer holds. Section~\ref{sec:map} collects what is known and what is open.
+\item \emph{Certificates.} Section~\ref{sec:num} gives exact checks for the
+90 published parameter combinations, with and without the published cap.
+\end{enumerate}
+Section~\ref{sec:formal} connects the proofs to the Lean development.
+
+\section{Model and notation}\label{sec:model}
+
+Fix a schedule with $n$ sublots. We index sublots \emph{from the end}: sublot~1 is the last one
+processed in stage~1, sublot~$n$ the first. Let $s_i\ge 0$ be the size of sublot~$i$, so
+$\sum_i s_i=U$, and let $S_i=s_1+\dots+s_i$ with $S_0=0$. Stage~1 may be assumed to run without
+idle time (removing idle time only makes sublots available earlier), so it ends at
+\[
+T=U+nt ,
+\]
+and sublot~$i$ becomes available for stage~2 at time $a_i=T-\sum_{j<i}(s_j+t)$. Let $M$ be the
+makespan. We call
+\[
+y=M-T\ \ (\ge 0)\qquad\text{and}\qquad W_i=M-a_i=y+S_{i-1}+(i-1)t
+\]
+the \emph{tail} and the \emph{window} of sublot~$i$: all stage-2 processing of sublot~$i$ lies in
+the last $W_i$ time units before $M$. Note $0\le W_1\le W_2\le\dots\le W_n$.
+
+Throughout, $p>0$, $t>0$ and $m\ge 1$. Define
+\begin{equation}\label{eq:alpha}
+\alpha_0=1,\qquad \alpha_i=\frac1p\sum_{j=\max(0,\,i-m)}^{i-1}\alpha_j\ \ (i\ge1),\qquad
+P_n=\sum_{i=1}^{n}\alpha_i,\qquad Q_n=\sum_{i=1}^{n-1}P_i ,
+\end{equation}
+so $P_0=Q_1=0$. For $n\le m$ one has $1+P_n=\rho^{\,n}$ with $\rho=(p+1)/p$.
+
+\paragraph{Why loads suffice.}
+For a given stage-1 order, pack each machine backward from the deadline,
+placing the latest release last. A sublot starts at the deadline less the
+processing of its machine suffix. Thus every suffix fitting its release
+window suffices. Necessity holds even for a different processing order,
+since the jobs in the suffix are disjoint and all released no earlier than
+the first release in that suffix. This equivalence is proved in
+\texttt{Temporal.suffix} using explicit start times.
+
+\section{A fixed number of sublots}
+
+\begin{lemma}[Window inequality]\label{lem:window}
+In every schedule with $n$ sublots, for every $1\le i\le n$,
+\[
+p\,S_i\ \le\ \sum_{l=\max(1,\,i-m+1)}^{i} W_l .
+\]
+\end{lemma}
+\begin{proof}
+Consider the sublots $1,\dots,i$ and group them by stage-2 machine. On a machine that receives at
+least one of them, let $l$ be the largest index it receives. Every sublot of the group on this
+machine has index at most $l$, hence becomes available no earlier than $a_l$, so all of their
+processing lies in an interval of length $W_l$; their total size is therefore at most $W_l/p$.
+Summing over machines, $pS_i\le\sum_{l\in L}W_l$, where $L\subseteq\{1,\dots,i\}$ has at most
+$\min(i,m)$ elements. Since the $W_l$ are nonnegative and nondecreasing, the sum is at most that
+of the $\min(i,m)$ largest windows.
+\end{proof}
+
+\begin{lemma}\label{lem:sigma}
+For $y\in\mathbb R$ define $\sigma_0(y)=0$ and, for $i\ge1$,
+$p\,\sigma_i(y)=\sum_{l=\max(1,i-m+1)}^{i}\bigl(y+\sigma_{l-1}(y)+(l-1)t\bigr)$. Then
+\[
+\sigma_i(y)-\sigma_{i-1}(y)=\alpha_i\,y+t\,P_{i-1}\qquad\text{and}\qquad \sigma_n(y)=P_n\,y+t\,Q_n .
+\]
+\end{lemma}
+\begin{proof}
+Let $d_i=\sigma_i-\sigma_{i-1}$ and $w_l=y+\sigma_{l-1}+(l-1)t$. Subtracting consecutive defining
+equations gives $p\,d_i=w_i-w_{i-m}$ for $i>m$ and $p\,d_i=w_i$ for $i\le m$. Put $u_0=y$ and
+$u_j=d_j+t$ for $j\ge1$; then $w_i=\sum_{j=0}^{i-1}u_j$, and in both cases
+\[
+u_i=t+\frac1p\sum_{j=\max(0,i-m)}^{i-1}u_j\qquad(i\ge1).
+\]
+This is a linear, shift-invariant recurrence driven by the input $y$ at index $0$ and $t$ at every
+index $k\ge1$. Its response to a unit input at index $0$ is $(\alpha_i)$, and to a unit input at
+index $k$ it is $(\alpha_{i-k})_{i\ge k}$. By superposition,
+$u_i=\alpha_i y+t\sum_{k=1}^{i}\alpha_{i-k}=\alpha_i y+t\,(1+P_{i-1})$, which is the first claim.
+Summing over $i$ gives the second.
+\end{proof}
+
+\begin{theorem}[Fixed $n$, real sizes]\label{thm:fixedn}
+Let $y_n=(U-tQ_n)/P_n$ and $M_n=U+nt+y_n$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Every schedule with $n$ sublots, under any assignment of sublots to machines, has makespan
+at least $M_n$.
+\item If $y_n\ge0$, the sizes $s_i=\alpha_i\,y_n+t\,P_{i-1}$ with sublot $i$ on machine
+$((i-1)\bmod m)+1$ and every sublot started on arrival form a schedule with makespan $M_n$. In it
+no sublot waits, and no machine is idle between its first sublot and $M_n$.
+\item These sizes satisfy $p\,s_1=y_n$, $s_i=\rho\,s_{i-1}+t/p$ for $2\le i\le\min(m,n)$ and
+$s_i=(s_{i-1}+\dots+s_{i-m})/p+mt/p$ for $i>m$, which are the equations of \cite{SSC24}, Theorem~1.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let $y$ be the tail of the schedule. We show $S_i\le\sigma_i(y)$ by induction on $i$. If
+$S_{l-1}\le\sigma_{l-1}(y)$ for all $l\le i$, then $W_l\le y+\sigma_{l-1}(y)+(l-1)t$, and
+Lemma~\ref{lem:window} gives $pS_i\le p\,\sigma_i(y)$. Hence $U=S_n\le\sigma_n(y)=P_ny+tQ_n$ by
+Lemma~\ref{lem:sigma}, and since $P_n>0$ this is $y\ge y_n$.
+
+(b) The sizes are nonnegative and sum to $\sigma_n(y_n)=U$. With $M=T+y_n$ the windows are
+$w_i=y_n+\sigma_{i-1}+(i-1)t$, and from the proof of Lemma~\ref{lem:sigma}, $p\,s_i=w_i$ for
+$i\le m$ and $p\,s_i=w_i-w_{i-m}$ for $i>m$. So sublot $i$, started on arrival, ends exactly when
+sublot $i-m$ (the next one on the same machine) arrives, or at time $M$ if $i\le m$.
+
+(c) For $i\le m$, $p(s_i-s_{i-1})=w_i-w_{i-1}=s_{i-1}+t$. For $i>m$,
+$p\,s_i=w_i-w_{i-m}=\sum_{j=i-m}^{i-1}(s_j+t)$.
+\end{proof}
+
+\begin{remark}
+Part (a) needs no assumption on $y_n$; when $y_n<0$ it is weaker than the trivial bound $M\ge T$,
+and the equations of part (c) then have a negative solution. Theorem~1 of \cite{SSC24} is stated without
+the hypothesis $y_n\ge0$ (equivalently $s_1\ge0$), which it requires.
+\end{remark}
+
+\section{The number of sublots}
+
+\begin{proposition}\label{prop:rec}
+For all $n\ge1$,
+\[
+y_1=pU,\qquad y_{n+1}=\frac{P_n}{P_{n+1}}\,(y_n-t),\qquad
+M_{n+1}-M_n=\frac{\alpha_{n+1}}{P_{n+1}}\,(t-y_n).
+\]
+Consequently there is a largest $n$ with $y_n\ge0$, denoted $\nf$; one has $\nf\le 1+pU/t$,
+$y_n\ge t$ for $n<\nf$, $0\le y_{\nf}<t$, and $y_n<0$ for $n>\nf$. Moreover
+$M_1>M_2>\dots>M_{\nf-1}\ge M_{\nf}$, with equality in the last step only if $y_{\nf}=0$.
+\end{proposition}
+\begin{proof}
+$P_1=1/p$ and $Q_1=0$ give $y_1=pU$. Since $Q_{n+1}=Q_n+P_n$ and $U-tQ_n=P_ny_n$, we get
+$P_{n+1}y_{n+1}=P_n(y_n-t)$. Then
+$M_{n+1}-M_n=t+y_{n+1}-y_n=(t-y_n)(1-P_n/P_{n+1})$. The recursion shows $y_{n+1}\ge0$ if and only
+if $y_n\ge t$, and $y_{n+1}\le y_n-t$ whenever $y_n\ge t$, which gives the statements about $\nf$.
+For $n<\nf$ we have $y_n\ge t$, so $M_{n+1}\le M_n$, with equality only if $y_n=t$, that is
+$y_{n+1}=0$, which forces $n+1=\nf$.
+\end{proof}
+
+In words, another sublot preserves the no-wait formula, and does not hurt, exactly when the stage-2 time $p\,s_1$ of
+the current last sublot is at least the removal time $t$.
+
+\begin{lemma}[Log-concavity]\label{lem:logc}
+$P_{n-1}P_{n+1}\le P_n^{2}$ for all $n\ge2$.
+\end{lemma}
+\begin{proof}
+Let $r_n=P_n/P_{n-1}$ for $n\ge2$; we show $r_{n+1}\le r_n$ by strong induction on $n$.
+\emph{Case $n<m$.} Then $P_k=\rho^{k}-1$ for $k\le n+1$ and
+$r_k=\rho+(\rho-1)/(\rho^{k-1}-1)$ is decreasing in $k$.
+\emph{Case $n\ge m$.} For $k>m$, \eqref{eq:alpha} reads $\alpha_k=(P_{k-1}-P_{k-1-m})/p$, so
+\[
+r_{n+1}=1+\frac{\alpha_{n+1}}{P_n}=1+\frac1p\Bigl(1-\frac{P_{n-m}}{P_n}\Bigr).
+\]
+If $n=m$ this equals $\rho$, while $r_m=\rho+(\rho-1)/(\rho^{m-1}-1)>\rho$. If $n\ge m+1$ the same
+formula holds for $r_n$, and $r_{n+1}\le r_n$ is equivalent to
+$P_{n-m}/P_n\ge P_{n-m-1}/P_{n-1}$. For $n=m+1$ the right side is $0$. For $n\ge m+2$ it is
+equivalent to $r_{n-m}\ge r_n$, which holds by the induction hypothesis.
+\end{proof}
+
+\begin{theorem}[Convexity; optimal number of sublots]\label{thm:convex}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $M_{n-1}-M_n\ \ge\ M_n-M_{n+1}\ \ge 0$ for $2\le n\le\nf-1$. Thus $n\mapsto M_n$ is convex and
+nonincreasing on $\{1,\dots,\nf\}$.
+\item The minimum makespan over all schedules with real sublot sizes and at most $\bar n$ sublots is
+$M_{\min(\bar n,\nf)}$. In particular $M_{\nf}$ is optimal over all numbers of sublots.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let $D_n=M_n-M_{n+1}=\frac{\alpha_{n+1}}{P_{n+1}}(y_n-t)$, which is nonnegative for
+$n\le\nf-1$. For $2\le n\le\nf-1$, Proposition~\ref{prop:rec} gives
+$y_n-t=\frac{P_{n-1}}{P_n}(y_{n-1}-t)-t\le\frac{P_{n-1}}{P_n}(y_{n-1}-t)$ with $y_{n-1}-t\ge0$, so
+\[
+D_n\le\frac{\alpha_{n+1}P_{n-1}}{P_{n+1}P_n}\,(y_{n-1}-t),\qquad
+D_{n-1}=\frac{\alpha_n}{P_n}\,(y_{n-1}-t).
+\]
+It remains to see $\alpha_{n+1}P_{n-1}\le\alpha_nP_{n+1}$. By Lemma~\ref{lem:logc},
+$\alpha_{n+1}P_{n-1}=P_{n+1}P_{n-1}-P_nP_{n-1}\le P_n^2-P_nP_{n-1}=\alpha_nP_n\le\alpha_nP_{n+1}$.
+
+(b) By Theorem~\ref{thm:fixedn} the best schedule with exactly $n\le\nf$ sublots has makespan
+$M_n$, and these values are nonincreasing in $n$. A schedule with $n>\nf$ sublots has makespan at
+least $U+nt\ge U+(\nf+1)t>U+\nf t+y_{\nf}=M_{\nf}$, because $y_{\nf}<t$.
+\end{proof}
+
+\begin{corollary}[All slot counts]
+If zero sizes are allowed and each slot incurs $t$, the exact value for every $n\ge1$ is
+$U+nt+\max\{0,y_n\}$. This sequence is convex on all positive integers.
+\end{corollary}
+\begin{proof}
+For $n>\nf$, $T=U+nt>M_{\nf}$. Insert $n-\nf$ zero slots at the
+\emph{end} of stage~1 of an optimal $\nf$-slot schedule. Positive releases
+are unchanged and the zero jobs finish by $T$, the trivial lower bound.
+At the join, the first new increment is $t-y_{\nf}\in(0,t]$, between
+the previous nonpositive increments and all subsequent increments $t$.
+\end{proof}
+
+\paragraph{Algorithm 1 (continuous sizes).} Compute $\alpha_n$, $P_n$ and $y_n$ for $n=1,2,\dots$
+by \eqref{eq:alpha} and Proposition~\ref{prop:rec}, keeping the running sum of the last $m$ values
+of $\alpha$, and stop at the first $n$ with $y_n<t$ or $n=\bar n$. This takes $O(\min(\bar n,\nf))$
+arithmetic operations and no matrix computations. Figure~\ref{fig:alg1} shows the flow.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 12mm]
+\node[term] (s) {input $U,m,p,t,\bar n$};
+\node[proc, below=of s] (i) {$n\gets1$,\ \ $y\gets pU$,\ \ $P\gets 1/p$};
+\node[dec, below=of i] (d) {$y\ge t$ and $n<\bar n$?};
+\node[proc, right=of d] (u) {$P'\gets P+\alpha_{n+1}$\\ $y\gets (P/P')(y-t)$\\ $P\gets P'$,\ $n\gets n+1$};
+\node[term, below=of d] (o) {output $n$,\ \ $M=U+nt+y$,\\ sizes $s_i=\alpha_iy+tP_{i-1}$};
+\draw[arr] (s)--(i); \draw[arr] (i)--(d);
+\draw[arr] (d)--node[above,font=\small]{yes}(u);
+\draw[arr] (u.north) |- ([yshift=3.5mm]d.north) -- (d.north);
+\draw[arr] (d)--node[right,font=\small]{no}(o);
+\end{tikzpicture}
+\caption{Algorithm 1: optimal number of sublots and sizes for real-valued sublots.}\label{fig:alg1}
+\end{figure}
+
+\subsection*{How many sublots are needed}
+
+The range of the no-wait formula can be long, but most of the benefit comes from the first few rotations of the
+machines.
+
+\begin{proposition}[Bounds by machine rotations]\label{prop:count}
+Let $1\le n\le f\le\nf$. Then $0\le M_n-M_f\le y_n\le U/P_n$.
+For every integer $k\ge0$ the following bounds hold.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item If $m>p$ and $1+km\le n$, then
+$M_n-M_f\le pU(p/m)^k$. If $1+km<f$, then $t(m/p)^k\le pU$.
+\item If $m=p$, then $M_n-M_f\le pU/n$ and $f(f-1)t\le2pU$.
+\item If $m<p$ and $km\le n$, then $M_n-M_f\le pU(m/p)^k$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Monotonicity and $M_f\ge U+nt$ give the first bounds. Summing
+\eqref{eq:alpha}, or differencing at consecutive indices, gives
+\[
+ pP_n=\sum_{j=\max(0,n-m)}^{n-1}(1+P_j),
+ \qquad pP_{n+m}\ge m(1+P_n).
+\]
+For (a), start at $pP_1=1$ and iterate the second inequality to get
+$pP_{1+km}\ge(m/p)^k$. When $1+km<f$ use $y_{1+km}\ge t$.
+For (b), $pP_n\ge n$ for $n\le m$ and the block inequality propagates
+this estimate. Summing gives $2pQ_f\ge f(f-1)$.
+
+For (c) put $L=m/(p-m)$. The first identity implies
+$pP_n\le m(1+P_n)$, hence $P_n\le L$. Subtracting the block inequality
+from $pL=m(1+L)$ yields
+\[
+ L-P_{n+m}\le(m/p)(L-P_n),\qquad L-P_n\le L(m/p)^k
+ \quad(km\le n).
+\]
+As $Q_f-Q_n\le(f-n)P_f$, the two identities for $U$ give
+\[
+ P_f(M_n-M_f)\le(P_f-P_n)y_n.
+\]
+Now $(P_f-P_n)/P_f\le(L-P_n)/L$, and $y_n\le pU$. This gives the
+claim without a prefactor diverging at $p=m$.
+\end{proof}
+
+To reach relative error $\varepsilon$, stop at the optimum if it comes
+first. Otherwise it suffices to make the appropriate bound at most
+$\varepsilon U$. For $p\ne m$ use the first $k\ge0$ with
+$p\min\{m/p,p/m\}^k\le\varepsilon$. For $p=m$ use $n\ge p/\varepsilon$.
+The constants in the logarithmic count depend on the distance of $m/p$
+from one.
+
+\begin{remark}
+In the arithmetic model, $\nf$ and $M_{\nf}$ can be found with a number of operations polynomial in
+$m$ and $\log(pU/t)$: the predicate $tQ_n\le U$ is monotone in $n$, and $(P_n,Q_n)$ can be
+evaluated through powers of the $(m+2)$-dimensional companion matrix of the recurrence. For rational data the numbers
+involved can have order $n$ digits, so this is not a polynomial bound in the bit model when
+$\nf$ is large; Proposition~\ref{prop:count} is the substitute there.
+\end{remark}
+
+\section{Integer sublot sizes}
+
+Now the sizes must be positive integers. The window inequality survives with floors, and unlike
+in most rounding arguments nothing is lost.
+
+For $y\ge0$ define $\gamma_0(y)=0$ and
+\begin{equation}\label{eq:gamma}
+\gamma_i(y)=\sum_{l=\max(1,\,i-m+1)}^{i}\fl{\frac{y+\gamma_{l-1}(y)+(l-1)t}{p}}\qquad(i\ge1).
+\end{equation}
+Write $w_l=y+\gamma_{l-1}(y)+(l-1)t$. By induction $\gamma_i$ is integer valued, nondecreasing in $i$
+and in $y$, and right-continuous in $y$; also
+$\gamma_i-\gamma_{i-1}=\fl{w_i/p}-\fl{w_{i-m}/p}$, with the convention $\fl{w_l/p}=0$ for $l\le0$.
+
+\begin{theorem}\label{thm:int}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item In every schedule with $n$ sublots of nonnegative integer sizes and tail $y$, under any
+assignment, $S_i\le\gamma_i(y)$ for all $i$. In particular $U\le\gamma_n(y)$.
+\item If $y\ge0$ and $\gamma_n(y)\ge U$, there is a schedule with positive integer sizes, at most
+$n$ sublots, and makespan at most $U+nt+y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) In the proof of Lemma~\ref{lem:window} the sublots of a machine now consist of whole items of
+length $p$, so their number is at most $\fl{W_l/p}$. Hence
+$S_i\le\sum_{l=\max(1,i-m+1)}^{i}\fl{W_l/p}$, and the induction of Theorem~\ref{thm:fixedn}(a)
+applies verbatim because the floor is nondecreasing.
+
+(b) Let $k\le n$ be the least index with $\gamma_k(y)\ge U$. Take $k$ sublots with
+$s_i=\gamma_i-\gamma_{i-1}\ge0$ for $i<k$ and $s_k=U-\gamma_{k-1}\ge1$, and let $M=U+kt+y$. Then
+$S_{i-1}=\gamma_{i-1}$ and $W_i=w_i$ for $i\le k$. Put sublot $i$ on machine $((i-1)\bmod m)+1$ and
+let each machine process its sublots consecutively, in order of arrival, finishing at $M$. The
+items on the machine of sublot $i$ that belong to sublots $i,i-m,i-2m,\dots$ number
+$\sum_{q\ge0}s_{i-qm}\le\fl{w_i/p}$ by telescoping, so sublot $i$ starts no earlier than
+$M-w_i=a_i$. The schedule is feasible. Deleting sublots of size zero makes the remaining
+later sublots available earlier and leaves the stage-2 schedule feasible with the same makespan.
+\end{proof}
+
+\begin{corollary}\label{cor:int}
+Let $\eta_k=\min\{y\ge0:\gamma_k(y)\ge U\}$. The optimal makespan with positive integer sublot
+sizes and at most $\bar n$ sublots is
+\[
+M^{\mathrm{int}}=\min_{1\le k\le\bar n}\bigl(U+kt+\eta_k\bigr).
+\]
+If $p=a/D$ and $t=b/D$ with positive integers $a,b,D$, then every $\eta_k$ is a multiple of $1/D$
+in $[0,pU]$.
+\end{corollary}
+\begin{proof}
+The minimum defining $\eta_k$ exists because $\gamma_k$ is nondecreasing and right-continuous and
+$\gamma_k(pU)\ge\gamma_1(pU)=U$. An optimal schedule has some number $k\le\bar n$ of sublots, and
+its tail is at least $\eta_k$ by Theorem~\ref{thm:int}(a); conversely Theorem~\ref{thm:int}(b)
+gives a schedule of makespan at most $U+kt+\eta_k$ for each $k$. For rational data, $\gamma_k$ can
+only change at a $y$ for which some $(y+\gamma_{l-1}+(l-1)t)/p$ is an integer, and such $y$ lie in
+$\frac1D\mathbb Z$.
+\end{proof}
+
+\begin{theorem}[Integrality gap]\label{thm:gap}
+For all $y\ge0$ and $i\ge0$, $\ \sigma_i(y-p)\le\gamma_i(y)\le\sigma_i(y)$. Consequently
+$y_k\le\eta_k\le y_k+p$ whenever $y_k\ge0$, and with $k^\ast=\min(\bar n,\nf)$,
+\[
+M_{k^\ast}\ \le\ M^{\mathrm{int}}\ \le\ M_{k^\ast}+p .
+\]
+The schedule of Theorem~\ref{thm:int}(b) with $n=k^\ast$ and $y=y_{k^\ast}+p$ has makespan at most
+$M_{k^\ast}+p$ and is obtained with $O(k^\ast)$ operations.
+\end{theorem}
+\begin{proof}
+Both inequalities follow by induction on $i$ from $x-1<\fl{x}\le x$. For the lower one,
+\begin{align*}
+\gamma_i(y)&\ \ge\sum_{l=\max(1,i-m+1)}^{i}\Bigl(\frac{y+\gamma_{l-1}(y)+(l-1)t}{p}-1\Bigr)\\
+&\ \ge\ \frac1p\sum_{l=\max(1,i-m+1)}^{i}\bigl((y-p)+\sigma_{l-1}(y-p)+(l-1)t\bigr)\ =\ \sigma_i(y-p).
+\end{align*}
+If $y_k\ge0$, then $\gamma_k(y_k+p)\ge\sigma_k(y_k)=U$, so $\eta_k\le y_k+p$; and
+$U\le\gamma_k(\eta_k)\le\sigma_k(\eta_k)$ gives $\eta_k\ge y_k$. The upper bound on
+$M^{\mathrm{int}}$ follows from Corollary~\ref{cor:int} with $k=k^\ast$. The lower bound holds
+because a schedule with integer sizes is a schedule with real sizes.
+\end{proof}
+
+The next argument gives a strictly smaller tail and shows why the constant is sharp.
+
+\begin{corollary}[Sharp universal gap]
+For positive integer $U$, $0\le M^{\rm int}-M_{k^\ast}<p$.
+No smaller universal coefficient of $p$ works.
+\end{corollary}
+\begin{proof}
+Put $y=y_{k^\ast}$ and $v_i=(y+\sigma_{i-1}(y)+(i-1)t)/p$.
+Choose
+\[
+ z=\max\bigl(\{0\}\cup
+ \{p\lceil v_i\rceil-\sigma_{i-1}(y)-(i-1)t:1\le i\le k^\ast\}\bigr).
+\]
+Every term is strictly below $y+p$. Inductively each corresponding
+floor at $z$ is at least $\lceil v_i\rceil$, so
+$\gamma_{k^\ast}(z)\ge\sigma_{k^\ast}(y)=U$.
+For sharpness take $U=p=1$, $m=\bar n=q$ and $t=1/q^2$.
+The integer value is $2+t$. Sending $q$ equal pieces to distinct machines
+gives makespan at most $1+2/q$. Thus the gap is at least $1-2/q$.
+\end{proof}
+
+\paragraph{A direct rounding rule on the time grid.}
+For $p=a/D$, $t=b/D$ it suffices to use $Y=\lceil Dy\rceil+a-1$ ticks
+of tail. At each step the integer numerator loses at most $a-1$ upon
+rounding down to a multiple of $a$. Induction therefore gives
+$\gamma_i(Y/D)\ge\sigma_i(y)$. In particular, if $Dy$ is an integer the
+additive bound improves to $p-1/D$.
+
+\subsection*{One pass per deadline}
+
+Let $B$ be the deadline minus $U$. A count $k$ passes if $kt\le B$
+and $\gamma_k(B-kt)\ge U$. This is equivalent to $F_k:=kt+\eta_k\le B$.
+The count measures available slots, including slots of size zero.
+
+\begin{lemma}[One extra slot]\label{lem:shift}
+For all $k\ge1$ and $y\ge0$,
+$\gamma_{k+1}(y)\ge\gamma_k(y+t)$, with equality if $y<p$.
+\end{lemma}
+\begin{proof}
+Compare the two passes after shifting the longer one by one position.
+Its initial load is $\lfloor y/p\rfloor\ge0$. Each paired window in
+\eqref{eq:gamma} then has the same time offset and, inductively, at least
+as much accumulated load in the longer pass. An unpaired first window
+contributes a nonnegative amount while it remains in the sum. If $y<p$
+that contribution is zero and the induction gives equality throughout.
+\end{proof}
+
+\begin{theorem}[Deadline test and unimodality]\label{thm:deadline}
+For $N=\min\{U,\bar n\}$ and $B\ge0$, put $K=\min\{N,\lfloor B/t\rfloor\}$.
+A positive integer schedule with at most $N$ sublots meets $U+B$ exactly when
+\[
+                  \boxed{\ \gamma_K(B-Kt)\ge U\ } .
+\]
+The sequence $F_k$ is nonincreasing up to the first $k$ with $\eta_k<t$.
+From that index the next increment is $t-\eta_k$, and all later increments are $t$.
+\end{theorem}
+\begin{proof}
+A schedule with $i$ sublots gives a passing count $i\le K$ by
+Theorem~\ref{thm:int}(a). By Lemma~\ref{lem:shift} every subsequent count
+through $K$ passes. Conversely a passing $K$ suffices by
+Theorem~\ref{thm:int}(b). If $K=0$ the test fails since $U>0$.
+
+If $\eta_k\ge t$, apply the lemma at $y=\eta_k-t$ to obtain
+$\eta_{k+1}\le\eta_k-t$, hence $F_{k+1}\le F_k$. Otherwise the lemma
+at zero gives $\eta_{k+1}=0$, which persists. Such a crossing must occur
+because the tails decrease by at least $t$ until then.
+\end{proof}
+
+\paragraph{Algorithm 2 (integer sizes).}
+Scale time by $D$. Bisect on the integer excess $L=DB$ from $b+a$ to
+$b+aU$. The last positive sublot needs at least $a$ ticks after stage~1,
+and one sublot attains the upper bound. Test each midpoint as follows.
+\begin{center}
+\begin{minipage}{.87\linewidth}
+\hrule\smallskip
+Set $K=\min(N,\lfloor L/b\rfloor)$, $Y=L-Kb$, $S=0$. Start an empty queue.\\
+For $i=1,\ldots,K$ do the following.\\
+\hspace*{1em}Compute $c=\lfloor(Y+(i-1)b+DS)/a\rfloor$.\\
+\hspace*{1em}Remove the oldest entry $z$ if the queue is full ($m$ entries), else set $z=0$.\\
+\hspace*{1em}Append $c$, set $S\gets S+c-z$, and accept if $S\ge U$.\\
+Reject if the loop ends without acceptance.
+\smallskip\hrule
+\end{minipage}
+\end{center}
+The queue sum is exactly \eqref{eq:gamma}. At the least passing $L$, replay
+the pass and truncate the final increment to reach $U$. Retain the machine
+labels when dropping zeros, then reverse the recorded list. The cost is
+$O(N\log(1+aU))$ integer operations and $O(\min(m,N))$ working storage
+apart from output. Separate bisections for all counts would cost
+$O(N^2\log(1+aU))$.
+
+\paragraph{A two-line optimality certificate.}
+For Figure~\ref{fig:example}, with $D=1$ and $N\ge8$, the last failing and
+first passing tests are
+\[
+\begin{array}{c|cc|rrrrrrrr}
+L&K&Y&\multicolumn{8}{c}{\text{successive capacities}}\\\hline
+15&7&1&0&1&4&9&17&28&43&\\
+16&8&0&0&1&3&7&13&22&35&52
+\end{array}
+\]
+Thus the optimum is $50+16=66$. Truncation and deletion give
+$(15,13,9,6,4,2,1)$, a second optimum alongside the six-sublot schedule shown.
+
+\begin{remark}[Complexity]\label{rem:np}
+Singh, Sarin and Cheng~\cite{SSC24} state that the problem with integer sizes is NP-hard because it ``is a generalization'' of
+two-stage hybrid flow shop scheduling~\cite{Gupta88}. No reduction is given, and the argument does
+not transfer: in~\cite{Gupta88} the job lengths are arbitrary input data, whereas here all items
+are identical, the sublot sizes are decisions, and an instance is four numbers. Algorithm~2 is
+pseudo-polynomial ($\bar n\le U$), so the problem is not strongly NP-hard unless
+$\mathrm P=\mathrm{NP}$. Whether it can be solved in time polynomial in $\log U$ is open, as is the
+same question for the continuous problem in the bit model when $p>m$, where $P_n$ stays bounded. For fixed $p>m$, $P_1\le P_n\le m/(p-m)$ gives $\nf=\Theta(U/t)$ as $U/t$ grows.
+\end{remark}
+
+\section{Where hardness begins}\label{sec:map}
+
+In the single-lot problem all items are identical and the instance is four numbers. Hardness
+enters when items differ. Consider the \emph{multi-product} problem: there are $J$ lots; lot $j$
+has $U_j$ identical items, each needing one time unit in stage~1 and $p_j$ time units in stage~2;
+every sublot incurs the removal time $t$; sublots have positive integer sizes and the sublots of
+all lots may be sequenced arbitrarily in stage~1.
+
+\begin{theorem}[Hardness even with real splitting]\label{prop:hard}
+For either integer or real sizes the multi-product problem is NP-hard for
+$m=2$ and strongly NP-hard for variable $m$, even with unit product volumes.
+\end{theorem}
+\begin{proof}
+Start with $J$ positive integer weights $b_j$ of sum $mB$ to be divided
+among $m$ bins of capacity $B$. Use the standard hardness results~\cite{GJ} for \textsc{Partition} for $m=2$ and
+\textsc{3-Partition} for $J=3m$ and $B/4<b_j<B/2$ in the variable case.
+Set
+\[
+ t=B+1,\quad R=1+t,\quad C=(J+m)R,\quad H=C+B .
+\]
+Create one unit product of processing time $b_j$ for each weight and $m$
+additional unit products, called anchors, with processing times
+$C-iR$ for $i=1,\ldots,m$. Ask whether deadline $H$ is attainable.
+
+\emph{No split fits.} Each product needs a sublot. One extra removal
+would make stage~1 end at least at $C+t>H$, regardless of the split sizes.
+Thus even real sizes force one unit sublot per product.
+
+\emph{The anchors synchronize the machines.} Anchor $i$ must occur by
+position $i$ in stage~1. A later release would give completion at least
+$(i+1)R+C-iR=C+R>H$. Induction forces position $i$ itself.
+Consequently each anchor finishes no earlier than $C$. Two cannot share
+a machine since even the shortest lasts $JR>B$. Each machine therefore
+has one anchor, and its remaining work released with the ordinary jobs
+can total at most $B$ (all ordinary jobs arrive after the anchors, and
+the anchor and these jobs must fit between $iR$ and $H$).
+This yields the desired packing.
+
+Conversely, release the anchors in order and start them immediately on
+distinct machines. They all finish at $C$. By then every ordinary product
+has arrived, so a packing finishes by $H$. There are $J+m$ output products. All output
+numbers are bounded by $H=(J+m)(B+2)+B$ since $b_j\le 2B$ in the
+two-bin case and $b_j<B/2$ in the other. After computing $C$ once,
+the anchor durations are obtained by repeated subtraction of $R$.
+Thus a linear number of elementary arithmetic operations on numbers
+with $O(\log(J+m)+\log(B+2))$ bits suffices. This also preserves the
+polynomial magnitude bound for strong hardness.
+\end{proof}
+
+\subsection*{Bounds for several products with real-valued sizes}
+
+Write $p_{(i)}$ for the stage-2 time per item of the product of sublot $i$, and $T=\sum_jU_j+nt$.
+The proof of Lemma~\ref{lem:window} gives, for every schedule and every $i$,
+\[
+\sum_{j\le i}p_{(j)}\,s_j\ \le\ \sum_{l=\max(1,\,i-m+1)}^{i}W_l ,
+\]
+and for a fixed product sequence and a fixed assignment the sizes solve a linear program.
+
+\begin{proposition}\label{prop:sandwich}
+Let $U=\sum_jU_j$, and let $M^\ast(p)$ be the optimal single-lot makespan of
+Theorem~\ref{thm:convex} for $(U,m,p,t)$. With real sizes, the optimal multi-product makespan
+$M^\ast_{\mathrm{multi}}$ satisfies
+\[
+M^\ast(p_{\min})\ \le\ M^\ast_{\mathrm{multi}}\ \le\ M^\ast(p_{\max})+(J-1)\,t .
+\]
+\end{proposition}
+\begin{proof}
+Lower bound: in any multi-product schedule replace every $p_j$ by $p_{\min}$ and keep all start
+times; the schedule stays feasible, its makespan does not increase, and it is a single-lot
+schedule. Upper bound: take an optimal single-lot schedule for $p_{\max}$ and fill its item stream
+with the products in any order. A sublot that contains a product boundary is cut there, which adds
+a removal time; there are at most $J-1$ cuts. Every piece then arrives at most $(J-1)t$ later than
+its original sublot, and the pieces of a sublot need no more stage-2 time than the sublot did at
+$p_{\max}$. Shifting the stage-2 schedule by $(J-1)t$ keeps it feasible.
+\end{proof}
+
+\paragraph{Exact counterexamples.}
+In both instances $m=t=2$. Write S for the slower product and F for
+the faster. In the following table sizes and machines are in forward
+order. The restricted rows impose rotation and contiguity, respectively.
+\begin{center}\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Case & Products & Machines & Sizes & Makespan\\
+\midrule
+A & SFFF & 1221 & $(15,28,18,4)/5$ & $109/5$\\
+A, rotating & SFFS & 1212 & $(65,163,67,4)/23$ & $503/23$\\
+B & SFFS & 1212 & $(269,206,74,11)/56$ & $515/28$\\
+B, contiguous & SFFF & 1212 & $(150,108,31,11)/30$ & $371/20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In A the volumes of F and S are $10,3$ and their rates are $1,5$.
+In B the volumes are $5,5$ and the rates are $3/2,2$.
+The displayed solutions satisfy all suffix inequalities. Five or more
+sublots need stage-1 time at least $23$ in A and $20$ in B, and one sublot
+cannot cover both products. For each $k=2,3,4$ fix the first machine
+to 1 by symmetry. The $2^k2^{k-1}$ choices of products and machines
+leave only linear inequalities in sizes and makespan. The Lean proofs
+in \texttt{Examples.lean} establish the respective lower bounds for
+every Boolean choice, including infeasible single-product patterns.
+Thus rotation fails in A and contiguity fails in B, with exact gaps
+$8/115$ and $11/70$, respectively.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{multi_product_examples.pdf}
+\caption{Two products, real-valued sizes, $m=2$, $t=2$. Top row: lots of $10$ and $3$ items with
+stage-2 times $1$ and $5$. The optimum (a) sends the four sublots to machines $1,2,2,1$; the best
+schedule that rotates (b) is $0.07$ longer. Bottom row: two lots of $5$ items with stage-2 times $2$
+and $1.5$. The optimum (c) ends with a small sublot of the slower product; the best schedule that
+keeps each product together (d) is $0.16$ longer. The number beside each dashed line is the
+makespan.}
+\label{fig:multi}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}p{0.44\textwidth}p{0.5\textwidth}@{}}
+\toprule
+Problem & Status\\
+\midrule
+Single lot, real sizes & exact with $O(\min(\bar n,\nf))$ operations (Theorem~\ref{thm:convex});
+$(1+\varepsilon)$-approximation with $O(m\log(1/\varepsilon))$ sublots when $p\ne m$
+(Proposition~\ref{prop:count})\\[2pt]
+Single lot, integer sizes & exact with $O(N\log(1+aU))$ operations (Theorem~\ref{thm:deadline});
+within $p$ of optimal with $O(\min(\bar n,\nf))$ operations (Theorem~\ref{thm:gap})\\[2pt]
+Single lot, exact, time polynomial in $\log U$ and $\log\bar n$ & open\\[2pt]
+Several products, integer sizes, $m=2$ & NP-hard (Theorem~\ref{prop:hard})\\[2pt]
+Several products, integer sizes, $m$ in the input & strongly NP-hard (Theorem~\ref{prop:hard})\\[2pt]
+Several products, real sizes & NP-hard as above. Bounds in Proposition~\ref{prop:sandwich}; rotation and
+contiguous products are not always optimal\\[2pt]
+Single lot, uniform machines in stage~2 & open\\
+\bottomrule
+\end{tabular}
+\caption{What is settled and what is open.}\label{tab:map}
+\end{table}
+
+\section{Computational study}\label{sec:num}
+
+\subsection{How much does a shared deadline search save?}
+
+We use all 90 integer instances in Tables 2--7 of~\cite{SSC24}.
+For each $U\in\{100,1000\}$ we cross $m\in\{2,5,10\}$,
+$p\in\{0.2,0.6,1,3,5\}$ and $t\in\{0.2,1,5\}$, with $N=U/2$.
+Every timed call returns the makespan, sizes and machine assignments.
+
+\paragraph{Controlled comparison.}
+Both versions use the same Python queue, integer arithmetic and schedule
+reconstruction. The baseline starts with one sublot and considers padded
+counts $k=2,\ldots,N$. With incumbent excess $L$, it stops if $kb\ge L$
+and skips $k$ if the fixed-count test fails at $L-1$. Otherwise it
+bisects on $[kb,L-1]$. Algorithm~2 instead chooses the largest allowed
+count at each trial deadline. Both versions reproduce all 90 certified
+values, and forward simulation validates their schedules.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Lot size & Cases & Separate ($\mu$s) & Shared ($\mu$s) & Speedup & Largest shared ($\mu$s)\\
+\midrule
+100 &45&24.1&13.8&$1.71\times$&54.2\\
+1000&45&56.9&21.8&$2.62\times$&712.8\\
+All &90&44.0&17.7&$2.31\times$&712.8\\
+\bottomrule
+\end{tabular}
+\caption{Time to construct an optimal integer schedule. The two time
+columns report medians over instances. Speedup is the median of the
+paired ratios of separate to shared time. The last column gives the
+slowest instance for Algorithm~2.}\label{tab:speed}
+\end{table}
+
+The largest gain occurs in the example from the introduction. Sharing
+the search reduces the time from 7.85 ms to 0.204 ms ($38.5\times$).
+For $U=1000$ the median gain is $2.30\times$ on the 36 cases with $p<m$
+and $19.5\times$ on the six with $p>m$. When the second stage is slow,
+the incumbent can leave many counts below the stopping bound $kb<L$.
+The small absolute times and the few cases with $p>m$ limit extrapolation.
+
+\paragraph{Independent MILP comparison.}
+We also solved the tail model below with one HiGHS thread, no initial
+schedule, zero relative gap tolerance and a one-second solver limit.
+We used cumulative arrival and suffix-load variables to keep the matrix
+sparse. HiGHS proved optimality in 13 of 45 small cases and none of the
+45 large cases. Eight further runs found the optimal value within
+$10^{-5}$ without proving it. On the 13 completed pairs the median
+ratio of MILP time to Algorithm~2 time was about $43{,}000\times$.
+This comparison includes solver overhead on small instances and is
+specific to this formulation and the completed subset. The 77 runs
+that reached the limit contribute no ratios. The solver limit is soft,
+with the longest call taking 13.49 seconds. We did not rerun the CPLEX
+model or heuristic of~\cite{SSC24}.
+
+\paragraph{Reproduction.}
+We ran CPython 3.14.4 on an Apple M4 Pro with macOS 15.5.
+After warm-up, \texttt{bench.py} alternates the order of the two methods
+over seven batches per instance and reports the median wall time per call.
+A pilot selects 1 to 256 calls per batch targeting 2 ms.
+\texttt{mipbench.py} times one SciPy 1.17.1 \texttt{milp} call per instance
+using HiGHS 1.12.0, excluding matrix construction.
+\texttt{report.py} reads \texttt{times.csv}, \texttt{mip.csv} and
+\texttt{grid.csv}. Lean checks the objective certificates independently
+of these measurements.
+
+\subsection{Accuracy and comparison with published results}
+The solver in \texttt{lot\_streaming\_1plusm.py} matches exhaustive
+enumeration of ordered positive compositions and machine labels in 567 cases
+($U=1,\ldots,6$, all caps through $U$, $m=1,2,3$, $p=1/3,2,7/2$ and
+$t=1/5,1,4$). Independent forward simulation checks every returned schedule,
+including all 90 cases in \texttt{grid.csv}. Run \texttt{check.py} to reproduce these tests.
+
+\paragraph{Capped versus uncapped instances.}
+Section~4 of \cite{SSC24} specifies a cap of $U/2$ for its experiments.
+For each of the 90 integer instances, \texttt{Grid.lean} checks the
+deadline at the reported optimum and one tick earlier. It repeats this
+for the unrestricted positive-integer model ($N=U$). Only two optima
+change. Both have $m=2,p=3,t=1$.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$U$ & $N=U/2$ & $N=U$\\\midrule
+100 & 156 & 155\\
+1000 & 1506 & 1505\\\bottomrule
+\end{tabular}
+\end{center}
+A warm start with at most $U/2$ sublots does not enforce this bound.
+The optional MILP driver imposes the same cap on the number
+of available slots. No solver log is used as an optimality certificate.
+The two reported CPLEX values $112.0$ and $1030.2$ in the $t=5$ tables
+of \cite{SSC24} are below the certified values $112.2$ and $1031.2$,
+respectively, for $(U,m,p)=(100,2,0.2)$ and $(1000,2,0.6)$.
+Removing the cap does not explain those discrepancies.
+
+\paragraph{Tail formulation.} Let sublots $i=1,\dots,K$ be in stage-1 order, with $v_i\in\{0,1\}$
+indicating use, integer sizes $v_i\le s_i\le Uv_i$, assignment variables $x_{ij}\in\{0,1\}$ with
+$\sum_jx_{ij}=v_i$, and $z_{ij}=s_ix_{ij}$, linearised exactly by $\sum_jz_{ij}=s_i$ and
+$0\le z_{ij}\le Ux_{ij}$. Sublot $i$ reaches stage~2 at $A_i=\sum_{l\le i}(s_l+tv_l)$, and every
+later sublot arrives no earlier, so
+\[
+M\ \ge\ A_i+p\sum_{i'\ge i}z_{i'j}\qquad\text{for all } i \text{ and } j .
+\]
+Conversely, the completion time of a machine that takes its sublots in order of arrival is the
+largest of these expressions over its own sublots. The model therefore needs no completion-time
+or sequencing variables and no big-$M$ on time; the only large constant is $U$.
+
+
+
+\paragraph{Table 1 of \texorpdfstring{\cite{SSC24}}{Singh, Sarin and Cheng} (continuous, $U=1000$, $\bar n=500$).} The script
+\texttt{continuous.py} uses rational arithmetic and simulates all eighteen
+schedules. Sixteen of the eighteen linear-search makespans agree to
+the printed digit. In another comparison, the two published methods
+give different makespans at $n=6$, where even $U+nt=1001.2$.
+The following rows distinguish these issues.
+\begin{center}
+\begin{tabular}{@{}ccccll@{}}
+\toprule
+$t$ & $m$ & $p$ & reported in \cite{SSC24} & here & comment\\
+\midrule
+$0.2$ & $5$ & $5$ & $1040.2$, $n=138$ & $M_{174}=1034.874$ & their recurrences give $M_{138}=1035.811$\\
+$0.2$ & $5$ & $0.2$ & $1001.2/1001.1$, $n=6$ & $M_{5}=1001.089$ & $s_1=-0.093$ at $n=6$\\
+$1$ & $2$ & $0.2$ & $1004.0$, $n=4$ & $M_{4}=1004.607$ & $1004.0$ is the end of stage~1, $U+4t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row the pair lists CPLEX first and linear search second. The linear-search value rounds to the optimum with five sublots, but its stated six sublots require a larger makespan.
+
+\paragraph{Selected integer comparisons.}
+Table~\ref{tab:int} compares selected results from~\cite{SSC24} with our optima. The last two columns use the current solver. Equal objectives can
+admit different sublot counts. The Lean certificates check the optima,
+not the transcribed external results.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$U$ & $t$ & $m$ & $p$ & CPLEX \cite{SSC24} & heuristic \cite{SSC24} & optimum & sublots\\
+\midrule
+100 & 0.2 & 5 & 5 & 116.0* & 115.2 & 114.0 & 45\\
+100 & 1 & 2 & 3 & 157.0* & 157.0 & 156.0 & 50\\
+100 & 1 & 10 & 5 & 126.0* & 123.0 & 121.0 & 16\\
+1000 & 0.2 & 5 & 3 & 1013.8* & 1011.8 & 1008.8 & 29\\
+1000 & 0.2 & 5 & 5 & 1124.4* & 1051.2* & 1037.6 & 163\\
+1000 & 0.2 & 10 & 3 & 1151.6* & 1010.4* & 1007.4 & 22\\
+1000 & 0.2 & 10 & 5 & 1050.2* & 1013.6* & 1012.0 & 35\\
+1000 & 1 & 5 & 5 & 1283.0* & 1089.0 & 1081.0 & 76\\
+1000 & 1 & 10 & 3 & 1031.0* & 1023.0* & 1022.0 & 19\\
+1000 & 1 & 10 & 5 & 1144.0* & 1041.0* & 1035.0 & 30\\
+1000 & 5 & 2 & 3 & 1525.0* & 1525.0 & 1523.0 & 104\\
+1000 & 5 & 10 & 3 & 1174.0* & 1077.0* & 1076.0 & 14\\
+1000 & 5 & 10 & 5 & 1291.0* & 1115.0* & 1113.0 & 21\\
+\bottomrule
+\end{tabular}
+\caption{Selected integer instances. An asterisk marks a run that the authors of~\cite{SSC24} report as stopped at the
+1800-second limit. ``Optimum'' is the certified capped value and ``sublots'' the number of sublots
+in its schedule.}\label{tab:int}
+\end{table}
+
+\section{Remarks on the proof of Singh, Sarin and Cheng}
+
+\paragraph{What is subsumed.} Every structural result of \cite{SSC24} follows from the statements above.
+Their Theorem~1 and Corollaries~1 and~2 follow from Theorem~\ref{thm:fixedn}. Their closed forms (19)--(22),
+which need the roots of a characteristic polynomial and a matrix inverse, are replaced by
+\eqref{eq:alpha}. Their Theorem~2 (every sublot size increases with $U$) is immediate from
+$s_i=\alpha_iy_n+tP_{i-1}$, since $y_n$ is increasing in $U$. Their Theorem~3, Corollary~3 and
+Algorithm~1 (monotonicity of $s_1$ in $n$ and the largest $n$ with $y_n\ge0$) are
+Proposition~\ref{prop:rec}. Their Theorem~4 and the linear search are superseded by
+Theorem~\ref{thm:convex}(b), and the branch-and-bound heuristic by Algorithm~2.
+
+\paragraph{The proof of their Theorem~1.}
+The theorem is correct when $s_1\ge0$, and the case $n\le m$ of the proof is complete.
+In the case $n>m$ (their supplement, EC.1) the following points need repair.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item The competing schedules are implicitly rotated over the machines, in the figures and in the
+idle-time formulas. Optimality of rotation is attributed to Liu~\cite{Liu08}, who treats the
+shop with $m$ machines in the first stage; the time-reversal argument that would connect the two
+is not given. For sizes that are not optimal, rotation is not the best assignment, so such
+competitors are not excluded.
+\item Case 2.2.1 passes from ``the total idle time in stage~2 has increased'' to ``the makespan has
+increased''. This is true because all machines finish simultaneously in the schedule of the
+theorem, so a larger sum of machine completion times forces a larger maximum; the step is missing.
+\item The induction hypothesis is applied to a remaining lot while one machine is still busy.
+This is a relaxation and gives a valid lower bound, which is said only in Case 2.2.2. The
+reduction for $x=0$ needs uniqueness of the optimum, which the hypothesis does not include.
+\item Minor: ``split into $z+1$ sublots'' should read $z-1$, and
+``$\hat s_i\ge\bar s_i-y_i$'' should be an equality.
+\end{enumerate}
+Theorem~\ref{thm:fixedn} avoids these issues.
+
+\section{Formal verification}\label{sec:formal}
+
+The development uses Lean 4.34.0-rc2. A fresh replay checked 335 named theorems, including 180 grid certificates. The audit found only standard Lean axioms. The file \texttt{Audit.lean} prints the axioms of every
+named theorem. The following map distinguishes the models and their
+proofs. File names omit the extension \texttt{.lean}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.35\linewidth}p{.60\linewidth}@{}}
+\toprule
+Mathematical statement & Formalization and scope\\\midrule
+Window and continuous optimum &
+\texttt{Flow}, \texttt{RealShop}, \texttt{Formula}, \texttt{Best} and
+\texttt{Structure} prove the load bound, recurrence, rotating construction,
+no-wait identity, fixed and capped optimality.\\[3pt]
+Convexity and rates &
+\texttt{Continuous}, \texttt{AllSlots}, \texttt{Rates} and \texttt{Bounds}
+prove log-concavity, convexity with paid zero slots, the unrestricted
+optimum and all three rate estimates.\\[3pt]
+Integer sizes with real parameters &
+\texttt{FloorReal}, \texttt{Eta}, \texttt{IntegerReal}, \texttt{Deadline}
+and \texttt{Structure} give attainment, removal of empty slots, least
+tails, unimodality, the deadline test and the strict gap.\\[3pt]
+Executable integer search &
+\texttt{Lot}, \texttt{Search}, \texttt{Complexity}, \texttt{Bridge},
+\texttt{Gap} and \texttt{Sharp} prove the scaled search, slot-update
+bound, rounding rule and sharp family. \texttt{Grid} checks 180 results.\\[3pt]
+Hardness &
+\texttt{Split}, \texttt{Reduction}, \texttt{Sources}, \texttt{Temporal}
+and \texttt{Physical} prove both decision equivalences with explicit
+start times, and the bounds on output numbers.\\[3pt]
+Several products &
+\texttt{Sandwich} proves the two schedule transformations.
+\texttt{Examples} proves the exact small-instance inequalities.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The single-product proofs use lists of machine loads. A permutation
+allows any machine to receive the next sublot. The real proof bounds the
+sum of excesses above a threshold, while the tick proof counts loads at
+each integer threshold. The tick model uses machine parameter $m-1$
+for $m$ machines, and returns excess time over $DU$. The real and tick
+capacities are related in \texttt{Bridge.rolling} and \texttt{Bridge.gapBoth}.
+
+For hardness, \texttt{Reduction.two} and \texttt{Reduction.three} quantify
+over any size restriction accepting one. In particular this includes all
+positive real sizes and the positive integers. The model quantifies over
+a finite set of pieces, their real sizes, ranks, machines and real starting
+times. The equivalences conclude with a balanced two-group assignment
+and a partition into triples, respectively. We rely on the classical
+hardness of the source problems~\cite{GJ}. The bit-complexity argument
+uses the verified size bound and ordinary binary arithmetic on paper.
+No Turing-machine complexity library is assumed. The proofs do not verify
+the Python interpreter, solver software, timing observations, literature
+transcriptions or statements about other authors' proofs.
+
+\section{Open questions}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Can either problem be solved in time polynomial in $\log U$?
+\item For fixed parameters, how large can $M^{\mathrm{int}}-M_{\min(\bar n,\nf)}$ be, as a function of $p$, $t$ and $m$?
+\item Do the window inequality and the greedy backward construction extend to several machines in
+stage~1, or to uniform machines in stage~2, the extensions proposed in \cite{SSC24}? For uniform machines
+the inequality still holds machine by machine, but the largest windows can no longer all be paired
+with the fastest machines as sublots are added, so attainment is unclear.
+\item Reversing time turns the $1+m$ shop into the $m+1$ shop of~\cite{Liu08}, with the removal
+time becoming a setup on the single second-stage machine. Do the results above settle that model
+too?
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{SSC24} S.~Singh, S.~C.~Sarin and M.~Cheng. Single-lot, lot-streaming problem for a
+$1+m$ hybrid flow shop. \emph{Journal of Global Optimization} 89:435--455, 2024.
+\href{https://doi.org/10.1007/s10898-023-01354-0}{doi:10.1007/s10898-023-01354-0}.
+\bibitem{CSS16} M.~Cheng, S.~C.~Sarin and S.~Singh. Two-stage, single-lot, lot streaming problem
+for a $1+2$ hybrid flow shop. \emph{Journal of Global Optimization} 66:263--290, 2016.
+\href{https://doi.org/10.1007/s10898-015-0298-z}{doi:10.1007/s10898-015-0298-z}.
+\bibitem{Liu08} J.~Liu. Single-job lot streaming in $m-1$ two-stage hybrid flowshops.
+\emph{European Journal of Operational Research} 187(3):1171--1183, 2008.
+\href{https://doi.org/10.1016/j.ejor.2006.06.066}{doi:10.1016/j.ejor.2006.06.066}.
+\bibitem{ZLL} W. Zhang, J. Liu and R. J. Linn.
+\href{https://ijoqm.org/papers/9-1-4-p.pdf}{Model and heuristics for lot streaming
+of one job in M-1 hybrid flowshops}. \emph{International Journal of Operations
+and Quantitative Management} 9, 49--64, 2003.
+\bibitem{AGV} A. Alfieri, C. Glass and S. van de Velde. Two-machine lot
+streaming with attached setup times. \emph{IIE Transactions} 44, 695--710,
+2012. \href{https://doi.org/10.1080/0740817X.2011.649384}{doi:10.1080/0740817X.2011.649384}.
+\bibitem{CS13} M. Cheng and S. C. Sarin. Two-stage, multiple-lot, lot streaming
+problem for a $1+2$ hybrid flow shop. \emph{IFAC Proceedings Volumes}
+46(9), 448--453, 2013.
+\href{https://doi.org/10.3182/20130619-3-RU-3018.00310}{doi:10.3182/20130619-3-RU-3018.00310}.
+\bibitem{Gupta88} J.~N.~D.~Gupta. Two-stage, hybrid flowshop scheduling problem. \emph{Journal of
+the Operational Research Society} 39(4):359--364, 1988.
+\bibitem{GJ} M. R. Garey and D. S. Johnson. \emph{Computers and Intractability}.
+Freeman, 1979. Problems SP12 and SP15.
+\end{thebibliography}
+
+\end{document}

@@ -106,6 +106,7 @@ assert out.count('id="question-') == 174
 assert 'id="minkowski-subdivisions"' in out
 # Lean coverage bar for each paper: (level 0-3, description from the paper's own scope note).
 LEAN={
+ 'lot-streaming':(3,'Convexity, integer optimization, both hardness reductions and 180 benchmark certificates checked. Source hardness and bit complexity are external.'),
  'coordinate-descent':(1,'Rank-one rectangle covers checked, analytic steps unchecked'),
  'graphic-tsp':(3,'Main theorems checked (Theorems 1, 1A and 6)'),
  'slope-theorem':(3,'Main theorem checked from definitions'),

@@ -416,5 +416,17 @@
       "spectral radius",
       "tight frames"
     ]
+  },
+  {
+    "path": "lot-streaming/main.pdf",
+    "key": "lot-streaming",
+    "topic": "Applied optimization",
+    "keywords": [
+      "lot streaming",
+      "hybrid flow shops",
+      "scheduling",
+      "makespan",
+      "computational complexity"
+    ]
   }
 ]

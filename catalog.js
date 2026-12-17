@@ -1,4 +1,20 @@
 const subjects = {
+  "lot-streaming": {
+    "authors": "Robert Hildebrand · OpenAI Codex",
+    "topics": [
+      "Applied optimization",
+      "Complexity",
+      "Integer programming"
+    ],
+    "keywords": [
+      "lot streaming",
+      "hybrid flow shops",
+      "scheduling",
+      "makespan",
+      "computational complexity"
+    ],
+    "aliases": "sublots parallel machines production planning discrete convexity partition"
+  },
   "coordinate-descent": {
     "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [

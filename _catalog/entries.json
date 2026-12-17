@@ -456,5 +456,39 @@
       "Does the ordering hold for every positive definite Hessian?",
       "The companion covers dimensions through 35. Even in rank two, the large-system theorem needs assumptions on the directions and the diagonal."
     ]
+  },
+  {
+    "id": "lot-streaming",
+    "topic": "Applied optimization",
+    "title": "Lot streaming in a 1+m hybrid flow shop: convexity, integer deadlines, and the complexity of multiple products",
+    "credit": "AI-assisted preprint, pending independent review · December 2026",
+    "summary": "How should a production lot be split between one upstream machine and several identical downstream machines? A backward capacity calculation proves convexity for real sizes and gives an exact deadline test for integer sizes. With multiple products, the problem is NP-hard even when each unit can be divided into real quantities.",
+    "links": [
+      [
+        "lot-streaming/main.pdf",
+        "PDF"
+      ],
+      [
+        "lot-streaming/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/lot-streaming/lean",
+        "Lean proofs"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/lot-streaming",
+        "Code and data"
+      ],
+      [
+        "lot-streaming/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Integer sizes",
+      "One pass per deadline",
+      "The test considers every allowed sublot count together. Lean checks 90 benchmark optima both with and without the published cap."
+    ]
   }
 ]

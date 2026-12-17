@@ -1,0 +1,99 @@
+name = "lot_streaming"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "85e3a25e006c35636f0e53b0e9296caca2685bc0"
+
+[[lean_lib]]
+name = "Lot"
+
+[[lean_lib]]
+name = "Search"
+
+[[lean_lib]]
+name = "Complexity"
+
+[[lean_lib]]
+name = "Grid"
+
+[[lean_lib]]
+name = "Anchors"
+
+[[lean_lib]]
+name = "Split"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Sources"
+
+[[lean_lib]]
+name = "Temporal"
+
+[[lean_lib]]
+name = "Physical"
+
+[[lean_lib]]
+name = "Continuous"
+
+[[lean_lib]]
+name = "Windows"
+
+[[lean_lib]]
+name = "Formula"
+
+[[lean_lib]]
+name = "Flow"
+
+[[lean_lib]]
+name = "RealShop"
+
+[[lean_lib]]
+name = "Best"
+
+[[lean_lib]]
+name = "AllSlots"
+
+[[lean_lib]]
+name = "Rates"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "FloorReal"
+
+[[lean_lib]]
+name = "Eta"
+
+[[lean_lib]]
+name = "IntegerReal"
+
+[[lean_lib]]
+name = "Deadline"
+
+[[lean_lib]]
+name = "Structure"
+
+[[lean_lib]]
+name = "Sandwich"
+
+[[lean_lib]]
+name = "Examples"
+
+[[lean_lib]]
+name = "Audit"
+
