@@ -34,3 +34,7 @@ Run `python3 report.py` to summarize the archived results. To repeat the timings
 Run python3 continuous.py for the continuous comparisons. Run python3 examples.py with SciPy installed for independent rational primal and dual checks of all feasible patterns in the counterexamples. The Lean proofs in Examples.lean require neither SciPy nor the Python results.
 
 To build the paper, run pdflatex main.tex three times. Both required figures are included.
+
+## Mixed-integer models
+
+Section 7.2 gives Model A (completion times), Model B (tail loads with quantity bounds) and Model C (size choices without big-M). Run `python3 models.py` with SciPy installed to compare all three with exhaustive enumeration on 567 small instances. Only Model B was timed on the 90 published instances. Its archived implementation in mipbench.py omits the optional strengthening z >= x. The Gurobi driver uses the same tail inequalities with explicit sums and a warm start.

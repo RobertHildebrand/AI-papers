@@ -771,7 +771,7 @@ Single lot, uniform machines in stage~2 & open\\
 We use all 90 integer instances in Tables 2--7 of~\cite{SSC24}.
 For each $U\in\{100,1000\}$ we cross $m\in\{2,5,10\}$,
 $p\in\{0.2,0.6,1,3,5\}$ and $t\in\{0.2,1,5\}$, with $N=U/2$.
-Every timed call returns the makespan, sizes and machine assignments.
+Each timed Python search returns the makespan, sizes and machine assignments.
 
 \paragraph{Controlled comparison.}
 Both versions use the same Python queue, integer arithmetic and schedule
@@ -807,7 +807,7 @@ the incumbent can leave many counts below the stopping bound $kb<L$.
 The small absolute times and the few cases with $p>m$ limit extrapolation.
 
 \paragraph{Independent MILP comparison.}
-We also solved the tail model below with one HiGHS thread, no initial
+We tested Model~B of Section~\ref{sec:mips} with one HiGHS thread, no initial
 schedule, zero relative gap tolerance and a one-second solver limit.
 We used cumulative arrival and suffix-load variables to keep the matrix
 sparse. HiGHS proved optimality in 13 of 45 small cases and none of the
@@ -830,6 +830,114 @@ using HiGHS 1.12.0, excluding matrix construction.
 \texttt{report.py} reads \texttt{times.csv}, \texttt{mip.csv} and
 \texttt{grid.csv}. Lean checks the objective certificates independently
 of these measurements.
+
+\subsection{Three mixed-integer formulations}\label{sec:mips}
+
+Each model minimizes the makespan $M$ of one integer lot. All three
+choose the sublot sizes and machine assignments freely. This lets us
+check Algorithm~2 without assuming that a cyclic assignment is optimal.
+The timing experiment above uses Model~B.
+
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Model & Stage-2 constraints & Big-$M$ coefficients & Binary variables\\
+\midrule
+A & Completion times & Time and quantity & $K(m+1)$\\
+B & Remaining work & Quantity only & $K(m+1)$\\
+C & Remaining work, indexed by size & None & $KmU$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Slots and arrivals.}
+Here $K=\min\{U,\bar n\}$ is the slot cap, fixed before optimization.
+Index slots $i=1,\ldots,K$ in \emph{forward} stage-1 order and machines
+$j=1,\ldots,m$. Slot $i$ is active if $v_i=1$ and contains $s_i$ items.
+Its arrival time at stage~2 is $A_i$. All models impose
+\begin{equation}\label{eq:slots}
+ \sum_{i=1}^K s_i=U,\qquad v_i\ge v_{i+1}\ (i<K),\qquad
+ A_0=0,\qquad A_i=A_{i-1}+s_i+t v_i .
+\end{equation}
+Thus unused slots appear last and incur no removal time. The variable
+$z_{ij}$ counts items in slot $i$ sent to machine $j$.
+
+\paragraph{Assignment in Models A and B.}
+With $v_i,x_{ij}\in\{0,1\}$, $s_i\in\mathbb Z_{\ge0}$ and continuous
+$z_{ij}\ge0$, impose
+\begin{equation}\label{eq:assignmip}
+ v_i\le s_i\le Uv_i,\qquad
+ \sum_j x_{ij}=v_i,\qquad \sum_j z_{ij}=s_i,\qquad z_{ij}\le Ux_{ij}.
+\end{equation}
+An active slot selects exactly one machine. Only its selected machine
+can receive any items, so it receives all $s_i$. The two upper bounds use
+the lot size $U$ as a valid quantity big-$M$.
+
+\paragraph{Model A. Completion times.}
+Let $C_{ij}$ bound the time when machine $j$ finishes its work from the
+first $i$ slots. Set $C_{0j}=0$, $H_i=U+it$ and impose
+\begin{align*}
+ C_{ij}&\ge C_{i-1,j}+p z_{ij},&
+ C_{ij}&\ge A_i+p z_{ij}-H_i(1-x_{ij}),&
+ M&\ge C_{Kj}.
+\end{align*}
+On the chosen machine, processing must wait for both the previous work
+and the arrival. On every other machine $z_{ij}=0$ and $A_i\le H_i$,
+so the second inequality becomes redundant. Taking the least feasible
+completion times processes each machine's sublots in arrival order.
+
+\paragraph{Model B. Tail loads.}
+Replace all $C_{ij}$ constraints by
+\begin{equation}\label{eq:miptail}
+ R_{K+1,j}=0,\qquad R_{ij}=z_{ij}+R_{i+1,j},\qquad
+ \boxed{M\ge A_i+p R_{ij}}\quad\text{for every }i,j .
+\end{equation}
+Here $R_{ij}$ counts items sent to $j$ from slot $i$ onward.
+None can start before $A_i$, even when slot $i$ itself goes elsewhere.
+For example, if slots 1 and 3 go to machine 1 and slot 2 goes to
+machine 2, then $M\ge A_2+p s_3$ holds on machine 1.
+The stronger inequality $M\ge A_3+p s_3$ also appears.
+
+These bounds are sufficient. Fix a machine and process its assigned
+slots as soon as possible in arrival order. Expanding the completion
+recursion in Model~A gives the maximum of $A_i+pR_{ij}$ over its assigned
+slots, or zero for an empty machine. Hence every machine finishes by $M$.
+This also proves that the arrival order used in Model~A preserves the
+optimal value. Model~B removes the time big-$M$ and
+retains the quantity bounds in~\eqref{eq:assignmip}.
+
+\paragraph{Model C. No big-$M$ coefficients.}
+Keep \eqref{eq:slots} and \eqref{eq:miptail}. Replace
+\eqref{eq:assignmip} by binary choices $w_{ijq}$, where $w_{ijq}=1$
+means that slot $i$ sends exactly $q\in\{1,\ldots,U\}$ items to $j$.
+Use the expressions
+\[
+ v_i=\sum_{j,q}w_{ijq}\le1,\qquad
+ z_{ij}=\sum_q q w_{ijq},\qquad s_i=\sum_j z_{ij}.
+\]
+An unused slot selects nothing. Every active slot selects one machine
+and one positive size, and every feasible assignment has such an encoding.
+The coefficient $q$ measures actual items. No bound switches a constraint
+on or off. The cost is a binary variable for every possible size.
+
+\paragraph{Getting the same relaxation with fewer variables.}
+Add $z_{ij}\ge x_{ij}$ to Model~B. Its LP relaxation now equals the
+projection of the relaxed Model~C with $x_{ij}=\sum_q w_{ijq}$.
+Indeed, the latter gives $x_{ij}\le z_{ij}\le Ux_{ij}$.
+Conversely, for $U>1$ put weight $(z_{ij}-x_{ij})/(U-1)$ on size $U$
+and the rest of $x_{ij}$ on size 1. Both weights are nonnegative and
+reproduce $z_{ij}$. For $U=1$ use size 1 alone. The archived timings
+use Model~B without this additional lower bound.
+
+\paragraph{Implementation checks.}
+The three implementations in \texttt{models.py} each matched exhaustive
+enumeration on all 567 instances described below. The completion-time
+formulation is a reconstruction of the approach in the earlier note.
+The timed \texttt{mipbench.py} uses the recursive tail sums of Model~B.
+The optional \texttt{tail\_model\_gurobi.py} expands those sums directly
+and adds a warm start and machine symmetry constraints. The two drivers
+implement the same tail inequalities. The codes scale time by $D$ and
+can bound $M$ by the makespan of one sublot, $U+t+pU$.
 
 \subsection{Accuracy and comparison with published results}
 The solver in \texttt{lot\_streaming\_1plusm.py} matches exhaustive
@@ -859,20 +967,6 @@ The two reported CPLEX values $112.0$ and $1030.2$ in the $t=5$ tables
 of \cite{SSC24} are below the certified values $112.2$ and $1031.2$,
 respectively, for $(U,m,p)=(100,2,0.2)$ and $(1000,2,0.6)$.
 Removing the cap does not explain those discrepancies.
-
-\paragraph{Tail formulation.} Let sublots $i=1,\dots,K$ be in stage-1 order, with $v_i\in\{0,1\}$
-indicating use, integer sizes $v_i\le s_i\le Uv_i$, assignment variables $x_{ij}\in\{0,1\}$ with
-$\sum_jx_{ij}=v_i$, and $z_{ij}=s_ix_{ij}$, linearised exactly by $\sum_jz_{ij}=s_i$ and
-$0\le z_{ij}\le Ux_{ij}$. Sublot $i$ reaches stage~2 at $A_i=\sum_{l\le i}(s_l+tv_l)$, and every
-later sublot arrives no earlier, so
-\[
-M\ \ge\ A_i+p\sum_{i'\ge i}z_{i'j}\qquad\text{for all } i \text{ and } j .
-\]
-Conversely, the completion time of a machine that takes its sublots in order of arrival is the
-largest of these expressions over its own sublots. The model therefore needs no completion-time
-or sequencing variables and no big-$M$ on time; the only large constant is $U$.
-
-
 
 \paragraph{Table 1 of \texorpdfstring{\cite{SSC24}}{Singh, Sarin and Cheng} (continuous, $U=1000$, $\bar n=500$).} The script
 \texttt{continuous.py} uses rational arithmetic and simulates all eighteen
