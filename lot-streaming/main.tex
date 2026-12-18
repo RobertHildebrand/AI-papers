@@ -44,10 +44,11 @@
 \renewcommand{\headrulewidth}{0.35pt}
 \fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}Preprint / Independent review pending}
 \fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\makeatletter\let\studyinput\@@input\makeatother
 \begin{document}
 \begingroup
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
-{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Preprint}\hfill December 17, 2026\par}
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Preprint}\hfill December 18, 2026\par}
 \vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Lot streaming in a $1+m$ hybrid flow shop:\\convexity, integer deadlines, and the complexity of multiple products\par}
 
@@ -106,7 +107,9 @@ On the 90 integer instances of~\cite{SSC24}, the median solve time was
 $17.7$ microseconds. Sharing the search across counts gave a median
 $2.31\times$ speedup over our own count-by-count exact implementation
 (Section~\ref{sec:num}). We compare solution quality with the published
-heuristic and measure running times locally.
+heuristic and measure running times locally. In a separate Gurobi
+experiment with a ten-second limit per run, the strengthened tail
+model proved 50 optima, the most of the four formulations. Algorithm~2 took less than one millisecond per instance on all 90 (Section~\ref{sec:gurobi}).
 
 \paragraph{Prior work and scope.}
 There are three distinct precedents. Liu~\cite{Liu08} studied the reverse
@@ -806,7 +809,7 @@ and $19.5\times$ on the six with $p>m$. When the second stage is slow,
 the incumbent can leave many counts below the stopping bound $kb<L$.
 The small absolute times and the few cases with $p>m$ limit extrapolation.
 
-\paragraph{Independent MILP comparison.}
+\paragraph{Earlier HiGHS comparison.}
 We tested Model~B of Section~\ref{sec:mips} with one HiGHS thread, no initial
 schedule, zero relative gap tolerance and a one-second solver limit.
 We used cumulative arrival and suffix-load variables to keep the matrix
@@ -817,8 +820,7 @@ ratio of MILP time to Algorithm~2 time was about $43{,}000\times$.
 This comparison includes solver overhead on small instances and is
 specific to this formulation and the completed subset. The 77 runs
 that reached the limit contribute no ratios. The solver limit is soft,
-with the longest call taking 13.49 seconds. We did not rerun the CPLEX
-model or heuristic of~\cite{SSC24}.
+with the longest call taking 13.49 seconds. Section~\ref{sec:gurobi} compares four formulations under a common Gurobi budget.
 
 \paragraph{Reproduction.}
 We ran CPython 3.14.4 on an Apple M4 Pro with macOS 15.5.
@@ -836,7 +838,7 @@ of these measurements.
 Each model minimizes the makespan $M$ of one integer lot. All three
 choose the sublot sizes and machine assignments freely. This lets us
 check Algorithm~2 without assuming that a cyclic assignment is optimal.
-The timing experiment above uses Model~B.
+HiGHS used Model~B. The Gurobi comparison follows in Section~\ref{sec:gurobi}.
 
 \begin{center}
 \begin{tabular}{@{}lllc@{}}
@@ -926,8 +928,7 @@ projection of the relaxed Model~C with $x_{ij}=\sum_q w_{ijq}$.
 Indeed, the latter gives $x_{ij}\le z_{ij}\le Ux_{ij}$.
 Conversely, for $U>1$ put weight $(z_{ij}-x_{ij})/(U-1)$ on size $U$
 and the rest of $x_{ij}$ on size 1. Both weights are nonnegative and
-reproduce $z_{ij}$. For $U=1$ use size 1 alone. The archived timings
-use Model~B without this additional lower bound.
+reproduce $z_{ij}$. For $U=1$ use size 1 alone. The HiGHS timings use Model~B without this additional lower bound.
 
 \paragraph{Implementation checks.}
 The three implementations in \texttt{models.py} each matched exhaustive
@@ -936,8 +937,108 @@ formulation is a reconstruction of the approach in the earlier note.
 The timed \texttt{mipbench.py} uses the recursive tail sums of Model~B.
 The optional \texttt{tail\_model\_gurobi.py} expands those sums directly
 and adds a warm start and machine symmetry constraints. The two drivers
-implement the same tail inequalities. The codes scale time by $D$ and
+implement the same tail inequalities. These implementations scale time by $D$ and
 can bound $M$ by the makespan of one sublot, $U+t+pU$.
+
+\subsection{Gurobi on the 90 published instances}\label{sec:gurobi}
+
+\paragraph{What is being compared?}
+We ran four MIPs on each instance, using Gurobi 14.0.0 on the same
+Apple M4 Pro. The first is our transcription of the formulation in
+Section~2.1 of~\cite{SSC24} (SSC). The others are A, B strengthened
+by $z_{ij}\ge x_{ij}$ (denoted B$^+$), and C from Section~\ref{sec:mips}.
+Each uses all $K=U/2$ slots. No run receives a starting schedule, a
+certified value or a bound from Algorithm~2. The goal is to compare
+formulations under a common budget. The authors of~\cite{SSC24} used
+multithreaded CPLEX 12.8 with a 1,800-second limit and a $0.1\%$ gap
+target. Our timings cannot be interpreted as a replication of their
+CPLEX times. We did not reimplement their branch-and-bound heuristic.
+
+\paragraph{Transcribing SSC.}
+In the notation of Section~\ref{sec:mips}, SSC assigns even empty slots
+to a machine, orders machines by nonincreasing assignment count and
+requires $0\le s_i\le Uv_i$ with integer $s_i$. We set $v_1=1$ and use
+the printed stage-1 inequalities after slot 1. In place of $z_{ij}$,
+the stage-2 inequalities use $ps_i-pU(1-x_{ij})$ in both the arrival
+and previous-completion bounds, with a separate nondecreasing
+completion constraint. We scale all times to ticks, keeping continuous time variables in SSC and an integer makespan in the other three models.
+The objective in~\cite{SSC24} includes
+$\varepsilon\sum_j h_j$. Although the prose describes a machine-use
+link, the displayed constraints (1)--(13) contain none. The flags can
+therefore all be zero. We omit them and minimize makespan. We interpret
+the machine ordering in (11) for $j=2,\ldots,m$. These choices describe
+the published equations and may differ from the authors' code.
+
+\paragraph{Stopping and timing.}
+Each optimization used two threads, a ten-second wall-clock limit and
+zero relative and absolute MIP gap tolerances. We recorded the first
+observed incumbent and bound within $0.1\%$ using callbacks and a final
+check, then let the solve continue to optimal status or the limit.
+A callback can detect the threshold late. The limit is soft.
+We report Gurobi runtime, excluding environment startup and model
+construction. Up to six benchmark solves ran concurrently, with at most one
+large Model~C in memory at a time. Each model was run once per instance.
+We also retimed Algorithm~2 during the campaign, using the median of
+seven batches of 64 calls per instance after warm-up. The separate
+measurements in Table~\ref{tab:speed} isolate the effect of sharing
+the search.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+& & & &\multicolumn{2}{c}{$0.1\%$ gap} &\multicolumn{2}{c}{Optimal status}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$U$ & Model & Feasible & Matched & Runs & Median (s) & Runs & Median (s)\\
+\midrule
+\studyinput gurobi_table.tex
+\bottomrule
+\end{tabular}
+\caption{Gurobi results for 45 instances per row. Feasible counts runs
+with an incumbent. Matched counts final incumbent objectives equal to
+the certified optimum within $0.01$ scaled ticks. Each median uses only
+runs attaining the indicated target. A dash means no successes.
+The successful subsets differ across models.}\label{tab:gurobi}
+\end{table}
+
+\paragraph{Results.}
+B$^+$ proved the most optima in both groups, 50 of 90 overall,
+compared with 39 for SSC, 34 for A and 19 for C. It found the optimal
+objective in another 16 runs without closing the gap. For C the
+1,000-item instances require one to five million binary variables.
+All 45 of these runs stopped without an incumbent and reported zero
+explored nodes. The longest solver call lasted 14.75 seconds.
+
+Reaching the gap target need not give an optimal schedule.
+For $(U,m,p,t)=(1000,2,1,0.2)$, SSC reached the target after
+8.99 seconds. Its final bounds were $1002.8$ and $1003.8$.
+The certified value is $1003.6$, one tick below the incumbent.
+
+\paragraph{How much faster is the specialized algorithm?}
+Algorithm~2 returned the certified optimum on all 90 instances. During
+the concurrent study, the median time was $26.7$ microseconds and
+the slowest instance took $0.855$ ms. For each of the 53 instances
+on which at least one model proved optimality, take the fastest
+successful Gurobi time among the four models and divide by Algorithm~2's
+time on the same instance. The median ratio was about $52{,}900\times$.
+This gives Gurobi the benefit of choosing the fastest formulation in
+hindsight. It excludes the other 37 instances entirely. The ratio
+includes solver overhead and reflects the hardware, concurrent load
+and short limit of this experiment. It measures neither the speedup
+over the authors' heuristic nor the effect of changing solvers.
+
+\paragraph{Audit and data.}
+As a separate implementation check, all four Gurobi models matched
+exhaustive enumeration on each of 54 small instances
+($U=2,4,6$, $m=2,3$, $p,t\in\{0.2,1,5\}$ and $K=U/2$).
+We simulated each available final assignment in arrival order,
+dropping empty slots. The replay may finish earlier than an incumbent
+with idle time. Table~\ref{tab:gurobi} uses the solver's own objective
+for the match count. The scripts \texttt{run\_study.py} and
+\texttt{study\_exact.py} produce \texttt{gurobi.csv} and
+\texttt{study\_exact.csv}. The independent checks and table generation
+are in \texttt{study\_report.py}. A solver's optimal status is a
+numerical result. Lean checks the benchmark objectives separately.
 
 \subsection{Accuracy and comparison with published results}
 The solver in \texttt{lot\_streaming\_1plusm.py} matches exhaustive
@@ -961,7 +1062,7 @@ $U$ & $N=U/2$ & $N=U$\\\midrule
 \end{tabular}
 \end{center}
 A warm start with at most $U/2$ sublots does not enforce this bound.
-The optional MILP driver imposes the same cap on the number
+The optional warm-start driver imposes the same cap on the number
 of available slots. No solver log is used as an optimality certificate.
 The two reported CPLEX values $112.0$ and $1030.2$ in the $t=5$ tables
 of \cite{SSC24} are below the certified values $112.2$ and $1031.2$,
