@@ -1,4 +1,5 @@
 const subjects = {
+  "carrycount": {"authors": "Robert Hildebrand · OpenAI Codex", "topics": ["Integer programming", "Complexity", "Applied optimization"], "keywords": ["integer points", "order polytopes", "contingency tables", "dynamic programming"], "aliases": "lattice point counting Ehrhart Birkhoff integer programming sensitivity analysis crew scheduling"},
   "lot-streaming": {
     "authors": "Robert Hildebrand · OpenAI Codex",
     "topics": [

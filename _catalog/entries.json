@@ -1,5 +1,39 @@
 [
   {
+    "id": "carrycount",
+    "topic": "Integer programming",
+    "title": "CarryCount: Representation and exact integer point counting",
+    "credit": "AI-generated working draft, pending independent review · December 2026",
+    "summary": "How much information must a counting algorithm retain? A chain of n elements requires 2ⁿ⁻¹ supported formulas to describe all upper bounds. A single count can be much cheaper. The monograph develops the distinction for order polytopes, contingency tables and near-optimal airline schedules.",
+    "links": [
+      [
+        "carrycount/main.pdf",
+        "PDF"
+      ],
+      [
+        "carrycount/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/CarryCount",
+        "Code and data"
+      ],
+      [
+        "https://github.com/RobertHildebrand/CarryCount/tree/main/validation",
+        "Lean and validation"
+      ],
+      [
+        "carrycount/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Airline scheduling",
+      "What does a lost pairing cost?",
+      "On one crew scheduling instance, two different bans raise minimum cost by the same amount. One leaves eight optimal schedules and the other leaves 26."
+    ]
+  },
+  {
     "id": "splittable-packing",
     "topic": "Applied optimization",
     "title": "One price comparison improves stability in integer-splittable bin packing games",

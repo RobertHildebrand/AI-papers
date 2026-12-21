@@ -1,5 +1,16 @@
 [
   {
+    "path": "carrycount/main.pdf",
+    "key": "carrycount",
+    "topic": "Integer programming",
+    "keywords": [
+      "integer points",
+      "order polytopes",
+      "contingency tables",
+      "dynamic programming"
+    ]
+  },
+  {
     "path": "splittable-packing/main.pdf",
     "key": "splittable-packing",
     "topic": "Applied optimization",

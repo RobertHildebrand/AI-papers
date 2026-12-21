@@ -26,6 +26,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [CarryCount: Representation and exact integer point counting](carrycount/main.pdf) ([LaTeX](carrycount/main.tex), [code, data and Lean proofs](https://github.com/RobertHildebrand/CarryCount), [BibTeX](carrycount/citation.bib)). Robert Hildebrand · OpenAI Codex. A research monograph on the cost of representing a family of counts, evaluating a single instance and answering repeated questions about near-optimal solutions. AI-generated working draft, pending independent review.
+
 - [Lot streaming in a 1+m hybrid flow shop: convexity, integer deadlines, and the complexity of multiple products](lot-streaming/main.pdf) ([LaTeX](lot-streaming/main.tex), [Lean](lot-streaming/lean/), [code and data](lot-streaming/), [BibTeX](lot-streaming/citation.bib)). Robert Hildebrand · OpenAI Codex. A backward capacity argument proves convexity and gives an exact integer deadline test. With several products the problem remains NP-hard even for real splits. AI-assisted preprint, pending independent review.
 
 - [Random permutation coordinate descent with low-rank interactions](coordinate-descent/main.pdf) ([LaTeX](coordinate-descent/main.tex), [code and certificates](coordinate-descent/), [BibTeX](coordinate-descent/citation.bib)). Robert Hildebrand · OpenAI Codex. For a positive diagonal plus one outer product, a random permutation has a strictly smaller asymptotic second-moment factor than independent uniform draws in every dimension above one. A covariance argument extends the comparison to sufficiently large systems with well-spread factors and comparable diagonal entries. AI-generated working draft, pending independent review.
