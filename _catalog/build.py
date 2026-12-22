@@ -106,6 +106,7 @@ assert out.count('id="question-') == 174
 assert 'id="minkowski-subdivisions"' in out
 # Lean coverage bar for each paper: (level 0-3, description from the paper's own scope note).
 LEAN={
+ 'restricted-domains':(2,'Cube and ordering bounds checked assuming Andrews. The passage from rational inequalities to cone data remains on paper.'),
  'carrycount':(2,'Parts of the representation bounds, counting identities and budget pruning checked. Code and benchmarks are outside the formalization.'),
  'lot-streaming':(3,'Convexity, integer optimization, both hardness reductions and 180 benchmark certificates checked. Source hardness and bit complexity are external.'),
  'coordinate-descent':(1,'Rank-one rectangle covers checked, analytic steps unchecked'),

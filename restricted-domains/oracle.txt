@@ -1,0 +1,9 @@
+(2, 2) 1 {'cube': 2, 'orthant': 2, 'full': 4, 'cone': 1, 'pinch': 2}
+(2, 2) 2 {'cube': 2, 'orthant': 3, 'full': 4, 'cone': 2, 'pinch': 2}
+(3, 2) 3 {'cube': 3, 'orthant': 4, 'full': 6, 'cone': 2, 'pinch': 2}
+(3, 2) 4 {'cube': 3, 'orthant': 5, 'full': 6, 'cone': 2, 'pinch': 2}
+(3, 3) 2 {'cube': 4, 'orthant': 4, 'full': 8, 'cone': 3, 'pinch': 3}
+(4, 2) 3 {'cube': 4, 'orthant': 5, 'full': 8, 'cone': 3, 'pinch': 3}
+(2, 2, 2) 2 {'cube': 4, 'orthant': 6, 'full': 8}
+(2, 2, 2) 3 {'cube': 4, 'orthant': 7, 'full': 8}
+5137 candidate families

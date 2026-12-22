@@ -1,0 +1,8 @@
+unit {"rank": 3, "columns": [0, 1, 2], "power": 12, "value": "1237940039285380274899124224", "pivot_weights": [[64, 64], [64, 64], [16, 64]], "simplices": 4}
+orthant {"rank": 3, "columns": [0, 1, 2], "power": 12, "value": "79228162514264337593543950336", "pivot_weights": [[16, 16], [64, 64], [64, 64]], "simplices": 1}
+full {"rank": 3, "columns": [0, 1, 2], "power": 12, "value": "79228162514264337593543950336", "pivot_weights": [[16, 16], [64, 64], [64, 64]], "simplices": 4}
+diagonal {"rank": 2, "columns": [0, 1], "power": 6, "value": "16777216", "pivot_weights": [[64, 64], [64, 64]], "simplices": 1}
+point {"rank": 1, "columns": [0], "power": 1, "value": "1"}
+shear {"rank": 3, "columns": [2, 1, 0], "power": 12, "value": "9223372036854775808", "pivot_weights": [[16, 16], [16, 16], [8, 16]], "simplices": 4}
+independent {"rank": 3, "columns": [1, 0, 2], "power": 12, "value": "79228162514264337593543950336", "pivot_weights": [[16, 16], [16, 16], [256, 256]], "simplices": 4}
+ordered {"rank": 3, "columns": [1, 0, 2], "power": 12, "value": "1208925819614629174706176", "pivot_weights": [[16, 16], [256, 256], [16, 256]], "simplices": 1}

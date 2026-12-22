@@ -26,6 +26,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Critical regions on restricted parameter domains](restricted-domains/main.pdf) ([Video](https://roberthildebrand.github.io/AI-papers/restricted-domains/video.html), [LaTeX](restricted-domains/main.tex), [Lean and experiments](restricted-domains/), [BibTeX](restricted-domains/citation.bib)). Robert Hildebrand · OpenAI Codex. Ordering two parameters changes the growth rate of the maximum number of critical regions even when their individual ranges stay fixed. The draft gives matching bounds for fixed rational polyhedral domains, with partial Lean verification. AI-generated working draft, pending independent review.
+
 - [CarryCount: Representation and exact integer point counting](carrycount/main.pdf) ([LaTeX](carrycount/main.tex), [code, data and Lean proofs](https://github.com/RobertHildebrand/CarryCount), [BibTeX](carrycount/citation.bib)). Robert Hildebrand · OpenAI Codex. A research monograph on the cost of representing a family of counts, evaluating a single instance and answering repeated questions about near-optimal solutions. AI-generated working draft, pending independent review.
 
 - [Lot streaming in a 1+m hybrid flow shop: convexity, integer deadlines, and the complexity of multiple products](lot-streaming/main.pdf) ([LaTeX](lot-streaming/main.tex), [Lean](lot-streaming/lean/), [code and data](lot-streaming/), [BibTeX](lot-streaming/citation.bib)). Robert Hildebrand · OpenAI Codex. A backward capacity argument proves convexity and gives an exact integer deadline test. With several products the problem remains NP-hard even for real splits. AI-assisted preprint, pending independent review.

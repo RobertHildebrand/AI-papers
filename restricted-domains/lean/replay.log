@@ -1,0 +1,3317 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Grid
+Checking Rounding
+Checking Box
+Checking Lower
+Checking Transfer
+Checking Sharp
+Checking Upper
+Checking Peeling
+Checking Residue
+Checking Positive
+Checking Lift
+Checking Andrews
+Checking Geometry
+Checking Layers
+Checking Irred
+Checking Rounds
+Checking Rectangles
+Checking Regions
+Checking Injection
+Checking Minima
+Checking Project
+Checking Blocks
+Checking Saturation
+Checking Realize
+Checking Gain
+Checking Extremes
+Checking Supplement
+Checking Audit
+'Grid.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.finite_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.projected_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.symmetric_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.color_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.box_andrews' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.from_andrews' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.vertex_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.residue_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.irred_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.max_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.rounds_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.sumset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.round_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.lower_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.peeling_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.crit_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.unique_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.strict_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.lp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.block_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.lp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.base_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.combined_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.attain_combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.vertex_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.peeling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.grid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.cut_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.residue_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.digit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.width_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.all_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.irred_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegionCount
+'Grid.regions_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.covering_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.small_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Fiber
+Checking MW
+Checking ProfileBounds
+Checking Constancy
+Checking Search
+Checking Work
+Checking Examples
+Checking Fixed
+Checking Five
+Checking Arrangement
+
+Checking Wall
+Checking Zono
+
+Checking TypeAudit
+@Grid.box_andrews : ∀ {J X : Type} [inst : Fintype J] [inst_1 : Fintype X] {d : ℕ} {C : ℝ},
+  Grid.Andrews d C →
+    Fintype.card J ≤ d →
+      ∀ (q : J → ℕ) (u : X → J → ℕ),
+        (∀ (x : X) (i : J), u x i < q i) →
+          Grid.strict u → ↑(Fintype.card X) ≤ (C * ∏ i, ↑(q i)) / ((∏ i, ↑(q i)) ^ (↑(Fintype.card J + 1))⁻¹) ^ 2
+'Grid.box_andrews' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.sign_dot : ∀ {L : Type} {S : Finset L} (v z : ↥S → ℝ),
+  (∀ (i : ↥S), (0 < v i → 0 < z i) ∧ (¬0 < v i → z i < 0)) → ∀ (i : ↥S), 0 ≤ v i * z i ∧ (v i ≠ 0 → 0 < v i * z i)
+'Grid.sign_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.shattered_active : ∀ {J L : Type} [inst : Fintype J] [inst_1 : Fintype L] (a : L → J → ℝ) (b : L → ℝ)
+  (U : Set (J → ℝ)), Convex ℝ U → (Grid.signs a b U).shatterer ⊆ Grid.active a b U
+'Grid.shattered_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.sign_bound : ∀ {J L : Type} [inst : Fintype J] [inst_1 : Fintype L] (a : L → J → ℝ) (b : L → ℝ) (U : Set (J → ℝ)),
+  Convex ℝ U → (Grid.signs a b U).card ≤ (Grid.active a b U).card
+'Grid.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.list_total : ∀ (l : List ℕ), ∑ k, l.get k = l.sum
+'Grid.list_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.digits : ∀ {K : ℕ} {l : List ℕ} {y : ℕ},
+  Grid.Digit K l y → ∃ u, (∀ (k : Fin l.length), u k ≤ K) ∧ ∑ k, l.get k * u k = y
+'Grid.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mat_weight : ∀ {J : Type} [inst : Fintype J] (l : J → List ℕ) (j : J), Grid.weight (Grid.mat l j) = (l j).sum
+'Grid.mat_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mat_score : ∀ {J : Type} [inst : Fintype J] (l : J → List ℕ) (u : Grid.Col l → ℕ) (j : J),
+  (Grid.form (Grid.vec (Grid.mat l j))) (Grid.emb u) = ↑(∑ k, (l j).get k * u ⟨j, k⟩)
+'Grid.mat_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.component : ∀ {J : Type} (l : J → List ℕ) {s : Finset J} (a : ↥s → ℝ) (i : ↥s) (k : Fin (l ↑i).length),
+  (∑ j, a j • Grid.vec (Grid.mat l ↑j)) ⟨↑i, k⟩ = a i * ↑((l ↑i).get k)
+'Grid.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mat_rank : ∀ {J : Type} (l : J → List ℕ) (s : Finset J),
+  (∀ i ∈ s, 1 ∈ l i) → Module.finrank ℝ ↥(Grid.rows (Grid.mat l) s) = s.card
+'Grid.mat_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.subtotal : ∀ {J : Type} [inst : Fintype J] (l : J → List ℕ) (z : Grid.Col l → ℤ) (i : J),
+  ∑ k, (z ⟨i, k⟩).natAbs ≤ Grid.weight z
+'Grid.subtotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.count_hood : ∀ {I : Type} [inst : Fintype I] {n : I → ℕ} (r : I → ℕ) (x : Grid.Pts n),
+  (Grid.hood r x).card ≤ ∏ i, (2 * r i + 1)
+'Grid.count_hood' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.far_gap : ∀ {I : Type} [inst : Fintype I] {n : I → ℕ} (q : I → ℝ),
+  (∀ (i : I), 0 < q i) →
+    ∀ {T W : ℝ},
+      0 < T →
+        0 < W →
+          ∀ (x y : Grid.Pts n),
+            x ≠ y →
+              y ∉ Grid.hood (fun i => ⌊q i / T⌋₊) x →
+                W / T ^ 2 ≤ Grid.gap (fun i => W / q i ^ 2) (fun i => ↑↑(x i)) fun i => ↑↑(y i)
+'Grid.far_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.density : ∀ {e : ℝ}, 0 < e → e ≤ 1 → ∀ (H : ℕ), ∃ p k, Nat.Prime p ∧ H < p ∧ k ≤ p ∧ e / 2 ≤ ↑k / ↑p ∧ ↑k / ↑p ≤ e
+'Grid.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.height : ∀ {I : Type} [inst : Fintype I] {p H : ℕ} [Fact (Nat.Prime p)],
+  8 ≤ H →
+    ∀ (q : I → ℝ),
+      (∀ (i : I), 0 < q i) →
+        (∀ (i : I), q i ≤ ↑H) →
+          ∀ (C : ℝ),
+            C = 8 * (↑(Fintype.card I) + 1) →
+              ∀ (x : I → ℕ),
+                (∀ (i : I), ↑(x i) ≤ q i / C) →
+                  ∀ (s : Grid.Sample I (ZMod p)),
+                    (Grid.graph (Grid.intercept (↑H / 2) s) (Grid.tilt s) (fun i => ↑H / C / q i ^ 2) fun i => ↑(x i)) ∈
+                      Set.Ico 0 ↑H
+'Grid.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.load_bound : ∀ {I : Type} [inst : Fintype I] (q : I → ℝ),
+  (∀ (i : I), 0 < q i) → ∀ {T : ℝ}, 0 < T → ↑(∏ i, (2 * ⌊q i / T⌋₊ + 1)) ≤ 3 ^ Fintype.card I * Grid.load q T
+'Grid.load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.balance : ∀ {I : Type} [inst : Fintype I] (q : I → ℝ),
+  (∀ (i : I), 0 < q i) →
+    ∀ {T H : ℝ},
+      0 < T →
+        0 < H →
+          (∀ (s : Finset I), H * ∏ i ∈ s, q i ≤ T ^ (s.card + 2)) →
+            (∃ s, H * ∏ i ∈ s, q i = T ^ (s.card + 2)) → H * Grid.load q T = T ^ 2
+'Grid.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.extend_flat : ∀ {J : Type} {U : Set (J → ℝ)} {t : J → ℝ},
+  t ∈ intrinsicInterior ℝ U → ∀ (f : (J → ℝ) →ₗ[ℝ] ℝ), (∀ x ∈ U, 0 ≤ f x) → f t = 0 → ∀ {s : J → ℝ}, s ∈ U → f s = 0
+'Grid.extend_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mw_prop1 : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {F : Set (N → ℝ)},
+  F.Nonempty →
+    ∀ {t : J → ℝ},
+      t ∈ intrinsicInterior ℝ (Grid.region A c D F) → Grid.region A c D (Grid.optimal A c t) = Grid.region A c D F
+'Grid.mw_prop1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.ri_constant : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {F : Set (N → ℝ)},
+  F.Nonempty →
+    ∀ {t u : J → ℝ},
+      t ∈ intrinsicInterior ℝ (Grid.region A c D F) →
+        u ∈ intrinsicInterior ℝ (Grid.region A c D F) → Grid.optimal A c t = Grid.optimal A c u
+'Grid.ri_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.table_orders : Grid.powerRow [1, 1] 1 (2 / 3) (2 / 3) 2 ∧
+  Grid.powerRow [1, 1, 1] 2 (3 / 2) (3 / 2) 3 ∧
+    Grid.powerRow [1, 1, 0] 1 1 (2 / 3) 2 ∧
+      Grid.powerRow [2, 2, 1] 3 (5 / 2) (7 / 3) 2 ∧
+        Grid.powerRow [3, 1, 1] 2 (5 / 2) 2 1 ∧ Grid.powerRow [1, 1, 1, 0, 0] 2 2 (3 / 2) 3
+'Grid.table_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.five_costs : List.map (Grid.powerCut [2, 2, 1]) [1, 2, 3] = [3, 7 / 3, 5 / 2]
+'Grid.five_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.diagram : ∀ (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 →
+      (min (a + 2 - 2 * 1 / (1 + 1)) (min (a + 2 - 2 * 2 / (2 + 1)) (a + 2 - 2 * (a + 2) / (3 + 1))) =
+          if a ≤ 2 / 3 then a + 2 / 3 else 1 + a / 2) ∧
+        (a + 2 / 3 = 1 + a / 2 ↔ a = 2 / 3) ∧ 1 ≤ 2 + a ∧ a ≤ 1
+'Grid.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.parabola : ∀ (x y : ℕ), x ≠ y → 2 * ↑x * ↑y - ↑y ^ 2 < 2 * ↑x * ↑x - ↑x ^ 2
+'Grid.parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.parabola_box : ∀ (N H x : ℕ), x < N → N ^ 2 ≤ H → x ^ 2 < H
+'Grid.parabola_box' depends on axioms: [propext]
+@Grid.one_block : ∀ {K : ℕ}, Grid.Full K [1]
+'Grid.one_block' depends on axioms: [propext, Quot.sound]
+Grid.two_block : ∀ (N : ℕ), 2 ≤ N → Grid.Full (N - 1) [N, 1]
+'Grid.two_block' depends on axioms: [propext, Quot.sound]
+Grid.five_width : ∀ (N : ℕ),
+  2 ≤ N → (N - 1) * (N + 1) + 1 = N ^ 2 ∧ Grid.width (N - 1) (N + 1) = 2 ∧ Grid.width (N - 1) 1 = 1
+'Grid.five_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.vertex_max : ∀ {J : Type} [Fintype J] (A : Finset (J → ℝ)),
+  (∃ B ⊆ A, B ⊆ Grid.outer B ∧ B.card = Grid.vnum A) ∧ ∀ B ⊆ A, B ⊆ Grid.outer B → B.card ≤ Grid.vnum A
+'Grid.vertex_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.peeling_product : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {n : ℕ},
+  Grid.Rounds A n → ∀ (B : Finset (J → ℝ)), A.card ≤ n * Grid.vnum A ∧ n * Grid.vnum B ≤ (Grid.sums A B).card
+'Grid.peeling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.grid_bounds : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {H : ℕ} {q : I → ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ {C : ℝ},
+          Grid.Andrews (Fintype.card I + 1) C →
+            ∃ s,
+              (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                Grid.cost q H s ≤ Grid.constD (Fintype.card I) * ↑(Grid.vnum (Grid.rect (Grid.sides q H))) ∧
+                  (∃ B ⊆ Grid.rect (Grid.sides q H), Grid.vnum (Grid.rect (Grid.sides q H)) ≤ (Grid.irSet B).card) ∧
+                    ∀ A ⊆ Grid.rect (Grid.sides q H),
+                      ↑(Grid.irSet A).card ≤ (↑(Fintype.card I) + 1) ^ (Fintype.card I + 1) * (C * Grid.cost q H s)
+'Grid.grid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.scale_gain : ∀ {I : Type} (H : ℕ) (q : I → ℕ) (s : Finset I),
+  Grid.scale q H s ^ 2 = Grid.gainPow (↑H * ∏ i ∈ s, ↑(q i)) (↑s.card + 1)
+'Grid.scale_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.cut_gains : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {H : ℕ} {q : I → ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ (s : Finset I),
+          have d := Fintype.card I + 1;
+          have k := (d + 1) / 2;
+          Grid.scale q H s ^ 2 ≤ ↑H * ↑H ^ Grid.expo ↑d ∧
+            Grid.scale q H s ^ 2 ≤ max (↑H) (Grid.gainPow (Grid.volume q H) ↑d) * ↑H ^ Grid.expo ↑k
+'Grid.cut_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.previous : ∀ {V a b H : ℝ},
+  0 < V → 0 < a → 0 < b → H = max a b → V / H ≤ min (V / a) (2 * V / b) ∧ min (V / a) (2 * V / b) ≤ 2 * V / H
+'Grid.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.ratios : ∀ {V H M L T : ℝ},
+  0 < V →
+    0 < H →
+      0 < L →
+        0 < T →
+          V / H ≤ M ∧ M ≤ 2 * V / H →
+            (T / H ≤ M / (V / T) ∧ M / (V / T) ≤ 2 * (T / H)) ∧
+              T / max H L ≤ min M (V / L) / (V / T) ∧ min M (V / L) / (V / T) ≤ 2 * (T / max H L)
+'Grid.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.witness : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (s : Finset I) (H : ℕ),
+  1 ≤ H →
+    have q := fun i => if i ∈ s then H else 2;
+    Grid.volume q H = 2 ^ sᶜ.card * ↑H ^ (s.card + 1) ∧ Grid.scale q H s ^ 2 = ↑H * ↑H ^ Grid.expo (↑s.card + 1)
+'Grid.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.common_opt : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {F G : Set (N → ℝ)},
+  F ∈ Grid.critical A c D → G ∈ Grid.critical A c D → ∀ {x : N → ℝ}, x ∈ F → x ∈ G → F = G
+'Grid.common_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.critical_rep : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)},
+  A.Nonempty → ∀ {F : Set (N → ℝ)}, F ∈ Grid.critical A c D → ∃ t ∈ D, Grid.optimal A c t = F ∧ ∃ x ∈ A, x ∈ F
+'Grid.critical_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.fiber_bound : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {A : Finset (N → ℝ)}
+  {c : J → N → ℤ} {D : Set (J → ℝ)},
+  A.Nonempty →
+    ∀ (p : (N → ℝ) → L → ℝ) (j : L) (B : Finset Bool) (S : Finset (↥(Grid.sl j) → ℝ)),
+      (∀ x ∈ A, (fun i => p x ↑i) ∈ S) →
+        (∀ t ∈ D, ∃ a b, decide (0 ≤ a j) ∈ B ∧ ∀ x ∈ A, (Grid.evalObj c t) x = (Grid.form a) (p x) + b) →
+          (Grid.criticalRegions A c D).ncard ≤ B.card * S.card
+'Grid.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.five_actual : ∀ (N : ℕ),
+  2 ≤ N →
+    Fintype.card (Grid.Col (Grid.fiveList N)) = 5 ∧
+      ∃ s P,
+        (∀ (t : Finset Bool), Grid.cost (Grid.fiveQ N) (N ^ 2) s ≤ Grid.cost (Grid.fiveQ N) (N ^ 2) t) ∧
+          P.Nonempty ∧
+            (P ⊆ Grid.rect fun x => N) ∧
+              Grid.Profile (Grid.mat (Grid.fiveList N)) (some false) (Grid.fiveM N) ∧
+                ∀ (pos : Bool),
+                  Grid.cost (Grid.fiveQ N) (N ^ 2) s ≤
+                    Grid.constD 2 * 2 ^ 3 *
+                      ↑(Grid.criticalRegions P (Grid.mat (Grid.fiveList N)) (Grid.chart (some false) pos)).ncard
+'Grid.five_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.fixed_matrix : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K →
+    ∀ (m : Option I → ℕ) (o : Option I),
+      (∀ i ∈ Grid.sl o, 0 < m i) →
+        ∀ (H : ℕ) (q : I → ℕ),
+          H = K * m none + 1 →
+            (∀ (i : I), q i = K * m (some i) + 1) →
+              (∀ (i : I), q i ≤ H) →
+                ∀ (l : Option I → List ℕ),
+                  (∀ (i : Option I), (l i).sum = m i ∧ (0 < m i → 1 ∈ l i) ∧ Grid.Full K (l i)) →
+                    ∃ s P,
+                      (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                        P.Nonempty ∧
+                          (P ⊆ Grid.rect fun x => K + 1) ∧
+                            Grid.Profile (Grid.mat l) o m ∧
+                              (∀ (j : Option I) (k : Grid.Col l), 0 ≤ Grid.mat l j k) ∧
+                                ∀ (pos : Bool),
+                                  Grid.cost q H s ≤
+                                    Grid.constD (Fintype.card I) * 2 ^ (Fintype.card I + 1) *
+                                      ↑(Grid.critical P (Grid.mat l) (Grid.chart o pos)).ncard
+'Grid.fixed_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.base_gain : ∀ {H W r k : ℝ}, 1 ≤ H → 0 ≤ W → 1 ≤ r → r ≤ k → W ≤ H ^ r → Grid.gainPow W r ≤ H * H ^ Grid.expo k
+'Grid.base_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.large_exp : ∀ {k d r : ℝ}, 1 ≤ k → d ≤ 2 * k → k + 1 ≤ r → r ≤ d → r * (2 / (r + 1) - 2 / (d + 1)) ≤ Grid.expo k
+'Grid.large_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.combined_gain : ∀ {H V W r k d : ℝ},
+  1 ≤ H →
+    0 < W →
+      1 ≤ r →
+        1 ≤ k →
+          d ≤ 2 * k →
+            r ≤ d →
+              r ≤ k ∨ k + 1 ≤ r → W ≤ H ^ r → W ≤ V → Grid.gainPow W r ≤ max H (Grid.gainPow V d) * H ^ Grid.expo k
+'Grid.combined_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.attain : ∀ {H k : ℝ}, 1 ≤ H → 1 ≤ k → Grid.gainPow (H ^ k) k = H * H ^ Grid.expo k
+'Grid.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.attain_combined : ∀ {H B k d : ℝ},
+  1 ≤ H →
+    1 ≤ B →
+      1 ≤ k →
+        2 * k ≤ d + 1 → max H (Grid.gainPow (B * H ^ k) d) * H ^ Grid.expo k ≤ Grid.gainPow B d * Grid.gainPow (H ^ k) k
+'Grid.attain_combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.represent : ∀ {J : Type} [inst : Fintype J] (f : (J → ℝ) →ₗ[ℝ] ℝ), ∃ a, ∀ (x : J → ℝ), f x = (Grid.form a) x
+'Grid.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.opt_hull : ∀ {J : Type} (A : Set (J → ℝ)) (f : (J → ℝ) →ₗ[ℝ] ℝ) (b : ℝ),
+  (∀ x ∈ A, f x ≤ b) →
+    (∀ x ∈ (convexHull ℝ) A, f x ≤ b) ∧ {x | x ∈ (convexHull ℝ) A ∧ f x = b} = (convexHull ℝ) {x | x ∈ A ∧ f x = b}
+'Grid.opt_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.outside : ∀ {J : Type} [inst : Fintype J] {A : Set (J → ℝ)},
+  A.Finite → ∀ {x : J → ℝ}, x ∉ (convexHull ℝ) A → ∃ a, ∀ y ∈ A, (Grid.form a) y < (Grid.form a) x
+'Grid.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.vertex_iff : ∀ {J : Type} [inst : Fintype J] {A : Set (J → ℝ)},
+  A.Finite →
+    ∀ {x : J → ℝ},
+      x ∈ A → (x ∈ Set.extremePoints ℝ ((convexHull ℝ) A) ↔ ∃ a, ∀ y ∈ A, x ≠ y → (Grid.form a) y < (Grid.form a) x)
+'Grid.vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.average : ∀ {K Ω : Type} [inst : Field K] [inst_1 : Fintype K] [inst_2 : Fintype Ω] (f : Ω → K) (g : Ω → ℝ)
+  (w : K → ℝ),
+  (∀ (t : K), ∃ e, ∀ (s : Ω), f (e s) = f s + t ∧ g (e s) = g s) →
+    ↑(Fintype.card K) * ∑ s, w (f s) * g s = (∑ t, w t) * ∑ s, g s
+'Grid.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.shiftPair : ∀ {K I : Type} [inst : Field K] [inst_1 : Fintype I] (x y : I → K) (c d : K),
+  x ≠ y →
+    ∀ (t : K),
+      ∃ e,
+        ∀ (s : Grid.Sample I K),
+          Grid.residue x c (e s) = Grid.residue x c s + t ∧ Grid.residue y d (e s) = Grid.residue y d s
+'Grid.shiftPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.flag_sum : ∀ {K : Type} [inst : Fintype K] (S : Finset K), ∑ t, Grid.flag S t = ↑S.card
+'Grid.flag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.isolate : ∀ {K X Ω : Type} [inst : Fintype Ω] [inst_1 : Fintype X] [Nonempty Ω] (N : X → Finset X) (S : Finset K)
+  (f : X → Ω → K) (ρ : ℝ),
+  0 ≤ ρ →
+    (∀ (x : X), ↑(N x).card * ρ ≤ 1 / 2) →
+      (∀ (x : X), ∑ s, Grid.flag S (f x s) = ρ * ↑(Fintype.card Ω)) →
+        (∀ (x y : X), y ∈ N x → ∑ s, Grid.flag S (f x s) * Grid.flag S (f y s) = ρ * (ρ * ↑(Fintype.card Ω))) →
+          ∃ s, ↑(Fintype.card X) * (ρ / 2) ≤ ↑(Grid.good N S f s).card
+'Grid.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.finite_tilt : ∀ {K I X : Type} [inst : Field K] [inst_1 : Fintype K] [inst_2 : Fintype X] [inst_3 : Fintype I]
+  (x : X → I → K),
+  Function.Injective x →
+    ∀ (c : X → K) (N : X → Finset X),
+      (∀ (z : X), z ∉ N z) →
+        ∀ (S : Finset K) (ρ : ℝ),
+          ρ * ↑(Fintype.card K) = ↑S.card →
+            0 ≤ ρ →
+              (∀ (z : X), ↑(N z).card * ρ ≤ 1 / 2) →
+                ∃ s, ↑(Fintype.card X) * (ρ / 2) ≤ ↑(Grid.good N S (fun z => Grid.residue (x z) (c z)) s).card
+'Grid.finite_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.tangent : ∀ {I : Type} [inst : Fintype I] (b : ℝ) (a w u v : I → ℝ) (z t : ℝ),
+  Grid.score a w u u z - Grid.score a w u v t = Grid.gap w u v + (Grid.graph b a w v - t) - (Grid.graph b a w u - z)
+'Grid.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.exposed : ∀ {K I X : Type} [inst : Field K] [inst_1 : Fintype K] [inst_2 : Fintype X] [inst_3 : Fintype I]
+  (x : X → I → K),
+  Function.Injective x →
+    ∀ (c : X → K) (N : X → Finset X),
+      (∀ (z : X), z ∉ N z) →
+        ∀ (S : Finset K) (ρ : ℝ),
+          ρ * ↑(Fintype.card K) = ↑S.card →
+            0 ≤ ρ →
+              (∀ (z : X), ↑(N z).card * ρ ≤ 1 / 2) →
+                ∀ (u : X → I → ℝ) (w : I → ℝ),
+                  (∀ (i : I), 0 ≤ w i) →
+                    ∀ (a : Grid.Sample I K → I → ℝ) (b : Grid.Sample I K → ℝ) (z : Grid.Sample I K → X → ℤ),
+                      (∀ (i j : X), i ≠ j → j ∉ N i → ρ ≤ Grid.gap w (u i) (u j)) →
+                        (∀ (s : Grid.Sample I K) (i : X), ↑(z s i) ≤ Grid.graph (b s) (a s) w (u i)) →
+                          (∀ (s : Grid.Sample I K) (i : X),
+                              Grid.residue (x i) (c i) s ∈ S ↔ Grid.graph (b s) (a s) w (u i) - ↑(z s i) < ρ) →
+                            ∃ s G,
+                              ↑(Fintype.card X) * (ρ / 2) ≤ ↑G.card ∧
+                                ∀ i ∈ G,
+                                  ∀ (j : X),
+                                    i ≠ j →
+                                      Grid.score (a s) w (u i) (u j) ↑(z s j) < Grid.score (a s) w (u i) (u i) ↑(z s i)
+'Grid.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.injection : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {A : Finset (N → ℝ)},
+  A.Nonempty →
+    ∀ {c : J → N → ℤ} {D : Set (J → ℝ)} {p : (N → ℝ) → L → ℝ},
+      Grid.Reduces A c D p →
+        (Grid.critical A c D).Finite ∧ (Grid.critical A c D).ncard ≤ (Grid.outer (Finset.image p A)).card
+'Grid.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.critical_finite : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)},
+  A.Nonempty → ∀ (c : J → N → ℤ) (D : Set (J → ℝ)), (Grid.critical A c D).Finite
+'Grid.critical_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.strict_count : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {X : Type} [inst_2 : Fintype X]
+  (u : X → N → ℝ),
+  Nonempty X →
+    ∀ (c : J → N → ℤ) (off : J) (pos : Bool) (G : Finset X),
+      (∀ x ∈ G,
+          ∃ t,
+            t off = 1 ∧ (∀ (i : J), 0 < t i) ∧ ∀ (y : X), x ≠ y → (Grid.evalObj c t) (u y) < (Grid.evalObj c t) (u x)) →
+        G.card ≤ (Grid.critical (Finset.image u Finset.univ) c (Grid.chart off pos)).ncard
+'Grid.strict_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.vertex_irred : ∀ {J : Type} {P : Set (J → ℝ)} {x : J → ℝ}, x ∈ Set.extremePoints ℝ P → Grid.NoStep P x
+'Grid.vertex_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.residue_point : ∀ {J X : Type} [inst : Fintype J] [Fintype X] (P : Set (J → ℝ)),
+  Convex ℝ P →
+    ∀ (u : X → J → ℕ),
+      Function.Injective u →
+        (∀ (x : X), Grid.emb (u x) ∈ P) →
+          ∀ (x : X),
+            Grid.NoStep P (Grid.emb (u x)) →
+              ∀ (r : ℕ),
+                1 ≤ r →
+                  Fintype.card J ≤ r →
+                    (∀ (x y : X) (i : J), ↑(u x i) = ↑(u y i)) →
+                      ∃ a, ∀ (y : X), x ≠ y → Grid.value a (u y) < Grid.value a (u x)
+'Grid.residue_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.residue_strict : ∀ {J X : Type} [inst : Fintype J] [Fintype X] (P : Set (J → ℝ)),
+  Convex ℝ P →
+    ∀ (u : X → J → ℕ),
+      Function.Injective u →
+        (∀ (x : X), Grid.emb (u x) ∈ P) →
+          (∀ (x : X), Grid.NoStep P (Grid.emb (u x))) →
+            ∀ (r : ℕ), 1 ≤ r → Fintype.card J ≤ r → (∀ (x y : X) (i : J), ↑(u x i) = ↑(u y i)) → Grid.strict u
+'Grid.residue_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.irred_count : ∀ {X : Type} [inst : Fintype X] {I : Type} [inst_1 : Fintype I] [DecidableEq I] {q : I → ℕ} {H : ℕ}
+  {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ (P : Set (Option I → ℝ)),
+      Convex ℝ P →
+        ∀ (u : X → Option I → ℕ),
+          Function.Injective u →
+            (∀ (x : X), Grid.emb (u x) ∈ P) →
+              (∀ (x : X), Grid.NoStep P (Grid.emb (u x))) →
+                (∀ (x : X) (i : Option I), u x i < Grid.sides q H i) →
+                  ∀ (s : Finset I),
+                    ↑(Fintype.card X) ≤ (↑(Fintype.card I) + 1) ^ (Fintype.card I + 1) * (C * Grid.cost q H s)
+'Grid.irred_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.layer_count : ∀ {I X : Type} [inst : Fintype I] [DecidableEq I] [inst_2 : Fintype X] {q : I → ℕ} {H : ℕ} {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ (u : X → Option I → ℕ),
+      (∀ (x : X) (i : Option I), u x i < Grid.sides q H i) →
+        Grid.strict u → ∀ (s : Finset I), ↑(Fintype.card X) ≤ C * Grid.cost q H s
+'Grid.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.from_andrews : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {q : I → ℕ} {H : ℕ} {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ (A : Finset (Grid.Point q H)), Grid.Separated A → ∀ (s : Finset I), ↑A.card ≤ C * Grid.cost q H s
+'Grid.from_andrews' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.make_block : ∀ {K : ℕ}, K > 0 → ∀ (m : ℕ), ∃ l, Grid.Block K m l
+'Grid.make_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.lift : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K →
+    ∀ (m : Option I → ℕ) (off : Option I) (H : ℕ) (q : I → ℕ),
+      H = K * m none + 1 →
+        (∀ (i : I), q i = K * m (some i) + 1) →
+          1 ≤ H →
+            (∀ (i : I), q i ≤ H) →
+              ∃ s A G l v,
+                (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                  Grid.cost q H s ≤
+                      4 * (8 * (↑(Fintype.card I) + 1)) ^ (Fintype.card I + 1) * 3 ^ Fintype.card I *
+                          2 ^ (Fintype.card I + 1) *
+                        ↑G.card ∧
+                    (∀ (i : Option I), Grid.Block K (m i) (l i)) ∧
+                      (∀ (x : ↥A) (i : Option I), Grid.Digit K (l i) (v x i)) ∧
+                        ∀ x ∈ G,
+                          ∃ t,
+                            t off = 1 ∧
+                              (∀ (i : Option I), 0 < t i) ∧ ∀ (y : ↥A), x ≠ y → Grid.value t (v y) < Grid.value t (v x)
+'Grid.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.lower : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : I → ℕ) {H : ℕ},
+  8 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ (T : ℝ),
+          0 < T →
+            (∀ (s : Finset I), ↑H * ∏ i ∈ s, ↑(q i) ≤ T ^ (s.card + 2)) →
+              (∃ s, ↑H * ∏ i ∈ s, ↑(q i) = T ^ (s.card + 2)) →
+                ∀ (C : ℝ),
+                  C = 8 * (↑(Fintype.card I) + 1) →
+                    ∃ n z G a w,
+                      (∀ (i : I), n i ≤ q i) ∧
+                        (∀ (x : Grid.Pts n), 0 ≤ z x ∧ z x < ↑H) ∧
+                          (↑H * ∏ i, ↑(q i)) / T ^ 2 ≤ 4 * C ^ (Fintype.card I + 1) * 3 ^ Fintype.card I * ↑G.card ∧
+                            ∀ x ∈ G,
+                              ∀ (y : Grid.Pts n),
+                                x ≠ y →
+                                  Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(y i)) ↑(z y) <
+                                    Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(x i)) ↑(z x)
+'Grid.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.span_cover : ∀ {N J L : Type} [inst : Fintype J] [inst_1 : Fintype L] {c : J → N → ℤ} {D : Set (J → ℝ)}
+  {a : L → N → ℤ} (o : L),
+  (∀ t ∈ D, ∑ j, t j • Grid.vec (c j) - Grid.vec (a o) ∈ Grid.rows a (Grid.sl o)) → Grid.covers c D a o
+'Grid.span_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.data_proj : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {a : L → N → ℤ} {o : L},
+  Grid.covers c D a o →
+    ∀ (K : ℕ), ∀ t ∈ D, ∃ u b, u o = 1 ∧ ∀ (x : N → ℝ), (Grid.evalObj c t) x = (Grid.form u) (Grid.projRow K a x) + b
+'Grid.data_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.row_box : ∀ {N L : Type} [inst : Fintype N] [inst_1 : Fintype L] {A : Finset (N → ℝ)} {K : ℕ} (a : L → N → ℤ)
+  {m : L → ℕ},
+  (∀ (i : L), Grid.weight (a i) ≤ m i) →
+    (A ⊆ Grid.rect fun x => K + 1) → Finset.image (Grid.projRow K a) A ⊆ Grid.rect fun j => K * m j + 1
+'Grid.row_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mw4 : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {A : Finset (N → ℝ)}
+  {c : J → N → ℤ} {D : Set (J → ℝ)} {K : ℕ} {a : L → N → ℤ} {o : L},
+  A.Nonempty →
+    (A ⊆ Grid.rect fun x => K + 1) →
+      Grid.covers c D a o →
+        ∀ {m : L → ℕ},
+          (∀ (i : L), Grid.weight (a i) ≤ m i) →
+            ∀ (j : L), (Grid.criticalRegions A c D).ncard ≤ (if j = o then 1 else 2) * ∏ i, (K * m ↑i + 1)
+'Grid.mw4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mw4_grid : ∀ {N J I : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype I] [DecidableEq I]
+  {A : Finset (N → ℝ)} {c : J → N → ℤ} {D : Set (J → ℝ)} {K H : ℕ} {q : I → ℕ} {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ {a : Option I → N → ℤ} {o : Option I},
+      A.Nonempty →
+        (A ⊆ Grid.rect fun x => K + 1) →
+          Grid.covers c D a o →
+            (∀ (j : Option I), K * Grid.weight (a j) + 1 ≤ Grid.sides q H j) →
+              ∀ (s : Finset I), ↑(Grid.criticalRegions A c D).ncard ≤ C * Grid.cost q H s
+'Grid.mw4_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.row_mem : ∀ {J N : Type} {a : J → N → ℤ} {s : Finset J} {j : J}, j ∈ s → Grid.vec (a j) ∈ Grid.rows a s
+'Grid.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.row_sub : ∀ {J N : Type} {s : Finset J} {a : J → N → ℤ} {W : Submodule ℝ (N → ℝ)},
+  (∀ j ∈ s, Grid.vec (a j) ∈ W) → Grid.rows a s ≤ W
+'Grid.row_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.row_rank_le : ∀ {J N : Type} (a : J → N → ℤ) (s : Finset J), Module.finrank ℝ ↥(Grid.rows a s) ≤ s.card
+'Grid.row_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.select_rows : ∀ {J N : Type} [inst : Fintype N] (V : Submodule ℝ (N → ℝ)) (m : J → ℕ) (s : Finset J),
+  (∀ (t : ℕ), {j ∈ s | m j ≤ t}.card ≤ Module.finrank ℝ ↥(Grid.shortSpace V t)) →
+    ∃ a, (∀ j ∈ s, Grid.vec (a j) ∈ V ∧ Grid.weight (a j) ≤ m j) ∧ s.card ≤ Module.finrank ℝ ↥(Grid.rows a s)
+'Grid.select_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.compress : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {c : J → N → ℤ} {o : J} {m : J → ℕ},
+  Grid.Profile c o m → ∃ a, (∀ (j : J), Grid.weight (a j) ≤ m j) ∧ Grid.rows c Finset.univ ≤ Grid.rows a Finset.univ
+'Grid.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.peeling : ∀ {R A B D : Type} [inst : LinearOrder R] [inst_1 : Fintype R] [inst_2 : Fintype B] [inst_3 : Fintype D]
+  (layer : A → R) (add : A → B → D),
+  (∀ (b : B), Function.Injective fun a => add a b) →
+    ∀ (fa : B → A → ℝ) (fb : B → B → ℝ) (fd : B → D → ℝ),
+      (∀ (b : B) (a : A) (c : B), fd b (add a c) = fa b a + fb b c) →
+        (∀ (b c : B), b ≠ c → fb b c < fb b b) →
+          (∀ (r : R) (b : B), ∃ a, layer a = r ∧ ∀ (x : A), r ≤ layer x → fa b x ≤ fa b a) →
+            Fintype.card R * Fintype.card B ≤ Fintype.card D
+'Grid.peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.color_class : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [Nonempty B] [inst_3 : DecidableEq B]
+  (c : A → B), ∃ b, Fintype.card A ≤ Fintype.card B * {a | c a = b}.card
+'Grid.color_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.perturb : ∀ {I X : Type} [inst : Fintype I] [Fintype X] (u : X → I → ℕ) (x : X) (a : I → ℝ),
+  (∀ (y : X), x ≠ y → Grid.value a (u y) < Grid.value a (u x)) →
+    ∃ b, (∀ (i : I), b i ≠ 0) ∧ ∀ (y : X), x ≠ y → Grid.value b (u y) < Grid.value b (u x)
+'Grid.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.positive : ∀ {I X : Type} [inst : Fintype I] [inst_1 : Fintype X] (u : X → I → ℕ) (B : I → ℕ),
+  (∀ (x : X) (i : I), u x i ≤ B i) →
+    ∀ (off : I),
+      (∀ (x : X), ∃ a, ∀ (y : X), x ≠ y → Grid.value a (u y) < Grid.value a (u x)) →
+        ∃ c G,
+          Fintype.card X ≤ 2 ^ Fintype.card I * G.card ∧
+            (∀ (x : X) (i : I), Grid.reflectBox B c (u x) i ≤ B i) ∧
+              ∀ x ∈ G,
+                ∃ t,
+                  t off = 1 ∧
+                    (∀ (i : I), 0 < t i) ∧
+                      ∀ (y : X),
+                        x ≠ y → Grid.value t (Grid.reflectBox B c (u y)) < Grid.value t (Grid.reflectBox B c (u x))
+'Grid.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.affine_selection : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {c : J → N → ℤ}
+  {D : Set (J → ℝ)} (V : Submodule ℝ (N → ℝ)) (o : L) (m : L → ℕ),
+  Module.finrank ℝ ↥V = (Grid.sl o).card →
+    (∀ (t : ℕ), {i ∈ Grid.sl o | m i ≤ t}.card ≤ Module.finrank ℝ ↥(Grid.shortSpace V t)) →
+      ∀ (z : N → ℤ),
+        Grid.weight z ≤ m o →
+          (∀ t ∈ D, ∑ j, t j • Grid.vec (c j) - Grid.vec z ∈ V) →
+            ∃ a, Grid.covers c D a o ∧ ∀ (i : L), Grid.weight (a i) ≤ m i
+'Grid.affine_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mw2_effective : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {A : Finset (N → ℝ)}
+  {c : J → N → ℤ} {D : Set (J → ℝ)} {K : ℕ},
+  A.Nonempty →
+    (A ⊆ Grid.rect fun x => K + 1) →
+      ∀ (V : Submodule ℝ (N → ℝ)) (o : L) (m : L → ℕ),
+        Module.finrank ℝ ↥V = (Grid.sl o).card →
+          (∀ (t : ℕ), {i ∈ Grid.sl o | m i ≤ t}.card ≤ Module.finrank ℝ ↥(Grid.shortSpace V t)) →
+            ∀ (z : N → ℤ),
+              (∀ t ∈ D, ∑ j, t j • Grid.vec (c j) - Grid.vec z ∈ V) →
+                (Grid.criticalRegions A c D).ncard ≤ ∏ i, (K * m ↑i + 1)
+'Grid.mw2_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mw5 : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {K : ℕ},
+  A.Nonempty →
+    (A ⊆ Grid.rect fun x => K + 1) →
+      ∀ {o : J} {m : J → ℕ},
+        Grid.Profile c o m →
+          (∀ t ∈ D, t o = 1) →
+            ∀ (j : J), (Grid.criticalRegions A c D).ncard ≤ (if j = o then 1 else 2) * ∏ i, (K * m ↑i + 1)
+'Grid.mw5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.project_digit : ∀ {N : Type} [inst : Fintype N] (K : ℕ) (b : N → ℤ) (u : N → ℕ),
+  (∀ (i : N), u i ≤ K) → ∃ v ≤ K * Grid.weight b, ↑v = (Grid.form (Grid.vec b)) (Grid.emb u) + Grid.pad K b
+'Grid.project_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.dot_sum : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (c : J → N → ℤ) (t : J → ℝ) (x : N → ℝ),
+  (Grid.evalObj c t) x = (Grid.form (∑ j, t j • Grid.vec (c j))) x
+'Grid.dot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.projection : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {c a : J → N → ℤ} (K : ℕ),
+  Grid.rows c Finset.univ ≤ Grid.rows a Finset.univ →
+    ∀ (A : Finset (N → ℝ)) (D : Set (J → ℝ)), Grid.Reduces A c D (Grid.projRow K a)
+'Grid.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.lp_upper : ∀ {N I : Type} [inst : Fintype N] [inst_1 : Fintype I] [DecidableEq I] {K H : ℕ} {q : I → ℕ} {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ {c : Option I → N → ℤ} {o : Option I} {m : Option I → ℕ},
+      Grid.Profile c o m →
+        (∀ (j : Option I), Grid.sides q H j = K * m j + 1) →
+          ∀ {A : Finset (N → ℝ)},
+            A.Nonempty →
+              (A ⊆ Grid.rect fun x => K + 1) →
+                ∀ (D : Set (Option I → ℝ)) (s : Finset I),
+                  (Grid.critical A c D).Finite ∧ ↑(Grid.critical A c D).ncard ≤ C * Grid.cost q H s
+'Grid.lp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.extra_digit : ∀ {K y : ℕ} {l : List ℕ} (n : ℕ), Grid.Digit K l y → Grid.Digit K (List.replicate n 0 ++ l) y
+'Grid.extra_digit' depends on axioms: [propext]
+@Grid.lp_lower : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (extra K : ℕ),
+  0 < K →
+    ∀ (m : Option I → ℕ) (o : Option I),
+      (∀ i ∈ Grid.sl o, 0 < m i) →
+        ∀ (H : ℕ) (q : I → ℕ),
+          H = K * m none + 1 →
+            (∀ (i : I), q i = K * m (some i) + 1) →
+              (∀ (i : I), q i ≤ H) →
+                ∃ s l P,
+                  (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                    P.Nonempty ∧
+                      (P ⊆ Grid.rect fun x => K + 1) ∧
+                        Grid.Profile (Grid.mat l) o m ∧
+                          (∀ (j : Option I) (k : Grid.Col l), 0 ≤ Grid.mat l j k) ∧
+                            Fintype.card (Grid.Col l) = extra + ∑ j, Grid.width K (m j) ∧
+                              ∀ (pos : Bool),
+                                Grid.cost q H s ≤
+                                  Grid.constD (Fintype.card I) * 2 ^ (Fintype.card I + 1) *
+                                    ↑(Grid.critical P (Grid.mat l) (Grid.chart o pos)).ncard
+'Grid.lp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.rect_card : ∀ {J : Type} [inst : Fintype J] (Q : J → ℕ), (Grid.rect Q).card = ∏ i, Q i
+'Grid.rect_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mem_rect : ∀ {J : Type} [inst : Fintype J] (Q : J → ℕ) {x : J → ℝ},
+  x ∈ Grid.rect Q ↔ ∃ u, (∀ (i : J), u i < Q i) ∧ Grid.emb u = x
+'Grid.mem_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.rect_sum : ∀ {J : Type} [inst : Fintype J] {Q : J → ℕ} {A B : Finset (J → ℝ)},
+  A ⊆ Grid.rect Q → B ⊆ Grid.rect Q → (Grid.sums A B).card ≤ 2 ^ Fintype.card J * (Grid.rect Q).card
+'Grid.rect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.outer_bound : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {q : I → ℕ} {H : ℕ} {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ A ⊆ Grid.rect (Grid.sides q H), ∀ (s : Finset I), ↑(Grid.outer A).card ≤ C * Grid.cost q H s
+'Grid.outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.lower_rect : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : I → ℕ) {H : ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∃ s B,
+          (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+            B ⊆ Grid.rect (Grid.sides q H) ∧ B ⊆ Grid.outer B ∧ Grid.cost q H s ≤ Grid.constD (Fintype.card I) * ↑B.card
+'Grid.lower_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.rect_volume : ∀ {I : Type} [inst : Fintype I] (q : I → ℕ) (H : ℕ),
+  ↑(Grid.rect (Grid.sides q H)).card = Grid.volume q H
+'Grid.rect_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.peeling_bounds : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : I → ℕ) {H : ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ {C : ℝ},
+          Grid.Andrews (Fintype.card I + 1) C →
+            ∃ s,
+              (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                (∀ A ⊆ Grid.rect (Grid.sides q H),
+                    ∀ (n : ℕ),
+                      Grid.Rounds A n →
+                        ↑n ≤ Grid.constD (Fintype.card I) * 2 ^ (Fintype.card I + 1) * Grid.scale q H s ^ 2) ∧
+                  ∀ (n : ℕ), Grid.Rounds (Grid.rect (Grid.sides q H)) n → Grid.scale q H s ^ 2 ≤ ↑n * C
+'Grid.peeling_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.regions_equal : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (A : Finset (N → ℝ)) (c : J → N → ℤ)
+  (D : Set (J → ℝ)), (Grid.criticalRegions A c D).ncard = (Grid.critical A c D).ncard
+'Grid.regions_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.covering_size : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (K : ℕ) (Q : J → ℕ)
+  (f : (N → Fin (K + 1)) → J → ℝ), Grid.rect Q ⊆ Finset.image f Finset.univ → ∏ i, Q i ≤ (K + 1) ^ Fintype.card N
+'Grid.covering_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.small_doubling : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {n : ℕ},
+  Grid.Rounds A n →
+    ∀ {K : ℝ}, ↑(Grid.sums A A).card ≤ K * ↑A.card → ↑A.card ≤ ↑n * ↑(Grid.vnum A) ∧ ↑n * ↑(Grid.vnum A) ≤ K * ↑A.card
+'Grid.small_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.gen_mem : ∀ {N : Type} {A : Finset (N → ℝ)} {x : N → ℝ}, x ∈ A → x ∈ Grid.hull A
+'Grid.gen_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.param_form : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (c : J → N → ℤ) (x : N → ℝ) (t : J → ℝ),
+  (Grid.evalObj c t) x = (Grid.form fun i => (Grid.form (Grid.vec (c i))) x) t
+'Grid.param_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.crit_tie : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {F : Set (N → ℝ)},
+  F ∈ Grid.critical A c D →
+    ∀ {x y : N → ℝ}, x ∈ F → y ∈ F → ∀ {t : J → ℝ}, t ∈ D → (Grid.evalObj c t) x = (Grid.evalObj c t) y
+'Grid.crit_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.unique_opt : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {t : J → ℝ} {x : N → ℝ},
+  x ∈ A → (∀ y ∈ A, x ≠ y → (Grid.evalObj c t) y < (Grid.evalObj c t) x) → Grid.optimal A c t = {x}
+'Grid.unique_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.unique_critical : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {t : J → ℝ} {x : N → ℝ},
+  x ∈ A →
+    (∀ y ∈ A, x ≠ y → (Grid.evalObj c t) y < (Grid.evalObj c t) x) →
+      ∀ (off : J) (pos : Bool), t off = 1 → (∀ (i : J), 0 < t i) → {x} ∈ Grid.critical A c (Grid.chart off pos)
+'Grid.unique_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.symmetric_step : ∀ {I J : Type} [inst : Fintype I] [DecidableEq I] (r : ℕ),
+  1 ≤ r →
+    Fintype.card I ≤ r + 1 →
+      ∀ (x : J → ℤ) (y u : I → J → ℤ),
+        (∀ (i : I), y i ≠ x) →
+          (∀ (i : I) (j : J), y i j = x j + ↑r * u i j) →
+            ∀ (w : I → ℝ),
+              (∀ (i : I), 0 ≤ w i) →
+                ∑ i, w i = 1 →
+                  (∀ (j : J), ∑ i, w i * ↑(y i j) = ↑(x j)) →
+                    ∃ a v t,
+                      u a ≠ 0 ∧
+                        (∀ (i : I), 0 ≤ v i) ∧
+                          ∑ i, v i = 1 ∧
+                            0 ≤ t ∧
+                              t ≤ 1 ∧
+                                (∀ (j : J), ↑(x j) - ↑(u a j) = ∑ i, v i * ↑(y i j)) ∧
+                                  ∀ (j : J), ↑(x j) + ↑(u a j) = (1 - t) * ↑(x j) + t * ↑(y a j)
+'Grid.symmetric_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.support : ∀ {I : Type} [inst : Fintype I] (m : I → ℕ) (a : I → ℤ) (t : ℕ),
+  ∑ i, (a i).natAbs * m i < t → ∀ (j : I), t ≤ m j → a j = 0
+'Grid.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.small_card : ∀ {p k : ℕ}, k ≤ p → (Grid.small p k).card = k
+'Grid.small_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.small_mem : ∀ {p : ℕ} [Fact (Nat.Prime p)] {k : ℕ} {r : ZMod p}, k ≤ p → (r ∈ Grid.small p k ↔ r.val < k)
+'Grid.small_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.quantize : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {k : ℕ},
+  k ≤ p →
+    ∀ (F : ℝ) (m : ℤ), ↑m ≤ ↑p * F → ↑p * F < ↑m + 1 → ↑(m / ↑p) ≤ F ∧ (↑m ∈ Grid.small p k ↔ F - ↑(m / ↑p) < ↑k / ↑p)
+'Grid.quantize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.num_mod : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {I : Type} [inst_1 : Fintype I] (u : I → ℕ) (m : ℤ)
+  (s : Grid.Sample I (ZMod p)), ↑(Grid.num u m s) = Grid.residue (fun i => ↑(u i)) (↑m) s
+'Grid.num_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.num_err : ∀ {p : ℕ} [Fact (Nat.Prime p)] {I : Type} [inst : Fintype I] (u : I → ℕ) (m : ℤ)
+  (s : Grid.Sample I (ZMod p)) (b : ℝ) (w : I → ℝ),
+  (↑p * Grid.graph (Grid.intercept b s) (Grid.tilt s) w fun i => ↑(u i)) - ↑(Grid.num u m s) =
+    (↑p * Grid.graph b 0 w fun i => ↑(u i)) - ↑m
+'Grid.num_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.rounded : ∀ {p : ℕ} [Fact (Nat.Prime p)] {I X : Type} [inst : Fintype I] [inst_1 : Fintype X] {k H : ℕ},
+  k ≤ p →
+    ∀ (u : X → I → ℕ),
+      Function.Injective u →
+        (∀ (x : X) (i : I), u x i < p) →
+          ∀ (w : I → ℝ),
+            (∀ (i : I), 0 ≤ w i) →
+              ∀ (b : ℝ) (N : X → Finset X),
+                (∀ (x : X), x ∉ N x) →
+                  (∀ (x : X), ↑(N x).card * (↑k / ↑p) ≤ 1 / 2) →
+                    (∀ (i j : X), i ≠ j → j ∉ N i → ↑k / ↑p ≤ Grid.gap w (fun l => ↑(u i l)) fun l => ↑(u j l)) →
+                      (∀ (s : Grid.Sample I (ZMod p)) (i : X),
+                          (Grid.graph (Grid.intercept b s) (Grid.tilt s) w fun l => ↑(u i l)) ∈ Set.Ico 0 ↑H) →
+                        ∃ z G a,
+                          ↑(Fintype.card X) * (↑k / ↑p / 2) ≤ ↑G.card ∧
+                            (∀ (i : X), 0 ≤ z i ∧ z i < ↑H) ∧
+                              ∀ i ∈ G,
+                                ∀ (j : X),
+                                  i ≠ j →
+                                    Grid.score a w (fun l => ↑(u i l)) (fun l => ↑(u j l)) ↑(z j) <
+                                      Grid.score a w (fun l => ↑(u i l)) (fun l => ↑(u i l)) ↑(z i)
+'Grid.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.outer_spec : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {x : J → ℝ},
+  x ∈ A → (x ∈ Grid.outer A ↔ ∃ a, ∀ y ∈ A, x ≠ y → (Grid.form a) y < (Grid.form a) x)
+'Grid.outer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.max_vertex : ∀ {J : Type} [inst : Fintype J] (A : Finset (J → ℝ)),
+  A.Nonempty → ∀ (a : J → ℝ), ∃ x ∈ Grid.outer A, ∀ y ∈ A, (Grid.form a) y ≤ (Grid.form a) x
+'Grid.max_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.rounds_exist : ∀ {J : Type} [inst : Fintype J] (A : Finset (J → ℝ)), ∃ n, Grid.Rounds A n
+'Grid.rounds_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.sumset : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {n : ℕ},
+  Grid.Rounds A n → ∀ B ⊆ Grid.outer B, n * B.card ≤ (Grid.sums A B).card
+'Grid.sumset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.round_lower : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {n : ℕ},
+  Grid.Rounds A n → ∀ (M : ℝ), (∀ S ⊆ A, ↑(Grid.outer S).card ≤ M) → ↑A.card ≤ ↑n * M
+'Grid.round_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.block_profile : ∀ {J : Type} [inst : Fintype J] {m : J → ℕ} {l : J → List ℕ} (o : J),
+  (∀ (i : J), (l i).sum = m i ∧ (0 < m i → 1 ∈ l i)) → (∀ i ∈ Grid.sl o, 0 < m i) → Grid.Profile (Grid.mat l) o m
+'Grid.block_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.sample_found : ∀ {I X : Type} [inst : Fintype I] [inst_1 : Fintype X] {p : ℕ} [Fact (Nat.Prime p)] {k H : ℕ},
+  k ≤ p →
+    ∀ (u : X → I → ℕ),
+      Function.Injective u →
+        (∀ (x : X) (i : I), u x i < p) →
+          ∀ (w : I → ℝ),
+            (∀ (i : I), 0 ≤ w i) →
+              ∀ (b : ℝ) (N : X → Finset X),
+                (∀ (x : X), x ∉ N x) →
+                  (∀ (x : X), ↑(N x).card * (↑k / ↑p) ≤ 1 / 2) →
+                    (∀ (i j : X), i ≠ j → j ∉ N i → ↑k / ↑p ≤ Grid.gap w (fun l => ↑(u i l)) fun l => ↑(u j l)) →
+                      (∀ (s : Grid.Sample I (ZMod p)) (i : X),
+                          (Grid.graph (Grid.intercept b s) (Grid.tilt s) w fun l => ↑(u i l)) ∈ Set.Ico 0 ↑H) →
+                        ∃ z G a,
+                          (∃ s, z = Grid.searchZ b w u s ∧ a = Grid.tilt s) ∧
+                            ↑(Fintype.card X) * (↑k / ↑p / 2) ≤ ↑G.card ∧
+                              (∀ (i : X), 0 ≤ z i ∧ z i < ↑H) ∧
+                                ∀ i ∈ G,
+                                  ∀ (j : X),
+                                    i ≠ j →
+                                      Grid.score a w (fun l => ↑(u i l)) (fun l => ↑(u j l)) ↑(z j) <
+                                        Grid.score a w (fun l => ↑(u i l)) (fun l => ↑(u i l)) ↑(z i)
+'Grid.sample_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.prime_budget : ∀ {H : ℕ},
+  1 ≤ H → ∀ (m : ℕ), ∃ p, Nat.Prime p ∧ Grid.searchCap m * H < p ∧ p ≤ 2 * (Grid.searchCap m * H)
+'Grid.prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.bounded_search : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : I → ℕ) {H : ℕ},
+  8 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ (T : ℝ),
+          0 < T →
+            (∀ (s : Finset I), ↑H * ∏ i ∈ s, ↑(q i) ≤ T ^ (s.card + 2)) →
+              (∃ s, ↑H * ∏ i ∈ s, ↑(q i) = T ^ (s.card + 2)) →
+                T ≤ ↑H →
+                  ∀ (p : ℕ) [Fact (Nat.Prime p)],
+                    Grid.searchCap (Fintype.card I) * H < p →
+                      ∀ (C : ℝ),
+                        C = 8 * (↑(Fintype.card I) + 1) →
+                          ∃ n z G a w,
+                            (∀ (i : I), n i ≤ q i) ∧
+                              (n = fun i => Grid.spanCount (↑(q i)) C) ∧
+                                (w = fun i => ↑H / C / ↑(q i) ^ 2) ∧
+                                  (∃ s, z = Grid.searchZ (↑H / 2) w (fun x i => ↑(x i)) s ∧ a = Grid.tilt s) ∧
+                                    (∀ (x : Grid.Pts n), 0 ≤ z x ∧ z x < ↑H) ∧
+                                      (↑H * ∏ i, ↑(q i)) / T ^ 2 ≤
+                                          4 * C ^ (Fintype.card I + 1) * 3 ^ Fintype.card I * ↑G.card ∧
+                                        ∀ x ∈ G,
+                                          ∀ (y : Grid.Pts n),
+                                            x ≠ y →
+                                              Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(y i)) ↑(z y) <
+                                                Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(x i)) ↑(z x)
+'Grid.bounded_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.scale_pow : ∀ {I : Type} (q : I → ℕ) (H : ℕ) (s : Finset I),
+  Grid.scale q H s ^ (s.card + 2) = ↑H * ∏ i ∈ s, ↑(q i)
+'Grid.scale_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.sharp_lower : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : I → ℕ) {H : ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∃ s n z G a w,
+          (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+            (∀ (i : I), n i ≤ q i) ∧
+              (∀ (x : Grid.Pts n), 0 ≤ z x ∧ z x < ↑H) ∧
+                Grid.cost q H s ≤
+                    4 * (8 * (↑(Fintype.card I) + 1)) ^ (Fintype.card I + 1) * 3 ^ Fintype.card I * ↑G.card ∧
+                  ∀ x ∈ G,
+                    ∀ (y : Grid.Pts n),
+                      x ≠ y →
+                        Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(y i)) ↑(z y) <
+                          Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(x i)) ↑(z x)
+'Grid.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.cut_upper : ∀ {I : Type} [inst : Fintype I] {X Y : Type} [inst_1 : Fintype Y] [inst_2 : DecidableEq Y] (q : I → ℕ)
+  (H : ℕ) (s : Finset I) (A : Finset X) (layer : X → Y) (C : ℝ),
+  ↑(Fintype.card Y) * (↑H * ∏ i ∈ s, ↑(q i)) = Grid.volume q H →
+    (∀ (y : Y), ↑{x ∈ A | layer x = y}.card ≤ C * (↑H * ∏ i ∈ s, ↑(q i)) / Grid.scale q H s ^ 2) →
+      ↑A.card ≤ C * Grid.cost q H s
+'Grid.cut_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.projected_injection : ∀ {R V T Y : Type} (rep : R → V) (atPt : R → T) (proj : V → Y) (value : Y → T → ℝ)
+  (face : R → Set V),
+  Function.Injective face →
+    (∀ (r : R), ∀ v ∈ face r, ∀ (t : T), value (proj v) t = value (proj (rep r)) t) →
+      (∀ (r : R) (v : V), v ∈ face r ↔ value (proj v) (atPt r) = value (proj (rep r)) (atPt r)) →
+        Function.Injective fun r => proj (rep r)
+'Grid.projected_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.digit_range : ∀ {K m : ℕ} {l : List ℕ},
+  Grid.Block K m l → ∀ (y : ℕ), (∃ u, (∀ (k : Fin l.length), u k ≤ K) ∧ ∑ k, l.get k * u k = y) ↔ y ≤ K * m
+'Grid.digit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.width_min : ∀ {K : ℕ}, 0 < K → ∀ (m n : ℕ), Grid.width K m ≤ n ↔ K * m + 1 ≤ (K + 1) ^ n
+'Grid.width_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.roof : ∀ {I : Type} [inst : Fintype I] {X : Type} (a w : I → ℝ) (u : X → I → ℝ) (z : X → ℤ) (x : X),
+  (∀ (y : X), x ≠ y → Grid.score a w (u x) (u y) ↑(z y) < Grid.score a w (u x) (u x) ↑(z x)) →
+    ∀ (y : X), ∀ t ≤ z y, x ≠ y ∨ t ≠ z y → Grid.score a w (u x) (u y) ↑t < Grid.score a w (u x) (u x) ↑(z x)
+'Grid.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.all_irred : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {H : ℕ} {q : I → ℕ} {C : ℝ},
+  Grid.Andrews (Fintype.card I + 1) C →
+    ∀ (P : Set (Option I → ℝ)),
+      Convex ℝ P →
+        ∀ (s : Finset I),
+          ↑(Grid.irreducibles (Grid.sides q H) P).card ≤
+            (↑(Fintype.card I) + 1) ^ (Fintype.card I + 1) * (C * Grid.cost q H s)
+'Grid.all_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.irred_witness : ∀ {J : Type} [inst : Fintype J] (Q : J → ℕ),
+  ∃ B ⊆ Grid.rect Q, Grid.vnum (Grid.rect Q) ≤ (Grid.irreducibles Q (Grid.hull B)).card
+'Grid.irred_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.longest : ∀ {I : Type} [DecidableEq I] (q : I → ℕ) (s t : Finset I),
+  s.card = t.card → (∀ i ∈ s, ∀ j ∉ s, q j ≤ q i) → ∏ i ∈ t, ↑(q i) ≤ ∏ i ∈ s, ↑(q i)
+'Grid.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.scale_bounds : ∀ {I : Type} {H : ℕ},
+  1 ≤ H →
+    ∀ (q : I → ℕ),
+      (∀ (i : I), q i ≤ H) →
+        ∀ (s : Finset I),
+          (∀ (t : Finset I), Grid.scale q H t ≤ Grid.scale q H s) → ↑H ≤ Grid.scale q H s ^ 2 ∧ Grid.scale q H s ≤ ↑H
+'Grid.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.extend : ∀ {K w : ℕ} {l : List ℕ}, Grid.Full K l → 0 < w → w ≤ K * l.sum + 1 → Grid.Full K (w :: l)
+'Grid.extend' depends on axioms: [propext, Quot.sound]
+Grid.radix_sum : ∀ (K n : ℕ), K * (Grid.radix K n).sum + 1 = (K + 1) ^ n
+'Grid.radix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.radix_full : ∀ (K n : ℕ), Grid.Full K (Grid.radix K n)
+'Grid.radix_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.block : ∀ {K m n : ℕ},
+  (K + 1) ^ n < K * m + 1 →
+    K * m + 1 ≤ (K + 1) ^ (n + 1) → ∃ l, l.length = n + 1 ∧ l.sum = m ∧ 1 ∈ l ∧ (∀ w ∈ l, 0 < w) ∧ Grid.Full K l
+'Grid.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.slice : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : DecidableEq Y] (s : Finset X) (layer : X → Y) (b : ℝ),
+  (∀ (y : Y), ↑{x ∈ s | layer x = y}.card ≤ b) → ↑s.card ≤ ↑(Fintype.card Y) * b
+'Grid.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.distinct : ∀ {R V T : Type} (rep : R → V) (atPt : R → T) (value : V → T → ℝ) (face : R → Set V),
+  Function.Injective face →
+    (∀ (r : R), ∀ v ∈ face r, ∀ (t : T), value v t = value (rep r) t) →
+      (∀ (r : R) (v : V), v ∈ face r ↔ value v (atPt r) = value (rep r) (atPt r)) → Function.Injective rep
+'Grid.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.upper : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {q : I → ℕ} {H : ℕ} {C : ℝ},
+  Grid.LayerEstimate q H C →
+    ∀ (A : Finset (Grid.Point q H)), Grid.Separated A → ∀ (s : Finset I), ↑A.card ≤ C * Grid.cost q H s
+'Grid.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.extremal : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {q : I → ℕ} {H : ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∃ s A,
+          (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+            Grid.Separated A ∧
+              Grid.cost q H s ≤
+                  4 * (8 * (↑(Fintype.card I) + 1)) ^ (Fintype.card I + 1) * 3 ^ Fintype.card I * ↑A.card ∧
+                ∀ (C : ℝ),
+                  Grid.LayerEstimate q H C →
+                    ∀ (B : Finset (Grid.Point q H)), Grid.Separated B → ↑B.card ≤ C * Grid.cost q H s
+'Grid.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.move_in : ∀ {L J : Type} [inst : Fintype J] {a : L → J → ℝ} {b : L → ℝ} {U : Set (J → ℝ)},
+  Convex ℝ U →
+    ∀ {x y : J → ℝ},
+      x ∈ U →
+        y ∈ U →
+          ∀ (s : Finset L) (i : L),
+            Grid.side a b y i ≠ 0 →
+              ∃ z ∈ U,
+                Grid.side a b z i ≠ 0 ∧ ∀ j ∈ s, Grid.side a b x j ≠ 0 → 0 < Grid.side a b x j * Grid.side a b z j
+'Grid.move_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.avoid_walls : ∀ {L J : Type} [Fintype L] [inst : Fintype J] {a : L → J → ℝ} {b : L → ℝ} {U : Set (J → ℝ)},
+  Convex ℝ U →
+    (∀ (i : L), ∃ y ∈ U, Grid.side a b y i ≠ 0) →
+      ∀ (s : Finset L) {x : J → ℝ},
+        x ∈ U →
+          ∃ z ∈ U,
+            (∀ i ∈ s, Grid.side a b z i ≠ 0) ∧
+              ∀ (i : L), Grid.side a b x i ≠ 0 → 0 < Grid.side a b x i * Grid.side a b z i
+'Grid.avoid_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.wall_bound : ∀ {L J N T : Type} [inst : Fintype L] [inst_1 : Fintype J] [inst_2 : Fintype N] [inst_3 : Fintype T]
+  {a : L → J → ℝ} {b : L → ℝ} {U : Set (J → ℝ)} {A : Finset (N → ℝ)} {c : T → N → ℤ} {D : Set (T → ℝ)},
+  A.Nonempty →
+    ∀ (g : (T → ℝ) → J → ℝ),
+      Set.MapsTo g D U →
+        Convex ℝ U →
+          (∀ (i : L), ∃ y ∈ U, Grid.side a b y i ≠ 0) →
+            (∀ t ∈ D,
+                ∀ u ∈ D,
+                  Disjoint (Grid.optimal A c t) (Grid.optimal A c u) →
+                    ∃ i, Grid.side a b (g t) i * Grid.side a b (g u) i < 0) →
+              (Grid.criticalRegions A c D).ncard ≤ (Grid.active a b U).card
+'Grid.wall_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.scan_count : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (p : ℕ) [inst_2 : Fact (Nat.Prime p)]
+  (n : I → ℕ), Grid.scans p n = p ^ (Fintype.card I + 1) * (∏ i, n i) ^ 2
+'Grid.scan_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.search_work : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (q n : I → ℕ),
+  (∀ (i : I), 0 < q i) →
+    (∀ (i : I), n i ≤ q i) →
+      ∀ {H p : ℕ} [inst_2 : Fact (Nat.Prime p)],
+        1 ≤ H →
+          p ≤ 2 * (Grid.searchCap (Fintype.card I) * H) →
+            have d := Fintype.card I + 1;
+            have R := 2 * Grid.searchCap (Fintype.card I);
+            have V := H * ∏ i, q i;
+            (R * H) ^ 2 + Grid.scans p n ≤ (R ^ 2 + R ^ d) * V ^ max d 2
+'Grid.search_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.best_scan : ∀ {S X : Type} [Fintype S] [Nonempty S] [inst : Fintype X] (f : S → X → X → ℝ),
+  ∃ s, ∀ (t : S) (G : Finset X), (∀ x ∈ G, ∀ (y : X), x ≠ y → f t x y < f t x x) → G.card ≤ (Grid.winners f s).card
+'Grid.best_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.active_count : ∀ {L J : Type} [inst : Fintype L] [inst_1 : Fintype J] (a : L → J → ℝ) (b : L → ℝ)
+  (U : Set (J → ℝ)), (Grid.active a b U).card ≤ ∑ k ∈ Finset.range (Fintype.card J + 1), (Fintype.card L).choose k
+'Grid.active_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.zopt : ∀ {N T E : Type} [inst : Fintype N] [inst_1 : Fintype T] [inst_2 : Fintype E] (x : N → ℝ) (w : E → N → ℝ)
+  (c : T → N → ℤ) (t : T → ℝ) (S : Finset E),
+  (∀ i ∈ S, 0 ≤ (Grid.evalObj c t) (w i)) →
+    (∀ i ∉ S, (Grid.evalObj c t) (w i) ≤ 0) → x + ∑ i ∈ S, w i ∈ Grid.optimal (Grid.zpts x w) c t
+'Grid.zopt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.zono_cross : ∀ {N T E : Type} [inst : Fintype N] [inst_1 : Fintype T] [inst_2 : Fintype E] (x : N → ℝ)
+  (w : E → N → ℝ) (c : T → N → ℤ) (t u : T → ℝ),
+  Disjoint (Grid.optimal (Grid.zpts x w) c t) (Grid.optimal (Grid.zpts x w) c u) →
+    ∃ i, (Grid.evalObj c t) (w i) * (Grid.evalObj c u) (w i) < 0
+'Grid.zono_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.mw3_refined : ∀ {L J N T E : Type} [inst : Fintype L] [inst_1 : Fintype J] [inst_2 : Fintype N]
+  [inst_3 : Fintype T] [inst_4 : Fintype E] (x : N → ℝ) (w : E → N → ℝ) (c : T → N → ℤ) {D : Set (T → ℝ)}
+  {U : Set (J → ℝ)} {a : L → J → ℝ} {b : L → ℝ} (g : (T → ℝ) → J → ℝ),
+  Set.MapsTo g D U →
+    Convex ℝ U →
+      (∀ (i : L), ∃ y ∈ U, Grid.side a b y i ≠ 0) →
+        (∀ t ∈ D,
+            ∀ u ∈ D,
+              ∀ (j : E),
+                (Grid.evalObj c t) (w j) * (Grid.evalObj c u) (w j) < 0 →
+                  ∃ i, Grid.side a b (g t) i * Grid.side a b (g u) i < 0) →
+          (Grid.criticalRegions (Grid.zpts x w) c D).ncard ≤ (Grid.active a b U).card
+'Grid.mw3_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Grid.Andrews : ℕ → ℝ → Prop :=
+fun d C =>
+  0 ≤ C ∧
+    ∀ (J : Type) [inst : Fintype J] [inst_1 : DecidableEq J],
+      Fintype.card J ≤ d →
+        ∀ (q : J → ℕ) (A : Set (J → ℕ)),
+          (∀ y ∈ A, ∀ (i : J), y i ≤ q i) →
+            (∃ x ∈ A, ∀ (i : J), (fun j => x j + if j = i then 1 else 0) ∈ A) →
+              ∀ (X : Type) [inst_2 : Fintype X] (u : X → J → ℕ),
+                Function.Injective u →
+                  (∀ (x : X), u x ∈ A) →
+                    (∀ (x : X), ∃ a, ∀ y ∈ A, u x ≠ y → Grid.value a y < Grid.value a (u x)) →
+                      ↑(Fintype.card X) ≤ (C * ∏ i, ↑(q i)) / ((∏ i, ↑(q i)) ^ (↑(Fintype.card J + 1))⁻¹) ^ 2
+def Grid.LayerEstimate : {I : Type} → [Fintype I] → (I → ℕ) → ℕ → ℝ → Prop :=
+fun {I} [Fintype I] q H C =>
+  ∀ (s : Finset I) (B : Finset (Grid.Point q H)),
+    Grid.Separated B →
+      (∀ x ∈ B, ∀ y ∈ B, ∀ i ∉ s, x.1 i = y.1 i) → ↑B.card ≤ C * (↑H * ∏ i ∈ s, ↑(q i)) / Grid.scale q H s ^ 2
+def Grid.strict : {J X : Type} → [Fintype J] → (X → J → ℕ) → Prop :=
+fun {J X} [Fintype J] u => ∀ (x : X), ∃ a, ∀ (y : X), x ≠ y → Grid.value a (u y) < Grid.value a (u x)
+def Grid.NoStep : {J : Type} → Set (J → ℝ) → (J → ℝ) → Prop :=
+fun {J} P x => ∀ (u : J → ℤ), (fun i => x i + ↑(u i)) ∈ P → (fun i => x i - ↑(u i)) ∈ P → u = 0
+inductive Grid.Rounds : {J : Type} → [Fintype J] → Finset (J → ℝ) → ℕ → Prop
+number of parameters: 2
+constructors:
+Grid.Rounds.empty : ∀ {J : Type} [inst : Fintype J], Grid.Rounds ∅ 0
+Grid.Rounds.step : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {n : ℕ},
+  A.Nonempty → Grid.Rounds (Grid.rest A) n → Grid.Rounds A (n + 1)
+def Grid.outer : {J : Type} → Finset (J → ℝ) → Finset (J → ℝ) :=
+fun {J} A => {x ∈ A | x ∈ Set.extremePoints ℝ ((convexHull ℝ) ↑A)}
+def Grid.rect : {J : Type} → [Fintype J] → (J → ℕ) → Finset (J → ℝ) :=
+fun {J} [Fintype J] Q => Finset.image (fun x i => ↑↑(x i)) Finset.univ
+def Grid.sides : {I : Type} → (I → ℕ) → ℕ → Option I → ℕ :=
+fun {I} q H x =>
+  match x with
+  | none => H
+  | some i => q i
+def Grid.scale : {I : Type} → (I → ℕ) → ℕ → Finset I → ℝ :=
+fun {I} q H s => (↑H * ∏ i ∈ s, ↑(q i)) ^ (↑(s.card + 2))⁻¹
+def Grid.cost : {I : Type} → [Fintype I] → (I → ℕ) → ℕ → Finset I → ℝ :=
+fun {I} [Fintype I] q H s => Grid.volume q H / Grid.scale q H s ^ 2
+def Grid.volume : {I : Type} → [Fintype I] → (I → ℕ) → ℕ → ℝ :=
+fun {I} [Fintype I] q H => ↑H * ∏ i, ↑(q i)
+def Grid.vnum : {J : Type} → Finset (J → ℝ) → ℕ :=
+fun {J} A => A.powerset.sup fun B => (Grid.outer B).card
+def Grid.irreducibles : {J : Type} → [Fintype J] → (J → ℕ) → Set (J → ℝ) → Finset (J → ℝ) :=
+fun {J} [Fintype J] Q P => {x ∈ Grid.rect Q | x ∈ P ∧ Grid.NoStep P x}
+structure Grid.Profile {J N : Type} [Fintype J] [Fintype N] (c : J → N → ℤ) (o : J) (m : J → ℕ) : Prop
+number of parameters: 7
+fields:
+  Grid.Profile.independent : Module.finrank ℝ ↥(Grid.rows c (Grid.sl o)) = (Grid.sl o).card
+  Grid.Profile.minima : ∀ (t : ℕ),
+      Module.finrank ℝ ↥(Grid.shortSpace (Grid.rows c (Grid.sl o)) t) = {j ∈ Grid.sl o | m j ≤ t}.card
+  Grid.Profile.offset : ∃ z, Grid.vec z - Grid.vec (c o) ∈ Grid.rows c (Grid.sl o) ∧ Grid.weight z = m o
+  Grid.Profile.least : ∀ (z : N → ℤ), Grid.vec z - Grid.vec (c o) ∈ Grid.rows c (Grid.sl o) → m o ≤ Grid.weight z
+constructor:
+  Grid.Profile.mk {J N : Type} [Fintype J] [Fintype N] {c : J → N → ℤ} {o : J} {m : J → ℕ}
+    (independent : Module.finrank ℝ ↥(Grid.rows c (Grid.sl o)) = (Grid.sl o).card)
+    (minima :
+      ∀ (t : ℕ), Module.finrank ℝ ↥(Grid.shortSpace (Grid.rows c (Grid.sl o)) t) = {j ∈ Grid.sl o | m j ≤ t}.card)
+    (offset : ∃ z, Grid.vec z - Grid.vec (c o) ∈ Grid.rows c (Grid.sl o) ∧ Grid.weight z = m o)
+    (least : ∀ (z : N → ℤ), Grid.vec z - Grid.vec (c o) ∈ Grid.rows c (Grid.sl o) → m o ≤ Grid.weight z) :
+    Grid.Profile c o m
+def Grid.shortSpace : {N : Type} → [Fintype N] → Submodule ℝ (N → ℝ) → ℕ → Submodule ℝ (N → ℝ) :=
+fun {N} [Fintype N] V t => Submodule.span ℝ {x | ∃ z, Grid.vec z = x ∧ x ∈ V ∧ Grid.weight z ≤ t}
+def Grid.critical : {J N : Type} →
+  [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → Set (J → ℝ) → Set (Set (N → ℝ)) :=
+fun {J N} [Fintype J] [Fintype N] A c D =>
+  {F |
+    affineSpan ℝ (Grid.region A c D F) = affineSpan ℝ D ∧
+      ∃ t ∈ intrinsicInterior ℝ (Grid.region A c D F), Grid.optimal A c t = F}
+def Grid.criticalRegions : {J N : Type} →
+  [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → Set (J → ℝ) → Set (Set (J → ℝ)) :=
+fun {J N} [Fintype J] [Fintype N] A c D => Grid.region A c D '' Grid.critical A c D
+def Grid.region : {J N : Type} →
+  [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → Set (J → ℝ) → Set (N → ℝ) → Set (J → ℝ) :=
+fun {J N} [Fintype J] [Fintype N] A c D F => {t | t ∈ D ∧ F ⊆ Grid.optimal A c t}
+def Grid.chart : {J : Type} → J → Bool → Set (J → ℝ) :=
+fun {J} off pos => {t | t off = 1 ∧ (pos = true → ∀ (i : J), 0 ≤ t i)}
+def Grid.optimal : {J N : Type} → [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → (J → ℝ) → Set (N → ℝ) :=
+fun {J N} [Fintype J] [Fintype N] A c t =>
+  {x | x ∈ Grid.hull A ∧ ∀ y ∈ Grid.hull A, (Grid.evalObj c t) y ≤ (Grid.evalObj c t) x}
+def Grid.hull : {N : Type} → Finset (N → ℝ) → Set (N → ℝ) :=
+fun {N} A => (convexHull ℝ) ↑A
+def Grid.Block : ℕ → ℕ → List ℕ → Prop :=
+fun K m l =>
+  l.sum = m ∧
+    (m > 0 → 1 ∈ l) ∧ (∀ w ∈ l, 0 < w) ∧ Grid.Full K l ∧ l.length = if m = 0 then 0 else Nat.log (K + 1) (K * m) + 1
+def Grid.width : ℕ → ℕ → ℕ :=
+fun K m => if m = 0 then 0 else Nat.log (K + 1) (K * m) + 1
+def Grid.covers : {N J L : Type} → [Fintype J] → [Fintype L] → (J → N → ℤ) → Set (J → ℝ) → (L → N → ℤ) → L → Prop :=
+fun {N J L} [Fintype J] [Fintype L] c D a o =>
+  ∀ t ∈ D, ∃ u, u o = 1 ∧ ∑ j, t j • Grid.vec (c j) = ∑ j, u j • Grid.vec (a j)
+def Grid.active : {J L : Type} → [Fintype J] → [Fintype L] → (L → J → ℝ) → (L → ℝ) → Set (J → ℝ) → Finset (Finset L) :=
+fun {J L} [Fintype J] [Fintype L] a b U =>
+  {S | (LinearIndependent ℝ fun i => a ↑i) ∧ ∃ x ∈ U, ∀ i ∈ S, Grid.side a b x i = 0}
+def Grid.signs : {J L : Type} → [Fintype J] → [Fintype L] → (L → J → ℝ) → (L → ℝ) → Set (J → ℝ) → Finset (Finset L) :=
+fun {J L} [Fintype J] [Fintype L] a b U =>
+  {S | ∃ x ∈ U, ∀ (i : L), (i ∈ S → 0 < Grid.side a b x i) ∧ (i ∉ S → Grid.side a b x i < 0)}
+
+Checking Solver
+
+Checking Algorithms
+
+Checking FiniteMax
+
+Checking Exponent
+
+Checking Bridge
+
+Checking FinalAudit
+@Grid.solve_search : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (q : I → ℕ) {H : ℕ},
+  8 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ (p : ℕ) [inst_2 : Fact (Nat.Prime p)],
+          Grid.searchCap (Fintype.card I) * H < p →
+            p ≤ 2 * (Grid.searchCap (Fintype.card I) * H) →
+              have d := Fintype.card I + 1;
+              have R := 2 * Grid.searchCap (Fintype.card I);
+              have V := H * ∏ i, q i;
+              have C := Grid.boxC I;
+              (R * H) ^ 2 + Grid.scans p (Grid.cols q C) ≤ (R ^ 2 + R ^ d) * V ^ max d 2 ∧
+                ∃ s,
+                  (∀ (t : Grid.Sample I (ZMod p)), (Grid.scanSet q H C t).card ≤ (Grid.scanSet q H C s).card) ∧
+                    ∃ r,
+                      (∀ (t : Finset I), Grid.cost q H r ≤ Grid.cost q H t) ∧
+                        Grid.cost q H r ≤ Grid.constD (Fintype.card I) * ↑(Grid.scanSet q H C s).card
+'Grid.solve_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.one_test : ∀ {R : ℤ}, 0 ≤ R → ∀ (l : List ℤ), (∀ x ∈ l, -R ≤ x ∧ x ≤ R) → (Grid.pack R l = 0 ↔ ∀ x ∈ l, x = 0)
+'Grid.one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.query_cover : ∀ {J L N : Type} [inst : Fintype J] [inst_1 : Fintype L] [inst_2 : Fintype N] {A B : Finset (N → ℝ)}
+  {c : J → N → ℤ} {D : Set (J → ℝ)} {a : L → N → ℤ} {o : L},
+  Grid.covers c D a o →
+    ∀ (K : ℕ) (j : L),
+      (∀ y ∈ B, y ∈ Grid.hull A) →
+        Grid.endPoints A B (Grid.projRow K a) j true →
+          (j ≠ o → Grid.endPoints A B (Grid.projRow K a) j false) →
+            ∀ t ∈ D, ∀ z ∈ B, (∀ y ∈ B, (Grid.evalObj c t) y ≤ (Grid.evalObj c t) z) → z ∈ Grid.optimal A c t
+'Grid.query_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.cell_answer : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (A : Finset (N → ℝ)) (c : J → N → ℤ)
+  (U : Set (J → ℝ)) (x : N → ℝ), (∀ s ∈ U, x ∈ Grid.optimal A c s) → ∀ t ∈ closure U, x ∈ Grid.optimal A c t
+'Grid.cell_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.grid_max : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {H : ℕ} {q : I → ℕ},
+  1 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        ∀ {C : ℝ},
+          Grid.Andrews (Fintype.card I + 1) C →
+            ∃ s,
+              (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                Grid.cost q H s ≤ Grid.constD (Fintype.card I) * ↑(Grid.vnum (Grid.rect (Grid.sides q H))) ∧
+                  Grid.vnum (Grid.rect (Grid.sides q H)) ≤ Grid.inum (Grid.sides q H) ∧
+                    ↑(Grid.inum (Grid.sides q H)) ≤
+                      (↑(Fintype.card I) + 1) ^ (Fintype.card I + 1) * (C * Grid.cost q H s)
+'Grid.grid_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.lp_max : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K →
+    ∀ (m : Option I → ℕ) (o : Option I),
+      (∀ i ∈ Grid.sl o, 0 < m i) →
+        ∀ (H : ℕ) (q : I → ℕ),
+          H = K * m none + 1 →
+            (∀ (i : I), q i = K * m (some i) + 1) →
+              (∀ (i : I), q i ≤ H) →
+                ∀ {C : ℝ},
+                  Grid.Andrews (Fintype.card I + 1) C →
+                    ∃ s R,
+                      (∀ (t : Finset I), Grid.cost q H s ≤ Grid.cost q H t) ∧
+                        IsGreatest {r | Grid.attainable K m o r} R ∧
+                          Grid.cost q H s ≤ Grid.constD (Fintype.card I) * 2 ^ (Fintype.card I + 1) * ↑R ∧
+                            ↑R ≤ C * Grid.cost q H s
+'Grid.lp_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.cut_order : ∀ {N W V B D w r : ℝ},
+  1 ≤ N →
+    1 ≤ B →
+      1 ≤ r →
+        N ^ D ≤ V →
+          V ≤ B * N ^ D →
+            N ^ w ≤ W →
+              W ≤ B * N ^ w →
+                N ^ (D - 2 * w / (r + 1)) / B ≤ V / Grid.gainPow W r ∧
+                  V / Grid.gainPow W r ≤ B * N ^ (D - 2 * w / (r + 1))
+'Grid.cut_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.table_to_real : ∀ {l : List ℕ} {m u f : ℚ} {best : ℕ},
+  Grid.powerRow l m u f best →
+    ∀ {N V B : ℝ} (W : ℕ → ℝ),
+      1 ≤ N →
+        1 ≤ B →
+          N ^ l.sum ≤ V →
+            V ≤ B * N ^ l.sum →
+              (∀ i ∈ List.range l.length, N ^ (List.take (i + 1) l).sum ≤ W (i + 1)) →
+                (∀ i ∈ List.range l.length, W (i + 1) ≤ B * N ^ (List.take (i + 1) l).sum) →
+                  (∀ i ∈ List.range l.length, N ^ ↑f / B ≤ V / Grid.gainPow (W (i + 1)) ↑(i + 1)) ∧
+                    V / Grid.gainPow (W best) ↑best ≤ B * N ^ ↑f
+'Grid.table_to_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.lattice_in_box : ∀ {J : Type} [inst : Fintype J] {Q : J → ℕ} {A : Finset (J → ℝ)},
+  A ⊆ Grid.rect Q → ∀ (z : J → ℤ), Grid.vec z ∈ Grid.hull A → Grid.vec z ∈ Grid.rect Q
+'Grid.lattice_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.exact_irred : ∀ {J : Type} [inst : Fintype J] {Q : J → ℕ} {A : Finset (J → ℝ)},
+  A ⊆ Grid.rect Q →
+    ∀ (x : J → ℝ),
+      x ∈ Grid.irreducibles Q (Grid.hull A) ↔ (∃ z, Grid.vec z = x) ∧ x ∈ Grid.hull A ∧ Grid.NoStep (Grid.hull A) x
+'Grid.exact_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Grid.inum : {J : Type} → [Fintype J] → (J → ℕ) → ℕ :=
+fun {J} [Fintype J] Q => (Grid.rect Q).powerset.sup fun A => (Grid.irreducibles Q (Grid.hull A)).card
+def Grid.attainable : {J : Type} → [Fintype J] → ℕ → (J → ℕ) → J → ℕ → Prop :=
+fun {J} [Fintype J] K m o r =>
+  ∃ N _inst A c D,
+    A.Nonempty ∧
+      (A ⊆ Grid.rect fun x => K + 1) ∧
+        Grid.Profile c o m ∧ D.Nonempty ∧ Convex ℝ D ∧ (∀ t ∈ D, t o = 1) ∧ (Grid.criticalRegions A c D).ncard = r
+def Grid.pack : ℤ → List ℤ → ℤ :=
+fun R x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List ℤ) → List.below x → ℤ) x with
+      | [] => fun x => 0
+      | x :: xs => fun x_1 => x + (R + 1) * x_1.1)
+      f
+def Grid.endPoints : {L N : Type} → Finset (N → ℝ) → Finset (N → ℝ) → ((N → ℝ) → L → ℝ) → L → Bool → Prop :=
+fun {L N} A B p j b =>
+  ∀ x ∈ A, ∃ y ∈ B, (∀ (i : L), i ≠ j → p y i = p x i) ∧ if b = true then p x j ≤ p y j else p y j ≤ p x j
+def Grid.powerRow : List ℕ → ℚ → ℚ → ℚ → ℕ → Prop :=
+fun l mw whole sharp best =>
+  ↑l.sum - ↑(l.headD 0) = mw ∧
+    Grid.powerCut l l.length = whole ∧
+      1 ≤ best ∧
+        best ≤ l.length ∧ Grid.powerCut l best = sharp ∧ ∀ i ∈ List.range l.length, sharp ≤ Grid.powerCut l (i + 1)
+def Grid.scanSet : {I : Type} →
+  [Fintype I] →
+    [DecidableEq I] →
+      (q : I → ℕ) →
+        ℕ → (C : ℝ) → {p : ℕ} → [Fact (Nat.Prime p)] → Grid.Sample I (ZMod p) → Finset (Grid.Pts (Grid.cols q C)) :=
+fun {I} [Fintype I] [DecidableEq I] q H C {p} [Fact (Nat.Prime p)] s =>
+  have w := fun i => ↑H / C / ↑(q i) ^ 2;
+  have u := fun x i => ↑(x i);
+  have z := Grid.searchZ (↑H / 2) w u s;
+  {x |
+    (0 ≤ z x ∧ z x < ↑H) ∧
+      ∀ (y : Grid.Pts (Grid.cols q C)),
+        x ≠ y →
+          Grid.score (Grid.tilt s) w (Grid.emb (u x)) (Grid.emb (u y)) ↑(z y) <
+            Grid.score (Grid.tilt s) w (Grid.emb (u x)) (Grid.emb (u x)) ↑(z x)}
+def Grid.searchCap : ℕ → ℕ :=
+fun m => 2 * (8 * (m + 1)) * 3 ^ m
+
+Checking Special
+@Grid.elongated : ∀ {I : Type} {q : I → ℕ} {H : ℕ},
+  1 ≤ H →
+    (∀ (i : I), q i ^ 2 ≤ H) →
+      ∀ (s : Finset I), (∀ (t : Finset I), Grid.scale q H t ≤ Grid.scale q H s) → Grid.scale q H s ^ 2 = ↑H
+'Grid.elongated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.balanced : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {H : ℕ},
+  1 ≤ H →
+    ∀ (s : Finset I),
+      (∀ (t : Finset I), Grid.scale (fun x => H) H t ≤ Grid.scale (fun x => H) H s) →
+        have d := ↑(Fintype.card I) + 1;
+        Grid.scale (fun x => H) H s ^ 2 = ↑H ^ (2 * d / (d + 1)) ∧
+          Grid.cost (fun x => H) H s = ↑H ^ (d * (d - 1) / (d + 1))
+'Grid.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Triangular
+
+Checking Roof
+
+Checking Free
+
+Checking FullProduct
+
+Checking Threshold
+
+Checking Sharpness
+
+Checking ThresholdAudit
+@Grid.elongated : ∀ {I : Type} {q : I → ℕ} {H : ℕ},
+  1 ≤ H →
+    (∀ (i : I), q i ^ 2 ≤ H) →
+      ∀ (s : Finset I), (∀ (t : Finset I), Grid.scale q H t ≤ Grid.scale q H s) → Grid.scale q H s ^ 2 = ↑H
+'Grid.elongated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.balanced : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {H : ℕ},
+  1 ≤ H →
+    ∀ (s : Finset I),
+      (∀ (t : Finset I), Grid.scale (fun x => H) H t ≤ Grid.scale (fun x => H) H s) →
+        have d := ↑(Fintype.card I) + 1;
+        Grid.scale (fun x => H) H s ^ 2 = ↑H ^ (2 * d / (d + 1)) ∧
+          Grid.cost (fun x => H) H s = ↑H ^ (d * (d - 1) / (d + 1))
+'Grid.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.tri_two : ∀ (n : ℕ), 2 * Grid.tri n = n * (n + 1)
+'Grid.tri_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.tri_succ : ∀ (n : ℕ), Grid.tri (n + 1) = Grid.tri n + (n + 1)
+'Grid.tri_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.tri_mono : ∀ {i j : ℕ}, i ≤ j → Grid.tri i ≤ Grid.tri j
+'Grid.tri_mono' depends on axioms: [propext, Quot.sound]
+@Grid.pen_bound : ∀ {k x L r : ℕ}, x ≤ L → k ≤ r + 1 → L ≤ k + r → Grid.pen k x ≤ Grid.tri r
+'Grid.pen_bound' depends on axioms: [propext, Quot.sound]
+Grid.pen_eq : ∀ (k x : ℕ), 2 * ↑(Grid.pen k x) = (↑x - ↑k) * (↑x - ↑k + 1)
+'Grid.pen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.tangent_pen : ∀ (k x y : ℕ),
+  (↑x + 1 / 2 - ↑k) * (↑x - ↑y) - (↑(Grid.pen k x) - ↑(Grid.pen k y)) = (↑x - ↑y) ^ 2 / 2
+'Grid.tangent_pen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.rise : ∀ {z : ℕ → ℕ} {L : ℕ},
+  Grid.curved z L → ∀ (n k : ℕ), n + 1 ≤ L → z n + k + 1 ≤ z (n + 1) → z 0 + (n + 1) * k + Grid.tri (n + 1) ≤ z (n + 1)
+'Grid.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.center_drop : ∀ (z : ℕ → ℕ) (L M : ℕ), Grid.curved z L → (∀ i ≤ L, M ≤ z i) → M + Grid.tri (L / 2) ≤ z (L / 2)
+'Grid.center_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.inside_update : ∀ {I : Type} [inst : DecidableEq I] {L x : I → ℕ},
+  Grid.Inside L x → ∀ (i : I) {j : ℕ}, j ≤ L i → Grid.Inside L (Function.update x i j)
+'Grid.inside_update' does not depend on any axioms
+@Grid.roof_required : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {L : I → ℕ} {H : ℕ} {z : (I → ℕ) → ℕ},
+  Grid.Roof L H z → ∑ i, Grid.tri (L i / 2) ≤ H
+'Grid.roof_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.roof_exists : ∀ {I : Type} [inst : Fintype I] (L : I → ℕ) (H : ℕ),
+  ∑ i, Grid.tri (L i / 2) ≤ H → ∃ z, Grid.Roof L H z
+'Grid.roof_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.free_critical : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {t : J → ℝ} {x : N → ℝ},
+  x ∈ A →
+    (∀ y ∈ A, x ≠ y → (Grid.evalObj c t) y < (Grid.evalObj c t) x) →
+      ∀ (off : J), t off = 1 → {x} ∈ Grid.critical A c (Grid.chart off false)
+'Grid.free_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.free_count : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {X : Type} [inst_2 : Fintype X]
+  (u : X → N → ℝ),
+  Nonempty X →
+    ∀ (c : J → N → ℤ) (off : J) (G : Finset X),
+      (∀ x ∈ G, ∃ t, t off = 1 ∧ ∀ (y : X), x ≠ y → (Grid.evalObj c t) (u y) < (Grid.evalObj c t) (u x)) →
+        G.card ≤ (Grid.critical (Finset.image u Finset.univ) c (Grid.chart off false)).ncard
+'Grid.free_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.product_roof : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {R : Type} [inst_2 : Fintype R] (L : I → ℕ) (H : ℕ)
+  (x : R → I → ℕ) (z : R → ℕ) (t : R → I → ℝ),
+  (∀ (r : R), Grid.Inside L (x r)) →
+    (∀ (r : R), z r ≤ H) →
+      (∀ (r s : R), r ≠ s → ↑(z s) + Grid.value (t r) (x s) < ↑(z r) + Grid.value (t r) (x r)) →
+        ∏ i, (L i + 1) ≤ Fintype.card R → ∑ i, Grid.tri (L i / 2) ≤ H
+'Grid.product_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.cap_eq : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ) (m : Option I → ℕ),
+  ∏ i, (K * m ↑i + 1) = Grid.capacity K m
+'Grid.cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.capacity_upper : ∀ {I N : Type} [inst : Fintype I] [DecidableEq I] [inst_2 : Fintype N] {K : ℕ} {m : Option I → ℕ}
+  {A : Finset (N → ℝ)} {c : Option I → N → ℤ} {D : Set (Option I → ℝ)},
+  A.Nonempty →
+    (A ⊆ Grid.rect fun x => K + 1) →
+      Grid.Profile c none m → (∀ t ∈ D, t none = 1) → (Grid.criticalRegions A c D).ncard ≤ Grid.capacity K m
+'Grid.capacity_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.capacity_necessary : ∀ {I N : Type} [inst : Fintype I] [DecidableEq I] [inst_2 : Fintype N] {K : ℕ}
+  {m : Option I → ℕ} {A : Finset (N → ℝ)} {c : Option I → N → ℤ} {D : Set (Option I → ℝ)},
+  A.Nonempty →
+    (A ⊆ Grid.rect fun x => K + 1) →
+      Grid.Profile c none m →
+        (∀ t ∈ D, t none = 1) → Grid.capacity K m ≤ (Grid.criticalRegions A c D).ncard → Grid.threshold K m ≤ K * m none
+'Grid.capacity_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.capacity_realized : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K →
+    ∀ (m : Option I → ℕ),
+      (∀ (i : I), 0 < m (some i)) →
+        Grid.threshold K m ≤ K * m none →
+          ∃ l P,
+            P.Nonempty ∧
+              (P ⊆ Grid.rect fun x => K + 1) ∧
+                Grid.Profile (Grid.mat l) none m ∧
+                  (∀ (j : Option I) (k : Grid.Col l), 0 ≤ Grid.mat l j k) ∧
+                    Fintype.card (Grid.Col l) = ∑ i, Grid.width K (m i) ∧
+                      (Grid.criticalRegions P (Grid.mat l) (Grid.chart none false)).ncard = Grid.capacity K m
+'Grid.capacity_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.exact_threshold : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K →
+    ∀ (m : Option I → ℕ),
+      (∀ (i : I), 0 < m (some i)) → (Grid.attainable K m none (Grid.capacity K m) ↔ Grid.threshold K m ≤ K * m none)
+'Grid.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.slope_only : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K → ∀ (m : I → ℕ), (∀ (i : I), 0 < m i) → ∃ b, Grid.attainable K (fun j => j.elim b m) none (∏ i, (K * m i + 1))
+'Grid.slope_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.threshold_example : ∀ (b : ℕ), Grid.attainable 1 (fun j => j.elim b fun x => 4) none 25 ↔ 6 ≤ b
+'Grid.threshold_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Grid.threshold : {I : Type} → [Fintype I] → ℕ → (Option I → ℕ) → ℕ :=
+fun {I} [Fintype I] K m => ∑ i, Grid.tri (K * m (some i) / 2)
+def Grid.capacity : {I : Type} → [Fintype I] → ℕ → (Option I → ℕ) → ℕ :=
+fun {I} [Fintype I] K m => ∏ i, (K * m (some i) + 1)
+def Grid.Roof : {I : Type} → [Fintype I] → (I → ℕ) → ℕ → ((I → ℕ) → ℕ) → Prop :=
+fun {I} [Fintype I] L H z =>
+  ∀ (x : I → ℕ),
+    Grid.Inside L x →
+      z x ≤ H ∧ ∃ t, ∀ (y : I → ℕ), Grid.Inside L y → x ≠ y → ↑(z y) + Grid.value t y < ↑(z x) + Grid.value t x
+def Grid.curved : (ℕ → ℕ) → ℕ → Prop :=
+fun z L => ∀ (i : ℕ), i + 2 ≤ L → z i + z (i + 2) + 1 ≤ 2 * z (i + 1)
+
+Checking Minimum
+
+Checking Arithmetic
+
+Checking Circuit
+
+Checking ScanBits
+
+Checking Budget
+
+Checking Inspection
+
+Checking Result
+
+Checking Pivot
+
+Checking Edge
+
+Checking Reversal
+
+Checking Catalogue
+
+Checking Cover
+
+Checking Coverage
+
+Checking SignCount
+
+Checking Chambers
+
+Checking RawSigns
+
+Checking RevisionAudit
+@Grid.min_roof : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (L : I → ℕ),
+  IsLeast {H | ∃ z, Grid.Roof L H z} (∑ i, Grid.tri (L i / 2))
+'Grid.min_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.least_offset : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (K : ℕ),
+  0 < K →
+    ∀ (m : I → ℕ),
+      (∀ (i : I), 0 < m i) →
+        IsLeast {b | Grid.attainable K (fun j => j.elim b m) none (∏ i, (K * m i + 1))}
+          ((∑ i, Grid.tri (K * m i / 2) + K - 1) / K)
+'Grid.least_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.runQ_correct : ∀ {B : ℕ} (e : Grid.Calc B),
+  0 < (Grid.runQ e).2 ∧ Grid.meaning e = ↑(Grid.runQ e).1 / ↑(Grid.runQ e).2
+'Grid.runQ_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.runQ_size : ∀ {B : ℕ},
+  2 ≤ B → ∀ (e : Grid.Calc B), (Grid.runQ e).1.natAbs ≤ B ^ Grid.nodes e ∧ (Grid.runQ e).2 ≤ B ^ Grid.nodes e
+'Grid.runQ_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.literal : ∀ {B a : ℕ}, a ≤ B → Grid.Built B 1 ↑a
+'Grid.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.badd : ∀ {B m n : ℕ} {x y : ℝ}, Grid.Built B m x → Grid.Built B n y → Grid.Built B (m + n + 1) (x + y)
+'Grid.badd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.bmul : ∀ {B m n : ℕ} {x y : ℝ}, Grid.Built B m x → Grid.Built B n y → Grid.Built B (m + n + 1) (x * y)
+'Grid.bmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.bsub : ∀ {B m n : ℕ} {x y : ℝ}, Grid.Built B m x → Grid.Built B n y → Grid.Built B (m + n + 2) (x - y)
+'Grid.bsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.bdiv : ∀ {B m : ℕ} {x : ℝ}, Grid.Built B m x → ∀ {d : ℕ}, 0 < d → d ≤ B → Grid.Built B (m + 1) (x / ↑d)
+'Grid.bdiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.bfloor : ∀ {B m : ℕ} {x : ℝ}, Grid.Built B m x → Grid.Built B (m + 1) ↑⌊x⌋
+'Grid.bfloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.bsum : ∀ {B m : ℕ} {I : Type} (f : I → ℝ),
+  (∀ (i : I), Grid.Built B m (f i)) → ∀ (s : Finset I), Grid.Built B (1 + s.card * (m + 1)) (∑ i ∈ s, f i)
+'Grid.bsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.compare_exact : ∀ {B : ℕ} (a b : Grid.Calc B),
+  Grid.meaning a < Grid.meaning b ↔ (Grid.runQ a).1 * ↑(Grid.runQ b).2 < (Grid.runQ b).1 * ↑(Grid.runQ a).2
+'Grid.compare_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.scan_arithmetic : ∀ {I X : Type} [inst : Fintype I] {B C H p : ℕ} [Fact (Nat.Prime p)],
+  2 ≤ B →
+    H ≤ B →
+      0 < C →
+        C ≤ B →
+          p ≤ B →
+            ∀ (q : I → ℕ),
+              (∀ (i : I), 0 < q i) →
+                (∀ (i : I), q i ≤ B) →
+                  ∀ (u : X → I → ℕ),
+                    (∀ (x : X) (i : I), u x i ≤ B) →
+                      ∀ (s : Grid.Sample I (ZMod p)) (x y : X),
+                        have z := Grid.searchZ (↑H / 2) (Grid.units q C H) u s;
+                        Grid.Built B (13 + 18 * Fintype.card I) ↑(z y) ∧
+                          Grid.Built B (16 + 33 * Fintype.card I)
+                            (Grid.score (Grid.tilt s) (Grid.units q C H) (Grid.emb (u x)) (Grid.emb (u y)) ↑(z y))
+'Grid.scan_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.circuit_charge : ∀ {B : ℕ} (w : ℕ) (e : Grid.Calc B), Grid.charge w e ≤ Grid.nodes e * (4 * w ^ 2)
+'Grid.circuit_charge' depends on axioms: [propext, Quot.sound]
+@Grid.safe_nodes : ∀ {B b n : ℕ}, 2 ≤ B → B ≤ 2 ^ b → ∀ (e : Grid.Calc B), Grid.nodes e ≤ n → Grid.Safe (b * n + 1) e
+'Grid.safe_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.costed_value : ∀ {B b n : ℕ} {x : ℝ},
+  2 ≤ B →
+    B ≤ 2 ^ b →
+      Grid.Built B n x →
+        ∃ e,
+          Grid.meaning e = x ∧
+            Grid.Safe (b * n + 1) e ∧ Grid.charge (2 * (b * n + 1) + 1) e ≤ n * (4 * (2 * (b * n + 1) + 1) ^ 2)
+'Grid.costed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.total_charge : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (q a : I → ℕ),
+  (∀ (i : I), 0 < q i) →
+    (∀ (i : I), a i ≤ q i) →
+      ∀ {H p : ℕ} [inst_2 : Fact (Nat.Prime p)],
+        1 ≤ H →
+          p ≤ 2 * (Grid.searchCap (Fintype.card I) * H) →
+            ∀ (bits : ℕ),
+              have m := Fintype.card I;
+              have d := m + 1;
+              have R := 2 * Grid.searchCap m;
+              have V := H * ∏ i, q i;
+              ((R * H) ^ 2 + Grid.scans p a) * Grid.price m bits ≤ (R ^ 2 + R ^ d) * V ^ max d 2 * Grid.price m bits
+'Grid.total_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.integer_inspection : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {p : ℕ}
+  [inst_2 : Fact (Nat.Prime p)] (q : I → ℕ) {H B bits : ℕ},
+  8 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), q i ≤ H) →
+        8 * (Fintype.card I + 1) ≤ B →
+          H ≤ B →
+            p ≤ B →
+              B ≤ 2 ^ bits →
+                ∀ (s : Grid.Sample I (ZMod p)) (x : Grid.Pts (Grid.cols q (Grid.boxC I))),
+                  have n := 16 + 33 * Fintype.card I;
+                  have w := 2 * (bits * n + 1) + 1;
+                  x ∈ Grid.scanSet q H (Grid.boxC I) s ↔
+                    ∀ (y : Grid.Pts (Grid.cols q (Grid.boxC I))),
+                      ∃ v a b,
+                        Grid.Safe (bits * n + 1) v ∧
+                          Grid.Safe (bits * n + 1) a ∧
+                            Grid.Safe (bits * n + 1) b ∧
+                              Grid.charge w v + Grid.charge w a + Grid.charge w b + 10 * w ^ 2 ≤
+                                  Grid.price (Fintype.card I) bits ∧
+                                Grid.meaning v =
+                                    ↑(Grid.searchZ (↑H / 2) (Grid.units q (8 * (Fintype.card I + 1)) H)
+                                        (fun z i => ↑(z i)) s x) ∧
+                                  (have u := fun z i => ↑(z i);
+                                    have f := Grid.units q (8 * (Fintype.card I + 1)) H;
+                                    have z := Grid.searchZ (↑H / 2) f u s;
+                                    Grid.meaning a =
+                                        Grid.score (Grid.tilt s) f (Grid.emb (u x)) (Grid.emb (u y)) ↑(z y) ∧
+                                      Grid.meaning b =
+                                        Grid.score (Grid.tilt s) f (Grid.emb (u x)) (Grid.emb (u x)) ↑(z x)) ∧
+                                    Grid.checkPair H (x = y) v a b
+'Grid.integer_inspection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.scan_output : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (q : I → ℕ) {H : ℕ},
+  (∀ (i : I), 0 < q i) →
+    ∀ {p : ℕ} [inst_2 : Fact (Nat.Prime p)] (s : Grid.Sample I (ZMod p)),
+      have G := Grid.scanSet q H (Grid.boxC I) s;
+      ∃ v, (∀ (x : ↥G) (i : Option I), v x i < Grid.sides q H i) ∧ Grid.strict v ∧ Function.Injective v
+'Grid.scan_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.first_contact : ∀ {N : Type} (A : Finset (N → ℝ)) (f g : Grid.Obj N) {x : N → ℝ},
+  (∃ y ∈ A, g x < g y) →
+    (∀ y ∈ A, g y = g x → f y ≤ f x) →
+      (∀ y ∈ A, g x < g y → ∀ z ∈ A, g z < g x → (f z - f x) * (g y - g x) ≤ (f x - f y) * (g x - g z)) →
+        ∃ r, (∀ z ∈ A, (f + r • g) z ≤ (f + r • g) x) ∧ ∃ y ∈ A, g x < g y ∧ (f + r • g) y = (f + r • g) x
+'Grid.first_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.extract_edge : ∀ {N : Type} (A F : Finset (N → ℝ)) (g : Grid.Obj N),
+  Grid.ChainFace A F → (∃ x ∈ F, ∃ y ∈ F, g x < g y) → ∃ x ∈ F, ∃ y ∈ F, g x < g y ∧ Grid.EdgePair A x y
+'Grid.extract_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.edge_reversal : ∀ {N T : Type} [inst : Fintype N] [inst_1 : Fintype T] {A : Finset (N → ℝ)} {c : T → N → ℤ},
+  A.Nonempty →
+    ∀ (t u : T → ℝ),
+      Disjoint (Grid.optimal A c t) (Grid.optimal A c u) →
+        ∃ x y,
+          Grid.EdgePair A x y ∧
+            (Grid.evalObj c t) y < (Grid.evalObj c t) x ∧ (Grid.evalObj c u) x < (Grid.evalObj c u) y
+'Grid.edge_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.edge_bound : ∀ {N T J L : Type} [inst : Fintype N] [inst_1 : Fintype T] [inst_2 : Fintype J] [inst_3 : Fintype L]
+  {A : Finset (N → ℝ)} {c : T → N → ℤ},
+  A.Nonempty →
+    ∀ {D : Set (T → ℝ)} {U : Set (J → ℝ)} (a : L → J → ℝ) (b : L → ℝ) (g : (T → ℝ) → J → ℝ),
+      Set.MapsTo g D U →
+        Convex ℝ U →
+          (∀ (i : L), ∃ y ∈ U, Grid.side a b y i ≠ 0) →
+            (∀ (x y : N → ℝ),
+                Grid.EdgePair A x y →
+                  (∃ t ∈ D, (Grid.evalObj c t) y < (Grid.evalObj c t) x) →
+                    (∃ u ∈ D, (Grid.evalObj c u) x < (Grid.evalObj c u) y) →
+                      ∃ i r,
+                        r ≠ 0 ∧ ∀ t ∈ D, Grid.side a b (g t) i = r * ((Grid.evalObj c t) x - (Grid.evalObj c t) y)) →
+              (Grid.criticalRegions A c D).ncard ≤ (Grid.active a b U).card ∧
+                (Grid.active a b U).card ≤ ∑ k ∈ Finset.range (Fintype.card J + 1), (Fintype.card L).choose k
+'Grid.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.catalogue : ∀ {N J L : Type} [inst : Fintype N] [inst_1 : Fintype J] [inst_2 : Fintype L] {A : Finset (N → ℝ)}
+  {c : J → N → ℤ} {D : Set (J → ℝ)} {K : ℕ} {a : L → N → ℤ} {o : L},
+  A.Nonempty →
+    (A ⊆ Grid.rect fun x => K + 1) →
+      Grid.covers c D a o →
+        ∀ {m : L → ℕ},
+          (∀ (i : L), Grid.weight (a i) ≤ m i) →
+            ∀ (j : L),
+              ∃ B ⊆ A,
+                B.Nonempty ∧
+                  B.card ≤ (if j = o then 1 else 2) * ∏ i, (K * m ↑i + 1) ∧
+                    ∀ t ∈ D, ∀ z ∈ B, (∀ y ∈ B, (Grid.evalObj c t) y ≤ (Grid.evalObj c t) z) → z ∈ Grid.optimal A c t
+'Grid.catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.stable_max : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)},
+  Convex ℝ D →
+    ∀ {t : J → ℝ},
+      t ∈ D →
+        ∀ {x : N → ℝ},
+          x ∈ A →
+            (∀ y ∈ A, (Grid.evalObj c t) y ≤ (Grid.evalObj c t) x) →
+              (∀ y ∈ A,
+                  (Grid.evalObj c t) y = (Grid.evalObj c t) x → ∀ s ∈ D, (Grid.evalObj c s) y = (Grid.evalObj c s) x) →
+                ∃ F ∈ Grid.critical A c D, Grid.region A c D F = Grid.region A c D {x}
+'Grid.stable_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.region_cover : ∀ {N J : Type} [inst : Fintype N] [inst_1 : Fintype J] {A : Finset (N → ℝ)},
+  A.Nonempty →
+    ∀ (c : J → N → ℤ) {D : Set (J → ℝ)},
+      Convex ℝ D → ∀ {t : J → ℝ}, t ∈ D → ∃ F ∈ Grid.critical A c D, F ⊆ Grid.optimal A c t
+'Grid.region_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.wall_signs : ∀ {L J N T : Type} [inst : Fintype L] [inst_1 : Fintype J] [inst_2 : Fintype N] [inst_3 : Fintype T]
+  {a : L → J → ℝ} {b : L → ℝ} {U : Set (J → ℝ)} {A : Finset (N → ℝ)} {c : T → N → ℤ} {D : Set (T → ℝ)},
+  A.Nonempty →
+    ∀ (g : (T → ℝ) → J → ℝ),
+      Set.MapsTo g D U →
+        Convex ℝ U →
+          (∀ (i : L), ∃ y ∈ U, Grid.side a b y i ≠ 0) →
+            (∀ t ∈ D,
+                ∀ u ∈ D,
+                  Disjoint (Grid.optimal A c t) (Grid.optimal A c u) →
+                    ∃ i, Grid.side a b (g t) i * Grid.side a b (g u) i < 0) →
+              (Grid.criticalRegions A c D).ncard ≤ (Grid.signs a b U).card
+'Grid.wall_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.forced_gen : ∀ {T N E : Type} [inst : Fintype T] [inst_1 : Fintype N] [inst_2 : Fintype E] (x : N → ℝ)
+  (w : E → N → ℝ) (c : T → N → ℤ) (t : T → ℝ) (S : Finset E),
+  x + ∑ i ∈ S, w i ∈ Grid.optimal (Grid.zpts x w) c t →
+    ∀ (i : E), (i ∈ S → 0 ≤ (Grid.evalObj c t) (w i)) ∧ (i ∉ S → (Grid.evalObj c t) (w i) ≤ 0)
+'Grid.forced_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.chamber_count : ∀ {T N E J L : Type} [inst : Fintype T] [inst_1 : Fintype N] [inst_2 : Fintype E]
+  [inst_3 : Fintype J] [inst_4 : Fintype L] (x : N → ℝ) (w : E → N → ℝ) (c : T → N → ℤ) {D : Set (T → ℝ)}
+  {a : L → J → ℝ} {b : L → ℝ} (g : (T → ℝ) → J → ℝ),
+  Convex ℝ D →
+    Convex ℝ (g '' D) →
+      (∀ (i : L), ∃ y ∈ g '' D, Grid.side a b y i ≠ 0) →
+        (∀ t ∈ D,
+            ∀ u ∈ D,
+              (∃ j, (Grid.evalObj c t) (w j) * (Grid.evalObj c u) (w j) < 0) ↔
+                ∃ i, Grid.side a b (g t) i * Grid.side a b (g u) i < 0) →
+          (Grid.criticalRegions (Grid.zpts x w) c D).ncard = (Grid.signs a b (g '' D)).card
+'Grid.chamber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Grid.exact_zonotope : ∀ {T N E : Type} [inst : Fintype T] [inst_1 : Fintype N] [inst_2 : Fintype E] (x : N → ℝ)
+  (w : E → N → ℝ) (c : T → N → ℤ) {D : Set (T → ℝ)},
+  Convex ℝ D →
+    let L := Grid.changes w c D;
+    have a := fun i j => (Grid.form (Grid.vec (c j))) (w ↑i);
+    (Grid.criticalRegions (Grid.zpts x w) c D).ncard = (Grid.signs a 0 D).card
+'Grid.exact_zonotope' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Grid.Built : ℕ → ℕ → ℝ → Prop :=
+fun B n x => ∃ e, Grid.nodes e ≤ n ∧ Grid.meaning e = x
+def Grid.Safe : {B : ℕ} → ℕ → Grid.Calc B → Prop :=
+fun {B} w e =>
+  Grid.Calc.brecOn e fun e f =>
+    (Grid.runQ e).1.natAbs < 2 ^ w ∧
+      (Grid.runQ e).2 < 2 ^ w ∧
+        (match (motive := (e : Grid.Calc B) → Grid.Calc.below e → Prop) e with
+          | Grid.Calc.lit x hx => fun x => True
+          | x.plus y => fun x => x.1.1 ∧ x.2.1
+          | x.times y => fun x => x.1.1 ∧ x.2.1
+          | x.neg => fun x => x.1
+          | x.down => fun x => x.1
+          | x.over d hd hb => fun x => x.1)
+          f
+def Grid.charge : {B : ℕ} → ℕ → Grid.Calc B → ℕ :=
+fun {B} w x =>
+  Grid.Calc.brecOn x fun x f =>
+    (match (motive := (x : Grid.Calc B) → Grid.Calc.below x → ℕ) x with
+      | Grid.Calc.lit x hx => fun x => w ^ 2
+      | x.plus y => fun x => x.1.1 + x.2.1 + 4 * w ^ 2
+      | x.times y => fun x => x.1.1 + x.2.1 + 2 * w ^ 2
+      | x.neg => fun x => x.1 + w ^ 2
+      | x.down => fun x => x.1 + w ^ 2
+      | x.over d hd hb => fun x => x.1 + w ^ 2)
+      f
+def Grid.meaning : {B : ℕ} → Grid.Calc B → ℝ :=
+fun {B} x =>
+  Grid.Calc.brecOn x fun x f =>
+    (match (motive := (x : Grid.Calc B) → Grid.Calc.below x → ℝ) x with
+      | Grid.Calc.lit x hx => fun x_1 => ↑x
+      | x.plus y => fun x => x.1.1 + x.2.1
+      | x.neg => fun x => -x.1
+      | x.times y => fun x => x.1.1 * x.2.1
+      | x.over d hd hb => fun x => x.1 / ↑d
+      | x.down => fun x => ↑⌊x.1⌋)
+      f
+def Grid.nodes : {B : ℕ} → Grid.Calc B → ℕ :=
+fun {B} x =>
+  Grid.Calc.brecOn x fun x f =>
+    (match (motive := (x : Grid.Calc B) → Grid.Calc.below x → ℕ) x with
+      | Grid.Calc.lit x hx => fun x => 1
+      | x.plus y => fun x => x.1.1 + x.2.1 + 1
+      | x.times y => fun x => x.1.1 + x.2.1 + 1
+      | x.neg => fun x => x.1 + 1
+      | x.over d hd hb => fun x => x.1 + 1
+      | x.down => fun x => x.1 + 1)
+      f
+def Grid.checkPair : {B : ℕ} → ℕ → Prop → Grid.Calc B → Grid.Calc B → Grid.Calc B → Prop :=
+fun {B} H same v a b =>
+  0 ≤ (Grid.runQ v).1 ∧
+    (Grid.runQ v).1 < ↑H * ↑(Grid.runQ v).2 ∧
+      (¬same → (Grid.runQ a).1 * ↑(Grid.runQ b).2 < (Grid.runQ b).1 * ↑(Grid.runQ a).2)
+def Grid.runQ : {B : ℕ} → Grid.Calc B → ℤ × ℕ :=
+fun {B} x =>
+  Grid.Calc.brecOn x fun x f =>
+    (match (motive := (x : Grid.Calc B) → Grid.Calc.below x → ℤ × ℕ) x with
+      | Grid.Calc.lit x hx => fun x_1 => (↑x, 1)
+      | x.plus y => fun x =>
+        let a := x.1.1;
+        let b := x.2.1;
+        (a.1 * ↑b.2 + b.1 * ↑a.2, a.2 * b.2)
+      | x.neg => fun x => (-x.1.1, x.1.2)
+      | x.times y => fun x => (x.1.1.1 * x.2.1.1, x.1.1.2 * x.2.1.2)
+      | x.over d hd hb => fun x => (x.1.1, x.1.2 * d)
+      | x.down => fun x => (x.1.1 / ↑x.1.2, 1))
+      f
+def Grid.price : ℕ → ℕ → ℕ :=
+fun m b =>
+  have N := 16 + 33 * m;
+  (12 * N + 10) * (2 * (b * N + 1) + 1) ^ 2
+def Grid.EdgePair : {N : Type} → Finset (N → ℝ) → (N → ℝ) → (N → ℝ) → Prop :=
+fun {N} A x y => x ≠ y ∧ ∃ F, Grid.ChainFace A F ∧ x ∈ F ∧ y ∈ F ∧ ∀ z ∈ F, ∃ t, z - x = t • (y - x)
+inductive Grid.ChainFace : {N : Type} → Finset (N → ℝ) → Finset (N → ℝ) → Prop
+number of parameters: 2
+constructors:
+Grid.ChainFace.start : ∀ {N : Type} {A : Finset (N → ℝ)}, Grid.ChainFace A A
+Grid.ChainFace.cut : ∀ {N : Type} {A F : Finset (N → ℝ)},
+  Grid.ChainFace A F → ∀ (f : Grid.Obj N), ∀ x ∈ F, (∀ y ∈ F, f y ≤ f x) → Grid.ChainFace A (Grid.topSet F f x)
+def Grid.changes : {T N E : Type} →
+  [Fintype T] → [Fintype N] → [Fintype E] → (E → N → ℝ) → (T → N → ℤ) → Set (T → ℝ) → Finset E :=
+fun {T N E} [Fintype T] [Fintype N] [Fintype E] w c D =>
+  {i | ∃ t ∈ D, ∃ u ∈ D, (Grid.evalObj c t) (w i) * (Grid.evalObj c u) (w i) < 0}
+
+
+Checking BFlag
+
+Checking BSelect
+
+Checking BCensus
+
+Checking BAnchor
+
+Checking BCount
+
+Checking BTransfer
+
+Checking BGrid
+
+Checking BParity
+
+Checking BPartition
+
+Checking BPlace
+
+Checking BCompare
+
+Checking BScale
+
+Checking BResult
+
+Checking BCorners
+
+Checking BSharp
+
+Checking BAudit
+@Body.lin_eval : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (a : J → J → ℤ) (x : J → ℝ),
+  (Body.lin a) x = ∑ i, x i • Grid.vec (a i)
+'Body.lin_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.lift_basis : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (a : J → J → ℤ),
+  Submodule.span (ZMod 2) (Set.range fun i => Body.red 2 (a i)) = ⊤ → Function.Bijective ⇑(Body.lin a)
+'Body.lift_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.level_sum : ∀ {J : Type} [inst : Fintype J] (D : ℕ → Set (J → ℤ)) (T : ℕ) (e : J ≃ Fin (Fintype.card J)),
+  ∑ i, Body.level D T ↑(e i) = ∑ k ∈ Finset.range T, Body.rank D k
+'Body.level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.two_mem : ∀ {J : Type} {a : J → J → ℤ} {s : Finset J} {j : J}, j ∈ s → Body.red 2 (a j) ∈ Body.cols2 a s
+'Body.two_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.cols_le : ∀ {J : Type} (a : J → J → ℤ) (s : Finset J), Module.finrank (ZMod 2) ↥(Body.cols2 a s) ≤ s.card
+'Body.cols_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.greedy : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (e : J ≃ Fin (Fintype.card J)) (P : J → Set (J → ℤ)),
+  (∀ (j : J), ↑(e j) < Module.finrank (ZMod 2) ↥(Submodule.span (ZMod 2) (Body.red 2 '' P j))) →
+    ∀ (s : Finset J), ∃ a, (∀ j ∈ s, a j ∈ P j) ∧ s.card ≤ Module.finrank (ZMod 2) ↥(Body.cols2 a s)
+'Body.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.levels_basis : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (e : J ≃ Fin (Fintype.card J))
+  (D : ℕ → Set (J → ℤ)),
+  Antitone D →
+    ∀ (T : ℕ),
+      ∃ a, Function.Bijective ⇑(Body.lin a) ∧ ∀ (j : J), 0 < Body.level D T ↑(e j) → a j ∈ D (Body.level D T ↑(e j) - 1)
+'Body.levels_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.congr_vec : ∀ {J : Type} {x y : J → ℤ} {n : ℕ}, Body.red n x = Body.red n y → ∃ z, ∀ (i : J), x i - y i = ↑n * z i
+'Body.congr_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.split_count : ∀ {J : Type} [Fintype J] (D : ℕ → Set (J → ℤ)) (A : Finset (J → ℤ)) (r T : ℕ),
+  Set.InjOn (Body.red (r * 2 ^ T)) ↑A →
+    (∀ (k : ℕ), ∀ x ∈ A, ∀ y ∈ A, ∀ (z : J → ℤ), (∀ (i : J), x i - y i = ↑(r * 2 ^ k) * z i) → z ∈ D k) →
+      ∀ (k n : ℕ),
+        k + n = T →
+          ∀ s ⊆ A,
+            (∀ x ∈ s, ∀ y ∈ s, Body.red (r * 2 ^ k) x = Body.red (r * 2 ^ k) y) →
+              s.card ≤ 2 ^ ∑ j ∈ Finset.range n, Body.rank D (k + j)
+'Body.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.census : ∀ {J : Type} [inst : Fintype J] (D : ℕ → Set (J → ℤ)) (A : Finset (J → ℤ)) (r T : ℕ),
+  0 < r →
+    Set.InjOn (Body.red (r * 2 ^ T)) ↑A →
+      (∀ (k : ℕ), ∀ x ∈ A, ∀ y ∈ A, ∀ (z : J → ℤ), (∀ (i : J), x i - y i = ↑(r * 2 ^ k) * z i) → z ∈ D k) →
+        A.card ≤ (2 ^ ∑ j ∈ Finset.range T, Body.rank D j) * r ^ Fintype.card J
+'Body.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.in_cloud : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℤ)} {x : J → ℤ}, x ∈ A → Grid.vec x ∈ Body.cloud A
+'Body.in_cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.cv_cloud : ∀ {J : Type} [inst : Fintype J] (A : Finset (J → ℤ)), Convex ℝ (Body.cloud A)
+'Body.cv_cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.decreasing : ∀ {J : Type} [inst : Fintype J] (A : Finset (J → ℤ)), Antitone (Body.dirs A)
+'Body.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.anchor : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℤ)} {x : J → ℤ},
+  x ∈ A →
+    (∀ y ∈ A, Body.red (Body.mesh J) y = Body.red (Body.mesh J) x) →
+      ∀ {a : J → ℤ} {Q : ℝ} {u w : J → ℝ},
+        u ∈ Body.cloud A →
+          w ∈ Body.cloud A →
+            ↑(Body.mesh J) • Q • Grid.vec a = u - w →
+              ∃ b, ∀ t ∈ Set.Icc 0 1, Grid.vec x + ↑(Fintype.card J) • (Grid.vec b + t • Q • Grid.vec a) ∈ Body.cloud A
+'Body.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.cloud_census : ∀ {J : Type} [inst : Fintype J] (A S : Finset (J → ℤ)) (T : ℕ),
+  0 < Fintype.card J →
+    Set.InjOn (Body.red (4 * Body.mesh J * 2 ^ T)) ↑S →
+      (∀ x ∈ S, (1 / 2) • Grid.vec x ∈ Body.cloud A) →
+        S.card ≤ (2 ^ ∑ j ∈ Finset.range T, Body.rank (Body.dirs A) j) * (4 * Body.mesh J) ^ Fintype.card J
+'Body.cloud_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.mono_v : ∀ {J : Type} [Fintype J] {A B : Finset (J → ℝ)}, A ⊆ B → Grid.vnum A ≤ Grid.vnum B
+'Body.mono_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.aff_le : ∀ {J : Type} [Fintype J] {A B : Finset (J → ℝ)} (L : (J → ℝ) ≃ₗ[ℝ] J → ℝ) (b : J → ℝ),
+  (∀ x ∈ A, b + L x ∈ B) → Grid.vnum A ≤ Grid.vnum B
+'Body.aff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.affine_grid : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} (L : (J → ℝ) ≃ₗ[ℝ] J → ℝ) (b : J → ℝ),
+  Grid.vnum (Finset.image (fun x => b + L x) A) = Grid.vnum A
+'Body.affine_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.average_v : ∀ {J : Type} [inst : Fintype J] (A P : Finset (J → ℝ)),
+  A ⊆ Grid.outer A → A.card * P.card ≤ Grid.vnum P * (Grid.sums A P).card
+'Body.average_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.vadd : ∀ {J : Type} (x y : J → ℤ), Grid.vec (x + y) = Grid.vec x + Grid.vec y
+'Body.vadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.vinj : ∀ {J : Type}, Function.Injective Grid.vec
+'Body.vinj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.real_sum : ∀ {J : Type} [inst : Fintype J] (A P : Finset (J → ℤ)),
+  Grid.sums (Finset.image Grid.vec A) (Finset.image Grid.vec P) = Finset.image Grid.vec (Body.addZ A P)
+'Body.real_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.real_grid : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (a : J → J → ℤ) (b : J → ℤ) (q : J → ℕ),
+  Finset.image Grid.vec (Body.gridZ a b q) = Finset.image (fun x => Grid.vec b + (Body.lin a) x) (Grid.rect q)
+'Body.real_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.grid_eq : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (a : J → J → ℤ) (b : J → ℤ) (q : J → ℕ),
+  Function.Bijective ⇑(Body.lin a) →
+    (Body.gridZ a b q).card = ∏ i, q i ∧ Grid.vnum (Finset.image Grid.vec (Body.gridZ a b q)) = Grid.vnum (Grid.rect q)
+'Body.grid_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.stop_exists : ∀ {J : Type} [Fintype J] (A : Finset (J → ℤ)) (r : ℕ),
+  0 < r → ∃ T, Set.InjOn (Body.red (r * 2 ^ T)) ↑A
+'Body.stop_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.parity_basis : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (e : J ≃ Fin (Fintype.card J))
+  (D : ℕ → Set (J → ℤ)),
+  Antitone D →
+    ∀ (T : ℕ),
+      ∃ a,
+        Submodule.span (ZMod 2) (Set.range fun i => Body.red 2 (a i)) = ⊤ ∧
+          ∀ (j : J), 0 < Body.level D T ↑(e j) → a j ∈ D (Body.level D T ↑(e j) - 1)
+'Body.parity_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.sub_outer : ∀ {J : Type} [Fintype J] {A B : Finset (J → ℝ)}, A ⊆ Grid.outer A → B ⊆ A → B ⊆ Grid.outer B
+'Body.sub_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.positive_v : ∀ {J : Type} [Fintype J] {A : Finset (J → ℝ)}, A.Nonempty → 0 < Grid.vnum A
+'Body.positive_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.partition_bound : ∀ {J : Type} [inst : Fintype J] (S : Finset (J → ℤ)),
+  S.Nonempty →
+    0 < Fintype.card J →
+      ∃ A ⊆ S,
+        (∃ x ∈ A, ∀ y ∈ A, Body.red (Body.mesh J) y = Body.red (Body.mesh J) x) ∧
+          Grid.vnum (Finset.image Grid.vec S) ≤ Body.mesh J ^ Fintype.card J * Grid.vnum (Finset.image Grid.vec A)
+'Body.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.place : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (A : Finset (J → ℤ)) {x : J → ℤ},
+  x ∈ A →
+    (∀ y ∈ A, Body.red (Body.mesh J) y = Body.red (Body.mesh J) x) →
+      0 < Fintype.card J →
+        ∀ (a : J → J → ℤ) (w : J → ℕ),
+          (∀ (i : J), 0 < w i → a i ∈ Body.dirs A (w i - 1)) →
+            ∃ b, ∀ y ∈ Body.gridZ a b fun i => 2 ^ w i, Grid.vec y ∈ Body.cloud A
+'Body.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.local_boxes : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (S A : Finset (J → ℤ)),
+  Body.closedZ S →
+    A ⊆ S →
+      ∀ {x : J → ℤ},
+        x ∈ A →
+          (∀ y ∈ A, Body.red (Body.mesh J) y = Body.red (Body.mesh J) x) →
+            0 < Fintype.card J →
+              ∀ (T : ℕ) (e : J ≃ Fin (Fintype.card J)),
+                Set.InjOn (Body.red (4 * Body.mesh J * 2 ^ T)) ↑(Body.addZ S S) →
+                  have q := Body.counts A T e;
+                  ∃ a b,
+                    Submodule.span (ZMod 2) (Set.range fun i => Body.red 2 (a i)) = ⊤ ∧
+                      Body.gridZ a b q ⊆ S ∧
+                        Grid.vnum (Grid.rect q) ≤ Grid.vnum (Finset.image Grid.vec S) ∧
+                          Grid.vnum (Finset.image Grid.vec A) ≤
+                            (4 * Body.mesh J) ^ Fintype.card J * Grid.vnum (Grid.rect q)
+'Body.local_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.scale_of_box : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : Option I → ℕ),
+  (∀ (i : Option I), 0 < q i) →
+    (∀ (i : Option I), q i ≤ q none) →
+      ∀ {C : ℝ},
+        Grid.Andrews (Fintype.card I + 1) C →
+          ∃ s,
+            (∀ (t : Finset I),
+                Grid.cost (fun i => q (some i)) (q none) s ≤ Grid.cost (fun i => q (some i)) (q none) t) ∧
+              Grid.cost (fun i => q (some i)) (q none) s ≤ Grid.constD (Fintype.card I) * ↑(Grid.vnum (Grid.rect q)) ∧
+                ↑(Grid.vnum (Grid.rect q)) ≤ C * Grid.cost (fun i => q (some i)) (q none) s
+'Body.scale_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.reduction : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (S : Finset (J → ℤ)),
+  Body.closedZ S →
+    S.Nonempty →
+      0 < Fintype.card J →
+        ∀ (j : J),
+          ∃ q a b,
+            (∀ (i : J), ∃ k, q i = 2 ^ k) ∧
+              (∀ (i : J), q i ≤ q j) ∧
+                Body.oddBasis a ∧
+                  Body.gridZ a b q ⊆ S ∧
+                    Grid.vnum (Grid.rect q) ≤ Grid.vnum (Finset.image Grid.vec S) ∧
+                      Grid.vnum (Finset.image Grid.vec S) ≤ Body.loss J * Grid.vnum (Grid.rect q)
+'Body.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.body_main : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (K : Set (Option I → ℝ)),
+  Convex ℝ K →
+    ∀ (S : Finset (Option I → ℤ)),
+      (∀ (x : Option I → ℤ), x ∈ S ↔ Grid.vec x ∈ K) →
+        S.Nonempty →
+          ∀ {C : ℝ},
+            Grid.Andrews (Fintype.card I + 1) C →
+              ∃ q a b s,
+                (∀ (i : Option I), ∃ k, q i = 2 ^ k) ∧
+                  (∀ (i : Option I), q i ≤ q none) ∧
+                    Body.oddBasis a ∧
+                      Body.gridZ a b q ⊆ S ∧
+                        (∀ (t : Finset I),
+                            Grid.cost (fun i => q (some i)) (q none) s ≤ Grid.cost (fun i => q (some i)) (q none) t) ∧
+                          Grid.cost (fun i => q (some i)) (q none) s ≤
+                              Grid.constD (Fintype.card I) * ↑(Grid.vnum (Finset.image Grid.vec S)) ∧
+                            ↑(Grid.vnum (Finset.image Grid.vec S)) ≤
+                              ↑(Body.loss (Option I)) * (C * Grid.cost (fun i => q (some i)) (q none) s)
+'Body.body_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.check_corners : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (K : Set (J → ℝ)),
+  Convex ℝ K →
+    ∀ (a : J → J → ℤ) (b : J → ℤ) (q : J → ℕ),
+      (∀ z ∈ Body.gridZ a b q, Grid.vec z ∈ K) ↔ ∀ (x : Grid.Pts q), Body.corners q x → Grid.vec (Body.pointZ a b x) ∈ K
+'Body.check_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.score_lower : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (S : Finset (Option I → ℤ)) {x : ℝ},
+  x ∈ Body.scores S → x ≤ Grid.constD (Fintype.card I) * ↑(Grid.vnum (Finset.image Grid.vec S))
+'Body.score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Body.arbitrary_convex : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (K : Set (Option I → ℝ)),
+  Convex ℝ K →
+    ∀ (S : Finset (Option I → ℤ)),
+      (∀ (x : Option I → ℤ), x ∈ S ↔ Grid.vec x ∈ K) →
+        S.Nonempty →
+          ∀ {C : ℝ},
+            Grid.Andrews (Fintype.card I + 1) C →
+              sSup (Body.scores S) ≤ Grid.constD (Fintype.card I) * ↑(Grid.vnum (Finset.image Grid.vec S)) ∧
+                ↑(Grid.vnum (Finset.image Grid.vec S)) ≤ ↑(Body.loss (Option I)) * (C * sSup (Body.scores S))
+'Body.arbitrary_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Body.scores : {I : Type} → [Fintype I] → [DecidableEq I] → Finset (Option I → ℤ) → Set ℝ :=
+fun {I} [Fintype I] [DecidableEq I] S =>
+  {x |
+    ∃ q,
+      Body.fits S q ∧
+        ∃ s,
+          x = Grid.cost (fun i => q (some i)) (q none) s ∧
+            ∀ (t : Finset I), x ≤ Grid.cost (fun i => q (some i)) (q none) t}
+def Body.fits : {I : Type} → [Fintype I] → [DecidableEq I] → Finset (Option I → ℤ) → (Option I → ℕ) → Prop :=
+fun {I} [Fintype I] [DecidableEq I] S q =>
+  (∀ (i : Option I), ∃ k, q i = 2 ^ k) ∧
+    (∀ (i : Option I), q i ≤ q none) ∧ ∃ a b, Body.oddBasis a ∧ Body.gridZ a b q ⊆ S
+def Body.oddBasis : {J : Type} → (J → J → ℤ) → Prop :=
+fun {J} a => Submodule.span (ZMod 2) (Set.range fun i => Body.red 2 (a i)) = ⊤
+def Body.loss : (J : Type) → [Fintype J] → ℕ :=
+fun J [Fintype J] => Body.mesh J ^ Fintype.card J * (4 * Body.mesh J) ^ Fintype.card J
+def Body.dirs : {J : Type} → [Fintype J] → Finset (J → ℤ) → ℕ → Set (J → ℤ) :=
+fun {J} [Fintype J] A k =>
+  {v | ∃ u ∈ Body.cloud A, ∃ w ∈ Body.cloud A, ↑(Body.mesh J) • 2 ^ (k + 1) • Grid.vec v = u - w}
+def Body.counts : {J : Type} → [inst : Fintype J] → Finset (J → ℤ) → ℕ → J ≃ Fin (Fintype.card J) → J → ℕ :=
+fun {J} [Fintype J] A T e i => 2 ^ Body.level (Body.dirs A) T ↑(e i)
+def Body.gridZ : {J : Type} → [Fintype J] → [DecidableEq J] → (J → J → ℤ) → (J → ℤ) → (J → ℕ) → Finset (J → ℤ) :=
+fun {J} [Fintype J] [DecidableEq J] a b q => Finset.image (Body.pointZ a b) Finset.univ
+def Body.pointZ : {J : Type} → [Fintype J] → (J → J → ℤ) → (J → ℤ) → {q : J → ℕ} → Grid.Pts q → J → ℤ :=
+fun {J} [Fintype J] a b {q} x => b + ∑ i, ↑↑(x i) • a i
+def Body.lin : {J : Type} → [Fintype J] → [DecidableEq J] → (J → J → ℤ) → (J → ℝ) →ₗ[ℝ] J → ℝ :=
+fun {J} [Fintype J] [DecidableEq J] a => ((Int.castRingHom ℝ).mapMatrix (Body.matZ a)).mulVecLin
+def Body.level : {J : Type} → (ℕ → Set (J → ℤ)) → ℕ → ℕ → ℕ :=
+fun {J} D T i => {k ∈ Finset.range T | i < Body.rank D k}.card
+def Body.rank : {J : Type} → (ℕ → Set (J → ℤ)) → ℕ → ℕ :=
+fun {J} D k => Module.finrank (ZMod 2) ↥(Body.W D k)
+def Body.mesh : (J : Type) → [Fintype J] → ℕ :=
+fun J [Fintype J] => Fintype.card J * (Fintype.card J + 1)
+def Body.closedZ : {J : Type} → [Fintype J] → Finset (J → ℤ) → Prop :=
+fun {J} [Fintype J] S => ∀ (z : J → ℤ), Grid.vec z ∈ Body.cloud S → z ∈ S
+def Grid.Andrews : ℕ → ℝ → Prop :=
+fun d C =>
+  0 ≤ C ∧
+    ∀ (J : Type) [inst : Fintype J] [inst_1 : DecidableEq J],
+      Fintype.card J ≤ d →
+        ∀ (q : J → ℕ) (A : Set (J → ℕ)),
+          (∀ y ∈ A, ∀ (i : J), y i ≤ q i) →
+            (∃ x ∈ A, ∀ (i : J), (fun j => x j + if j = i then 1 else 0) ∈ A) →
+              ∀ (X : Type) [inst_2 : Fintype X] (u : X → J → ℕ),
+                Function.Injective u →
+                  (∀ (x : X), u x ∈ A) →
+                    (∀ (x : X), ∃ a, ∀ y ∈ A, u x ≠ y → Grid.value a y < Grid.value a (u x)) →
+                      ↑(Fintype.card X) ≤ (C * ∏ i, ↑(q i)) / ((∏ i, ↑(q i)) ^ (↑(Fintype.card J + 1))⁻¹) ^ 2
+def Grid.cost : {I : Type} → [Fintype I] → (I → ℕ) → ℕ → Finset I → ℝ :=
+fun {I} [Fintype I] q H s => Grid.volume q H / Grid.scale q H s ^ 2
+def Grid.constD : ℕ → ℝ :=
+fun d => 4 * (8 * (↑d + 1)) ^ (d + 1) * 3 ^ d
+def Grid.vnum : {J : Type} → Finset (J → ℝ) → ℕ :=
+fun {J} A => A.powerset.sup fun B => (Grid.outer B).card
+
+Checking BBounded
+
+Checking BBoundAudit
+@Body.bounded_convex : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (K : Set (Option I → ℝ)),
+  Convex ℝ K →
+    ∀ (R : ℕ),
+      (∀ y ∈ K, ∀ (i : Option I), -↑R ≤ y i ∧ y i ≤ ↑R) →
+        ∀ {C : ℝ},
+          Grid.Andrews (Fintype.card I + 1) C →
+            ∃ S,
+              (∀ (x : Option I → ℤ), x ∈ S ↔ Grid.vec x ∈ K) ∧
+                sSup (Body.scores S) ≤ Grid.constD (Fintype.card I) * ↑(Grid.vnum (Finset.image Grid.vec S)) ∧
+                  ↑(Grid.vnum (Finset.image Grid.vec S)) ≤ ↑(Body.loss (Option I)) * (C * sSup (Body.scores S))
+'Body.bounded_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking PDomain
+
+Checking PCap
+
+Checking PChart
+
+Checking PExact
+
+Checking PDirected
+
+Checking PSplit
+
+Checking PDensity
+
+Checking PShear
+
+Checking PSafe
+
+Checking PFinish
+
+Checking PAudit
+@Param.inside : ∀ {J : Type} {R D : Set (J → ℝ)},
+  R ⊆ D → affineSpan ℝ R = affineSpan ℝ D → ∀ {t : J → ℝ}, t ∈ intrinsicInterior ℝ R → t ∈ intrinsicInterior ℝ D
+'Param.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.local_region : ∀ {J : Type} {D R : Set (J → ℝ)},
+  R ⊆ D →
+    ∀ {t : J → ℝ},
+      t ∈ intrinsicInterior ℝ D →
+        (∀ᶠ (s : J → ℝ) in nhds t, s ∈ D → s ∈ R) → affineSpan ℝ R = affineSpan ℝ D ∧ t ∈ intrinsicInterior ℝ R
+'Param.local_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.strict_region : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] {A : Finset (N → ℝ)} {c : J → N → ℤ}
+  {D : Set (J → ℝ)} {t : J → ℝ} {x : N → ℝ},
+  t ∈ intrinsicInterior ℝ D →
+    x ∈ A → (∀ y ∈ A, x ≠ y → (Grid.evalObj c t) y < (Grid.evalObj c t) x) → {x} ∈ Grid.critical A c D
+'Param.strict_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.cap_le : ∀ {J : Type} [inst : Fintype J] {A B : Finset (J → ℝ)} {D : Set (J → ℝ)},
+  B ⊆ A → Param.wins D B → B.card ≤ Param.cap D A
+'Param.cap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.best : ∀ {J : Type} [inst : Fintype J] (D : Set (J → ℝ)) (A : Finset (J → ℝ)),
+  ∃ B ⊆ A, Param.wins D B ∧ B.card = Param.cap D A
+'Param.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.cap_mono : ∀ {J : Type} [inst : Fintype J] {A B : Finset (J → ℝ)} (D : Set (J → ℝ)),
+  B ⊆ A → Param.cap D B ≤ Param.cap D A
+'Param.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.cap_upper : ∀ {J : Type} [inst : Fintype J] (D : Set (J → ℝ)) (A : Finset (J → ℝ)), Param.cap D A ≤ Grid.vnum A
+'Param.cap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.cap_pos : ∀ {J : Type} [inst : Fintype J] {A : Finset (J → ℝ)} {D : Set (J → ℝ)},
+  (intrinsicInterior ℝ D).Nonempty → A.Nonempty → 0 < Param.cap D A
+'Param.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.flip_grid : ∀ {J : Type} [inst : Fintype J] (a : J → J → ℤ) (b : J → ℤ) (q : J → ℕ),
+  ∃ z, ∀ x ∈ Finset.image Grid.vec (Body.gridZ a b q), z - x ∈ Finset.image Grid.vec (Body.gridZ a b q)
+'Param.flip_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.plane_in : ∀ {J : Type} (j : J) {t : J → ℝ}, t j = 1 → t ∈ intrinsicInterior ℝ (Grid.chart j false)
+'Param.plane_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.swap_form : ∀ {J : Type} [inst : Fintype J] (a x : J → ℝ), (Grid.form a) x = (Grid.form x) a
+'Param.swap_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.perturb : ∀ {J : Type} [inst : Fintype J] (j : J) {B : Finset (J → ℝ)} {x : J → ℝ},
+  x ∈ Grid.outer B → ∃ a, a j ≠ 0 ∧ ∀ y ∈ B, x ≠ y → (Grid.form a) y < (Grid.form a) x
+'Param.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.two_sides : ∀ {J : Type} [inst : Fintype J] (j : J) {B : Finset (J → ℝ)} {x : J → ℝ},
+  x ∈ Grid.outer B →
+    ∃ t ∈ intrinsicInterior ℝ (Grid.chart j false),
+      (∀ y ∈ B, x ≠ y → (Grid.form t) y < (Grid.form t) x) ∨ ∀ y ∈ B, x ≠ y → (Grid.form t) x < (Grid.form t) y
+'Param.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.eval_rep : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (c : J → N → ℤ) (x : N → ℝ) (t : J → ℝ),
+  (Grid.evalObj c t) x = (Grid.form t) (Param.rep c x)
+'Param.eval_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.region_upper : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (c : J → N → ℤ) (D : Set (J → ℝ))
+  {A : Finset (N → ℝ)}, A.Nonempty → (Grid.criticalRegions A c D).ncard ≤ Param.cap D (Finset.image (Param.rep c) A)
+'Param.region_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.realize : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (c : J → N → ℤ) (D : Set (J → ℝ))
+  (U : Set (N → ℝ)) {B : Finset (J → ℝ)},
+  B.Nonempty →
+    Param.wins D B →
+      (∀ y ∈ B, ∃ x ∈ U, Param.rep c x = y) →
+        ∃ A,
+          A.Nonempty ∧ (∀ x ∈ A, x ∈ U) ∧ Finset.image (Param.rep c) A = B ∧ B.card ≤ (Grid.criticalRegions A c D).ncard
+'Param.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.fixed_exact : ∀ {J N : Type} [inst : Fintype J] [inst_1 : Fintype N] (c : J → N → ℤ) (D : Set (J → ℝ)),
+  (intrinsicInterior ℝ D).Nonempty →
+    ∀ (U : Set (N → ℝ)) (S : Finset (J → ℝ)),
+      S.Nonempty →
+        (∀ (y : J → ℝ), y ∈ S ↔ ∃ x ∈ U, Param.rep c x = y) →
+          ∃ A,
+            A.Nonempty ∧
+              (∀ x ∈ A, x ∈ U) ∧
+                (Grid.criticalRegions A c D).ncard = Param.cap D S ∧
+                  ∀ (B : Finset (N → ℝ)),
+                    B.Nonempty → (∀ x ∈ B, x ∈ U) → (Grid.criticalRegions B c D).ncard ≤ Param.cap D S
+'Param.fixed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.sub_wins : ∀ {J : Type} [inst : Fintype J] {D : Set (J → ℝ)} {A B : Finset (J → ℝ)},
+  Param.wins D A → B ⊆ A → Param.wins D B
+'Param.sub_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.average_d : ∀ {J : Type} [inst : Fintype J] {D : Set (J → ℝ)} (A P : Finset (J → ℝ)),
+  Param.wins D A → (∃ z, ∀ x ∈ P, z - x ∈ P) → A.card * P.card ≤ Param.cap D P * (Grid.sums A P).card
+'Param.average_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.part_d : ∀ {J : Type} [inst : Fintype J] {D : Set (J → ℝ)},
+  (intrinsicInterior ℝ D).Nonempty →
+    ∀ (S : Finset (J → ℤ)),
+      S.Nonempty →
+        0 < Fintype.card J →
+          ∃ A ⊆ S,
+            (∃ x ∈ A, ∀ y ∈ A, Body.red (Body.mesh J) y = Body.red (Body.mesh J) x) ∧
+              Param.cap D (Finset.image Grid.vec S) ≤
+                Body.mesh J ^ Fintype.card J * Param.cap D (Finset.image Grid.vec A)
+'Param.part_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.local_d : ∀ {J : Type} [inst : Fintype J] {D : Set (J → ℝ)} (S A : Finset (J → ℤ)),
+  Body.closedZ S →
+    A ⊆ S →
+      ∀ {x : J → ℤ},
+        x ∈ A →
+          (∀ y ∈ A, Body.red (Body.mesh J) y = Body.red (Body.mesh J) x) →
+            0 < Fintype.card J →
+              ∀ (T : ℕ) (e : J ≃ Fin (Fintype.card J)),
+                Set.InjOn (Body.red (4 * Body.mesh J * 2 ^ T)) ↑(Body.addZ S S) →
+                  have q := Body.counts A T e;
+                  ∃ a b,
+                    Submodule.span (ZMod 2) (Set.range fun i => Body.red 2 (a i)) = ⊤ ∧
+                      Body.gridZ a b q ⊆ S ∧
+                        Param.cap D (Finset.image Grid.vec (Body.gridZ a b q)) ≤ Param.cap D (Finset.image Grid.vec S) ∧
+                          Param.cap D (Finset.image Grid.vec A) ≤
+                            (4 * Body.mesh J) ^ Fintype.card J * Param.cap D (Finset.image Grid.vec (Body.gridZ a b q))
+'Param.local_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.directed : ∀ {J : Type} [inst : Fintype J] {D : Set (J → ℝ)},
+  (intrinsicInterior ℝ D).Nonempty →
+    ∀ (S : Finset (J → ℤ)),
+      Body.closedZ S →
+        S.Nonempty →
+          0 < Fintype.card J →
+            ∀ (j : J),
+              ∃ q a b,
+                (∀ (i : J), ∃ k, q i = 2 ^ k) ∧
+                  (∀ (i : J), q i ≤ q j) ∧
+                    Body.oddBasis a ∧
+                      Body.gridZ a b q ⊆ S ∧
+                        Param.cap D (Finset.image Grid.vec (Body.gridZ a b q)) ≤ Param.cap D (Finset.image Grid.vec S) ∧
+                          Param.cap D (Finset.image Grid.vec S) ≤
+                            Body.loss J * Param.cap D (Finset.image Grid.vec (Body.gridZ a b q))
+'Param.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.halves : ∀ {J : Type} [inst : Fintype J] (j : J) (A : Finset (J → ℝ)),
+  ∃ X Y,
+    X ⊆ A ∧
+      Y ⊆ A ∧
+        Grid.vnum A ≤ X.card + Y.card ∧
+          Param.wins (Grid.chart j false) X ∧
+            ∀ x ∈ Y, ∃ t ∈ intrinsicInterior ℝ (Grid.chart j false), ∀ y ∈ Y, x ≠ y → (Grid.form t) x < (Grid.form t) y
+'Param.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.reflect_half : ∀ {J : Type} [inst : Fintype J] (j : J) (A : Finset (J → ℝ)) (b : J → ℝ),
+  Grid.vnum A ≤ Param.cap (Grid.chart j false) A + Param.cap (Grid.chart j false) (Finset.image (fun x => b - x) A)
+'Param.reflect_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.symmetric : ∀ {J : Type} [inst : Fintype J] (j : J) (A : Finset (J → ℝ)),
+  (∃ b, ∀ x ∈ A, b - x ∈ A) → Grid.vnum A ≤ 2 * Param.cap (Grid.chart j false) A
+'Param.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.transfer : ∀ {J : Type} [inst : Fintype J] (D : Set (J → ℝ)) (A P : Finset (J → ℝ)),
+  Param.cap D A * P.card ≤ Param.cap D P * (Param.differences A P).card
+'Param.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.pair : ∀ (t x : Param.Plane), (Grid.form t) x = t none * x none + t (some ()) * x (some ())
+'Param.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.order : ∀ (n : ℕ) (x y : Param.Plane),
+  Param.strip n x → Param.strip n y → ∀ t ∈ Grid.chart none true, (Grid.form t) y < (Grid.form t) x → x none > y none
+'Param.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.restricted_one : ∀ (n : ℕ) (S : Finset Param.Plane),
+  (∀ x ∈ S, Param.strip n x) → ∀ D ⊆ Grid.chart none true, Param.cap D S ≤ 1
+'Param.restricted_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.curve_in : ∀ (n : ℕ) (i : Fin (n + 1)), Param.strip n (Param.curve n i)
+'Param.curve_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.many : ∀ (n : ℕ) (S : Finset Param.Plane),
+  (∀ (i : Fin (n + 1)), Param.curve n i ∈ S) → n + 1 ≤ Param.cap (Grid.chart none false) S
+'Param.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.sym_sub : ∀ {J : Type} [inst : Fintype J] (j : J) (A B : Finset (J → ℝ)),
+  (∃ b, ∀ x ∈ B, b - x ∈ B) → B ⊆ A → Grid.vnum B ≤ 2 * Param.cap (Grid.chart j false) A
+'Param.sym_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.flip_all : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (a : J → J → ℤ) (b : J → ℤ) (q : J → ℕ),
+  ∃ z, ∀ x ∈ Finset.image Grid.vec (Body.gridZ a b q), z - x ∈ Finset.image Grid.vec (Body.gridZ a b q)
+'Param.flip_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.grid_chart : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (j : J) (S : Finset (J → ℤ))
+  (a : J → J → ℤ) (b : J → ℤ) (q : J → ℕ),
+  Body.gridZ a b q ⊆ S →
+    Grid.vnum (Finset.image Grid.vec (Body.gridZ a b q)) ≤ 2 * Param.cap (Grid.chart j false) (Finset.image Grid.vec S)
+'Param.grid_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.chart_factor : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (S : Finset (J → ℤ)),
+  Body.closedZ S →
+    S.Nonempty →
+      ∀ (j : J),
+        Grid.vnum (Finset.image Grid.vec S) ≤
+          Body.loss J * (2 * Param.cap (Grid.chart j false) (Finset.image Grid.vec S))
+'Param.chart_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.score_step : ∀ (d m n : ℕ), ∀ x ≤ Grid.constD d * ↑m, m ≤ 2 * n → x ≤ Grid.constD d * (2 * ↑n)
+'Param.score_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.grid_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (S : Finset (Option I → ℤ)) (j : Option I)
+  {x : ℝ},
+  x ∈ Body.scores S →
+    x ≤ Grid.constD (Fintype.card I) * (2 * ↑(Param.cap (Grid.chart j false) (Finset.image Grid.vec S)))
+'Param.grid_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.matching : ∀ {N : Type} [inst : Fintype N] {I : Type} [inst_1 : Fintype I] [inst_2 : DecidableEq I]
+  (K : Set (Option I → ℝ)),
+  Convex ℝ K →
+    ∀ (S : Finset (Option I → ℤ)),
+      (∀ (x : Option I → ℤ), x ∈ S ↔ Grid.vec x ∈ K) →
+        S.Nonempty →
+          ∀ (c : Option I → N → ℤ) (U : Set (N → ℝ)) (j : Option I),
+            (∀ (y : Option I → ℝ), y ∈ Finset.image Grid.vec S ↔ ∃ x ∈ U, Param.rep c x = y) →
+              ∀ {C : ℝ},
+                Grid.Andrews (Fintype.card I + 1) C →
+                  ∃ A,
+                    A.Nonempty ∧
+                      (∀ x ∈ A, x ∈ U) ∧
+                        sSup (Body.scores S) ≤
+                            Grid.constD (Fintype.card I) *
+                              (2 * ↑(Grid.criticalRegions A c (Grid.chart j false)).ncard) ∧
+                          ∀ (B : Finset (N → ℝ)),
+                            B.Nonempty →
+                              (∀ x ∈ B, x ∈ U) →
+                                (Grid.criticalRegions B c (Grid.chart j false)).ncard ≤
+                                    (Grid.criticalRegions A c (Grid.chart j false)).ncard ∧
+                                  ↑(Grid.criticalRegions B c (Grid.chart j false)).ncard ≤
+                                    ↑(Body.loss (Option I)) * (C * sSup (Body.scores S))
+'Param.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.rep_ident : ∀ {J : Type} [inst : Fintype J] (x : J → ℝ), Param.rep Param.idrows x = x
+'Param.rep_ident' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Param.canonical : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (K : Set (Option I → ℝ)),
+  Convex ℝ K →
+    ∀ (S : Finset (Option I → ℤ)),
+      (∀ (x : Option I → ℤ), x ∈ S ↔ Grid.vec x ∈ K) →
+        S.Nonempty →
+          ∀ (j : Option I) {C : ℝ},
+            Grid.Andrews (Fintype.card I + 1) C →
+              ∃ A,
+                A.Nonempty ∧
+                  A ⊆ Finset.image Grid.vec S ∧
+                    sSup (Body.scores S) ≤
+                        Grid.constD (Fintype.card I) *
+                          (2 * ↑(Grid.criticalRegions A Param.idrows (Grid.chart j false)).ncard) ∧
+                      ∀ (B : Finset (Option I → ℝ)),
+                        B.Nonempty →
+                          B ⊆ Finset.image Grid.vec S →
+                            ↑(Grid.criticalRegions B Param.idrows (Grid.chart j false)).ncard ≤
+                              ↑(Body.loss (Option I)) * (C * sSup (Body.scores S))
+'Param.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Param.wins : {J : Type} → [Fintype J] → Set (J → ℝ) → Finset (J → ℝ) → Prop :=
+fun {J} [Fintype J] D B => ∀ x ∈ B, ∃ t ∈ intrinsicInterior ℝ D, ∀ y ∈ B, x ≠ y → (Grid.form t) y < (Grid.form t) x
+def Param.cap : {J : Type} → [Fintype J] → Set (J → ℝ) → Finset (J → ℝ) → ℕ :=
+fun {J} [Fintype J] D A => (Finset.filter (Param.wins D) A.powerset).sup Finset.card
+def Param.differences : {J : Type} → [Fintype J] → Finset (J → ℝ) → Finset (J → ℝ) → Finset (J → ℝ) :=
+fun {J} [Fintype J] A P => Finset.image (fun z => z.1 - z.2) (A ×ˢ P)
+def Param.rep : {J N : Type} → [Fintype N] → (J → N → ℤ) → (N → ℝ) → J → ℝ :=
+fun {J N} [Fintype N] c x j => (Grid.form (Grid.vec (c j))) x
+def Param.idrows : {J : Type} → J → J → ℤ :=
+fun {J} i j => if i = j then 1 else 0
+def Param.strip : ℕ → Param.Plane → Prop :=
+fun n x => ∃ k, x (some ()) = ↑k ∧ 0 ≤ x none - (↑n ^ 2 + 1) * ↑k ∧ x none - (↑n ^ 2 + 1) * ↑k ≤ ↑n ^ 2
+def Param.curve : (n : ℕ) → Fin (n + 1) → Param.Plane :=
+fun n i => Param.point (↑↑i) ((↑n ^ 2 + 1) * ↑↑i + ↑n ^ 2 - ↑↑i ^ 2)
+def Grid.criticalRegions : {J N : Type} →
+  [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → Set (J → ℝ) → Set (Set (J → ℝ)) :=
+fun {J N} [Fintype J] [Fintype N] A c D => Grid.region A c D '' Grid.critical A c D
+def Grid.critical : {J N : Type} →
+  [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → Set (J → ℝ) → Set (Set (N → ℝ)) :=
+fun {J N} [Fintype J] [Fintype N] A c D =>
+  {F |
+    affineSpan ℝ (Grid.region A c D F) = affineSpan ℝ D ∧
+      ∃ t ∈ intrinsicInterior ℝ (Grid.region A c D F), Grid.optimal A c t = F}
+def Grid.region : {J N : Type} →
+  [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → Set (J → ℝ) → Set (N → ℝ) → Set (J → ℝ) :=
+fun {J N} [Fintype J] [Fintype N] A c D F => {t | t ∈ D ∧ F ⊆ Grid.optimal A c t}
+def Grid.optimal : {J N : Type} → [Fintype J] → [Fintype N] → Finset (N → ℝ) → (J → N → ℤ) → (J → ℝ) → Set (N → ℝ) :=
+fun {J N} [Fintype J] [Fintype N] A c t =>
+  {x | x ∈ Grid.hull A ∧ ∀ y ∈ Grid.hull A, (Grid.evalObj c t) y ≤ (Grid.evalObj c t) x}
+def Grid.chart : {J : Type} → J → Bool → Set (J → ℝ) :=
+fun {J} off pos => {t | t off = 1 ∧ (pos = true → ∀ (i : J), 0 ≤ t i)}
+def Grid.evalObj : {J N : Type} → [Fintype J] → [Fintype N] → (J → N → ℤ) → (J → ℝ) → (N → ℝ) →ₗ[ℝ] ℝ :=
+fun {J N} [Fintype J] [Fintype N] c t => ∑ i, t i • Grid.form (Grid.vec (c i))
+
+Checking PGap
+
+Checking PGapAudit
+Param.shear_integral : ∀ (n : ℕ), ∀ x ∈ Param.shear_set n, ∃ y, Grid.vec y = x
+'Param.shear_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.shear_sub : ∀ (n : ℕ), ∀ x ∈ Param.shear_set n, Param.strip n x
+'Param.shear_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.shear_curve : ∀ (n : ℕ) (i : Fin (n + 1)), Param.curve n i ∈ Param.shear_set n
+'Param.shear_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.slope_upper : ∀ (n : ℕ), Param.cap (Grid.chart none false) (Param.shear_set n) ≤ n + 1
+'Param.slope_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Param.shear_gap : ∀ (n : ℕ),
+  ∀ D ⊆ Grid.chart none true,
+    (intrinsicInterior ℝ D).Nonempty →
+      Param.cap (Grid.chart none false) (Param.shear_set n) = n + 1 ∧ Param.cap D (Param.shear_set n) = 1
+'Param.shear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Param.sample : (n : ℕ) → Fin (n + 1) × Fin (n ^ 2 + 1) → Param.Plane :=
+fun n p => Param.point (↑↑p.1) ((↑n ^ 2 + 1) * ↑↑p.1 + ↑↑p.2)
+def Param.shear_set : ℕ → Finset Param.Plane :=
+fun n => Finset.image (Param.sample n) Finset.univ
+
+Checking DMarks
+
+Checking DBase
+
+Checking DCube
+
+Checking DSlope
+
+Checking DGraph
+
+Checking DTile
+
+Checking DUpper
+
+Checking DCost
+
+Checking DPad
+
+Checking DLow
+
+Checking DClip
+
+Checking DResult
+
+Checking DLP
+
+Checking DAudit
+@Sector.safe_round : ∀ {I X : Type} [inst : Fintype I] [inst_1 : Fintype X] {p : ℕ} [Fact (Nat.Prime p)] {k H : ℕ},
+  k ≤ p →
+    ∀ (u : X → I → ℕ),
+      Function.Injective u →
+        (∀ (x : X) (i : I), u x i < p) →
+          ∀ (w : I → ℝ),
+            (∀ (i : I), 0 ≤ w i) →
+              ∀ (b : ℝ) (N : X → Finset X),
+                (∀ (x : X), x ∉ N x) →
+                  (∀ (x : X), ↑(N x).card * (↑k / ↑p) ≤ 1 / 2) →
+                    (∀ (i j : X), i ≠ j → j ∉ N i → ↑k / ↑p ≤ Grid.gap w (fun l => ↑(u i l)) fun l => ↑(u j l)) →
+                      (∀ (s : Grid.Sample I (ZMod p)) (i : X),
+                          (Grid.graph (Grid.intercept b s) (Grid.tilt s) w fun l => ↑(u i l)) ∈
+                            Set.Ico (↑H * 3 / 8) ↑H) →
+                        ∃ z G a,
+                          ↑(Fintype.card X) * (↑k / ↑p / 2) ≤ ↑G.card ∧
+                            (∀ (i : X), ↑H * 3 / 8 - 1 ≤ ↑(z i) ∧ z i < ↑H) ∧
+                              (∀ (i : I), 0 ≤ a i ∧ a i < 1) ∧
+                                ∀ i ∈ G,
+                                  ∀ (j : X),
+                                    i ≠ j →
+                                      Grid.score a w (fun l => ↑(u i l)) (fun l => ↑(u j l)) ↑(z j) <
+                                        Grid.score a w (fun l => ↑(u i l)) (fun l => ↑(u i l)) ↑(z i)
+'Sector.safe_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.safe_height : ∀ {I : Type} [inst : Fintype I] {p H : ℕ} [Fact (Nat.Prime p)],
+  8 ≤ H →
+    ∀ (q : I → ℝ),
+      (∀ (i : I), 0 < q i) →
+        (∀ (i : I), q i ≤ ↑H) →
+          ∀ (C : ℝ),
+            C = 8 * (↑(Fintype.card I) + 1) →
+              ∀ (x : I → ℕ),
+                (∀ (i : I), ↑(x i) ≤ q i / C) →
+                  ∀ (s : Grid.Sample I (ZMod p)),
+                    (Grid.graph (Grid.intercept (↑H / 2) s) (Grid.tilt s) (fun i => ↑H / C / q i ^ 2) fun i => ↑(x i)) ∈
+                      Set.Ico (↑H * 3 / 8) ↑H
+'Sector.safe_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.shaped : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q b : I → ℕ) {H : ℕ},
+  8 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), 0 < b i) →
+        (∀ (i : I), b i ≤ q i) →
+          (∀ (i : I), q i ≤ H) →
+            ∀ (T : ℝ),
+              0 < T →
+                (∀ (s : Finset I), ↑H * ∏ i ∈ s, ↑(q i) ≤ T ^ (s.card + 2)) →
+                  (∃ s, ↑H * ∏ i ∈ s, ↑(q i) = T ^ (s.card + 2)) →
+                    ∀ (C : ℝ),
+                      C = 8 * (↑(Fintype.card I) + 1) →
+                        ∃ n z G a w,
+                          (∀ (i : I), n i ≤ b i) ∧
+                            (∀ (x : Grid.Pts n), ↑H / 4 ≤ ↑(z x) ∧ z x < ↑H) ∧
+                              (∀ (i : I), 0 ≤ a i ∧ a i < 1) ∧
+                                (∀ (i : I), w i = ↑H / C / ↑(q i) ^ 2) ∧
+                                  (∀ (x : Grid.Pts n) (i : I), ↑↑(x i) ≤ ↑(b i) / (16 * C)) ∧
+                                    (↑H * ∏ i, ↑(b i)) / T ^ 2 ≤
+                                        4 * (16 * C) ^ Fintype.card I * C * 3 ^ Fintype.card I * ↑G.card ∧
+                                      ∀ x ∈ G,
+                                        ∀ (y : Grid.Pts n),
+                                          x ≠ y →
+                                            Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(y i)) ↑(z y) <
+                                              Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(x i)) ↑(z x)
+'Sector.shaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.cube_in : ∀ {J : Type} [Fintype J] (j : J) (t : J → ℝ),
+  t j = 1 → (∀ (i : J), i ≠ j → 0 < t i ∧ t i < 1) → t ∈ intrinsicInterior ℝ (Sector.cube j)
+'Sector.cube_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.normal : ∀ {J : Type} [inst : Fintype J] (j : J) (a : J → ℝ),
+  (∀ (i : J), 0 < a i) →
+    (∀ (i : J), i ≠ j → a i < a j) →
+      ∃ t ∈ intrinsicInterior ℝ (Sector.cube j),
+        ∀ (y x : J → ℝ), (Grid.form a) y < (Grid.form a) x → (Grid.form t) y < (Grid.form t) x
+'Sector.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.cube_pos : ∀ {J : Type} [inst : Fintype J] (j : J) (q : J → ℕ),
+  (∀ (i : J), 0 < q i) → 1 ≤ Param.cap (Sector.cube j) (Grid.rect q)
+'Sector.cube_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.score_count : ∀ {J : Type} [inst : Fintype J] {X : Type} (G : Finset X) (f : X → J → ℝ) (q : J → ℕ) (j : J),
+  (∀ x ∈ G, f x ∈ Grid.rect q) →
+    (∀ x ∈ G,
+        ∃ a,
+          (∀ (i : J), 0 < a i) ∧
+            (∀ (i : J), i ≠ j → a i < a j) ∧ ∀ y ∈ G, x ≠ y → (Grid.form a) (f y) < (Grid.form a) (f x)) →
+      G.card ≤ Param.cap (Sector.cube j) (Grid.rect q)
+'Sector.score_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.identity_score : ∀ {I : Type} [inst : Fintype I] (a w u : I → ℝ) (k x : I → ℕ) (z : ℤ),
+  (Grid.form (Sector.coeff a w u k)) (Sector.liftZ k x z) = Grid.score a w u (fun i => ↑(x i)) ↑z
+'Sector.identity_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.small_curve : ∀ (N H b Q C x : ℝ),
+  0 < N → 0 < H → 0 < b → 0 < Q → 1 ≤ C → H * b ≤ 4 * Q ^ 2 → x ≤ b / (16 * C) → 2 * (N / C / Q ^ 2) * x ≤ N / H
+'Sector.small_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.tune : ∀ {I : Type} [DecidableEq I] (j : I) (N : ℕ) (b : I → ℕ),
+  (∀ (i : I), 0 < b i) →
+    (∀ (i : I), b i ≤ N) →
+      ∃ k,
+        (∀ (i : I), 1 ≤ k i) ∧
+          (∀ (i : I), ↑(k i) * ↑(b i) ≤ 5 * ↑N) ∧ (∀ (i : I), i ≠ j → k i = 1) ∧ 4 * ↑N / ↑(b j) ≤ ↑(k j)
+'Sector.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.band : ∀ {I : Type} [inst : Fintype I] (N : ℕ) (C : ℝ),
+  C = 8 * (↑(Fintype.card I) + 1) →
+    ∀ (b k : I → ℕ),
+      (∀ (i : I), ↑(k i) * ↑(b i) ≤ 5 * ↑N) →
+        ∀ (x : I → ℕ), (∀ (i : I), ↑(x i) ≤ ↑(b i) / (16 * C)) → ∑ i, ↑(k i) * ↑(x i) ≤ ↑N / 4
+'Sector.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.form_graph : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (j : I) (N : ℕ) (b Q : I → ℕ),
+  (∀ (i : I), 0 < b i) →
+    (∀ (i : I), b i ≤ N) →
+      (∀ (i : I), b i ≤ Q i) →
+        (∀ (i : I), b j * b i ≤ 4 * Q i ^ 2) →
+          ∀ (C : ℝ),
+            C = 8 * (↑(Fintype.card I) + 1) →
+              ∀ {n : I → ℕ} (z : Grid.Pts n → ℤ) (G : Finset (Grid.Pts n)) (a w : I → ℝ),
+                (∀ (i : I), n i ≤ b i) →
+                  (∀ (x : Grid.Pts n), ↑N / 4 ≤ ↑(z x) ∧ z x < ↑N) →
+                    (∀ (i : I), 0 ≤ a i ∧ a i < 1) →
+                      (∀ (i : I), w i = ↑N / C / ↑(Q i) ^ 2) →
+                        (∀ (x : Grid.Pts n) (i : I), ↑↑(x i) ≤ ↑(b i) / (16 * C)) →
+                          (∀ x ∈ G,
+                              ∀ (y : Grid.Pts n),
+                                x ≠ y →
+                                  Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(y i)) ↑(z y) <
+                                    Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(x i)) ↑(z x)) →
+                            G.card ≤ Param.cap (Sector.cube (some j)) (Grid.rect (Grid.sides b N))
+'Sector.form_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.separate : ∀ (q x r : ℝ),
+  0 < q →
+    0 ≤ x →
+      x < q →
+        0 ≤ r →
+          r ≤ 1 →
+            ∀ (k l : ℕ),
+              (r + 3 * ↑k) * Sector.drift q (↑l) x - Sector.charge q (↑l) x ≤
+                  r * x + (4 * q * ↑k * r + 6 * q * ↑k ^ 2) ∧
+                (k ≠ l →
+                  (r + 3 * ↑k) * Sector.drift q (↑l) x - Sector.charge q (↑l) x <
+                    r * x + (4 * q * ↑k * r + 6 * q * ↑k ^ 2))
+'Sector.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.zero_at : ∀ {J : Type} {l : J → ℕ} {j : J}, l j = 1 → ∀ (k : Grid.Pts l), ↑(k j) = 0
+'Sector.zero_at' depends on axioms: [propext, Quot.sound]
+@Sector.tile_eval : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q : J → ℕ) (j : J) {l : J → ℕ}
+  (k u : Grid.Pts l) (r y : J → ℝ),
+  l j = 1 →
+    r j = 1 →
+      (Grid.form (Sector.normalK r k)) (Sector.tiled q j u y) =
+        ↑(Sector.bump q j) +
+          ∑ i, ((r i + 3 * ↑↑(k i)) * Sector.drift (↑(q i)) (↑↑(u i)) (y i) - Sector.charge (↑(q i)) (↑↑(u i)) (y i))
+'Sector.tile_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.tile_win : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q : J → ℕ) (j : J) {l : J → ℕ}
+  (k u : Grid.Pts l) (r x y : J → ℝ),
+  l j = 1 →
+    r ∈ Sector.cube j →
+      y ∈ Grid.rect q →
+        (x ≠ y → (Grid.form r) y < (Grid.form r) x) →
+          x ≠ y ∨ k ≠ u →
+            (Grid.form (Sector.normalK r k)) (Sector.tiled q j u y) <
+              (Grid.form (Sector.normalK r k)) (Sector.tiled q j k x)
+'Sector.tile_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.tile_mem : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q l : J → ℕ) (j : J),
+  Sector.copies q l j →
+    ∀ (k : Grid.Pts l) {x : J → ℝ},
+      x ∈ Grid.rect q → Sector.tiled q j k x ∈ Grid.rect fun i => Sector.factor J * (q i * l i)
+'Sector.tile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.replicate : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (q l : J → ℕ) (j : J),
+  Sector.copies q l j →
+    Param.cap (Sector.cube j) (Grid.rect q) * ∏ i, l i ≤ Grid.vnum (Grid.rect fun i => Sector.factor J * (q i * l i))
+'Sector.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.thick_upper : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (j : I) (b l : I → ℕ) (N : ℕ),
+  (∀ (i : I), 0 < b i) →
+    0 < N →
+      Sector.copies (Grid.sides b N) (Grid.sides l 1) (some j) →
+        ∀ {A : ℝ},
+          Grid.Andrews (Fintype.card I + 1) A →
+            ∀ (s : Finset I),
+              ↑(Param.cap (Sector.cube (some j)) (Grid.rect (Grid.sides b N))) ≤
+                A * ↑(Sector.factor (Option I)) ^ (Fintype.card I + 1) * Sector.price b l N s
+'Sector.thick_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.pad_facts : ∀ {H q : ℕ},
+  0 < q →
+    1 ≤ Sector.padlen H q ∧
+      (1 < Sector.padlen H q → q * Sector.padlen H q ^ 2 ≤ H) ∧ H * q ≤ 4 * (q * Sector.padlen H q) ^ 2
+'Sector.pad_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.pad_one : ∀ {H : ℕ}, 0 < H → Sector.padlen H H = 1
+'Sector.pad_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.span_facts : ∀ {I : Type} (j : I) (b : I → ℕ) (N : ℕ),
+  (∀ (i : I), 0 < b i) →
+    (∀ (i : I), b i ≤ N) →
+      Sector.copies (Grid.sides b N) (Grid.sides (Sector.spans j b) 1) (some j) ∧
+        (∀ (i : I), b i ≤ b i * Sector.spans j b i) ∧
+          (∀ (i : I), b i * Sector.spans j b i ≤ N) ∧ ∀ (i : I), b j * b i ≤ 4 * (b i * Sector.spans j b i) ^ 2
+'Sector.span_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.boundC : ∀ (m : ℕ), 8 ^ (m + 1) ≤ Sector.lossC m
+'Sector.boundC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.choose_cut : ∀ {I : Type} [Fintype I] (Q : I → ℕ) (N : ℕ),
+  (∀ (i : I), 0 < Q i) → 0 < N → ∃ s, 0 < Grid.scale Q N s ∧ ∀ (t : Finset I), Grid.scale Q N t ≤ Grid.scale Q N s
+'Sector.choose_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.thin_lower : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (j : I) (b l : I → ℕ) (N : ℕ),
+  (∀ (i : I), 0 < b i) →
+    (∀ (i : I), b i ≤ Sector.effective b l i) →
+      (∀ (i : I), Sector.effective b l i ≤ N) →
+        (∀ (i : I), b j * b i ≤ 4 * Sector.effective b l i ^ 2) →
+          ∀ (s : Finset I),
+            0 < Grid.scale (Sector.effective b l) N s →
+              (∀ (t : Finset I), Grid.scale (Sector.effective b l) N t ≤ Grid.scale (Sector.effective b l) N s) →
+                Sector.price b l N s ≤
+                  Sector.lossC (Fintype.card I) * ↑(Param.cap (Sector.cube (some j)) (Grid.rect (Grid.sides b N)))
+'Sector.thin_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.trans_cap : ∀ {J : Type} [inst : Fintype J] {D : Set (J → ℝ)} (B S : Finset (J → ℝ)),
+  Param.wins D B → ∀ (b : J → ℝ), (∀ x ∈ B, x - b ∈ S) → B.card ≤ Param.cap D S
+'Sector.trans_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.clip : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (j : J) (q p : J → ℕ) (N : ℕ),
+  0 < N →
+    p j = N →
+      (∀ (i : J), i ≠ j → q i = p i ∧ q i ≤ N) →
+        Param.cap (Sector.cube j) (Grid.rect q) ≤ Param.cap (Sector.cube j) (Grid.rect p) * (Fintype.card J + 1)
+'Sector.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.cube_bounds : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (j : I) (q : I → ℕ) (N : ℕ),
+  (∀ (i : I), 0 < q i) →
+    0 < N →
+      (∀ (i : I), i ≠ j → q i ≤ N) →
+        ∀ {A : ℝ},
+          Grid.Andrews (Fintype.card I + 1) A →
+            have b := Sector.trim j q N;
+            have l := Sector.spans j b;
+            have R := Param.cap (Sector.cube (some j)) (Grid.rect (Grid.sides q N));
+            ∃ s,
+              (∀ (t : Finset I), Sector.price b l N s ≤ Sector.price b l N t) ∧
+                Sector.price b l N s ≤ Sector.lossC (Fintype.card I) * ↑R ∧
+                  ↑R ≤
+                    A * ↑(Sector.factor (Option I)) ^ (Fintype.card I + 1) * Sector.price b l N s *
+                      (↑(Fintype.card (Option I)) + 1)
+'Sector.cube_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.regions : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {M : Type} [inst_2 : Fintype M] (j : I)
+  (q : I → ℕ) (N : ℕ),
+  (∀ (i : I), 0 < q i) →
+    0 < N →
+      (∀ (i : I), i ≠ j → q i ≤ N) →
+        ∀ (c : Option I → M → ℤ) (U : Set (M → ℝ)),
+          (∀ (y : Option I → ℝ), y ∈ Grid.rect (Grid.sides q N) ↔ ∃ x ∈ U, Param.rep c x = y) →
+            ∀ {A : ℝ},
+              Grid.Andrews (Fintype.card I + 1) A →
+                have b := Sector.trim j q N;
+                have l := Sector.spans j b;
+                have D := Sector.cube (some j);
+                ∃ X s,
+                  X.Nonempty ∧
+                    (∀ x ∈ X, x ∈ U) ∧
+                      (∀ (t : Finset I), Sector.price b l N s ≤ Sector.price b l N t) ∧
+                        Sector.price b l N s ≤ Sector.lossC (Fintype.card I) * ↑(Grid.criticalRegions X c D).ncard ∧
+                          ↑(Grid.criticalRegions X c D).ncard ≤
+                              A * ↑(Sector.factor (Option I)) ^ (Fintype.card I + 1) * Sector.price b l N s *
+                                (↑(Fintype.card (Option I)) + 1) ∧
+                            ∀ (Y : Finset (M → ℝ)),
+                              Y.Nonempty →
+                                (∀ y ∈ Y, y ∈ U) →
+                                  (Grid.criticalRegions Y c D).ncard ≤ (Grid.criticalRegions X c D).ncard
+'Sector.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sector.cube : {J : Type} → J → Set (J → ℝ) :=
+fun {J} j => {t | t j = 1 ∧ ∀ (i : J), 0 ≤ t i ∧ t i ≤ 1}
+def Sector.trim : {I : Type} → [DecidableEq I] → I → (I → ℕ) → ℕ → I → ℕ :=
+fun {I} [DecidableEq I] j b N i => if i = j then min (b j) N else b i
+def Sector.spans : {I : Type} → I → (I → ℕ) → I → ℕ :=
+fun {I} j b i => Sector.padlen (b j) (b i)
+def Sector.padlen : ℕ → ℕ → ℕ :=
+fun H q => max 1 ⌊√(↑H / ↑q)⌋₊
+def Sector.effective : {I : Type} → (I → ℕ) → (I → ℕ) → I → ℕ :=
+fun {I} b l i => b i * l i
+def Sector.price : {I : Type} → [Fintype I] → (I → ℕ) → (I → ℕ) → ℕ → Finset I → ℝ :=
+fun {I} [Fintype I] b l N s => Grid.volume b N / Grid.scale (Sector.effective b l) N s ^ 2
+def Sector.factor : (J : Type) → [Fintype J] → ℕ :=
+fun J [Fintype J] => 9 * Fintype.card J + 4
+def Sector.lossC : ℕ → ℝ :=
+fun m => 4 * (16 * Sector.baseC m) ^ m * Sector.baseC m * 3 ^ m
+def Sector.baseC : ℕ → ℝ :=
+fun m => 8 * (↑m + 1)
+def Sector.copies : {J : Type} → (J → ℕ) → (J → ℕ) → J → Prop :=
+fun {J} q l j => l j = 1 ∧ (∀ (i : J), 0 < l i) ∧ ∀ (i : J), 1 < l i → q i * l i ^ 2 ≤ q j
+def Sector.charge : ℝ → ℝ → ℝ → ℝ :=
+fun q k x => 6 * q * k ^ 2 + 3 * k * x
+def Sector.drift : ℝ → ℝ → ℝ → ℝ :=
+fun q k x => x + 4 * q * k
+def Sector.tiled : {J : Type} →
+  [Fintype J] → [DecidableEq J] → (J → ℕ) → J → {l : J → ℕ} → Grid.Pts l → (J → ℝ) → J → ℝ :=
+fun {J} [Fintype J] [DecidableEq J] q j {l} k x =>
+  (fun i => Sector.drift (↑(q i)) (↑↑(k i)) (x i)) +
+    Pi.single j (↑(Sector.bump q j) - ∑ i, Sector.charge (↑(q i)) (↑↑(k i)) (x i))
+def Sector.normalK : {J : Type} → (J → ℝ) → {l : J → ℕ} → Grid.Pts l → J → ℝ :=
+fun {J} r {l} k i => r i + 3 * ↑↑(k i)
+def Sector.liftZ : {I : Type} → [Fintype I] → (I → ℕ) → (I → ℕ) → ℤ → Option I → ℝ :=
+fun {I} [Fintype I] k x z x_1 =>
+  match x_1 with
+  | none => ↑z - ∑ i, ↑(k i) * ↑(x i)
+  | some i => ↑(x i)
+def Sector.coeff : {I : Type} → (I → ℝ) → (I → ℝ) → (I → ℝ) → (I → ℕ) → Option I → ℝ :=
+fun {I} a w x k x_1 =>
+  match x_1 with
+  | none => 1
+  | some i => ↑(k i) - a i + 2 * w i * x i
+def Grid.volume : {I : Type} → [Fintype I] → (I → ℕ) → ℕ → ℝ :=
+fun {I} [Fintype I] q H => ↑H * ∏ i, ↑(q i)
+def Grid.scale : {I : Type} → (I → ℕ) → ℕ → Finset I → ℝ :=
+fun {I} q H s => (↑H * ∏ i ∈ s, ↑(q i)) ^ (↑(s.card + 2))⁻¹
+def Grid.sides : {I : Type} → (I → ℕ) → ℕ → Option I → ℕ :=
+fun {I} q H x =>
+  match x with
+  | none => H
+  | some i => q i
+def Grid.rect : {J : Type} → [Fintype J] → (J → ℕ) → Finset (J → ℝ) :=
+fun {J} [Fintype J] Q => Finset.image (fun x i => ↑↑(x i)) Finset.univ
+def Grid.Andrews : ℕ → ℝ → Prop :=
+fun d C =>
+  0 ≤ C ∧
+    ∀ (J : Type) [inst : Fintype J] [inst_1 : DecidableEq J],
+      Fintype.card J ≤ d →
+        ∀ (q : J → ℕ) (A : Set (J → ℕ)),
+          (∀ y ∈ A, ∀ (i : J), y i ≤ q i) →
+            (∃ x ∈ A, ∀ (i : J), (fun j => x j + if j = i then 1 else 0) ∈ A) →
+              ∀ (X : Type) [inst_2 : Fintype X] (u : X → J → ℕ),
+                Function.Injective u →
+                  (∀ (x : X), u x ∈ A) →
+                    (∀ (x : X), ∃ a, ∀ y ∈ A, u x ≠ y → Grid.value a y < Grid.value a (u x)) →
+                      ↑(Fintype.card X) ≤ (C * ∏ i, ↑(q i)) / ((∏ i, ↑(q i)) ^ (↑(Fintype.card J + 1))⁻¹) ^ 2
+
+Checking DOrder
+
+Checking DStack
+
+Checking DStackAudit
+@Sector.pair_form : ∀ {J : Type} [inst : Fintype J] (t : Option J → ℝ) (s : ℝ) (y : J → ℝ),
+  (Grid.form t) (Sector.pair s y) = t none * s + (Grid.form fun i => t (some i)) y
+'Sector.pair_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.flank_in : ∀ {J : Type} [Fintype J] (j : J) (t : J → ℝ) (s : ℝ),
+  1 < s → t ∈ intrinsicInterior ℝ (Sector.cube j) → Sector.pair s t ∈ intrinsicInterior ℝ (Sector.flank j)
+'Sector.flank_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.project_in : ∀ {J : Type} (j : J),
+  ∀ t ∈ intrinsicInterior ℝ (Sector.flank j), (fun i => t (some i)) ∈ intrinsicInterior ℝ (Sector.cube j)
+'Sector.project_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.project_bound : ∀ {J : Type} [inst : Fintype J] (j : J) (p : J → ℕ) (H : ℕ),
+  Param.cap (Sector.flank j) (Grid.rect (Grid.sides p H)) ≤ Param.cap (Sector.cube j) (Grid.rect p) * H
+'Sector.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.stair_eval : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (j : J) (L i u : ℕ),
+  u < L →
+    ∀ (t x : J → ℝ),
+      t j = 1 →
+        (Grid.form (Sector.pair (2 * ↑i + 2) t)) (Sector.stair j L u x) =
+          (Grid.form t) x + ↑L ^ 2 + ↑i ^ 2 - (↑i - ↑u) ^ 2
+'Sector.stair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.stack : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (j : J) (p q : J → ℕ) (H L : ℕ),
+  L ≤ H →
+    L ^ 2 + q j ≤ p j →
+      (∀ (i : J), i ≠ j → q i ≤ p i) →
+        Param.cap (Sector.cube j) (Grid.rect q) * L ≤ Param.cap (Sector.flank j) (Grid.rect (Grid.sides p H))
+'Sector.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sector.flank : {J : Type} → J → Set (Option J → ℝ) :=
+fun {J} j => {t | 1 ≤ t none ∧ (fun i => t (some i)) ∈ Sector.cube j}
+def Sector.stair : {J : Type} → [DecidableEq J] → J → ℕ → ℕ → (J → ℝ) → Option J → ℝ :=
+fun {J} [DecidableEq J] j L i x => Sector.pair (↑i) (x + Pi.single j ↑(Sector.slack L i))
+def Sector.slack : ℕ → ℕ → ℕ :=
+fun L i => L ^ 2 - (i ^ 2 + 2 * i)
+
+Checking ERound
+
+Checking EPivot
+
+Checking ETile
+
+Checking EWin
+
+Checking EMem
+
+Checking EMany
+
+Checking EShear
+
+Checking EChart
+
+Checking ELower
+
+Checking EOrder
+
+Checking EWidth
+
+Checking EBox
+
+Checking EReflect
+
+Checking EBand
+
+Checking ENormal
+
+Checking EStep
+
+Checking EInner
+
+Checking ECone
+
+Checking EMap
+
+Checking EClip
+
+Checking ELink
+
+Checking EAll
+
+Checking ECert
+
+Checking ELP
+
+Checking EEqual
+
+Checking EGaps
+
+Checking EAudit
+@Sector.rounded : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (q : I → ℝ) (b : I → ℕ) {H : ℕ},
+  8 ≤ H →
+    (∀ (i : I), 0 < q i) →
+      (∀ (i : I), 0 < b i) →
+        (∀ (i : I), ↑(b i) ≤ q i) →
+          (∀ (i : I), q i ≤ ↑H) →
+            ∀ (T : ℝ),
+              0 < T →
+                (∀ (s : Finset I), ↑H * ∏ i ∈ s, q i ≤ T ^ (s.card + 2)) →
+                  (∃ s, ↑H * ∏ i ∈ s, q i = T ^ (s.card + 2)) →
+                    ∀ (C : ℝ),
+                      C = 8 * (↑(Fintype.card I) + 1) →
+                        ∀ (D : ℝ),
+                          C ≤ D →
+                            ∃ n z G a w,
+                              (∀ (i : I), n i ≤ b i) ∧
+                                (∀ (x : Grid.Pts n), ↑H / 4 ≤ ↑(z x) ∧ z x < ↑H) ∧
+                                  (∀ (i : I), 0 ≤ a i ∧ a i < 1) ∧
+                                    (∀ (i : I), w i = ↑H / C / q i ^ 2) ∧
+                                      (∀ (x : Grid.Pts n) (i : I), ↑↑(x i) ≤ ↑(b i) / D) ∧
+                                        (↑H * ∏ i, ↑(b i)) / T ^ 2 ≤
+                                            4 * D ^ Fintype.card I * C * 3 ^ Fintype.card I * ↑G.card ∧
+                                          ∀ x ∈ G,
+                                            ∀ (y : Grid.Pts n),
+                                              x ≠ y →
+                                                Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(y i)) ↑(z y) <
+                                                  Grid.score a w (fun i => ↑↑(x i)) (fun i => ↑↑(x i)) ↑(z x)
+'Sector.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.destination : ∀ {I : Type} [inst : Fintype I] (p w : I → ℕ) (s : I → ℝ) (K : ℝ),
+  1 ≤ K →
+    (∀ (i : I), p i ≤ w i) →
+      (∀ (i : I), p i < w i → ∃ j, w i ≤ p j ∧ 0 < |s j| ∧ |s i| ≤ K * |s j|) →
+        ∀ (i : I), p i < w i → ∃ j, w i ≤ p j ∧ p j = w j ∧ 0 < |s j| ∧ |s i| ≤ (K + 1) ^ (Fintype.card I + 1) * |s j|
+'Sector.destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.eval_many : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q l : J → ℕ) (d : J → J) (M : ℕ)
+  (k u : Grid.Pts l) (r x : J → ℝ),
+  (∀ (i : J), l (d i) = 1) →
+    (Grid.form (Sector.tiltK r d M k)) (Sector.place q d M u x) =
+      ∑ i, Sector.tiltK r d M k i * (↑M * ↑(Sector.bump q i)) +
+        ∑ i,
+          (Sector.tiltK r d M k i * Sector.drift (↑(q i)) (↑↑(u i)) (x i) -
+            ↑M * r (d i) * Sector.charge (↑(q i)) (↑↑(u i)) (x i))
+'Sector.eval_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.weighted : ∀ (q x s t : ℝ),
+  0 < q →
+    0 ≤ x →
+      x < q →
+        ∀ (k l : ℕ),
+          k = 0 ∧ l = 0 ∨ 0 < t ∧ 0 ≤ s ∧ s ≤ t →
+            have f := fun a => (s + 3 * ↑k * t) * Sector.drift q (↑a) x - t * Sector.charge q (↑a) x;
+            have b := s * x + (4 * q * ↑k * s + 6 * q * ↑k ^ 2 * t);
+            f l ≤ b ∧ (k ≠ l → f l < b)
+'Sector.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.win_many : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q l : J → ℕ) (d : J → J) (M : ℕ)
+  (k u : Grid.Pts l) (r x y : J → ℝ),
+  (∀ (i : J), l (d i) = 1) →
+    (∀ (i : J), 1 < l i → 0 < ↑M * r (d i) ∧ 0 ≤ r i ∧ r i ≤ ↑M * r (d i)) →
+      y ∈ Grid.rect q →
+        (x ≠ y → (Grid.form r) y < (Grid.form r) x) →
+          x ≠ y ∨ k ≠ u →
+            (Grid.form (Sector.tiltK r d M k)) (Sector.place q d M u y) <
+              (Grid.form (Sector.tiltK r d M k)) (Sector.place q d M k x)
+'Sector.win_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.place_mem : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q l : J → ℕ) (d : J → J) (M : ℕ),
+  (∀ (i : J), 1 < l i → q i * l i ^ 2 ≤ q (d i)) →
+    ∀ (k : Grid.Pts l) {x : J → ℝ},
+      x ∈ Grid.rect q → Sector.place q d M k x ∈ Grid.rect fun i => Sector.dilation J M * (q i * l i)
+'Sector.place_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.many : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (q l : J → ℕ) (d : J → J) (M : ℕ),
+  (∀ (i : J), l (d i) = 1) →
+    (∀ (i : J), 1 < l i → q i * l i ^ 2 ≤ q (d i)) →
+      ∀ B ⊆ Grid.rect q,
+        Sector.valid B l d M → B.card * ∏ i, l i ≤ Grid.vnum (Grid.rect fun i => Sector.dilation J M * (q i * l i))
+'Sector.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.many_upper : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (d : Option I → Option I) (M : ℕ) (b l : I → ℕ)
+  (N : ℕ),
+  (∀ (i : I), 0 < b i) →
+    0 < N →
+      (∀ (i : I), 0 < l i) →
+        (∀ (i : Option I), Grid.sides l 1 (d i) = 1) →
+          (∀ (i : Option I), 1 < Grid.sides l 1 i → Grid.sides b N i * Grid.sides l 1 i ^ 2 ≤ Grid.sides b N (d i)) →
+            ∀ Y ⊆ Grid.rect (Grid.sides b N),
+              Sector.valid Y (Grid.sides l 1) d M →
+                ∀ {A : ℝ},
+                  Grid.Andrews (Fintype.card I + 1) A →
+                    ∀ (s : Finset I),
+                      ↑Y.card ≤ A * ↑(Sector.dilation (Option I) M) ^ (Fintype.card I + 1) * Sector.price b l N s
+'Sector.many_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.skew_score : ∀ {I : Type} [inst : Fintype I] (F : ℕ),
+  0 < F →
+    ∀ (k : I → ℤ) (a w u : I → ℝ) (x : I → ℕ) (z : ℤ),
+      (Grid.form (Sector.direction F k a w u)) (Sector.skew F k x z) = Grid.score a w u (fun i => ↑(x i)) ↑z
+'Sector.skew_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.skew_mem : ∀ {I : Type} [inst : Fintype I] (F N : ℕ) (k : I → ℤ) (b x : I → ℕ) (z : ℤ) (K D : ℝ),
+  0 < D →
+    ↑F < D →
+      4 * ↑(Fintype.card I) * K ≤ D →
+        (∀ (i : I), 0 < b i) →
+          (∀ (i : I), |↑(k i)| * ↑(b i) ≤ K * ↑N) →
+            (∀ (i : I), ↑(x i) ≤ ↑(b i) / D) →
+              ↑N / 4 ≤ ↑z ∧ z < ↑N → Sector.skew F k x z ∈ Grid.rect (Grid.sides b (2 * N))
+'Sector.skew_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.closure_wins : ∀ {J : Type} [inst : Fintype J] (D : Set (J → ℝ)) (B : Finset (J → ℝ)),
+  Param.wins D B ↔ ∀ x ∈ B, ∃ t ∈ closure (Sector.rays D), ∀ y ∈ B, x ≠ y → (Grid.form t) y < (Grid.form t) x
+'Sector.closure_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.ray_order : ∀ {J : Type} (j : J) (t : Option J → ℝ),
+  0 < t (some j) →
+    t (some j) ≤ t none → (∀ (i : J), 0 ≤ t (some i) ∧ t (some i) ≤ t (some j)) → (t (some j))⁻¹ • t ∈ Sector.flank j
+'Sector.ray_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.order_ray : ∀ {J : Type} (j : J), ∀ t ∈ Sector.flank j, (t none)⁻¹ • t ∈ Sector.ordered j
+'Sector.order_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.many_lower : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (b l : I → ℕ) (N F : ℕ),
+  8 ≤ N →
+    0 < F →
+      ∀ (k : I → ℤ) (W : I → ℝ) (K D C : ℝ),
+        C = 8 * (↑(Fintype.card I) + 1) →
+          16 * C ≤ D →
+            ↑F < D →
+              4 * ↑(Fintype.card I) * K ≤ D →
+                (∀ (i : I), 0 < b i) →
+                  (∀ (i : I), |↑(k i)| * ↑(b i) ≤ K * ↑N) →
+                    (∀ (i : I), 0 < W i ∧ W i ≤ ↑N) →
+                      (∀ (i : I), b i ≤ Sector.effective b l i) →
+                        (∀ (i : I), Sector.effective b l i ≤ N) →
+                          (∀ (i : I), W i * ↑(b i) ≤ 4 * ↑(Sector.effective b l i) ^ 2) →
+                            ∀ (U : Set (Option I → ℝ)),
+                              (∀ (t : Option I → ℝ),
+                                  t none = 1 →
+                                    (∀ (i : I), |↑F * t (some i) - ↑(k i)| ≤ ↑N / W i) → t ∈ closure (Sector.rays U)) →
+                                ∀ (s : Finset I),
+                                  0 < Grid.scale (Sector.effective b l) N s →
+                                    (∀ (t : Finset I),
+                                        Grid.scale (Sector.effective b l) N t ≤ Grid.scale (Sector.effective b l) N s) →
+                                      Sector.price b l N s ≤
+                                        4 * D ^ Fintype.card I * C * 3 ^ Fintype.card I *
+                                          ↑(Param.cap U (Grid.rect (Grid.sides b (2 * N))))
+'Sector.many_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.both_rays : ∀ {J : Type} [Fintype J] (j : J) (t : Option J → ℝ),
+  t (some j) < t none →
+    0 < t (some j) →
+      (∀ (i : J), i ≠ j → 0 < t (some i) ∧ t (some i) < t (some j)) →
+        t ∈ Sector.rays (Sector.ordered j) ∧ t ∈ Sector.rays (Sector.flank j)
+'Sector.both_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.common_closure : ∀ {J : Type} [Fintype J] (j : J) (t : Option J → ℝ),
+  t (some j) ≤ t none →
+    (∀ (i : J), 0 ≤ t (some i) ∧ t (some i) ≤ t (some j)) →
+      t ∈ closure (Sector.rays (Sector.ordered j)) ∧ t ∈ closure (Sector.rays (Sector.flank j))
+'Sector.common_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.order_eq : ∀ {J : Type} [inst : Fintype J] (j : J) (S : Finset (Option J → ℝ)),
+  Param.cap (Sector.ordered j) S = Param.cap (Sector.flank j) S
+'Sector.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.real_pad : ∀ (H q : ℕ),
+  0 < q →
+    have Q := ↑(q * Sector.padlen H q);
+    Q ≤ Sector.meanW H q ∧ Sector.meanW H q ≤ 2 * Q
+'Sector.real_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.compare_root : ∀ {I : Type} (Q : I → ℕ) (N : ℕ) (s : Finset I) (u : I → ℝ),
+  (∀ (i : I), ↑(Q i) ≤ u i ∧ u i ≤ 2 * ↑(Q i)) →
+    ∀ (v : ℝ), 0 ≤ v → v ^ (s.card + 2) = ↑N * ∏ i ∈ s, u i → Grid.scale Q N s ≤ v ∧ v ≤ 2 * Grid.scale Q N s
+'Sector.compare_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.enlarge : ∀ {J : Type} [inst : Fintype J] (D : Set (J → ℝ)) (b q : J → ℕ) (K : ℕ),
+  (∀ (i : J), 0 < b i) →
+    (∀ (i : J), q i ≤ K * b i) → Param.cap D (Grid.rect q) ≤ Param.cap D (Grid.rect b) * K ^ Fintype.card J
+'Sector.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.transport : ∀ {J : Type} [inst : Fintype J] {I : Type} [inst_1 : Fintype I] (D : Set (J → ℝ)) (U : Set (I → ℝ))
+  (B : Finset (J → ℝ)) (A : Finset (I → ℝ)) (f : (J → ℝ) → I → ℝ),
+  (∀ x ∈ B, f x ∈ A) →
+    (∀ t ∈ intrinsicInterior ℝ D,
+        ∃ r ∈ intrinsicInterior ℝ U,
+          ∀ x ∈ B, ∀ y ∈ B, (Grid.form t) y < (Grid.form t) x → (Grid.form r) (f y) < (Grid.form r) (f x)) →
+      Param.cap D B ≤ Param.cap U A
+'Sector.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.mir_inj : ∀ {J : Type} (q : J → ℕ) (e : J → Bool), Function.Injective (Sector.mirror q e)
+'Sector.mir_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.mir_mem : ∀ {J : Type} [inst : Fintype J] (q : J → ℕ) (e : J → Bool) {x : J → ℝ},
+  x ∈ Grid.rect q → Sector.mirror q e x ∈ Grid.rect q
+'Sector.mir_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.mir_eval : ∀ {J : Type} [inst : Fintype J] (q : J → ℕ) (r x : J → ℝ),
+  (Grid.form fun i => |r i|) (Sector.mirror q (Sector.signTag r) x) =
+    (Grid.form r) x + ∑ i, if r i < 0 then |r i| * (↑(q i) - 1) else 0
+'Sector.mir_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.largest_class : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (q l : J → ℕ) (M : ℕ)
+  (D : Set (J → ℝ)),
+  (∀ r ∈ intrinsicInterior ℝ D, ∃ d, Sector.dominates q l M r d) →
+    0 < Param.cap D (Grid.rect q) →
+      ∃ d,
+        ∃ Y ⊆ Grid.rect q,
+          Sector.valid Y l d M ∧
+            (∀ (i : J), l (d i) = 1) ∧
+              (∀ (i : J), 1 < l i → q i * l i ^ 2 ≤ q (d i)) ∧
+                Param.cap D (Grid.rect q) ≤ Y.card * Fintype.card ((J → J) × (J → Bool))
+'Sector.largest_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.broad_lower : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (b W : I → ℕ) (N F : ℕ),
+  8 ≤ N →
+    0 < F →
+      (∀ (i : I), 0 < b i) →
+        (∀ (i : I), b i ≤ W i ∧ W i ≤ N) →
+          ∀ (U : Set (Option I → ℝ)),
+            Sector.broad U W N F →
+              ∀ (s : Finset I),
+                0 < Grid.scale (Sector.effective b fun i => Sector.padlen (W i) (b i)) N s →
+                  (∀ (t : Finset I),
+                      Grid.scale (Sector.effective b fun i => Sector.padlen (W i) (b i)) N t ≤
+                        Grid.scale (Sector.effective b fun i => Sector.padlen (W i) (b i)) N s) →
+                    Sector.price b (fun i => Sector.padlen (W i) (b i)) N s ≤
+                      Sector.broadLoss (Fintype.card I) F * ↑(Param.cap U (Grid.rect (Grid.sides b N)))
+'Sector.broad_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.normal_bounds : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (b W : I → ℕ) (N F M : ℕ),
+  8 ≤ N →
+    0 < F →
+      0 < M →
+        (∀ (i : I), 0 < b i) →
+          (∀ (i : I), b i ≤ W i ∧ W i ≤ N) →
+            ∀ (U : Set (Option I → ℝ)),
+              Sector.broad U W N F →
+                Sector.narrow U b W N M →
+                  ∀ {A : ℝ},
+                    Grid.Andrews (Fintype.card I + 1) A →
+                      have l := fun i => Sector.padlen (W i) (b i);
+                      have R := Param.cap U (Grid.rect (Grid.sides b N));
+                      ∃ s,
+                        (∀ (t : Finset I), Sector.price b l N s ≤ Sector.price b l N t) ∧
+                          Sector.price b l N s ≤ Sector.broadLoss (Fintype.card I) F * ↑R ∧
+                            ↑R ≤
+                              A * ↑(Sector.dilation (Option I) M) ^ (Fintype.card I + 1) * Sector.price b l N s *
+                                ↑(Sector.tagCount (Option I))
+'Sector.normal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.witness_term : ∀ {J : Type} [inst : Fintype J] (a : J → ℝ),
+  0 < |∑ i, a i| → ∃ i, a i ≠ 0 ∧ |∑ i, a i| ≤ ↑(Fintype.card J) * |a i|
+'Sector.witness_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.coefficient_step : ∀ {J : Type} [inst : Fintype J] (p w q : J → ℕ) (G E L : J → J → ℝ) (s r : J → ℝ) (B : ℝ),
+  0 < B →
+    (∀ (i k : J), 0 ≤ G i k) →
+      (∀ (i : J), ∃ k, q k = w i ∧ 1 ≤ G i k) →
+        (∀ (i k : J), |E i k| ≤ B ∧ (E i k ≠ 0 → q k ≤ p i)) →
+          (∀ (h i : J), |L h i| ≤ B ∧ (L h i ≠ 0 → w i ≤ w h)) →
+            (∀ (i : J), 0 < r i) →
+              (∀ (i : J), s i = ∑ h, L h i * r h) →
+                (∀ (k : J), ∑ h, G h k * r h = ∑ j, E j k * s j) →
+                  ∀ (i : J), ∃ j, w i ≤ p j ∧ 0 < |s j| ∧ |s i| ≤ (↑(Fintype.card J) * B) ^ 2 * |s j|
+'Sector.coefficient_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.ordered_sum : ∀ {J : Type} [inst : Fintype J] (V : J → ℝ),
+  (∀ (i : J), 0 < V i) →
+    ∀ (B a : ℝ),
+      0 ≤ B →
+        0 ≤ a →
+          ∀ (x : J → ℝ),
+            (∀ (i : J), |x i| ≤ a * V i) →
+              ∀ (L : J → J → ℝ),
+                (∀ (h i : J), |L h i| ≤ B ∧ (L h i ≠ 0 → V h ≤ V i)) →
+                  ∀ (i : J), |∑ h, L h i * x h| ≤ ↑(Fintype.card J) * B * a * V i
+'Sector.ordered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.inner_region : ∀ {J : Type} [inst : Fintype J] (V : J → ℝ),
+  (∀ (i : J), 0 < V i) →
+    ∀ (B a : ℝ),
+      0 ≤ B →
+        0 ≤ a →
+          ↑(Fintype.card J) * B * a < 1 →
+            ∀ (R : J → J → ℝ),
+              (∀ (h i : J), |R h i| ≤ B ∧ (R h i ≠ 0 → V h ≤ V i)) →
+                ∀ (s t : J → ℝ),
+                  (∀ (i : J), ∑ h, R h i * s h = V i) →
+                    (∀ (i : J), |t i - s i| ≤ a * V i) → ∀ (i : J), 0 < ∑ h, R h i * t h
+'Sector.inner_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.inverse_box : ∀ {I : Type} [inst : Fintype I] (U : Set (Option I → ℝ)) (W : I → ℕ) (N F : ℕ),
+  0 < F →
+    ∀ (V : Option I → ℝ),
+      (∀ (i : Option I), 0 < V i) →
+        (∀ (i : I), V (some i) = ↑N / ↑(W i)) →
+          ∀ (B : ℝ),
+            0 ≤ B →
+              ↑(Fintype.card (Option I)) * B * (2 / ↑F) < 1 →
+                ∀ (R : Option I → Option I → ℝ),
+                  (∀ (h i : Option I), |R h i| ≤ B ∧ (R h i ≠ 0 → V h ≤ V i)) →
+                    ∀ (s : Option I → ℝ),
+                      s none = 1 →
+                        (∀ (i : Option I), ∑ h, R h i * s h = V i) →
+                          (∀ (i : I), |s (some i)| ≤ ↑F * V (some i)) →
+                            (∀ (t : Option I → ℝ),
+                                (∀ (i : Option I), 0 < ∑ h, R h i * t h) → t ∈ closure (Sector.rays U)) →
+                              Sector.broad U W N F
+'Sector.inverse_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.matrix_narrow : ∀ {I : Type} [inst : Fintype I] (b W : I → ℕ) (N M : ℕ),
+  (∀ (i : I), b i ≤ W i) →
+    ∀ (U : Set (Option I → ℝ)) (q : Option I → ℕ) (G E L : Option I → Option I → ℝ) (B : ℝ),
+      0 < B →
+        1 ≤ (↑(Fintype.card (Option I)) * B) ^ 2 →
+          ((↑(Fintype.card (Option I)) * B) ^ 2 + 1) ^ (Fintype.card (Option I) + 1) ≤ ↑M →
+            (∀ (i k : Option I), 0 ≤ G i k) →
+              (∀ (i : Option I), ∃ k, q k = Grid.sides W N i ∧ 1 ≤ G i k) →
+                (∀ (i k : Option I), |E i k| ≤ B ∧ (E i k ≠ 0 → q k ≤ Grid.sides b N i)) →
+                  (∀ (h i : Option I), |L h i| ≤ B ∧ (L h i ≠ 0 → Grid.sides W N i ≤ Grid.sides W N h)) →
+                    (∀ s ∈ intrinsicInterior ℝ U,
+                        ∃ r,
+                          (∀ (i : Option I), 0 < r i) ∧
+                            (∀ (i : Option I), s i = ∑ h, L h i * r h) ∧
+                              ∀ (k : Option I), ∑ h, G h k * r h = ∑ j, E j k * s j) →
+                      Sector.narrow U b W N M
+'Sector.matrix_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.finite_cover : ∀ {J T : Type} [inst : Fintype J] [inst_1 : Fintype T] (D : Set (J → ℝ)) (U : T → Set (J → ℝ))
+  (S : Finset (J → ℝ)),
+  (∀ r ∈ intrinsicInterior ℝ D, ∃ i, r ∈ closure (Sector.rays (U i))) →
+    (∀ (i : T), intrinsicInterior ℝ (U i) ⊆ closure (Sector.rays D)) →
+      ∀ [Nonempty T],
+        ∃ i,
+          (∀ (j : T), Param.cap (U j) S ≤ Param.cap (U i) S) ∧
+            Param.cap (U i) S ≤ Param.cap D S ∧ Param.cap D S ≤ Param.cap (U i) S * Fintype.card T
+'Sector.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.adjoint_grid : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] (A : I → J → ℤ) (z r : I → ℝ) (x : J → ℝ),
+  (Grid.form r) (Sector.pushGrid A z x) = (Grid.form r) z + (Grid.form (Sector.pullDir A r)) x
+'Sector.adjoint_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.lattice_box : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] (A : I → J → ℤ) (p : I → ℕ) (q : J → ℕ)
+  (K : ℕ),
+  (∀ (i : I), 0 < p i) →
+    (∀ (i : I) (j : J), |A i j| ≤ ↑K ∧ (A i j ≠ 0 → q j ≤ p i)) →
+      ∃ z, ∀ x ∈ Grid.rect q, Sector.pushGrid A z x ∈ Grid.rect fun i => (2 * Fintype.card J * K + 1) * p i
+'Sector.lattice_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.matrix_transfer : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] (A : I → J → ℤ) (p : I → ℕ) (q : J → ℕ)
+  (K : ℕ),
+  (∀ (i : I), 0 < p i) →
+    (∀ (i : I) (j : J), |A i j| ≤ ↑K ∧ (A i j ≠ 0 → q j ≤ p i)) →
+      ∀ (D : Set (J → ℝ)) (U : Set (I → ℝ)),
+        (∀ t ∈ intrinsicInterior ℝ D, ∃ r ∈ intrinsicInterior ℝ U, ∃ a, 0 < a ∧ Sector.pullDir A r = a • t) →
+          Param.cap D (Grid.rect q) ≤ Param.cap U (Grid.rect p) * (2 * Fintype.card J * K + 1) ^ Fintype.card I
+'Sector.matrix_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.clip_general : ∀ {J : Type} [inst : Fintype J] (D : Set (J → ℝ)) (M : ℕ) (j : J) (q p : J → ℕ) (N : ℕ),
+  0 < N →
+    p j = N →
+      (∀ t ∈ intrinsicInterior ℝ D, 0 < t j ∧ ∀ (i : J), 0 ≤ t i ∧ t i ≤ ↑M * t j) →
+        (∀ (i : J), i ≠ j → q i = p i ∧ q i ≤ N) →
+          Param.cap D (Grid.rect q) ≤ Param.cap D (Grid.rect p) * (Fintype.card J * M + 1)
+'Sector.clip_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.transfer_bound : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] {D : Set (J → ℝ)} {U : Set (I → ℝ)}
+  {q : J → ℕ} {p : I → ℕ} {K : ℕ},
+  Sector.transferData D U q p K →
+    (∀ (i : I), 0 < p i) → Param.cap D (Grid.rect q) ≤ Param.cap U (Grid.rect p) * Sector.mapCost J I K
+'Sector.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.cut_bound : ∀ {I : Type} [inst : Fintype I] {V : Set (I → ℝ)} {p c : I → ℕ} {K : ℕ},
+  Sector.cutData V p c K →
+    (∀ (i : I), 0 < c i) →
+      Param.cap V (Grid.rect c) ≤ Param.cap V (Grid.rect p) ∧
+        Param.cap V (Grid.rect p) ≤ Param.cap V (Grid.rect c) * (Fintype.card I * K + 1)
+'Sector.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.bridge_bounds : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] {P : Type} [inst_2 : Fintype P]
+  {D : Set (J → ℝ)} {U : Set (P → ℝ)} {q : J → ℕ} {b : P → ℕ} {V : Set (I → ℝ)} {p c : I → ℕ} {K : ℕ},
+  Sector.bridgeData D U q b V p c K →
+    (∀ (j : J), 0 < q j) →
+      (∀ (i : P), 0 < b i) →
+        Param.cap U (Grid.rect b) ≤ Param.cap D (Grid.rect q) * (Sector.mapCost I J K * Sector.mapCost P I K) ∧
+          Param.cap D (Grid.rect q) ≤
+            Param.cap U (Grid.rect b) * (Sector.mapCost I P K * (Fintype.card I * K + 1) * Sector.mapCost J I K)
+'Sector.bridge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.all_bounds : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (b W : I → ℕ) (N F M : ℕ),
+  0 < N →
+    0 < F →
+      0 < M →
+        (∀ (i : I), 0 < b i) →
+          (∀ (i : I), b i ≤ W i ∧ W i ≤ N) →
+            ∀ (U : Set (Option I → ℝ)),
+              (intrinsicInterior ℝ U).Nonempty →
+                Sector.broad U W N F →
+                  Sector.narrow U b W N M →
+                    ∀ {A : ℝ},
+                      Grid.Andrews (Fintype.card I + 1) A →
+                        have l := fun i => Sector.padlen (W i) (b i);
+                        have R := Param.cap U (Grid.rect (Grid.sides b N));
+                        ∃ s,
+                          (∀ (t : Finset I), Sector.price b l N s ≤ Sector.price b l N t) ∧
+                            Sector.price b l N s ≤ Sector.lossAll (Fintype.card I) F * ↑R ∧
+                              ↑R ≤
+                                A * ↑(Sector.dilation (Option I) M) ^ (Fintype.card I + 1) * Sector.price b l N s *
+                                  ↑(Sector.tagCount (Option I))
+'Sector.all_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.certified : ∀ {I J T : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]
+  [inst_3 : Fintype T] [Nonempty T] (D : Set (J → ℝ)) (q : J → ℕ),
+  (∀ (i : J), 0 < q i) →
+    ∀ (Z : T → Set (J → ℝ)) (V U : T → Set (Option I → ℝ)) (p c : T → Option I → ℕ) (b W : T → I → ℕ) (N : T → ℕ)
+      (K M F : ℕ),
+      0 < M →
+        0 < F →
+          (∀ r ∈ intrinsicInterior ℝ D, ∃ i, r ∈ closure (Sector.rays (Z i))) →
+            (∀ (i : T), intrinsicInterior ℝ (Z i) ⊆ closure (Sector.rays D)) →
+              (∀ (i : T), Sector.bridgeData (Z i) (U i) q (Grid.sides (b i) (N i)) (V i) (p i) (c i) K) →
+                (∀ (i : T), 0 < N i) →
+                  (∀ (i : T) (j : I), 0 < b i j) →
+                    (∀ (i : T) (j : I), b i j ≤ W i j ∧ W i j ≤ N i) →
+                      (∀ (i : T), (intrinsicInterior ℝ (U i)).Nonempty) →
+                        (∀ (i : T), Sector.broad (U i) (W i) (N i) F) →
+                          (∀ (i : T), Sector.narrow (U i) (b i) (W i) (N i) M) →
+                            ∀ {A : ℝ},
+                              Grid.Andrews (Fintype.card I + 1) A →
+                                have P := fun i => Sector.price (b i) (fun j => Sector.padlen (W i j) (b i j)) (N i);
+                                ∃ s i,
+                                  (∀ (j : T) (t : Finset I), P j (s j) ≤ P j t) ∧
+                                    (∀ (j : T), P j (s j) ≤ P i (s i)) ∧
+                                      P i (s i) ≤ Sector.lowerFactor I J K F * ↑(Param.cap D (Grid.rect q)) ∧
+                                        ↑(Param.cap D (Grid.rect q)) ≤
+                                          Sector.upperFactor I J K M A * P i (s i) * ↑(Fintype.card T)
+'Sector.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.certified_regions : ∀ {I J T : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype J]
+  [inst_3 : Fintype T] [Nonempty T] {L : Type} [inst_5 : Fintype L] (D : Set (J → ℝ)) (q : J → ℕ),
+  (∀ (i : J), 0 < q i) →
+    ∀ (Z : T → Set (J → ℝ)) (V U : T → Set (Option I → ℝ)) (p c : T → Option I → ℕ) (b W : T → I → ℕ) (N : T → ℕ)
+      (K M F : ℕ),
+      0 < M →
+        0 < F →
+          (∀ r ∈ intrinsicInterior ℝ D, ∃ i, r ∈ closure (Sector.rays (Z i))) →
+            (∀ (i : T), intrinsicInterior ℝ (Z i) ⊆ closure (Sector.rays D)) →
+              (∀ (i : T), Sector.bridgeData (Z i) (U i) q (Grid.sides (b i) (N i)) (V i) (p i) (c i) K) →
+                (∀ (i : T), 0 < N i) →
+                  (∀ (i : T) (j : I), 0 < b i j) →
+                    (∀ (i : T) (j : I), b i j ≤ W i j ∧ W i j ≤ N i) →
+                      (∀ (i : T), (intrinsicInterior ℝ (U i)).Nonempty) →
+                        (∀ (i : T), Sector.broad (U i) (W i) (N i) F) →
+                          (∀ (i : T), Sector.narrow (U i) (b i) (W i) (N i) M) →
+                            ∀ (obj : J → L → ℤ) (G : Set (L → ℝ)),
+                              (intrinsicInterior ℝ D).Nonempty →
+                                (∀ (y : J → ℝ), y ∈ Grid.rect q ↔ ∃ x ∈ G, Param.rep obj x = y) →
+                                  ∀ {A : ℝ},
+                                    Grid.Andrews (Fintype.card I + 1) A →
+                                      have P := fun i =>
+                                        Sector.price (b i) (fun j => Sector.padlen (W i j) (b i j)) (N i);
+                                      ∃ X s i,
+                                        X.Nonempty ∧
+                                          (∀ x ∈ X, x ∈ G) ∧
+                                            (∀ (Y : Finset (L → ℝ)),
+                                                Y.Nonempty →
+                                                  (∀ x ∈ Y, x ∈ G) →
+                                                    (Grid.criticalRegions Y obj D).ncard ≤
+                                                      (Grid.criticalRegions X obj D).ncard) ∧
+                                              (∀ (j : T) (t : Finset I), P j (s j) ≤ P j t) ∧
+                                                (∀ (j : T), P j (s j) ≤ P i (s i)) ∧
+                                                  P i (s i) ≤
+                                                      Sector.lowerFactor I J K F *
+                                                        ↑(Grid.criticalRegions X obj D).ncard ∧
+                                                    ↑(Grid.criticalRegions X obj D).ncard ≤
+                                                      Sector.upperFactor I J K M A * P i (s i) * ↑(Fintype.card T)
+'Sector.certified_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.root_identity : ∀ {I : Type} (n : ℕ) (s : Finset I),
+  Grid.scale (fun x => n) n s ^ (s.card + 2) = ↑n ^ (s.card + 1)
+'Sector.root_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.equal_price : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (n : ℕ),
+  0 < n →
+    have q := fun x => n;
+    have l := fun x => 1;
+    have T := Sector.equalRoot I n;
+    Sector.price q l n Finset.univ = T ^ Fintype.card I ∧
+      ∀ (s : Finset I), Sector.price q l n Finset.univ ≤ Sector.price q l n s
+'Sector.equal_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.flat_bounds : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (j : I) (q : I → ℕ) (n : ℕ),
+  0 < n →
+    n ≤ q j →
+      (∀ (i : I), i ≠ j → q i = n) →
+        ∀ {A : ℝ},
+          Grid.Andrews (Fintype.card I + 1) A →
+            have R := Param.cap (Sector.cube (some j)) (Grid.rect (Grid.sides q n));
+            have P := Sector.equalRoot I n ^ Fintype.card I;
+            P ≤ Sector.lossC (Fintype.card I) * ↑R ∧
+              ↑R ≤ A * ↑(Sector.factor (Option I)) ^ (Fintype.card I + 1) * P * (↑(Fintype.card (Option I)) + 1)
+'Sector.flat_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.coupled_bounds : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (j : I) (n : ℕ),
+  2 ≤ n →
+    ∀ {A : ℝ},
+      Grid.Andrews (Fintype.card I + 1) A →
+        have q := fun i => if i = j then n ^ 2 else n;
+        have R := Param.cap (Sector.ordered (some j)) (Grid.rect (Grid.sides (Grid.sides q n) n));
+        have P := Sector.equalRoot I n ^ Fintype.card I;
+        P * ↑(n - 1) ≤ Sector.lossC (Fintype.card I) * ↑R ∧
+          ↑R ≤ A * ↑(Sector.factor (Option I)) ^ (Fintype.card I + 1) * P * (↑(Fintype.card (Option I)) + 1) * ↑n
+'Sector.coupled_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.tall_scale : ∀ {I : Type} (n : ℕ) (s : Finset I), Grid.scale (fun x => n) (n ^ 2) s = ↑n
+'Sector.tall_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sector.independent_bounds : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (j : I) (n : ℕ),
+  0 < n →
+    ∀ {A : ℝ},
+      Grid.Andrews (Fintype.card I + 1) A →
+        have R := Param.cap (Sector.cube (some j)) (Grid.rect (Grid.sides (fun x => n) (n ^ 2)));
+        ↑n ^ Fintype.card I ≤ Sector.lossC (Fintype.card I) * ↑R ∧
+          ↑R ≤
+            A * ↑(Sector.factor (Option I)) ^ (Fintype.card I + 1) * ↑n ^ Fintype.card I *
+              (↑(Fintype.card (Option I)) + 1)
+'Sector.independent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sector.rays : {J : Type} → Set (J → ℝ) → Set (J → ℝ) :=
+fun {J} D => {x | ∃ t ∈ intrinsicInterior ℝ D, ∃ a, 0 < a ∧ x = a • t}
+def Sector.ordered : {J : Type} → J → Set (Option J → ℝ) :=
+fun {J} j => {t | t none = 1 ∧ t (some j) ≤ 1 ∧ ∀ (i : J), 0 ≤ t (some i) ∧ t (some i) ≤ t (some j)}
+def Sector.meanW : ℕ → ℕ → ℝ :=
+fun H q => √(↑q * max ↑q ↑H)
+def Sector.broad : {I : Type} → Set (Option I → ℝ) → (I → ℕ) → ℕ → ℕ → Prop :=
+fun {I} U W N F =>
+  ∃ v,
+    (∀ (i : I), |v i| ≤ ↑F * (↑N / ↑(W i))) ∧
+      ∀ (t : Option I → ℝ),
+        t none = 1 → (∀ (i : I), |t (some i) - v i| ≤ 2 * (↑N / ↑(W i)) / ↑F) → t ∈ closure (Sector.rays U)
+def Sector.narrow : {I : Type} → Set (Option I → ℝ) → (I → ℕ) → (I → ℕ) → ℕ → ℕ → Prop :=
+fun {I} U b W N M =>
+  ∀ t ∈ intrinsicInterior ℝ U,
+    ∀ (i : I),
+      b i < W i →
+        ∃ j, W i ≤ Grid.sides b N j ∧ Grid.sides b N j = Grid.sides W N j ∧ 0 < |t j| ∧ |t (some i)| ≤ ↑M * |t j|
+def Sector.divisor : ℕ → ℕ → ℝ :=
+fun m F => 16 * Sector.baseC m + ↑F + 4 * ↑m * (↑F ^ 2 + 1)
+def Sector.broadLoss : ℕ → ℕ → ℝ :=
+fun m F => 4 * Sector.divisor m F ^ m * Sector.baseC m * 3 ^ m * 2 ^ (m + 1)
+def Sector.lossAll : ℕ → ℕ → ℝ :=
+fun m F => max (Sector.broadLoss m F) (8 ^ (m + 1))
+def Sector.transferData : {J I : Type} → [Fintype I] → Set (J → ℝ) → Set (I → ℝ) → (J → ℕ) → (I → ℕ) → ℕ → Prop :=
+fun {J I} [Fintype I] D U q p K =>
+  ∃ A,
+    (∀ (i : I) (j : J), |A i j| ≤ ↑K ∧ (A i j ≠ 0 → q j ≤ p i)) ∧
+      ∀ t ∈ intrinsicInterior ℝ D, ∃ r ∈ intrinsicInterior ℝ U, ∃ a, 0 < a ∧ Sector.pullDir A r = a • t
+def Sector.cutData : {I : Type} → Set (I → ℝ) → (I → ℕ) → (I → ℕ) → ℕ → Prop :=
+fun {I} V p c K =>
+  (∀ (i : I), c i ≤ p i) ∧
+    (p = c ∨
+      ∃ j,
+        (∀ t ∈ intrinsicInterior ℝ V, 0 < t j ∧ ∀ (i : I), 0 ≤ t i ∧ t i ≤ ↑K * t j) ∧
+          ∀ (i : I), i ≠ j → p i = c i ∧ p i ≤ c j)
+def Sector.bridgeData : {J I : Type} →
+  [Fintype J] →
+    [Fintype I] →
+      {P : Type} →
+        [Fintype P] → Set (J → ℝ) → Set (P → ℝ) → (J → ℕ) → (P → ℕ) → Set (I → ℝ) → (I → ℕ) → (I → ℕ) → ℕ → Prop :=
+fun {J I} [Fintype J] [Fintype I] {P} [Fintype P] D U q b V p c K =>
+  (∀ (i : I), 0 < c i) ∧
+    Sector.transferData D V q p K ∧
+      Sector.transferData V D p q K ∧
+        Sector.cutData V p c K ∧ Sector.transferData V U c b K ∧ Sector.transferData U V b c K
+def Sector.mapCost : (J I : Type) → [Fintype J] → [Fintype I] → ℕ → ℕ :=
+fun J I [Fintype J] [Fintype I] K => (2 * Fintype.card J * K + 1) ^ Fintype.card I
+def Sector.upperFactor : (I J : Type) → [Fintype I] → [Fintype J] → [DecidableEq I] → ℕ → ℕ → ℝ → ℝ :=
+fun I J [Fintype I] [Fintype J] [DecidableEq I] K M A =>
+  A * ↑(Sector.dilation (Option I) M) ^ (Fintype.card I + 1) * ↑(Sector.tagCount (Option I)) *
+    ↑(Sector.mapCost (Option I) (Option I) K * (Fintype.card (Option I) * K + 1) * Sector.mapCost J (Option I) K)
+def Sector.lowerFactor : (I J : Type) → [Fintype I] → [Fintype J] → ℕ → ℕ → ℝ :=
+fun I J [Fintype I] [Fintype J] K F =>
+  Sector.lossAll (Fintype.card I) F * ↑(Sector.mapCost (Option I) J K * Sector.mapCost (Option I) (Option I) K)

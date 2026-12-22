@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.533 --> 00:00:05.670
+Imagine you can turn two dials. Each goes
+from zero to one. How many different
+
+00:00:05.670 --> 00:00:07.426
+decisions could be optimal?
+
+00:00:08.314 --> 00:00:13.365
+Let's try three plans. The first always
+scores two. The second scores four times the
+
+00:00:13.365 --> 00:00:16.396
+first dial. The third scores four times the
+second.
+
+00:00:17.284 --> 00:00:22.894
+The highest score wins. Move the dot, and
+watch the winning plan change. Each colored
+
+00:00:22.894 --> 00:00:25.046
+area is called a critical region.
+
+00:00:25.935 --> 00:00:31.162
+Now add one rule. The second dial can never
+exceed the first. We lose half the square,
+
+00:00:31.162 --> 00:00:33.746
+but both dials still have their full range.
+
+00:00:34.634 --> 00:00:40.326
+And the blue plan? It can tie the orange one
+along the diagonal, but it can never beat
+
+00:00:40.326 --> 00:00:42.420
+it. Its whole region disappears.
+
+00:00:43.308 --> 00:00:48.198
+So what happens when we have thousands of
+plans? Does cutting the area in half just
+
+00:00:48.198 --> 00:00:49.712
+cost us a constant factor?
+
+00:00:50.601 --> 00:00:56.378
+Here's the setup. Each plan has an integer
+starting score and two integer weights. Give
+
+00:00:56.378 --> 00:01:01.893
+the starting score and second weight each n
+possible values, and the first weight n
+
+00:01:01.893 --> 00:01:02.418
+squared.
+
+00:01:03.307 --> 00:01:08.007
+We can choose any subset of this grid. We
+ask how many regions we can get with the
+
+00:01:08.007 --> 00:01:09.592
+best choice for each domain.
+
+00:01:10.481 --> 00:01:16.260
+On the square, the maximum grows like n
+squared. On the triangle, it grows like n to
+
+00:01:16.260 --> 00:01:18.912
+the five thirds. The gap keeps growing.
+
+00:01:19.800 --> 00:01:25.384
+Why? Away from zero, divide every score by
+the first dial. The ranking stays the same.
+
+00:01:25.384 --> 00:01:28.656
+The ratio of the two dials becomes a new
+parameter.
+
+00:01:29.545 --> 00:01:35.237
+In the triangle, that ratio stays below or
+equal to one. In the square, it can grow
+
+00:01:35.237 --> 00:01:39.506
+without bound. That's the freedom the
+ordering rule takes away.
+
+00:01:40.394 --> 00:01:45.403
+The proof counts winners one layer at a
+time, then shifts the layers so each gets a
+
+00:01:45.403 --> 00:01:47.967
+turn to win. The two bounds match in order.
+
+00:01:48.856 --> 00:01:54.348
+So even if every dial keeps its range, the
+way they move together can change the
+
+00:01:54.348 --> 00:01:58.755
+exponent. You'll find the paper and the Lean
+proofs in AI Papers.
+

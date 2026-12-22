@@ -439,5 +439,16 @@
       "makespan",
       "computational complexity"
     ]
+  },
+  {
+    "path": "restricted-domains/main.pdf",
+    "key": "restricted-domains",
+    "topic": "Integer programming",
+    "keywords": [
+      "parametric linear programming",
+      "critical regions",
+      "integer grids",
+      "convex geometry"
+    ]
   }
 ]

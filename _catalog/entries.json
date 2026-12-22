@@ -524,5 +524,43 @@
       "One pass per deadline",
       "The test considers every allowed sublot count together. Lean checks 90 benchmark optima both with and without the published cap."
     ]
+  },
+  {
+    "id": "restricted-domains",
+    "topic": "Integer programming",
+    "title": "Critical regions on restricted parameter domains",
+    "credit": "AI-generated working draft, pending independent review · December 2026",
+    "summary": "Two parameters can each range from zero to one. What changes if the second cannot exceed the first? On a family of integer grids this single inequality reduces the maximum number of critical regions from order n² to order n⁵ᐟ³.",
+    "links": [
+      [
+        "restricted-domains/main.pdf",
+        "PDF"
+      ],
+      [
+        "restricted-domains/video.html",
+        "Watch 2 min"
+      ],
+      [
+        "restricted-domains/main.tex",
+        "LaTeX"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/restricted-domains/lean",
+        "Lean proofs"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/restricted-domains",
+        "Code and audit"
+      ],
+      [
+        "restricted-domains/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Proof idea",
+      "Why the triangle matters",
+      "Divide by the first parameter when it is positive. In the triangle, the ratio of the second parameter to the first stays at most one. In the square it can grow without bound."
+    ]
   }
 ]

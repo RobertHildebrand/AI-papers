@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{ink}{HTML}{193750}
+\definecolor{rust}{HTML}{B34E27}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,pdftitle={Critical regions on restricted parameter domains}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Restricted parameter domains}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}\newcommand{\V}{\operatorname{vert}}\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\q}{\boldsymbol q}\newcommand{\x}{\boldsymbol x}\newcommand{\y}{\boldsymbol y}
+\newcommand{\ba}{\boldsymbol a}\newcommand{\bc}{\boldsymbol c}\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bu}{\boldsymbol u}\newcommand{\bv}{\boldsymbol v}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\X}{\mathcal X}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\argmax}{arg\,max}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.5em}
+% AI Papers series. Self-contained for distribution with the manuscript.
+\usepackage{xcolor,fancyhdr}
+\definecolor{SeriesInk}{HTML}{112543}
+\definecolor{SeriesBlue}{HTML}{214FC0}
+\definecolor{SeriesText}{HTML}{3D506B}
+\setlength{\headheight}{15pt}
+\hypersetup{colorlinks=true,linkcolor=SeriesBlue,urlcolor=SeriesBlue,citecolor=SeriesBlue,
+  pdfkeywords={parametric linear programming, critical regions, integer grids, convex geometry},pdftitle={Critical regions on restricted parameter domains}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{SeriesBlue}\href{https://roberthildebrand.github.io/AI-papers/}{AI PAPERS}}
+\fancyhead[R]{\small\sffamily\color{SeriesText}Integer programming}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{SeriesText}AI-generated working draft, pending independent review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{SeriesBlue}\thepage}
+\begin{document}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+{\footnotesize\sffamily\bfseries\color{SeriesBlue}\MakeUppercase{Working paper}\hfill December 2026\par}
+\vspace{8pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{SeriesInk}Critical regions on restricted parameter domains\par}
+
+\vspace{7pt}
+{\small\color{SeriesText}Robert Hildebrand $\cdot$ OpenAI Codex\par}
+\vspace{5pt}
+{\footnotesize\sffamily\color{SeriesText}\textbf{\color{SeriesBlue}Keywords}\enspace parametric linear programming, critical regions, integer grids, convex geometry\par}
+\endgroup
+\vspace{5pt}
+\noindent{\small\itshape Lean checks the cube and ordering bounds assuming Andrews' theorem. The general polyhedral reduction is partially formalized.\par}
+\smallskip
+\noindent{\small \href{https://roberthildebrand.github.io/AI-papers/restricted-domains/video.html}{Two-minute overview}\quad$\cdot$\quad \href{https://github.com/RobertHildebrand/AI-papers/tree/main/restricted-domains}{Source, verification and experiments}\par}
+\begin{abstract}
+Which restrictions on the parameters of a linear program reduce its number of critical regions? For a fixed objective map with a rectangular integer image we maximize this number over the choice of feasible generators. With offset and slope counts $(n,n^2,n)$, imposing $\lambda_2\le\lambda_1$ on the unit square reduces the sharp order from $n^2$ to $n^{5/3}$, although both parameters still range over $[0,1]$. Requiring a designated parameter to be largest among $m$ parameters yields a loss factor of order $n^{(m-1)/(m+1)}$ in the analogous grids. We give a finite formula for every fixed rational polyhedral domain. Elimination on the cone of allowed objectives assigns two widths to each coordinate. Their geometric mean determines the loss in the number of regions. The proof gives matching estimates under two directional conditions that apply even without polyhedrality. We distinguish the Lean verification of these estimates from the mathematical argument that constructs the required data for every rational polyhedron.
+\end{abstract}
+
+\section{How much does the parameter domain matter?}
+Two parameters can vary independently, or one can be required to stay below the other. The two models admit exactly the same values of each parameter separately. Does this distinction matter for worst-case complexity? Consider objectives
+\[
+ h+\lambda_1 x+\lambda_2 y,\qquad
+ 0\le h,y<n,\quad 0\le x<n^2,
+\]
+with integer coordinates. The following comparison motivates our question.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Allowed parameters & Area & Maximum number of regions\\\midrule
+$[0,1]^2$ & $1$ & $\Theta(n^2)$\\
+$0\le\lambda_2\le\lambda_1\le1$ & $1/2$ & $\Theta(n^{5/3})$\\\bottomrule
+\end{tabular}
+\end{center}
+The ratio grows as $n^{1/3}$. With $m$ parameters the exponent of this ratio becomes $(m-1)/(m+1)$, by Corollary~\ref{largest}. The crucial difference occurs near $\lambda_1=0$. In the triangle the coefficient of $y$ must vanish with that of $x$. In the square it can stay large. We prove the comparison in Section~\ref{order} by slicing in one direction and building layers in the other.
+
+\paragraph{The extremal problem.}
+Let $C$ have $d=m+1$ integer rows, one for the offset and $m\ge1$ for the slopes. Fix allowed generators $U\subseteq\Z^n$ with finite nonempty image $S=CU$. Given a finite nonempty $X\subseteq U$, consider
+\[
+ \max_{x\in\conv X} (1,\lambda)^\top Cx,\qquad \lambda\in D\subseteq\R^m .
+\]
+Coordinates may be permuted along with the objective. We count critical regions as in Michini and Wang \cite[Definition 1]{mw}. A region for a face is the set of parameters where the face is optimal. It counts when its affine span equals that of the domain and the whole optimal face equals that face at a point of the relative interior of the region. Let $R_D(S)$ denote the maximum over the choice of $X$. We impose no bound on the number of generators or rows in a description of their hull.
+
+Write $[a]_0=\{0,\ldots,a-1\}$. Assume initially that the attained image is
+\[
+ S=[H_0]_0\times\prod_{i=1}^m [q_i]_0,\qquad H_0,q_i\ge1.
+\]
+The counts include zero. The same $C$ and $U$ are used throughout the maximization. For an individual feasible polytope the result gives an upper bound. For each grid we also construct a feasible hull attaining the stated order. If $CU$ is merely contained in the grid, the upper bound survives. An arbitrary sparse image need not realize the lower bound.
+
+\paragraph{Main result.}
+Theorem~\ref{poly} gives a finite rule in all dimensions for fixed rational polyhedra. It includes unbounded domains and domains of smaller affine dimension. The output depends on the support of the generating directions and on which coordinates remain independent under elimination. Theorem~\ref{normal} isolates the geometric conditions that make the upper and lower bounds match. Theorem~\ref{cube} gives a closed form with constants depending only on the number of parameters. We start with the cube because it explains both the geometric mean and the need to keep the numerator separate from the denominator.
+
+\subsection{The unit cube}
+For the cube put
+\[
+ N=\max_i q_i,\qquad H=\min(H_0,N),\qquad V=H\prod_i q_i,\qquad
+ u_0=H,\qquad u_i=\sqrt{q_i\max(q_i,H)} .
+\]
+Sort the $d$ effective widths as $u_{(1)}\ge\cdots\ge u_{(d)}$ and set
+\begin{equation}\label{formula}
+ \mathcal B=\frac{V}{T^2},\qquad
+ T=\max_{1\le k\le d}\left(\prod_{i=1}^k u_{(i)}\right)^{1/(k+1)} .
+\end{equation}
+\begin{thm}[Cube]\label{cube}
+Uniformly over all positive side counts,
+\[
+ \boxed{\quad R_{[0,1]^m}(S)=\Theta_d(\mathcal B).\quad}
+\]
+The rows of $C$ and the sign of the offset stay fixed. If $CU$ is merely contained in the displayed grid, the upper bound still holds.
+\end{thm}
+
+The numerator uses the clipped physical grid. Only the denominator uses the enlarged widths. Without parameter restrictions the analogous formula uses the original side counts throughout \cite{grid,fixed}. Independent slope sign changes show that the full nonnegative orthant preserves that unrestricted order. A bounded box of parameters has a different effect.
+
+\paragraph{Two parameters.}
+Take offset and slope counts $n,n,\lceil n^\alpha\rceil$ with $0\le\alpha\le1$. Formula \eqref{formula} gives exponent
+\[
+ \min\{2/3+\alpha,\ 3(1+\alpha)/4\}.
+\]
+Indeed the first two effective widths are $n$ and the third is of order $n^{(1+\alpha)/2}$. The transition is at $\alpha=1/3$. For the full chart the corresponding exponent is $\min\{2/3+\alpha,1+\alpha/2\}$, with transition at $2/3$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Slope counts, offset $n$ & Full chart & $[0,1]^2$ & Ratio in order\\\midrule
+$n,1$ & $n^{2/3}$ & $n^{2/3}$ & $1$\\
+$n,\lceil n^{1/2}\rceil$ & $n^{7/6}$ & $n^{9/8}$ & $n^{1/24}$\\
+$n,\lceil n^{2/3}\rceil$ & $n^{4/3}$ & $n^{5/4}$ & $n^{1/12}$\\
+$n,n$ & $n^{3/2}$ & $n^{3/2}$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+Even more simply, take the offset count $n^2$ and $m$ slope counts $n$. The full chart has order $n^m$, whereas the cube gives $n^{m(m+1)/(m+2)}$.
+
+\section{Two inputs}
+\paragraph{Strict winners.}
+For finite $S$, a family $B\subseteq S$ qualifies if for each $x\in B$ some $t=(1,\lambda)$ with $\lambda\in\operatorname{ri}D$ satisfies $t^\top x>t^\top y$ for all other $y\in B$. The maximum size is $R_D(S)$ by \cite[Theorem 2]{fixed}. To see this, take one generator in each critical face and a parameter exposing the entire face in the relative interior of its region. Ties on a critical face persist on the whole domain by affinity. Thus two critical faces that share a point coincide, by testing at the two exposing parameters. The selected images are distinct and win strictly against one another. Conversely lift one generator per selected image. Strict inequalities persist in a relative neighborhood, yielding distinct critical regions. This proof allows ties, repeated images and lower-dimensional domains. Translation and positive scaling of a whole family preserve the witnesses.
+
+\paragraph{Unrestricted box upper bound.}
+For a grid of counts $b=(b_1,\ldots,b_d)$ define
+\[
+ T(b)=\max_{\varnothing\ne I\subseteq[d]}
+       \left(\prod_{i\in I}b_i\right)^{1/(|I|+1)} .
+\]
+Every family in convex position has size at most $C_d\prod_i b_i/T(b)^2$ by the rectangular bound \cite{grid}. It follows by fixing all coordinates outside each $I$ and applying the enclosing-box consequence of Andrews' theorem \cite{andrews} in the slice, with the lower-dimensional cases treated as in \cite{grid}. Here and below multiplying individual counts by bounded factors changes the estimate by at most bounded factors, by the formula. This is the only external geometric upper estimate used.
+
+\section{Upper bound by placing copies}
+\subsection{Clipping}
+A pair of strict winners for the cube has height difference at most $\sum_i(q_i-1)$. Test the winner with smaller height at its exposing parameter. If $H_0>N$, partition the used heights into intervals of $N$ consecutive integers starting at their minimum. At most $d+1$ intervals suffice. Translate each subfamily to the clipped grid separately. The reverse inequality follows by inclusion.
+
+\subsection{The replication argument}
+From now on use the clipped grid and denote the height by $h$. For a slope axis put
+\[
+ L_i=\max\{1,\lfloor\sqrt{H/q_i}\rfloor\},\qquad Q_i=L_iq_i,
+ \qquad L_0=1,\quad Q_0=H .
+\]
+Then $u_i/2\le Q_i\le u_i$ and $q_i L_i^2\le H$ whenever $L_i>1$. Given a strict family of size $r$, for each $0\le k_i<L_i$ make a copy by
+\begin{align*}
+ x'_i&=x_i+4q_i k_i,\\
+ h'&=h+9dH-\sum_i(6q_i k_i^2+3k_i x_i).
+\end{align*}
+These integer points lie in a grid with counts at most $(9d+4)Q_i$ in each coordinate. A charge vanishes when $k_i=0$ and otherwise is at most $9H$.
+
+For an original winner with witness $\lambda$, use the unrestricted coefficients $\lambda_i+3k_i$ and height coefficient one to expose its copy $k$. In copy $l$, the difference between the new score and the original score of a competitor $(y,g)$, after removing the constant for copy $k$, is
+\begin{equation}\label{excess}
+ \sum_i \left(4q_i(l_i-k_i)\lambda_i
+    -6q_i(l_i-k_i)^2-3(l_i-k_i)y_i\right).
+\end{equation}
+Every nonzero summand index $l_i\ne k_i$ contributes strictly negatively. For a positive difference the linear gain is at most $4q_i(l_i-k_i)$, and for a negative one it is at most $3q_i|l_i-k_i|$. The original strict comparisons remain valid in the chosen copy. Thus all $r\prod_i L_i$ points are distinct and exposed. Apply the unrestricted upper estimate and cancel the replication factor to get
+\[
+ r\le C_d(9d+4)^d\,V/T(Q)^2.
+\]
+Since $T(Q)\ge T/2$, this proves the upper bound.
+
+\section{A lower bound with controlled exposing directions}
+A paraboloid over the slope coordinates would require very small random tilts when a slope range greatly exceeds the height. Use a longest slope coordinate as the dependent variable instead. The original offset coordinate is now an independent integer variable. The following version of the rounded construction in \cite{grid} separates the physical widths from the widths determining curvature.
+
+\begin{lem}[Rounded graph]\label{graph}
+Use $m$ independent axes and one dependent axis of count $N\ge8$. Suppose
+$1\le b_i\le Q_i\le N$, where $b_i$ are integers and $Q_i$ can be real. Put $c=8(m+1)$, $w_i=N/(cQ_i^2)$, $T=T(Q_1,\dots,Q_m,N)$, and let $B\ge c$ be constant. There is a family of integer points $(x,z_x)$ with $0\le x_i\le\lfloor b_i/B\rfloor$, $N/4\le z_x<N$, of size at least
+\[
+ \frac{N\prod_i b_i}{4 B^m c\,3^m T^2}.
+\]
+Each point strictly wins against the others for a functional $z+\sum_i r_i(x)y_i$ on $(y,z)$, where
+$r_i(x)=2w_ix_i-a_i$ with a common $0\le a_i<1$.
+\end{lem}
+\begin{proof}
+For a fixed cardinality, replacing a selected width by a larger unselected width cannot decrease the product. Repeating gives a prefix in decreasing order. Thus a maximizing subset can include $N$, a largest effective count. Consequently
+\[
+ N\prod_i\max(1,Q_i/T)=T^2 .
+\]
+This follows by maximizing $N\prod_{i\in I}(Q_i/T)$ over all subsets of the independent axes. Put $\epsilon=N/(c3^mT^2)$. Take a prime $p>\max(N,2/\epsilon)$ and $\rho=\lfloor p\epsilon\rfloor/p$, so $\epsilon/2\le\rho\le\epsilon$. Independently choose $a_i$ and $a_*$ uniformly on $\{0,1/p,\ldots,(p-1)/p\}$. On the indicated integer base set define
+\[
+ f(x)=N/2+a_*+\sum_i(a_i x_i-w_i x_i^2),\qquad
+ z_x=\lfloor f(x)\rfloor,\quad e_x=f(x)-z_x .
+\]
+Each summand has absolute value at most $N/c$. Thus $3N/8\le f(x)<N$ and $z_x\ge N/4$.
+
+Mark points with $e_x<\rho$. Each has probability $\rho$, and distinct marks are pairwise independent. Indeed $\lfloor p f(x)\rfloor\bmod p$ is a fixed residue plus the random affine form with coefficients $(x,1)$ on the random digits. Distinct base points yield independent rows over $\mathbb F_p$, because all coordinates are smaller than $p$. The mark condition uses exactly the first $p\rho$ residues.
+
+Delete every marked point with another marked point satisfying $|y_i-x_i|\le\lfloor Q_i/T\rfloor$ for all $i$. The number of possible neighbors is at most $3^m T^2/N$. By pairwise independence and the union bound each point survives with probability at least $\rho(1-1/c)\ge\epsilon/4$. The base contains at least $\prod_i b_i/B^m$ points. Some sample therefore gives the stated cardinality. For two surviving points the score advantage at $x$ is
+\[
+ \sum_i w_i(y_i-x_i)^2+e_y-e_x>0,
+\]
+since one coordinate contributes more than $N/(cT^2)\ge\rho$ and $e_x<\rho$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{cube}]
+Drop a longest slope axis from the list of independent axes, using it as $z$. Write $j$ for the independent axis corresponding to the original height, so $b_j=H$. Use the physical counts $b_i$ and their integer enlargements $Q_i$ from the upper bound, reindexed accordingly. In particular
+\[
+ b_i\le Q_i\le N,\qquad H b_i\le 4 Q_i^2 .
+\]
+Take $B=16c$ in Lemma \ref{graph}. Set $k_j=\lceil 4N/H\rceil$ and $k_i=1$ on all other independent axes. Replace the dependent coordinate by
+\[
+ z'_x=z_x-\sum_i k_i x_i.
+\]
+It remains a valid grid coordinate, since $k_i b_i\le5N$ for every $i$ and $\sum_i k_i x_i\le 5mN/B\le N/4$. The new exposing coefficients are one on the dependent axis and $k_i+r_i(x)$ on the others. They are strictly positive. For $i\ne j$,
+\[
+ k_i+r_i(x)\le 1+N/H,\qquad
+ k_j+r_j(x)>4N/H-1>1+N/H .
+\]
+The first inequality follows from $2w_i x_i\le 8N/(cBH)$, and the last uses $H\le N$. Divide all coefficients by the coefficient at $j$. This leaves the original height coefficient equal to one and places every slope parameter in $(0,1)$. Thus the constructed points are legitimate simultaneous winners. If $N<8$, the clipped grid has at most $8^d$ points and one point suffices up to the same dimension constants.
+\end{proof}
+
+\paragraph{Why the two constructions agree.}
+The replication count $L_i$ produces a length $Q_i$ while the height cost is of order $q_iL_i^2$. On the graph, the same inequality in the opposite direction bounds the slope variation by a multiple of $N/H$. Thus it is the squared enlargement that trades against the available height.
+
+\section{When the parameters must be ordered}\label{order}
+Consider offset and slope counts $(n,n^2,n)$ with the objective $h+\lambda_1 x+\lambda_2 y$. Both domains below have coordinate ranges $[0,1]$. They have different orders, as follows.
+\[
+ \begin{array}{rcl}
+ R_{[0,1]^2}(S)&=&\Theta(n^2),\\
+ R_{\{0\le\lambda_2\le\lambda_1\le1\}}(S)&=&\Theta(n^{5/3}).
+ \end{array}
+\]
+The square follows from Theorem \ref{cube}. For the triangle, divide by $\lambda_1$ at interior parameters to obtain the chart
+\[
+ x+s h+t y,\qquad s=1/\lambda_1>1,\qquad t=\lambda_2/\lambda_1\in(0,1).
+\]
+The inverse is $(\lambda_1,\lambda_2)=(1/s,t/s)$. This reparametrization preserves strict witnesses. To see directly why no boundary family is lost, use homogeneous coordinates $(h',x',y')$ for the coefficients. The two charts have the same closed cone $0\le y'\le x'\le h'$. Adding $\varepsilon(3,2,1)$ and normalizing by the relevant coordinate gives interior witnesses in either chart. Strict inequalities persist for sufficiently small $\varepsilon>0$. We give a proof independent of the cone theorem below.
+
+\begin{prop}[Adding an ordered parameter]\label{stack}
+Let $Y$ be a rectangular grid with distinguished coordinate $x$, some other coordinates $y$, and normalized objectives $x+t^\top y$ with $t$ in a unit cube. Denote its capacity by $W(Y)$. Introduce an extra coordinate $h\in[H]_0$ with coefficient $s\ge1$, while keeping $t$ in the cube. Call the new capacity $W^+(H,Y)$. For any $L\le H$ and subgrid $Y'$ with the same remaining axes and at least $L^2$ fewer available $x$ levels,
+\[
+ L W(Y')\le W^+(H,Y)\le H W(Y).
+\]
+\end{prop}
+\begin{proof}
+Fixing $h$ gives the upper estimate by slicing. For the lower bound, use $L$ layers indexed by $i=0,\ldots,L-1$. Replace each winning generator $(x,y)$ of $Y'$ in layer $i$ by
+\[
+ (h,x',y)=(i,x+L^2-i^2-2i,y).
+\]
+Here the grid starts at zero in each coordinate. All added shifts lie between zero and $L^2$. For a witness $t$ select $s=2i+2$. The score of a competitor in layer $u$ is its original score plus $L^2+i^2-(i-u)^2$. This strictly favors the prescribed layer and preserves the comparison within it.
+\end{proof}
+For the triangle take $H=n$, $L=n-1$ for $n\ge2$, and use $n$ levels of $x$ in $Y'$ and $n^2$ in $Y$. The inequality $(n-1)^2+n\le n^2$ permits the construction. Both planar capacities have order $n^{2/3}$ by the cube theorem, since both effective offset counts clip to $n$. The two bounds now agree. 
+\begin{cor}[One largest parameter]\label{largest}
+Let $m\ge2$, let the offset and all but the first slope have count $n$, and let the first slope have count $n^2$. Then
+\[
+ \begin{aligned}
+ R_{[0,1]^m}&=\Theta_m(n^m),\\
+ R_{\{0\le\lambda_i\le\lambda_1\le1,\ 2\le i\le m\}}
+   &=\Theta_m\!\left(n^{(m^2+1)/(m+1)}\right).
+ \end{aligned}
+\]
+The ratio is of order $n^{(m-1)/(m+1)}$.
+\end{cor}
+\begin{proof}
+In the cube, any subset of size $k$ containing the longest coordinate has product $n^{k+1}$. Thus every such root equals $n$, and the numerator is $n^{m+2}$. For the ordered domain, take $s=1/\lambda_1$ and independent ratios $t_i=\lambda_i/\lambda_1$. The same perturbation as above, with coefficient one on each remaining coordinate, handles the boundary. In both grids in Proposition~\ref{stack}, the normalized offset clips to $n$ and there are $m-1$ remaining parameters. The $m$ equal widths give $T=n^{m/(m+1)}$, since $k/(k+1)$ increases with $k$. The layer argument therefore gives a factor between $n-1$ and $n$ multiplying a quantity of order $T^{m-1}$. Simplifying the exponent proves the result for $n\ge2$. At $n=1$ both counts equal one.
+\end{proof}
+The ordered domain occupies $1/m$ of the cube by permutation symmetry. This fraction is independent of $n$, while the loss in attainable regions is polynomial in $n$.
+
+
+\section{A fixed rational polyhedral domain}\label{general}
+We next give a finite rule for any fixed nonempty rational polyhedron $D\subseteq\R^m$. It allows lower-dimensional domains, unbounded domains and rationally coupled parameters. The constants below depend on $D$ as well as $m$. The lattice grid remains axis-aligned in the specified coordinates. A fixed invertible rational change of directions can be included by applying it to the cone of objectives. The proof reduces the domain to the directional estimates below.
+
+\subsection{The rule}
+Work with the cone $C_D=\overline{\{\alpha(1,\lambda):\alpha>0,\ \lambda\in D\}}$. A finite list of strict inequalities that holds at a nonzero direction in this cone holds at a positive multiple of a relative-interior chart point by approximation. Conversely every permitted witness belongs to the cone. In particular a direction at infinity is used only through a perturbation. Let $r=\dim\operatorname{span} C_D$. If $r=1$ the slice with offset one contains a single direction and the answer is one. For a fixed domain the cone can be computed once. Indeed if $D=\{\lambda:A\lambda\le b\}$ its cone is given by $h\ge0$, $Au\le hb$. At $h=0$ one obtains recession directions. Adding a small positive multiple of $(1,\lambda^0)$ for $\lambda^0\in\operatorname{ri}D$ approximates any such direction from within the chart.
+
+\begin{enumerate}
+\item Sort the physical counts, now including $H_0$, in decreasing order. In that order retain coordinates whose evaluations on $\operatorname{span} C_D$ increase the rank. There are $r$ of them. Restrict the cone to these coordinates by projection. Call the retained widths $q_1\ge\cdots\ge q_r$.
+\item Split the projected cone into coordinate orthants. Reflect signs to make each piece nonnegative. In each full-dimensional piece take all independent $r$-tuples of extreme rays. Their positive hulls give a finite cover up to closure. The same construction works by splitting before projection, using the resulting projected pieces and discarding those of rank below $r$. The two covers need only give comparable scores.
+\item For a tuple, take its nonnegative rational ray rows $g_i$. If every row uses coordinate one, clip $q_1$ to $q_2$. Reuse the notation $q$ for these widths. Give each row its \emph{original support width}
+\[
+ w_i=\max\{q_k:g_{ik}\ne0\}.
+\]
+Process rows in increasing order of $w_i$. Eliminate previous pivot columns, choosing a largest remaining count in the support of the residual row as its pivot. Break ties by index. Let $p_i$ be the count of this pivot. Keep the width $w_i$ from before elimination.
+\item For this tuple compute
+\begin{equation}\label{coneprice}
+ \Psi=\frac{\prod_i p_i}{T(\sqrt{p_1w_1},\ldots,\sqrt{p_rw_r})^2}.
+\end{equation}
+Return the maximum over tuples.
+\end{enumerate}
+
+\begin{thm}[Polyhedral domain]\label{poly}
+For $r\ge2$, uniformly in all positive integer side counts, $R_D(S)=\Theta_{d,D}(\max\Psi)$. A fixed power of the score can be computed by a bounded number of rational arithmetic operations and comparisons for fixed domain and dimension. In particular the score raised to $\operatorname{lcm}(2,\ldots,r+1)$ is rational and can be evaluated in polynomial bit time in the binary side counts.
+\end{thm}
+
+
+\subsection{A criterion on the allowed directions}
+We isolate the two facts needed from elimination. For any set $U$ of directions write $\mathcal C(U)$ for the closure of positive multiples of its relative-interior points. Write $R_U$ for the maximum size of a strict family with these directions. A witness in $\mathcal C(U)$ suffices, since it satisfies finitely many open inequalities. We use the same notation for a parameter domain and its chart when the distinction is clear.
+
+Index a rectangular grid by $a,1,\ldots,m'$ with counts $p_a=N$ and $p_i=b_i$. Give the axes auxiliary widths $w_a=N$ and $b_i\le w_i\le N$. Say the following conditions hold for integers $F,M\ge1$.
+\begin{enumerate}
+\item For each $s\in\operatorname{ri} U$ and each $i$ with $p_i<w_i$ there is a $j$ with
+\[
+ p_j=w_j\ge w_i,\qquad s_j\ne0,\qquad |s_i|\le M|s_j|.
+\]
+\item There is a center $v$ with $|v_i|\le FN/w_i$ such that $\mathcal C(U)$ contains the box
+\[
+ s_a=1,\qquad |s_i-v_i|\le 2N/(Fw_i)\quad(i\ne a).
+\]
+\end{enumerate}
+\begin{thm}[Directional criterion]\label{normal}
+Suppose $\operatorname{ri}U\ne\varnothing$ and the two conditions hold. Put $r=m'+1$, $L_i=\max(1,\lfloor\sqrt{w_i/p_i}\rfloor)$, $Q_i=p_iL_i$ including $L_a=1$. Define $P=\prod_i p_i/T(Q)^2$. Then
+\[
+ P/C_-\le R_U\le C_+P,\qquad
+ C_+= C_r(9Mr+4)^r(2r)^r,
+\]
+where $C_r$ is the rectangular upper constant. With $c=8r$ and $B=16c+F+4m'(F^2+1)$ we may take
+\[
+ C_-=\max\{8^r,\ 4 B^{m'}c\,3^{m'}2^r\}.
+\]
+In particular $R_U=\Theta_{r,M,F}(\prod_i p_i/T((\sqrt{p_iw_i})_i)^2)$.
+\end{thm}
+For the last assertion, $Q_i\le\sqrt{p_iw_i}\le 2Q_i$. Each subset root increases by at most $2^{k/(k+1)}\le2$ when all $k$ factors are doubled. We prove the two bounds next.
+
+\subsection{Upper bound in Theorem \ref{normal}}
+Call $i$ short when $p_i<w_i$. Choose a witness for each winner. Partition by the indices $j=j(i)$ in condition 1 and by the signs of their coefficients. No destination is short. There are at most $r^r$ destination maps, assigning all nonshort indices to $a$, and at most $2^r$ sign patterns. Reflect all coordinates with negative coefficients within each class by $y_i\mapsto p_i-1-y_i$ and change the corresponding coefficient signs. This adds a constant to each functional. Write $b_i=p_i$ on every axis. On every short axis use
+\[
+ L_i=\max(1,\lfloor\sqrt{w_i/p_i}\rfloor)
+\]
+copies, with the other $L_i=1$. On short axes translate $y_i$ by $4 b_i k_i$. On destination axis $j$ subtract
+\[
+ M\sum_{i:j(i)=j}(6 b_i k_i^2+3 k_i y_i).
+\]
+Translate the resulting grid into the nonnegative orthant. For each source the cost is at most $9M p_j$ by $b_iL_i^2\le w_i\le p_j$. Adding $9Mrp_j$ on axis $j$ covers all charges, including the case of several sources. The resulting counts are bounded by $(9Mr+4)Q_i$.
+
+For a witness $s$ of copy $k$ replace its short coefficients by $s_i+3M k_i s_{j(i)}$. Leave all others unchanged. These coefficients need only expose vertices for the unrestricted upper estimate. The excess for a competitor in copy $l$ equals the sum over short axes of
+\[
+ M s_{j(i)}\left(4 b_i(l_i-k_i)\frac{s_i}{M s_{j(i)}}
+ -6 b_i(l_i-k_i)^2-3(l_i-k_i)y_i\right).
+\]
+The ratio now lies in $[0,1]$. By \eqref{excess} the expression is negative for every different copy. Within a copy all original comparisons hold. Thus a class of size $n_0$ produces $n_0\prod_iL_i$ exposed points. Applying the rectangular estimate to the enlarged grid and cancelling $\prod_iL_i$ gives $n_0\le C_r(9Mr+4)^rP$. Summing over classes gives the upper bound.
+
+\subsection{Lower bound in Theorem \ref{normal}}
+If $N<8$, then $T(Q)^2\ge N\ge1$ and $P\le8^r$. A singleton suffices. Otherwise take the actual integer widths $Q_i$ and use Lemma~\ref{graph} with base divisor $B$ and physical counts $b_i=p_i$ for $i\ne a$. Since $w_i p_i\le4Q_i^2$, the graph coefficients satisfy
+\[
+ -1< r_i(x)=2N x_i/(cQ_i^2)-a_i\le 8N/(cBw_i)\le N/w_i.
+\]
+Put $k_i=\lfloor Fv_i\rfloor$, which may be negative. Transform the point to
+\[
+ y_i=Fx_i\ (i\ne a),\qquad y_a=z_x-\sum_{i\ne a} k_i x_i.
+\]
+The independent coordinates fit since $F<B$. Also $|k_i|b_i\le (F^2+1)N$, so the shear has absolute value at most $m'(F^2+1)N/B\le N/4$. Thus $0\le y_a<2N$. Take $s_i=(k_i+r_i(x))/F$ and $s_a=1$. Then $|s_i-v_i|\le(1+N/w_i)/F\le 2N/(Fw_i)$. These coefficients are permitted by condition 2 and cancel the shear. The enlarged grid can be partitioned into at most $2^r$ translates of subgrids of the original size (two suffice). Keep the largest part and translate it back. This proves the stated lower estimate and completes Theorem~\ref{normal}. \hfill$\square$
+
+\subsection{Reduction to one cone in Theorem \ref{poly}}
+We detail the reduction because a rational change of coordinates can alter the order of the estimate if it moves a long side into a short one. Throughout this proof, bounds on coefficients are uniform over the finitely many ordering and pivot choices for the fixed domain.
+
+\paragraph{Comparing two grids.}
+Let $A$ be an integer matrix from $d$ source coordinates of counts $q$ to $r$ target coordinates of counts $p$. Suppose $|A_{ij}|\le K$ and $A_{ij}\ne0$ implies $q_j\le p_i$. Suppose further that for every relative-interior source direction $t$ there is a relative-interior target direction $s$ with $A^\top s=\alpha t$ for some $\alpha>0$. Then
+\[
+ R_{\rm source}(q)\le (2dK+1)^r R_{\rm target}(p).
+\]
+Indeed, send a winner $x$ to $Ax+z$ with $z_i=dKp_i$. Its coordinates lie in a grid of counts $(2dK+1)p_i$. Every strict comparison is preserved, so no two winners collide. Partition this grid into translates of the target grid. Each part retains the original witnesses against its own members. This proves the claim and covers $p_i=1$. A rational matrix is equally usable after clearing one common denominator. This compares numbers of winners and does not assert equality of lattices.
+
+\paragraph{Discarding dependent coordinates.}
+For the span $H$ of $C_D$ let $P$ project onto the greedy list of independent coordinate evaluations on $H$. Then $P|_H$ is an isomorphism onto $\R^r$. Write $B$ for its inverse. The span is rational since the defining inequalities are rational. Each dependent evaluation is a rational combination of earlier retained ones. Thus $B^\top$ maps primal points to the retained coordinates and uses only sources no longer than each target. The reverse map $P^\top$ inserts zeroes. The two satisfy the preceding direction test since $BP$ acts identically on $H$ and $PB$ is the identity. We can work with the closed cone in place of the chart by strict approximation. Linear isomorphisms of the respective spans carry relative interiors to relative interiors.
+
+\paragraph{Finite cover.}
+Here is an elementary justification of the cone enumeration. Intersect with a closed orthant, reflect the signs and slice at sum of coordinates one. The slice is compact. Each point is a convex combination of vertices. Indeed if its active equations do not have full rank, move in a nonzero null direction until a new independent inequality becomes tight at each end of a bounded segment. Recurse at both endpoints. The active rank increases, so this process terminates. Vertices are rational and finite in number by solving independent subsystems. Their rays generate the piece. A dependent set of rays in a nonnegative representation can be reduced by subtracting a multiple of a dependence until a coefficient vanishes. Extend the remaining independent set to a basis from the same piece when the piece has full rank.
+
+The union of the full-rank pieces covers by closure. A finite union of proper subspaces has empty interior in the span, and the relative interior is dense in the cone. Thus boundaries, including directions at infinity, cause no loss. This reasoning also applies if the split occurs before projection. Projection is an isomorphism on the span. A reflected sign is implemented on primal points by $x_i\mapsto q_i-1-x_i$, which preserves scores up to a direction-dependent constant. Equivalently the sign can be included in the two transfer matrices. For a cover by $t$ cones, the largest individual capacity is at most the total capacity, which is at most $t$ times the largest. For the upper bound assign each winner to a piece containing its direction and keep the largest class. The reverse bound follows from inclusion and strict approximation.
+
+\paragraph{Clipping.}
+If all rows use the longest axis, every nonzero allowed direction $t$ has $t_1>0$ and $0\le t_i\le Kt_1$ for a fixed integer $K$ obtained from the row ratios. Choose a winner $z$ of smallest first coordinate and use its witness. Every other winner $x$ satisfies $t_1(x_1-z_1)\le\sum_{i>1}t_i z_i\le rKt_1 q_2$. Partition the first coordinate starting at this minimum into intervals of length $q_2$. At most $rK+1$ parts result. Translating the parts gives the claimed upper comparison, and the shorter grid is included in the longer one. If a row misses the longest axis, retain it without clipping. Let $N$ now be the maximum clipped count.
+
+\subsection{Elimination and the coefficients}
+Write $G=LE$ where $E$ consists of the unscaled residual rows $e_i$ in processing order and $L$ is unit lower triangular. If $k_i$ is the pivot column, $p_i=q_{k_i}$. Subtraction of earlier rows never introduces a coordinate larger than $w_i$, because the original widths are nondecreasing. By the pivot choice every column used by $e_i$ has count at most $p_i$, and $p_i\le w_i$. The $p_i$ permute the clipped counts. These observations remain true when several widths tie.
+
+Use the new primal coordinates $y=Ex$. Both $E$ and $E^{-1}$ satisfy the support condition for grid comparison. For $E$ this is the pivot choice. For the inverse, arrange its source and target by decreasing count. The matrix $E$ in these orders is block upper triangular with square diagonal blocks because the pivot counts permute the side counts. Invertibility makes each diagonal block invertible. Back substitution gives the same block pattern for the inverse. Thus the two comparisons apply after clearing denominators. In particular a short original axis is never required to accommodate a larger effective count. The enlarged widths enter the counting estimate only.
+
+Allowed objective coefficients become $s=L^\top\lambda$ in $y$ coordinates, with $\lambda_i>0$ the ray multipliers. In particular $E^\top s=G^\top\lambda=t$. We require two facts.
+\begin{lem}\label{coef}
+For this tuple there are constants $M,c_1,c_2>0$ with the following properties.
+\begin{enumerate}
+\item For every $s$ as above and every $i$ with $p_i<w_i$ there is an index $j$ with $p_j=w_j\ge w_i$, $s_j\ne0$ and $|s_i|\le M|s_j|$.
+\item There is an index $a$ with $p_a=w_a=N$ and a center $\sigma$ with $\sigma_a=1$, $|\sigma_i|\le c_2 N/w_i$, such that all vectors with $s_a=1$ and $|s_i-\sigma_i|\le c_1 N/w_i$ for $i\ne a$ are permitted.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Clear denominators in each row of $G$ by positive scaling before elimination. Take $B_0\ge1$ bounding the magnitudes of all entries of $L,E$. For any $i$, choose $h$ maximizing $\lambda_h$ among rows with $w_h\ge w_i$. Since $L$ is lower triangular in the prescribed order, $|s_i|\le rB_0\lambda_h$. Choose $k$ used by this row with $q_k=w_h$. Then
+\[
+ 0<\lambda_h\le t_k=\sum_j e_{jk}s_j\le rB_0\max_{j:e_{jk}\ne0}|s_j|.
+\]
+The first inequality uses both nonnegativity and the integral scaling of $G$. Hence for $K=(rB_0)^2$ there is a $j$ with $p_j\ge w_i$, $s_j\ne0$ and $|s_i|\le K|s_j|$.
+
+To obtain a destination that is itself unshortened, put $\nu(j)=|\{k:p_k\le p_j\}|$ and maximize $(K+1)^{\nu(j)}|s_j|$ among $p_j\ge w_i$. The maximum is positive. If $p_j<w_j$, the preceding step at $j$ gives a competitor whose rank increases by at least one and whose magnitude is at least $|s_j|/K$. This contradicts maximality. Comparing to the first candidate yields the claimed bound with $M=\lceil(K+1)^{r+1}\rceil$.
+
+For the second claim take $\lambda_i^0=N/w_i$. Let $a$ be the first row of width $N$. Earlier rows do not use any column of count $N$. Thus its pivot has count $N$ and positive coefficient, and all other residual rows vanish in this pivot column. Consequently $s^0_a=(L^\top\lambda^0)_a$ is positive, bounded above and below by fixed constants, by evaluating $t$ in that column. Only rows with $w_i=N$ contribute there. Normalize by $s^0_a$ to obtain $\sigma$. Triangularity and the order of $w_i$ bound $|\sigma_i|$ by $c_2N/w_i$. The inverse transpose $L^{-\top}$ is also upper triangular. It sends perturbations bounded by $c_1 N/w_i$ to perturbations bounded by $O_D(c_1)N/w_i$ in each multiplier. For small enough $c_1$ every multiplier stays positive.
+\end{proof}
+
+Choose an integer $F\ge\max(1,c_2,2/c_1)$. Lemma~\ref{coef} gives both hypotheses of Theorem~\ref{normal}. For clarity, in the second part one can take $V_i=N/w_i$, $s^0=L^\top V$ and $R=s^0_a L^{-1}$. Then $R^\top\sigma=V$. If $B_1$ bounds the entries of $R$ in absolute value, perturbations of size $(2/F)V_i$ change multiplier $i$ by at most $(2rB_1/F)V_i$. Increasing $F$ so that $2rB_1<F$ keeps all multipliers positive. The boundedness of $s^0_a$ gives a uniform choice even as $N$ grows. In the transformed full-dimensional cone a positive multiplier vector is exactly an interior direction. This proves the score for a single tuple. The finite cover proves the maximum rule.
+
+All eliminations and all rational changes of lattice depend only on the cone and finitely many coordinate orders and pivot choices. For the arithmetic claim, sort $p_iw_i$ in decreasing order. Raising the denominator of \eqref{coneprice} to $L=\operatorname{lcm}(2,\ldots,r+1)$ gives the maximum of the prefix products of $p_iw_i$ to powers $L/(k+1)$. Thus rational comparisons suffice. The number of tuples, the exponents and the number of factors are bounded independently of the counts. All intermediate integers have bit length at most a fixed multiple of one plus the total input length. Schoolbook multiplication and cross multiplication therefore give a quadratic bit bound for the score with the domain preprocessed. This completes the proof of Theorem \ref{poly}. \hfill$\square$
+
+\section{Interpretation, tests and verification}
+\paragraph{Why the domain must be fixed.}
+Take a two-coordinate grid with both counts $n$ and objective $h+ts$. For any fixed $a>0$ the interval $[a,\infty)$ gives order $n^{2/3}$ by Theorem \ref{poly}. If $a=n+1$ instead, every increase of the integer slope dominates the entire height range. The maximum is one. Extra inactive slope axes give the same example with several parameters. The theorem also does not give constants uniform in an arbitrary changing orientation of an inscribed grid.
+
+\paragraph{Comparison with earlier results.}
+Michini and Wang \cite[Theorems 2, 4 and 5]{mw} bound the count on a given lattice polytope via integer objective representatives. Their Theorem 5 uses a slope product and a second product involving the offset. Pachter and Sturmfels \cite[Theorem 7 and Proposition 9]{ps} use volume and lattice vertices for inference, while Vinzant \cite[Theorem 2]{vin} gives a matching order in a specific sequence-alignment model. Our freedom to select generators does not produce corresponding alignments or bases of a given matroid. The planar theory has different tools, including coprime-vector descriptions of convex chains \cite[Section 2]{be}. The companion papers \cite{grid,body,fixed} give the unconstrained box estimate, inscribed grid construction and fixed-map reduction. The new features here are the direction-dependent widths, replication argument, and ordered elimination for fixed cones. We found no earlier matching general statement in the literature examined. The originality assessment is provisional.
+
+\paragraph{Exact finite checks.}
+The companion program enumerates at most one height per chosen slope, with a branch for omitting that slope. A partial family is pruned if any of its points cannot win. This is safe because adding competitors cannot restore a lost witness. Strict feasibility uses Fourier--Motzkin elimination on integer rows. The table shows exact optima for selected instances. The orthant and full chart use the same grid as the cube.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Slope counts & Height count & Cube & Orthant & Full chart\\\midrule
+$(2,2)$ & 2 & 2 & 3 & 4\\
+$(3,2)$ & 3 & 3 & 4 & 6\\
+$(3,3)$ & 2 & 4 & 4 & 8\\
+$(4,2)$ & 3 & 4 & 5 & 8\\
+$(2,2,2)$ & 2 & 4 & 6 & 8\\
+$(2,2,2)$ & 3 & 4 & 7 & 8\\\bottomrule
+\end{tabular}
+\end{center}
+A separate implementation enumerates orthant rays and independent tuples and computes the rational power of the general score. On 693 profiles with one to three parameters the general score agreed exactly with the continuous-width cube, orthant and full-chart formulas. The two formulas of Corollary~\ref{largest} were also tested at $m=2,3,4$ for $n=2,3,10,10^{20}$. These are consistency checks. They cannot certify an asymptotic estimate.
+
+\section{Lean appendix}
+The archive includes Lean 4.28.0 sources and the earlier development. The principal namespace is \code{Sector}. To remove square-root rounding from the statement, the verified score is $P=V/T(Q)^2$ using the integer enlarged counts. Since $u_i/2\le Q_i\le u_i$, it satisfies $\mathcal B\le P\le4\mathcal B$. The fixed-chart dimension is $d=m+1$. The explicit bounds, writing $c=8d$, are
+\[
+ \frac{P}{4(16c)^m c\,3^m}\le R_{[0,1]^m}(S)
+ \le (d+1)(9d+4)^d C_d P .
+\]
+The formal index \code{none} is one longest slope. The index \code{some j} is the offset. The remaining slope counts must be at most the count of \code{none}. The offset may be larger. The theorem selects a minimizing subset of the other axes with \code{none} always included, since that axis remains longest. The subset notation avoids sorting ties.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations\\\midrule
+Clipping and interior witnesses & \code{clip}, \code{cube\_in}, \code{score\_count}\\
+Integer widths & \code{pad\_facts}, \code{span\_facts}\\
+Separation and placement & \code{separate}, \code{tile\_win}, \code{tile\_mem}\\
+Upper estimate & \code{replicate}, \code{thick\_upper}\\
+Rounding, height and curvature & \code{safe\_round}, \code{safe\_height}, \code{shaped}\\
+Coefficient change & \code{tune}, \code{identity\_score}, \code{form\_graph}\\
+Lower estimate & \code{thin\_lower}\\
+Theorem \ref{cube} and fixed-map attainment & \code{cube\_bounds}, \code{regions}\\
+Proposition \ref{stack}, normalized chart & \code{project\_bound}, \code{stair\_eval}, \code{stack}\\\bottomrule
+\end{tabular}
+\end{center}
+The main LP declaration quantifies over any allowed set of real generators with exact image equal to the indicated grid, hence also integral generators. It constructs an attaining finite subset and bounds all competitors. It uses the earlier \code{Param.fixed\_exact}. The only external geometric premise in the numerical upper bound is \code{Grid.Andrews}. The lower construction and replication lemma do not require it. 
+\paragraph{Additional verified statements.}
+The finite bounds for Corollary~\ref{largest} use the two indicated coordinate orders, with the long coordinate indexed first in the independent case and the offset first in the ordered case. The quantity denoted $T$ there is expressed by an exact root and integer powers. The following are exact interfaces in the accompanying sources. The new results use $I$ for the independent axes, $\texttt{Option}\ I$ for the full list, and $\texttt{none}$ for $a$. Here $m'=|I|$.
+\begin{center}\small
+\begin{tabular}{@{}p{.44\linewidth}p{.50\linewidth}@{}}
+\toprule
+Claim & Lean declarations in \code{Sector}\\\midrule
+Real widths and arbitrary divisor in Lemma~\ref{graph} & \code{rounded}, \code{real\_pad}, \code{compare\_root}\\
+Closed rays and ordered parameters & \code{closure\_wins}, \code{order\_eq}\\
+Multiple destinations and sign classes & \code{win\_many}, \code{place\_mem}, \code{many\_upper}, \code{largest\_class}\\
+Signed shear and lower bound & \code{skew\_mem}, \code{many\_lower}, \code{broad\_lower}\\
+Corollary~\ref{largest}, finite bounds & \code{independent\_bounds}, \code{coupled\_bounds}\\
+Theorem~\ref{normal}, integer widths & \code{all\_bounds}\\
+Matrix estimates for Lemma~\ref{coef} & \code{matrix\_narrow}, \code{inverse\_box}\\
+Grid transfers and clipping & \code{matrix\_transfer}, \code{clip\_general}, \code{bridge\_bounds}\\
+Cover and combined estimates & \code{finite\_cover}, \code{certified}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Precise scope of \code{certified}.}
+For a nonempty finite index set of pieces, the theorem takes direction sets $Z_i$ in the original space, reflected projected sets $V_i$ and transformed sets $U_i$. The inputs are the two cover inclusions up to closed rays, integer matrices with a common entry bound and the support and direction conditions in both directions at each of the two changes of coordinates, a clipping certificate, positive counts and admissible widths, nonempty relative interiors of $U_i$, the two directional conditions, and Andrews. No region-count estimate is supplied as an input. The declaration \code{certified\_regions} combines this statement with the fixed-map theorem for a nonempty chart relative interior and an exact grid image. It constructs an attaining feasible hull and bounds all competing finite generator choices. The output selects a minimizing subset for each rounded price and a piece maximizing that price, and gives two explicit inequalities for the original capacity. The proof works also for nonpolyhedral sets satisfying these hypotheses. To match the proof above, take $Z_i$ to be the original cones lifted from the individual simplicial pieces, before reflection. The full ambient dimension of $Z_i$ may exceed its rank. Only its relative interior enters the hypotheses.
+
+\paragraph{What remains on paper.}
+There is no Lean declaration constructing all these data from a rational inequality system. In particular the general cone enumeration and its completeness, rank selection, ordered elimination and inverse sparsity, and the uniform choice of constants over coordinate orders are mathematical proofs here. The two matrix estimates take explicit matrix identities and entry bounds as hypotheses. The appendix does not claim that Lean has derived those identities from the elimination algorithm. The sorted-prefix rewriting, the simplification of real exponents, and bit complexity of the calculator remain written deductions. The experiments and Python implementation are separate from the proof. The logical axiom report and the input hypotheses of a theorem answer different questions. Inspect the types as well as the axiom report in the archive.
+
+\clearpage\begin{thebibliography}{9}\small\raggedright
+\bibitem{grid} \emph{Convex position in rectangular grids and sharp bounds for parametric linear programs}. Companion manuscript, \code{GridSharp.pdf}.
+\bibitem{body} \emph{Lattice points in convex position inside an arbitrary convex set}. Companion manuscript, \code{ConvexBodies.pdf}.
+\bibitem{fixed} \emph{How many critical regions can a fixed objective map realize?} Companion manuscript, \code{FixedChart.pdf}.
+\bibitem{andrews} G. E. Andrews. \href{https://doi.org/10.1090/S0002-9947-1963-0143105-7}{A lower bound for the volume of strictly convex bodies with many boundary lattice points}. Trans. Amer. Math. Soc. 106 (1963), 270--279.
+\bibitem{be} J. Bureaux and N. Enriquez. \href{https://arxiv.org/abs/math/0612770}{Lattice convex chains in the plane}.
+\bibitem{mw} C. Michini and Y. Wang. \href{https://arxiv.org/abs/2612.23316}{Polyhedral structures for parametric linear programs}, 2026.
+\bibitem{ps} L. Pachter and B. Sturmfels. \href{https://arxiv.org/abs/q-bio/0311009}{Tropical geometry of statistical models}. Proc. Natl. Acad. Sci. USA 101 (2004), 16132--16137.
+\bibitem{vin} C. Vinzant. \href{https://arxiv.org/abs/0807.0051}{Lower bounds for optimal alignments of binary sequences}. Discrete Appl. Math. 157 (2009), 3341--3346.
+\end{thebibliography}
+\end{document}

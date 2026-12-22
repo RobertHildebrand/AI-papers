@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two dials, one rule · AI Papers</title>
+<meta name="description" content="A two-minute introduction to critical regions in parametric linear programming.">
+<style>
+body{margin:0;background:#080c14;color:#f4f6f9;font:17px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 5% 64px}a{color:#62edc2;text-underline-offset:4px}nav,footer{display:flex;flex-wrap:wrap;gap:12px 24px}nav{justify-content:space-between;font-size:15px}h1{font-size:clamp(30px,5vw,54px);line-height:1.1;margin:28px 0 14px}p{color:#c1cddd;max-width:72ch}video{width:100%;aspect-ratio:16/9;display:block;border:1px solid #26384b;border-radius:12px;margin:24px 0;background:#080c14}summary{cursor:pointer;color:#69a8ff}details{margin:24px 0}small{color:#a6b3c8}
+</style></head><body><main>
+<nav><a href="../#restricted-domains">← AI Papers</a><span>Open Optimization · 2 min</span></nav>
+<h1>Two dials, one rule</h1>
+<p>Each parameter runs from zero to one. How many optimal decisions disappear if the second parameter can never exceed the first?</p>
+<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Two dials, one rule"><source src="overview.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English"> <a href="overview.mp4">Download the video</a></video>
+<footer><a href="main.pdf">Read the paper</a><a href="https://github.com/RobertHildebrand/AI-papers/tree/main/restricted-domains">Proofs and code</a><a href="overview.mp4" download>Download MP4</a></footer>
+<details><summary>Read the transcript</summary>
+<p>Imagine you can turn two dials. Each goes from zero to one. How many different decisions could be optimal?</p>
+<p>Let&#x27;s try three plans. The first always scores two. The second scores four times the first dial. The third scores four times the second.</p>
+<p>The highest score wins. Move the dot, and watch the winning plan change. Each colored area is called a critical region.</p>
+<p>Now add one rule. The second dial can never exceed the first. We lose half the square, but both dials still have their full range.</p>
+<p>And the blue plan? It can tie the orange one along the diagonal, but it can never beat it. Its whole region disappears.</p>
+<p>So what happens when we have thousands of plans? Does cutting the area in half just cost us a constant factor?</p>
+<p>Here&#x27;s the setup. Each plan has an integer starting score and two integer weights. Give the starting score and second weight each n possible values, and the first weight n squared.</p>
+<p>We can choose any subset of this grid. We ask how many regions we can get with the best choice for each domain.</p>
+<p>On the square, the maximum grows like n squared. On the triangle, it grows like n to the five thirds. The gap keeps growing.</p>
+<p>Why? Away from zero, divide every score by the first dial. The ranking stays the same. The ratio of the two dials becomes a new parameter.</p>
+<p>In the triangle, that ratio stays below or equal to one. In the square, it can grow without bound. That&#x27;s the freedom the ordering rule takes away.</p>
+<p>The proof counts winners one layer at a time, then shifts the layers so each gets a turn to win. The two bounds match in order.</p>
+<p>So even if every dial keeps its range, the way they move together can change the exponent. You&#x27;ll find the paper and the Lean proofs in AI Papers.</p>
+</details><small>Robert Hildebrand · OpenAI Codex · AI-generated working draft, pending independent review. Synthetic narration using Kokoro Heart and Daniel.</small></main></body></html>
