@@ -4,7 +4,7 @@ Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independe
 
 [Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
 
-A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 110 common optima, 26 exact positive penalties and 4 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
+A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 111 common optima, 26 exact positive penalties and 3 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
 ## Read the results
 
@@ -74,3 +74,7 @@ Use separate output directories for independent searches on the same case. The l
 ## Tree experiments
 
 The [tree analysis](tree/) starts with the 123-case release. [Tree.csv](data/Tree.csv) reports the 17 endpoint comparisons. [Tree.json](data/Tree.json) records the best lower bound by divided set, in the order given in tree/sets. The two historical follow-ups have separate snapshots. Run python3 integer.py in tree for the Illinois Congress proof or python3 replay.py IA_SH for a county-level solver replay.
+
+## Four-case follow-up
+
+The [neighborhood search and Florida tests](four/) start with the 136-case release. The historical endpoints in Tree.csv remain unchanged. The current Results.csv and Plans.zip supersede that snapshot. Run `python3 four/texas.py` for the Texas lower bound and use check_plans.py for the block assignments.

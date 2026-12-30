@@ -35,9 +35,9 @@ with zipfile.ZipFile('data/Plans.zip') as z:
   raw=lzma.decompress(z.read(x['case']+'.xz'))
   assert hashlib.sha256(raw).hexdigest()==x['sha256']
 assert sum(x['arc']==x['arc_lb'] for x in r)==79
-assert sum(x['upper']==x['lower'] for x in r)==136
-assert sum(x['upper']==x['unrestricted'] for x in r)==110
-assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5245, 5253, 8]
+assert sum(x['upper']==x['lower'] for x in r)==137
+assert sum(x['upper']==x['unrestricted'] for x in r)==111
+assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5245, 5252, 7]
 prior={a['case']:a for a in csv.DictReader(Path('deep/Results.csv').open())}
 new=read('Followup')
 assert len(new)==52 and {a['case'] for a in new}=={k for k,x in prior.items() if int(x['gap'])}
@@ -52,7 +52,7 @@ for a in new:
  assert (a['lower'],a['upper'])==(cases[k]['lower'],cases[k]['upper'])
  assert int(a['old_lb'])<=int(a['lower'])<=int(a['upper'])<=int(a['old_ub'])
  assert int(a['closed'])==(a['lower']==a['upper'])
-cases=final
+cases={a['case']:a for a in csv.DictReader(Path('four/Results.csv').open())}
 wave=read('Tree')
 assert len(wave)==17 and aggregate(wave,'closed')==13
 assert {a['case'] for a in wave}=={k for k,x in middle.items() if int(x['gap'])}
@@ -63,6 +63,20 @@ for a in wave:
  assert (a['lower'],a['upper'])==(cases[k]['lower'],cases[k]['upper'])
  assert int(a['old_lb'])<=int(a['lower'])<=int(a['upper'])<=int(a['old_ub'])
  assert int(a['closed'])==(a['lower']==a['upper'])
+assert sum(int(x['gap'])>0 for x in cases.values())==4
+for k,x in final.items():
+ assert int(cases[k]['lower'])<=int(x['lower'])<=int(x['upper'])<=int(cases[k]['upper'])
+ if k!='TX_SH':assert x['sha256']==cases[k]['sha256']
+assert final['TX_SH']['upper']=='100' and cases['TX_SH']['upper']=='101'
+bounds=json.loads(Path('four/bounds.json').read_text())
+assert len(bounds)==len(json.loads(Path('four/sets/1.json').read_text()))==226
+assert min(bounds)==int(final['FL_CD']['lower'])
+cases=final
+records=list(csv.DictReader(Path('four/branches.csv').open()))
+assert len(records)==250
+assert sorted(int(x['index']) for x in records if x['worker'].startswith('p'))==list(range(226))
+assert bounds==[max(int(x['lower']) for x in records if int(x['index'])==i) for i in range(226)]
+assert bounds.count(23)==216 and [i for i,b in enumerate(bounds) if b==19]==[212]
 for g in ['CD','SS','SH','']:
  R=[x for x in r if x['case'].endswith(g)]
  print(g or 'All',len(R),sum(int(x['gap'])==0 for x in R),[aggregate(R,f) for f in ('unrestricted','start','arc','lower','upper','saved','gap')])
