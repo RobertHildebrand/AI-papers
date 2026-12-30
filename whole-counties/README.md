@@ -4,7 +4,7 @@ Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independe
 
 [Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
 
-A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 109 common optima, 14 exact positive penalties and 17 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
+A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 110 common optima, 26 exact positive penalties and 4 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
 ## Read the results
 
@@ -54,7 +54,7 @@ The primary and secondary scripts include experiment settings for timing and pro
 
 ## Longer secondary runs
 
-The folder [deep](deep/) contains the prior 88-case result table and all 140 prior assignments. The follow-up targets the 52 rows with positive gap in that table, indexed from zero in file order. [Followup.csv](data/Followup.csv) compares the endpoints. [Followup.json](data/Followup.json) records candidate bounds and timings. Each support record gives a sorted list of zero-based county indices, the cutoff and the conditional bound. A cluster record gives the status and bound. A restricted construction never supplies a lower bound.
+The folder [deep](deep/) contains the prior 88-case result table and all 140 prior assignments. The follow-up targets the 52 rows with positive gap in that table, indexed from zero in file order. [Followup.csv](data/Followup.csv) compares the endpoints at that stage. [Followup.json](data/Followup.json) records candidate bounds and timings. Each support record gives a sorted list of zero-based county indices, the cutoff and the conditional bound. A cluster record gives the status and bound. A restricted construction never supplies a lower bound.
 
 In a fresh copy of deep, link the same packed directory and state ZIPs used by lex. Run the following commands from that copy.
 
@@ -70,3 +70,7 @@ In a fresh copy of deep, link the same packed directory and state ZIPs used by l
     python3 replay_bounds.py NJ_CD
 
 Use separate output directories for independent searches on the same case. The last command reads the final data directory one level above deep and re-solves a bound at one below the reported lower endpoint. Omit the case name to attempt all strengthened bounds. It requires Gurobi and kernel.so but no block inputs. A time limit may leave a replay inconclusive. The block checker verifies feasibility independently of these computations.
+
+## Tree experiments
+
+The [tree analysis](tree/) starts with the 123-case release. [Tree.csv](data/Tree.csv) reports the 17 endpoint comparisons. [Tree.json](data/Tree.json) records the best lower bound by divided set, in the order given in tree/sets. The two historical follow-ups have separate snapshots. Run python3 integer.py in tree for the Illinois Congress proof or python3 replay.py IA_SH for a county-level solver replay.

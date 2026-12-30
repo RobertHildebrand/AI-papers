@@ -1,0 +1,2171 @@
+arc/logs/10020621-0.out
+START OH_SH 78 0 10
+MASK 0 640 60
+FLOW 3 inf - 11.44
+MASK 10 891 67
+FLOW 3 inf - 10.49
+MASK 20 635 76
+FLOW 3 inf - 6.3
+MASK 30 645 90
+FLOW 3 inf - 2.51
+MASK 40 840 112
+FLOW 3 inf - 0.79
+MASK 50 628 149
+FLOW 3 inf - 12.08
+MASK 60 588 218
+FLOW 3 inf - 1.0
+MASK 70 589 435
+FLOW 3 inf - 0.0
+DONE 0 OH_SH 64 66 8 45
+arc/logs/10020621-1.out
+START OH_SH 78 1 10
+MASK 1 901 60
+FLOW 3 inf - 2.17
+MASK 11 689 68
+FLOW 3 inf - 12.69
+MASK 21 629 77
+FLOW 3 inf - 0.84
+MASK 31 636 93
+FLOW 3 inf - 0.0
+MASK 41 559 116
+FLOW 3 inf - 1.57
+MASK 51 581 154
+FLOW 3 inf - 0.65
+MASK 61 604 231
+FLOW 3 inf - 11.99
+MASK 71 640 450
+FLOW 3 inf - 2.03
+DONE 1 OH_SH 64 66 8 32
+arc/logs/10020621-10.out
+START WI_SH 40 0 4
+MASK 0 342 48
+FLOW 3 inf - 2.05
+MASK 4 381 53
+FLOW 3 inf - 4.64
+MASK 8 360 59
+FLOW 3 inf - 14.92
+MASK 12 399 65
+FLOW 3 inf - 17.84
+MASK 16 334 73
+FLOW 3 inf - 1.69
+MASK 20 373 88
+FLOW 3 inf - 1.69
+MASK 24 341 109
+FLOW 3 inf - 2.8
+MASK 28 380 145
+FLOW 3 inf - 3.01
+MASK 32 339 215
+FLOW 3 inf - 1.19
+MASK 36 378 430
+FLOW 3 inf - 1.88
+DONE 10 WI_SH 69 70 10 52
+arc/logs/10020621-11.out
+START WI_SH 40 1 4
+MASK 1 337 48
+FLOW 3 inf - 0.2
+MASK 5 401 53
+FLOW 3 inf - 2.03
+MASK 9 355 60
+FLOW 3 inf - 0.57
+MASK 13 419 68
+FLOW 3 inf - 5.21
+MASK 17 329 79
+FLOW 3 inf - 0.19
+MASK 21 393 94
+FLOW 3 inf - 1.22
+MASK 25 336 118
+FLOW 3 inf - 0.52
+MASK 29 400 157
+FLOW 3 inf - 2.47
+MASK 33 334 234
+FLOW 3 inf - 0.28
+MASK 37 398 467
+FLOW 3 inf - 1.09
+DONE 11 WI_SH 69 70 10 14
+arc/logs/10020621-12.out
+START WI_SH 40 2 4
+MASK 2 358 48
+FLOW 3 inf - 0.85
+MASK 6 505 53
+FLOW 3 inf - 0.64
+MASK 10 376 60
+FLOW 3 inf - 0.44
+MASK 14 523 68
+FLOW 3 inf - 0.97
+MASK 18 350 79
+FLOW 3 inf - 0.69
+MASK 22 497 95
+FLOW 3 inf - 0.56
+MASK 26 357 119
+FLOW 3 inf - 0.86
+MASK 30 504 158
+FLOW 3 inf - 1.32
+MASK 34 355 237
+FLOW 3 inf - 0.75
+MASK 38 502 472
+FLOW 3 inf - 0.54
+DONE 12 WI_SH 69 70 10 8
+arc/logs/10020621-13.out
+START WI_SH 40 3 4
+MASK 3 362 48
+FLOW 3 inf - 0.73
+MASK 7 454 53
+FLOW 3 inf - 1.13
+MASK 11 380 60
+FLOW 3 inf - 0.87
+MASK 15 472 68
+FLOW 3 inf - 1.7
+MASK 19 354 79
+FLOW 3 inf - 0.34
+MASK 23 446 95
+FLOW 3 inf - 0.63
+MASK 27 361 119
+FLOW 3 inf - 0.69
+MASK 31 453 158
+FLOW 3 inf - 0.74
+MASK 35 359 236
+FLOW 3 inf - 0.61
+MASK 39 451 472
+FLOW 3 inf - 0.35
+DONE 13 WI_SH 69 70 10 8
+arc/logs/10020621-14.out
+START VA_SH 4 0 4
+MASK 0 14660 480
+FLOW 9 63.0 - 479.9
+DONE 14 VA_SH 62 64 1 481
+arc/logs/10020621-15.out
+START VA_SH 4 1 4
+MASK 1 14492 480
+FLOW 2 62.0 62.0 159.64
+DONE 15 VA_SH 62 64 1 161
+arc/logs/10020621-16.out
+START VA_SH 4 2 4
+MASK 2 14563 480
+FLOW 9 63.0 - 479.91
+DONE 16 VA_SH 62 64 1 481
+arc/logs/10020621-17.out
+START VA_SH 4 3 4
+MASK 3 13925 480
+FLOW 2 62.0 62.0 106.38
+DONE 17 VA_SH 62 64 1 107
+arc/logs/10020621-18.out
+START IL_SH 1 0 1
+MASK 0 36952 480
+FLOW 2 89.0 89.0 82.9
+DONE 18 IL_SH 87 91 1 85
+arc/logs/10020621-19.out
+START MS_SH 1 0 1
+MASK 0 244 480
+FLOW 3 inf - 52.45
+DONE 19 MS_SH 86 88 1 53
+arc/logs/10020621-2.out
+START OH_SH 78 2 10
+MASK 2 620 60
+FLOW 3 inf - 8.12
+MASK 12 642 67
+FLOW 3 inf - 1.27
+MASK 22 645 78
+FLOW 3 inf - 3.84
+MASK 32 687 93
+FLOW 3 inf - 3.4
+MASK 42 605 116
+FLOW 3 inf - 0.53
+MASK 52 573 154
+FLOW 3 inf - 10.9
+MASK 62 824 226
+FLOW 3 inf - 7.2
+MASK 72 600 444
+FLOW 3 inf - 0.98
+DONE 2 OH_SH 64 66 8 37
+arc/logs/10020621-20.out
+START OK_SH 2 0 2
+MASK 0 1414 480
+FLOW 3 inf - 107.73
+DONE 20 OK_SH 71 72 1 108
+arc/logs/10020621-21.out
+START OK_SH 2 1 2
+MASK 1 1416 480
+FLOW 2 71.0 71.0 6.2
+DONE 21 OK_SH 71 72 1 6
+arc/logs/10020621-22.out
+START GA_SH 120 0 14
+MASK 0 43738 53
+FLOW 3 inf - 0.28
+MASK 14 35597 60
+FLOW 3 inf - 0.19
+MASK 28 43467 68
+FLOW 3 inf - 0.23
+MASK 42 44220 79
+FLOW 9 123.0 - 78.58
+MASK 56 44048 78
+FLOW 3 inf - 0.27
+MASK 70 41113 97
+FLOW 3 inf - 0.25
+MASK 84 44291 128
+FLOW 3 inf - 0.25
+MASK 98 44143 190
+FLOW 3 inf - 0.27
+MASK 112 43606 377
+FLOW 3 inf - 0.25
+DONE 22 GA_SH 123 124 9 105
+arc/logs/10020621-23.out
+START GA_SH 120 1 14
+MASK 1 43488 53
+FLOW 3 inf - 0.28
+MASK 15 43493 60
+FLOW 3 inf - 0.27
+MASK 29 50742 68
+FLOW 3 inf - 0.35
+MASK 43 44237 78
+FLOW 3 inf - 0.29
+MASK 57 43715 93
+FLOW 3 inf - 0.29
+MASK 71 47665 116
+FLOW 9 123.0 - 115.78
+MASK 85 33649 114
+FLOW 3 inf - 0.27
+MASK 99 39305 170
+FLOW 3 inf - 0.26
+MASK 113 29441 338
+FLOW 3 inf - 0.17
+DONE 23 GA_SH 123 124 9 144
+arc/logs/10020621-24.out
+START GA_SH 120 2 14
+MASK 2 43641 53
+FLOW 3 inf - 0.25
+MASK 16 43545 60
+FLOW 3 inf - 0.25
+MASK 30 44645 68
+FLOW 3 inf - 0.26
+MASK 44 43506 78
+FLOW 3 inf - 0.24
+MASK 58 43487 94
+FLOW 3 inf - 0.24
+MASK 72 45071 116
+FLOW 3 inf - 0.26
+MASK 86 43480 154
+FLOW 3 inf - 0.25
+MASK 100 44079 229
+FLOW 9 123.0 - 229.46
+MASK 114 43705 227
+FLOW 3 inf - 0.2
+DONE 24 GA_SH 123 124 9 256
+arc/logs/10020621-25.out
+START GA_SH 120 3 14
+MASK 3 34776 53
+FLOW 3 inf - 0.2
+MASK 17 43490 60
+FLOW 3 inf - 0.25
+MASK 31 45334 68
+FLOW 3 inf - 0.27
+MASK 45 43826 79
+FLOW 3 inf - 0.26
+MASK 59 46672 94
+FLOW 3 inf - 0.27
+MASK 73 43678 116
+FLOW 3 inf - 0.26
+MASK 87 34918 154
+FLOW 3 inf - 0.2
+MASK 101 43985 230
+FLOW 9 123.0 - 229.96
+MASK 115 43480 227
+FLOW 3 inf - 0.19
+DONE 25 GA_SH 123 124 9 255
+arc/logs/10020621-26.out
+START GA_SH 120 4 14
+MASK 4 44877 53
+FLOW 3 inf - 0.3
+MASK 18 40282 60
+FLOW 3 inf - 0.24
+MASK 32 44773 68
+FLOW 3 inf - 0.35
+MASK 46 43474 78
+FLOW 3 inf - 0.28
+MASK 60 50633 93
+FLOW 3 inf - 0.35
+MASK 74 43678 116
+FLOW 3 inf - 0.26
+MASK 88 35886 154
+FLOW 3 inf - 0.26
+MASK 102 44222 229
+FLOW 3 inf - 0.21
+MASK 116 43334 455
+FLOW 3 inf - 0.2
+DONE 26 GA_SH 123 124 9 27
+arc/logs/10020621-27.out
+START GA_SH 120 5 14
+MASK 5 43489 53
+FLOW 3 inf - 0.32
+MASK 19 43473 60
+FLOW 3 inf - 0.21
+MASK 33 43411 68
+FLOW 3 inf - 0.34
+MASK 47 48209 78
+FLOW 3 inf - 0.27
+MASK 61 43432 93
+FLOW 3 inf - 0.26
+MASK 75 43484 116
+FLOW 3 inf - 0.25
+MASK 89 43471 154
+FLOW 3 inf - 0.26
+MASK 103 43479 229
+FLOW 3 inf - 0.38
+MASK 117 43723 454
+FLOW 3 inf - 0.22
+DONE 27 GA_SH 123 124 9 29
+arc/logs/10020621-28.out
+START GA_SH 120 6 14
+MASK 6 44150 53
+FLOW 3 inf - 0.34
+MASK 20 34203 60
+FLOW 3 inf - 0.2
+MASK 34 43952 68
+FLOW 3 inf - 0.31
+MASK 48 43610 78
+FLOW 3 inf - 0.27
+MASK 62 43472 93
+FLOW 3 inf - 0.28
+MASK 76 43889 116
+FLOW 3 inf - 0.25
+MASK 90 43829 153
+FLOW 3 inf - 0.3
+MASK 104 43575 228
+FLOW 3 inf - 0.28
+MASK 118 42759 453
+FLOW 3 inf - 0.23
+DONE 28 GA_SH 123 124 9 30
+arc/logs/10020621-29.out
+START GA_SH 120 7 14
+MASK 7 43697 53
+FLOW 3 inf - 0.33
+MASK 21 43459 60
+FLOW 3 inf - 0.26
+MASK 35 45959 68
+FLOW 3 inf - 0.32
+MASK 49 43306 78
+FLOW 3 inf - 0.22
+MASK 63 43482 93
+FLOW 3 inf - 0.28
+MASK 77 43835 116
+FLOW 3 inf - 0.34
+MASK 91 43482 153
+FLOW 3 inf - 0.33
+MASK 105 42930 228
+FLOW 3 inf - 0.29
+MASK 119 42268 453
+FLOW 3 inf - 117.48
+DONE 29 GA_SH 123 124 9 148
+arc/logs/10020621-3.out
+START OH_SH 78 3 10
+MASK 3 666 60
+FLOW 3 inf - 1.58
+MASK 13 614 68
+FLOW 3 inf - 8.37
+MASK 23 865 78
+FLOW 3 inf - 4.05
+MASK 33 647 93
+FLOW 3 inf - 7.11
+MASK 43 598 115
+FLOW 3 inf - 1.62
+MASK 53 834 152
+FLOW 3 inf - 1.69
+MASK 63 622 228
+FLOW 3 inf - 12.73
+MASK 73 594 442
+FLOW 3 inf - 0.4
+DONE 3 OH_SH 64 66 8 38
+arc/logs/10020621-30.out
+START GA_SH 120 8 14
+MASK 8 42512 60
+FLOW 3 inf - 0.29
+MASK 22 45930 68
+FLOW 3 inf - 0.27
+MASK 36 43404 79
+FLOW 3 inf - 0.24
+MASK 50 43490 94
+FLOW 3 inf - 0.21
+MASK 64 44231 117
+FLOW 3 inf - 0.24
+MASK 78 49396 155
+FLOW 3 inf - 0.27
+MASK 92 33196 231
+FLOW 3 inf - 0.18
+MASK 106 40049 460
+FLOW 3 inf - 0.19
+DONE 30 GA_SH 123 124 8 22
+arc/logs/10020621-31.out
+START GA_SH 120 9 14
+MASK 9 43513 60
+FLOW 3 inf - 0.29
+MASK 23 44194 68
+FLOW 9 122.00000000000009 - 68.12
+MASK 37 43484 68
+FLOW 3 inf - 0.2
+MASK 51 43561 81
+FLOW 3 inf - 0.22
+MASK 65 43442 100
+FLOW 3 inf - 0.21
+MASK 79 43478 133
+FLOW 3 inf - 0.2
+MASK 93 87016 198
+FLOW 3 inf - 0.5
+MASK 107 43489 390
+FLOW 3 inf - 0.22
+DONE 31 GA_SH 123 124 8 93
+arc/logs/10020621-32.out
+START GA_SH 120 10 14
+MASK 10 43434 60
+FLOW 3 inf - 36.6
+MASK 24 43498 63
+FLOW 9 122.00000000000006 - 62.94
+MASK 38 43506 63
+FLOW 3 inf - 0.23
+MASK 52 44123 75
+FLOW 3 inf - 0.23
+MASK 66 43593 92
+FLOW 3 inf - 0.23
+MASK 80 43589 122
+FLOW 3 inf - 0.21
+MASK 94 35203 182
+FLOW 3 inf - 0.16
+MASK 108 53846 362
+FLOW 3 inf - 0.27
+DONE 32 GA_SH 123 124 8 121
+arc/logs/10020621-33.out
+START GA_SH 120 11 14
+MASK 11 43481 60
+FLOW 3 inf - 0.28
+MASK 25 40605 68
+FLOW 3 inf - 0.26
+MASK 39 43483 79
+FLOW 3 inf - 0.26
+MASK 53 44624 94
+FLOW 3 inf - 0.26
+MASK 67 43852 117
+FLOW 3 inf - 0.27
+MASK 81 44084 155
+FLOW 3 inf - 0.29
+MASK 95 43122 231
+FLOW 3 inf - 0.27
+MASK 109 44041 459
+FLOW 3 inf - 0.25
+DONE 33 GA_SH 123 124 8 23
+arc/logs/10020621-34.out
+START GA_SH 120 12 14
+MASK 12 44193 60
+FLOW 3 inf - 0.29
+MASK 26 46123 68
+FLOW 3 inf - 0.29
+MASK 40 43196 79
+FLOW 3 inf - 0.26
+MASK 54 43489 94
+FLOW 3 inf - 0.26
+MASK 68 32733 117
+FLOW 3 inf - 0.21
+MASK 82 43474 155
+FLOW 3 inf - 0.26
+MASK 96 43664 231
+FLOW 3 inf - 0.27
+MASK 110 43260 460
+FLOW 3 inf - 0.3
+DONE 34 GA_SH 123 124 8 23
+arc/logs/10020621-35.out
+START GA_SH 120 13 14
+MASK 13 43508 60
+FLOW 3 inf - 0.35
+MASK 27 43474 68
+FLOW 3 inf - 0.75
+MASK 41 43477 79
+FLOW 3 inf - 0.62
+MASK 55 43503 94
+FLOW 3 inf - 0.43
+MASK 69 45995 116
+FLOW 3 inf - 0.27
+MASK 83 42070 153
+FLOW 3 inf - 0.27
+MASK 97 37207 228
+FLOW 3 inf - 0.61
+MASK 111 44930 453
+FLOW 3 inf - 0.29
+DONE 35 GA_SH 123 124 8 31
+arc/logs/10020621-36.out
+START KS_SH 4 0 2
+DONE 36 KS_SH 91 92 0 3
+arc/logs/10020621-37.out
+START KS_SH 4 1 2
+DONE 37 KS_SH 91 92 0 3
+arc/logs/10020621-38.out
+START NE_SS 1 0 1
+DONE 38 NE_SS 28 29 0 1
+arc/logs/10020621-39.out
+START CA_CD 1 0 2
+FLOW 2 43.0 43.0 0.51
+LIFT 45 35.0
+FLOW 2 43.0 43.0 2.99
+LIFT 45 62.6
+LIFT 45 87.2
+FLOW 2 43.0 43.0 0.46
+LIFT 45 112.7
+FLOW 2 43.0 43.0 3.75
+LIFT 45 151.6
+FLOW 9 43.0 - 6.0
+FLOW 2 43.0 43.0 1.22
+LIFT 45 196.8
+FLOW 2 43.0 43.0 0.58
+LIFT 45 210.2
+FLOW 2 43.0 43.0 1.06
+LIFT 45 247.2
+FLOW 9 43.0 - 6.0
+FLOW 9 42.0 - 6.0
+FLOW 9 42.0 - 6.0
+FLOW 9 43.0 - 6.0
+FLOW 2 43.0 43.0 5.56
+LIFT 45 327.1
+FLOW 9 42.0 - 6.0
+LIFT 43 370.8
+FLOW 3 inf - 3.87
+FLOW 3 inf - 1.97
+FLOW 3 inf - 5.51
+FLOW 9 42.0 - 6.01
+FLOW 9 42.0 - 6.0
+DONE 39 CA_CD 41 43 0 482
+arc/logs/10020621-4.out
+START OH_SH 78 4 10
+MASK 4 659 60
+FLOW 3 inf - 3.81
+MASK 14 875 68
+FLOW 3 inf - 2.09
+MASK 24 663 79
+FLOW 3 inf - 12.11
+MASK 34 641 92
+FLOW 3 inf - 1.08
+MASK 44 589 115
+FLOW 3 inf - 0.0
+MASK 54 553 154
+FLOW 3 inf - 9.33
+MASK 64 575 226
+FLOW 3 inf - 1.14
+MASK 74 610 450
+FLOW 3 inf - 1.8
+DONE 4 OH_SH 64 66 8 32
+arc/logs/10020621-40.out
+START CA_CD 1 1 2
+FLOW 2 43.0 43.0 0.46
+LIFT 46 40.5
+FLOW 2 43.0 43.0 2.09
+LIFT 46 72.9
+FLOW 9 43.0 - 6.0
+FLOW 2 43.0 43.0 2.38
+LIFT 45 146.2
+FLOW 2 43.0 43.0 2.01
+LIFT 45 208.4
+FLOW 9 42.00000000000001 - 6.0
+FLOW 2 43.0 43.0 0.74
+LIFT 45 274.6
+FLOW 2 43.0 43.0 1.25
+LIFT 45 301.2
+FLOW 2 43.0 43.0 1.75
+LIFT 45 327.5
+FLOW 9 42.0 - 6.0
+FLOW 2 43.0 43.0 0.26
+LIFT 45 360.6
+LIFT 44 377.3
+FLOW 9 42.0 - 6.0
+FLOW 9 42.0 - 6.0
+FLOW 9 42.0 - 6.01
+FLOW 2 43.0 43.0 0.72
+LIFT 44 450.1
+LIFT 44 466.1
+FLOW 9 42.0 - 6.0
+DONE 40 CA_CD 41 44 0 484
+arc/logs/10020621-41.out
+START FL_CD 226 0 2
+FLOW 3 inf - 5.06
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 19.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 20.0 - 6.0
+FLOW 9 20.0 - 6.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.18
+FLOW 9 -inf - 6.02
+FLOW 3 inf - 0.0
+FLOW 3 inf - 1.43
+FLOW 3 inf - 0.07
+FLOW 9 20.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 3.3
+FLOW 3 inf - 1.08
+FLOW 9 -inf - 6.01
+FLOW 3 inf - 1.44
+FLOW 9 16.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 9 19.0 - 6.01
+FLOW 9 18.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 4.67
+FLOW 3 inf - 2.26
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.0
+FLOW 9 20.0 - 6.01
+FLOW 3 inf - 5.03
+FLOW 9 20.0 - 6.0
+FLOW 9 22.0 - 6.0
+FLOW 9 19.0 - 6.0
+FLOW 9 19.0 - 6.02
+DONE 41 FL_CD 19 23 0 481
+arc/logs/10020621-42.out
+START FL_CD 226 1 2
+FLOW 3 inf - 0.7
+FLOW 3 inf - 0.79
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 22.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 20.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.43
+FLOW 9 21.0 - 6.0
+FLOW 3 inf - 1.58
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.08
+FLOW 3 inf - 2.23
+FLOW 9 19.0 - 6.0
+FLOW 3 inf - 0.01
+FLOW 9 21.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 9 19.0 - 6.0
+FLOW 9 18.0 - 6.0
+FLOW 9 21.0 - 6.0
+FLOW 3 inf - 0.09
+FLOW 9 18.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 5.62
+FLOW 9 21.0 - 6.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.22
+FLOW 3 inf - 1.21
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 9 19.0 - 6.01
+FLOW 9 16.0 - 6.0
+FLOW 9 21.0 - 6.0
+FLOW 9 21.0 - 6.0
+FLOW 3 inf - 0.69
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.32
+FLOW 9 20.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 9 15.0 - 6.03
+DONE 42 FL_CD 19 23 0 481
+arc/logs/10020621-43.out
+START IL_CD 1 0 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.21
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.55
+FLOW 3 inf - 0.15
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.21
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.16
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+DONE 43 IL_CD 9 11 0 160
+arc/logs/10020621-44.out
+START IL_CD 1 1 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.19
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.78
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.18
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.62
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.35
+DONE 44 IL_CD 9 11 0 171
+arc/logs/10020621-45.out
+START IL_SH 1 0 2
+FLOW 3 inf - 0.38
+LIFT 90 13.1
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.56
+FLOW 3 inf - 0.17
+FLOW 3 inf - 1.25
+FLOW 3 inf - 1.34
+FLOW 3 inf - 4.96
+FLOW 9 89.0 - 6.0
+FLOW 9 89.0 - 6.0
+FLOW 3 inf - 0.37
+FLOW 3 inf - 2.99
+FLOW 9 88.00000000000003 - 6.0
+LIFT 89 137.1
+FLOW 3 inf - 0.28
+FLOW 3 inf - 1.52
+FLOW 3 inf - 0.18
+FLOW 3 inf - 1.7
+FLOW 3 inf - 1.41
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.6
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.47
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.43
+FLOW 3 inf - 5.23
+FLOW 3 inf - 2.55
+FLOW 3 inf - 1.16
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.33
+FLOW 3 inf - 0.53
+FLOW 3 inf - 0.53
+FLOW 3 inf - 0.64
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.62
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.72
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.45
+FLOW 3 inf - 1.95
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.73
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.44
+FLOW 3 inf - 0.72
+FLOW 3 inf - 0.79
+FLOW 3 inf - 0.39
+FLOW 3 inf - 0.75
+FLOW 3 inf - 1.77
+FLOW 3 inf - 0.38
+FLOW 3 inf - 1.04
+FLOW 3 inf - 0.88
+FLOW 3 inf - 2.43
+FLOW 3 inf - 0.51
+FLOW 3 inf - 0.34
+DONE 45 IL_SH 87 89 0 480
+arc/logs/10020621-46.out
+START IL_SH 1 1 2
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.61
+LIFT 90 12.2
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.62
+FLOW 3 inf - 2.52
+FLOW 3 inf - 3.42
+FLOW 3 inf - 2.49
+FLOW 9 89.0 - 6.0
+FLOW 3 inf - 3.65
+FLOW 3 inf - 1.18
+FLOW 3 inf - 0.28
+FLOW 3 inf - 2.03
+FLOW 3 inf - 1.52
+FLOW 3 inf - 0.99
+FLOW 3 inf - 1.79
+FLOW 9 89.0 - 6.0
+FLOW 3 inf - 4.53
+FLOW 3 inf - 1.7
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.69
+FLOW 3 inf - 3.88
+FLOW 3 inf - 0.44
+FLOW 3 inf - 4.1
+FLOW 3 inf - 0.13
+FLOW 3 inf - 2.5
+FLOW 3 inf - 1.57
+FLOW 9 88.00000000000209 - 6.0
+LIFT 89 269.8
+FLOW 3 inf - 0.52
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.51
+FLOW 3 inf - 0.64
+FLOW 3 inf - 0.48
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.72
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.21
+FLOW 3 inf - 0.19
+FLOW 3 inf - 0.48
+FLOW 3 inf - 0.84
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.79
+FLOW 3 inf - 0.67
+FLOW 3 inf - 0.38
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.59
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.67
+FLOW 3 inf - 0.89
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.69
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.37
+FLOW 3 inf - 1.12
+FLOW 3 inf - 0.32
+FLOW 3 inf - 1.8
+FLOW 3 inf - 0.46
+FLOW 3 inf - 2.05
+DONE 46 IL_SH 87 89 0 480
+arc/logs/10020621-47.out
+START KS_SH 4 0 2
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 1.36
+FLOW 3 inf - 4.79
+FLOW 3 inf - 1.76
+FLOW 3 inf - 1.19
+FLOW 3 inf - 5.17
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 2.18
+FLOW 3 inf - 0.67
+FLOW 3 inf - 2.6
+FLOW 3 inf - 1.13
+FLOW 9 91.00000000000001 - 6.0
+FLOW 3 inf - 0.87
+FLOW 3 inf - 3.73
+FLOW 3 inf - 3.17
+FLOW 3 inf - 1.74
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 2.67
+FLOW 3 inf - 2.59
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 1.23
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 4.57
+FLOW 3 inf - 2.52
+FLOW 3 inf - 1.8
+FLOW 3 inf - 2.62
+FLOW 3 inf - 3.06
+FLOW 3 inf - 2.07
+FLOW 3 inf - 1.71
+FLOW 3 inf - 0.77
+FLOW 3 inf - 1.86
+FLOW 3 inf - 2.14
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 2.41
+FLOW 3 inf - 2.26
+FLOW 9 91.0 - 6.0
+DONE 47 KS_SH 91 92 0 484
+arc/logs/10020621-48.out
+START KS_SH 4 1 2
+FLOW 3 inf - 1.37
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 1.14
+FLOW 3 inf - 1.47
+FLOW 3 inf - 1.45
+FLOW 3 inf - 1.06
+FLOW 3 inf - 3.54
+FLOW 3 inf - 2.07
+FLOW 3 inf - 2.26
+FLOW 3 inf - 2.84
+FLOW 3 inf - 0.68
+FLOW 3 inf - 3.65
+FLOW 3 inf - 1.5
+FLOW 3 inf - 1.08
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 1.9
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 3.74
+FLOW 3 inf - 1.58
+FLOW 3 inf - 2.04
+FLOW 3 inf - 0.77
+FLOW 3 inf - 0.54
+FLOW 9 91.0 - 6.0
+FLOW 3 inf - 0.55
+FLOW 3 inf - 1.44
+FLOW 3 inf - 3.36
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.77
+FLOW 3 inf - 1.12
+FLOW 3 inf - 2.33
+FLOW 3 inf - 1.87
+FLOW 3 inf - 2.42
+FLOW 3 inf - 0.51
+FLOW 3 inf - 1.07
+FLOW 3 inf - 1.1
+FLOW 3 inf - 1.1
+FLOW 3 inf - 0.98
+DONE 48 KS_SH 91 92 0 490
+arc/logs/10020621-49.out
+START NE_SS 1 0 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.55
+FLOW 3 inf - 0.77
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.65
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.16
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 1.34
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.55
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.19
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.44
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 9 -inf - 6.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.03
+FLOW 3 inf - 1.76
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.74
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.13
+FLOW 3 inf - 1.43
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.19
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.18
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.78
+FLOW 3 inf - 1.3
+FLOW 3 inf - 0.13
+FLOW 3 inf - 1.38
+FLOW 3 inf - 0.9
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.64
+FLOW 3 inf - 0.18
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.93
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.27
+DONE 49 NE_SS 28 29 0 480
+arc/logs/10020621-5.out
+START OH_SH 78 5 10
+MASK 5 650 60
+FLOW 3 inf - 0.0
+MASK 15 594 69
+FLOW 3 inf - 2.96
+MASK 25 616 79
+FLOW 3 inf - 1.6
+MASK 35 657 95
+FLOW 3 inf - 6.36
+MASK 45 640 117
+FLOW 3 inf - 2.54
+MASK 55 599 155
+FLOW 3 inf - 1.31
+MASK 65 579 232
+FLOW 3 inf - 2.19
+MASK 75 830 463
+FLOW 3 inf - 1.64
+DONE 5 OH_SH 64 66 8 19
+arc/logs/10020621-50.out
+START NE_SS 1 1 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.64
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.56
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.56
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.29
+FLOW 3 inf - 1.6
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.38
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.49
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.15
+FLOW 3 inf - 0.31
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.18
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.86
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.16
+FLOW 3 inf - 1.18
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.05
+FLOW 9 -310.0 - 6.0
+FLOW 3 inf - 0.15
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.09
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.27
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.67
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.05
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.06
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.16
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.45
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.39
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.04
+FLOW 9 -inf - 6.01
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.16
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.19
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.01
+FLOW 3 inf - 4.9
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.03
+FLOW 3 inf - 0.04
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.32
+FLOW 3 inf - 1.19
+FLOW 3 inf - 3.26
+DONE 50 NE_SS 28 29 0 483
+arc/logs/10020621-51.out
+START TX_SH 1 0 2
+FLOW 2 102.0 102.0 2.11
+LIFT 102 21.8
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.33
+FLOW 3 inf - 0.17
+FLOW 3 inf - 1.99
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.6
+FLOW 3 inf - 1.89
+FLOW 3 inf - 1.05
+FLOW 3 inf - 0.49
+FLOW 9 101.00000000000003 - 6.01
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.08
+FLOW 3 inf - 1.36
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.77
+FLOW 9 101.00000000000013 - 6.0
+LIFT 101 158.8
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.49
+FLOW 3 inf - 0.42
+FLOW 3 inf - 0.48
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.41
+FLOW 3 inf - 1.12
+FLOW 3 inf - 0.85
+FLOW 3 inf - 0.52
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.55
+FLOW 3 inf - 0.16
+FLOW 3 inf - 0.38
+FLOW 3 inf - 0.33
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.39
+FLOW 3 inf - 0.39
+FLOW 3 inf - 1.19
+FLOW 3 inf - 0.55
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.34
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.35
+FLOW 3 inf - 1.24
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.64
+FLOW 3 inf - 0.51
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.97
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.45
+FLOW 3 inf - 0.63
+FLOW 3 inf - 0.51
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.69
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.58
+DONE 51 TX_SH 100 101 0 480
+arc/logs/10020621-52.out
+START TX_SH 1 1 2
+FLOW 2 102.0 102.0 1.78
+LIFT 102 21.2
+FLOW 3 inf - 1.53
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.95
+FLOW 3 inf - 0.48
+FLOW 3 inf - 0.31
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.87
+FLOW 3 inf - 1.98
+FLOW 3 inf - 0.53
+FLOW 3 inf - 0.43
+FLOW 3 inf - 3.14
+FLOW 3 inf - 0.74
+FLOW 3 inf - 0.48
+FLOW 3 inf - 0.34
+LIFT 101 138.3
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.78
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.61
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.56
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.79
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.14
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.26
+FLOW 3 inf - 0.77
+FLOW 3 inf - 0.12
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.71
+FLOW 3 inf - 0.39
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.13
+FLOW 3 inf - 0.74
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.43
+FLOW 3 inf - 0.35
+FLOW 3 inf - 0.42
+FLOW 3 inf - 0.63
+FLOW 3 inf - 0.31
+FLOW 3 inf - 0.37
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.38
+FLOW 3 inf - 0.25
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.28
+FLOW 3 inf - 1.07
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.33
+FLOW 3 inf - 0.81
+FLOW 3 inf - 0.28
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.33
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.39
+FLOW 3 inf - 0.47
+FLOW 3 inf - 1.01
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.44
+DONE 52 TX_SH 100 101 0 488
+arc/logs/10020621-53.out
+START VA_SH 4 0 2
+FLOW 2 63.0 63.0 1.61
+LIFT 64 14.7
+LIFT 64 19.3
+FLOW 2 63.0 63.0 5.65
+LIFT 64 28.8
+LIFT 63 32.2
+FLOW 9 62.0 - 6.01
+FLOW 3 inf - 0.74
+FLOW 3 inf - 1.71
+FLOW 3 inf - 0.98
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.42
+FLOW 3 inf - 2.27
+FLOW 3 inf - 1.82
+FLOW 3 inf - 0.98
+FLOW 3 inf - 0.37
+FLOW 3 inf - 2.49
+LIFT 63 136.2
+FLOW 3 inf - 1.43
+FLOW 2 62.0 62.0 4.34
+FLOW 3 inf - 1.06
+FLOW 3 inf - 0.68
+FLOW 3 inf - 3.28
+FLOW 3 inf - 1.46
+FLOW 3 inf - 1.12
+FLOW 2 62.0 62.0 5.0
+LIFT 62 227.0
+DONE 53 VA_SH 62 62 0 228
+arc/logs/10020621-54.out
+START VA_SH 4 1 2
+FLOW 2 62.0 62.0 0.96
+LIFT 63 13.9
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.36
+FLOW 2 62.0 62.0 0.84
+FLOW 3 inf - 0.41
+FLOW 3 inf - 0.78
+FLOW 3 inf - 1.8
+FLOW 3 inf - 1.77
+FLOW 3 inf - 2.81
+FLOW 3 inf - 2.42
+FLOW 3 inf - 1.98
+FLOW 3 inf - 1.99
+FLOW 9 62.0 - 6.0
+FLOW 3 inf - 2.09
+FLOW 2 62.0 62.0 2.29
+FLOW 3 inf - 1.58
+FLOW 2 62.0 62.0 3.33
+LIFT 63 212.0
+LIFT 63 222.6
+FLOW 3 inf - 0.69
+FLOW 2 62.0 62.0 2.23
+FLOW 3 inf - 2.56
+FLOW 3 inf - 2.56
+FLOW 2 62.0 62.0 1.74
+FLOW 3 inf - 1.07
+FLOW 3 inf - 0.67
+FLOW 2 62.0 62.0 3.56
+FLOW 3 inf - 1.92
+FLOW 3 inf - 3.08
+FLOW 3 inf - 3.26
+FLOW 3 inf - 0.73
+FLOW 3 inf - 1.33
+FLOW 3 inf - 1.48
+FLOW 3 inf - 1.23
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.26
+FLOW 2 62.0 62.0 3.5
+LIFT 63 376.7
+FLOW 2 62.0 62.0 3.06
+FLOW 3 inf - 2.07
+LIFT 63 409.1
+FLOW 2 62.0 62.0 3.41
+FLOW 3 inf - 2.27
+FLOW 2 62.0 62.0 3.41
+FLOW 3 inf - 1.33
+FLOW 3 inf - 1.94
+FLOW 3 inf - 1.59
+DONE 54 VA_SH 62 63 0 487
+arc/logs/10020621-55.out
+START GA_SH 120 0 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.67
+FLOW 3 inf - 1.27
+FLOW 3 inf - 1.05
+FLOW 3 inf - 1.58
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 2.06
+FLOW 3 inf - 4.5
+FLOW 3 inf - 2.2
+FLOW 3 inf - 2.79
+FLOW 3 inf - 1.23
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.02
+FLOW 3 inf - 0.01
+FLOW 9 123.0 - 6.01
+FLOW 3 inf - 3.81
+FLOW 3 inf - 2.54
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 2.8
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 1.88
+FLOW 3 inf - 1.26
+FLOW 3 inf - 3.33
+FLOW 9 123.0 - 6.01
+FLOW 3 inf - 2.21
+FLOW 9 123.0 - 6.0
+FLOW 3 inf - 2.44
+FLOW 3 inf - 0.0
+FLOW 3 inf - 2.7
+DONE 55 GA_SH 123 124 0 483
+arc/logs/10020621-56.out
+START GA_SH 120 1 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.83
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.73
+FLOW 3 inf - 1.16
+FLOW 3 inf - 1.14
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 123.0 - 6.0
+FLOW 3 inf - 0.9
+FLOW 3 inf - 0.02
+FLOW 3 inf - 2.72
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.01
+FLOW 3 inf - 1.89
+FLOW 9 123.0 - 6.0
+FLOW 3 inf - 2.49
+FLOW 3 inf - 0.0
+FLOW 3 inf - 3.27
+FLOW 3 inf - 2.02
+FLOW 3 inf - 4.54
+FLOW 9 123.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.01
+FLOW 3 inf - 0.0
+FLOW 3 inf - 3.15
+FLOW 3 inf - 1.76
+FLOW 3 inf - 1.63
+FLOW 3 inf - 1.8
+FLOW 3 inf - 0.0
+FLOW 3 inf - 1.11
+FLOW 9 122.0000000000001 - 6.01
+FLOW 3 inf - 1.27
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 4.96
+FLOW 3 inf - 1.75
+DONE 56 GA_SH 123 124 0 483
+arc/logs/10020621-57.out
+START OK_SH 2 0 2
+FLOW 9 71.00000000000004 - 6.0
+FLOW 9 71.0000000000001 - 6.0
+FLOW 3 inf - 2.72
+FLOW 9 71.0 - 6.0
+FLOW 9 71.00000000000006 - 6.0
+FLOW 2 71.0 71.0 2.25
+FLOW 3 inf - 4.07
+FLOW 9 71.00000000000011 - 6.0
+FLOW 3 inf - 2.49
+FLOW 9 71.00000000000004 - 6.0
+FLOW 2 71.0 71.0 2.73
+FLOW 9 71.00000000000001 - 6.0
+FLOW 2 71.0 71.0 2.44
+FLOW 9 71.00000000000006 - 6.0
+FLOW 9 71.00000000000004 - 6.0
+FLOW 9 71.00000000000007 - 6.0
+FLOW 9 71.00000000000007 - 6.0
+FLOW 9 71.00000000000004 - 6.0
+FLOW 9 71.00000000000003 - 6.0
+FLOW 9 71.00000000000004 - 6.0
+DONE 57 OK_SH 71 72 0 484
+arc/logs/10020621-58.out
+START OK_SH 2 1 2
+FLOW 9 71.00000000000023 - 6.0
+FLOW 3 inf - 3.95
+FLOW 9 71.00000000000045 - 6.0
+FLOW 9 71.00000000000011 - 6.0
+FLOW 9 71.00000000000014 - 6.0
+FLOW 2 71.0 71.0 3.45
+FLOW 3 inf - 5.39
+FLOW 9 71.00000000000007 - 6.0
+FLOW 3 inf - 3.95
+FLOW 9 71.00000000000009 - 6.0
+FLOW 9 71.00000000000004 - 6.0
+FLOW 9 71.00000000000003 - 6.0
+FLOW 2 71.0 71.0 2.33
+FLOW 9 71.00000000000009 - 6.0
+FLOW 9 71.00000000000009 - 6.0
+FLOW 2 71.0 71.0 3.31
+FLOW 9 71.00000000000004 - 6.0
+FLOW 9 71.00000000000001 - 6.0
+FLOW 9 71.00000000000006 - 6.0
+FLOW 9 71.00000000000011 - 6.0
+FLOW 9 71.00000000000001 - 6.0
+DONE 58 OK_SH 71 72 0 483
+arc/logs/10020621-59.out
+START WI_SH 40 0 2
+FLOW 3 inf - 0.58
+FLOW 3 inf - 0.7
+FLOW 3 inf - 0.21
+FLOW 3 inf - 0.81
+FLOW 3 inf - 0.34
+FLOW 3 inf - 1.1
+FLOW 3 inf - 0.15
+FLOW 3 inf - 2.5
+FLOW 3 inf - 1.7
+FLOW 3 inf - 1.71
+FLOW 3 inf - 0.61
+FLOW 3 inf - 0.69
+FLOW 3 inf - 1.74
+FLOW 3 inf - 0.57
+FLOW 3 inf - 2.71
+FLOW 3 inf - 2.38
+FLOW 3 inf - 1.4
+FLOW 3 inf - 5.19
+FLOW 3 inf - 0.63
+FLOW 3 inf - 0.91
+FLOW 3 inf - 1.74
+FLOW 3 inf - 0.44
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.71
+FLOW 3 inf - 2.44
+FLOW 3 inf - 0.99
+FLOW 3 inf - 1.32
+FLOW 3 inf - 0.49
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.11
+FLOW 3 inf - 0.62
+FLOW 3 inf - 1.37
+FLOW 9 69.00000000000006 - 6.0
+FLOW 3 inf - 2.48
+FLOW 3 inf - 0.46
+FLOW 3 inf - 1.7
+FLOW 9 69.00000000000006 - 6.0
+FLOW 3 inf - 1.71
+FLOW 3 inf - 2.07
+FLOW 3 inf - 1.88
+FLOW 3 inf - 0.81
+FLOW 3 inf - 1.7
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.71
+FLOW 3 inf - 0.22
+FLOW 3 inf - 2.4
+FLOW 3 inf - 1.69
+FLOW 3 inf - 0.45
+FLOW 3 inf - 0.22
+FLOW 3 inf - 0.53
+FLOW 3 inf - 1.7
+FLOW 3 inf - 1.72
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.73
+FLOW 3 inf - 1.72
+DONE 59 WI_SH 69 70 0 484
+arc/logs/10020621-6.out
+START OH_SH 78 6 10
+MASK 6 701 60
+FLOW 3 inf - 12.27
+MASK 16 640 67
+FLOW 3 inf - 1.33
+MASK 26 626 78
+FLOW 3 inf - 22.71
+MASK 36 877 89
+FLOW 3 inf - 12.44
+MASK 46 600 108
+FLOW 3 inf - 1.92
+MASK 56 592 143
+FLOW 3 inf - 7.45
+MASK 66 840 211
+FLOW 3 inf - 0.83
+MASK 76 628 421
+FLOW 3 inf - 6.42
+DONE 6 OH_SH 64 66 8 66
+arc/logs/10020621-60.out
+START WI_SH 40 1 2
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.68
+FLOW 3 inf - 0.63
+FLOW 3 inf - 0.93
+FLOW 3 inf - 1.57
+FLOW 3 inf - 1.8
+FLOW 3 inf - 2.29
+FLOW 3 inf - 3.69
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.63
+FLOW 3 inf - 0.52
+FLOW 3 inf - 0.29
+FLOW 3 inf - 0.95
+FLOW 3 inf - 1.44
+FLOW 3 inf - 0.47
+FLOW 3 inf - 1.72
+FLOW 3 inf - 1.73
+FLOW 3 inf - 1.71
+FLOW 3 inf - 0.63
+FLOW 3 inf - 0.72
+FLOW 3 inf - 1.73
+FLOW 3 inf - 0.64
+FLOW 3 inf - 1.7
+FLOW 3 inf - 1.56
+FLOW 3 inf - 1.72
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.72
+FLOW 3 inf - 0.72
+FLOW 3 inf - 1.1
+FLOW 3 inf - 1.07
+FLOW 3 inf - 1.86
+FLOW 3 inf - 5.25
+FLOW 3 inf - 1.73
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.42
+FLOW 3 inf - 2.51
+FLOW 3 inf - 1.61
+FLOW 3 inf - 1.73
+FLOW 3 inf - 2.46
+FLOW 3 inf - 1.39
+FLOW 3 inf - 2.5
+FLOW 3 inf - 1.71
+FLOW 3 inf - 4.33
+FLOW 3 inf - 1.72
+FLOW 3 inf - 0.37
+FLOW 9 69.00000000000006 - 6.0
+FLOW 3 inf - 0.2
+FLOW 3 inf - 0.72
+FLOW 3 inf - 1.71
+FLOW 3 inf - 1.72
+FLOW 3 inf - 0.55
+FLOW 3 inf - 0.47
+FLOW 3 inf - 2.65
+FLOW 3 inf - 0.48
+FLOW 3 inf - 1.7
+FLOW 3 inf - 0.9
+FLOW 3 inf - 2.31
+FLOW 3 inf - 1.45
+FLOW 3 inf - 1.72
+DONE 60 WI_SH 69 70 0 486
+arc/logs/10020621-61.out
+START OH_SH 78 0 2
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 1.63
+FLOW 3 inf - 0.0
+FLOW 3 inf - 1.64
+FLOW 3 inf - 1.9
+FLOW 3 inf - 0.48
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 1.15
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 4.17
+FLOW 3 inf - 4.21
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 1.97
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 2.92
+DONE 61 OH_SH 64 66 0 486
+arc/logs/10020621-62.out
+START OH_SH 78 1 2
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.69
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 1.47
+FLOW 3 inf - 0.26
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 2.83
+FLOW 3 inf - 0.48
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 1.19
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 2.11
+FLOW 9 65.0 - 6.0
+FLOW 3 inf - 3.67
+FLOW 3 inf - 1.3
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+FLOW 9 65.0 - 6.0
+DONE 62 OH_SH 64 66 0 484
+arc/logs/10020621-63.out
+START MS_SH 1 0 2
+FLOW 3 inf - 3.08
+FLOW 3 inf - 5.15
+FLOW 9 87.00000000000001 - 6.01
+FLOW 9 87.0 - 6.0
+FLOW 9 87.00000000000006 - 6.0
+FLOW 9 87.00000000000004 - 6.0
+FLOW 9 87.0 - 6.01
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+DONE 63 MS_SH 86 88 0 489
+arc/logs/10020621-64.out
+START MS_SH 1 1 2
+FLOW 9 87.00000000000006 - 6.0
+FLOW 3 inf - 5.01
+FLOW 9 87.0000000000025 - 6.0
+FLOW 3 inf - 5.06
+FLOW 3 inf - 1.66
+FLOW 9 87.00000000000011 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.0 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+FLOW 9 87.00000000000009 - 6.0
+DONE 64 MS_SH 86 88 0 486
+arc/logs/10020621-7.out
+START OH_SH 78 7 10
+MASK 7 661 60
+FLOW 3 inf - 5.56
+MASK 17 633 68
+FLOW 3 inf - 2.78
+MASK 27 887 79
+FLOW 3 inf - 1.74
+MASK 37 675 94
+FLOW 3 inf - 30.35
+MASK 47 594 110
+FLOW 3 inf - 0.57
+MASK 57 583 146
+FLOW 3 inf - 0.0
+MASK 67 559 219
+FLOW 3 inf - 1.91
+MASK 77 581 437
+FLOW 3 inf - 0.49
+DONE 7 OH_SH 64 66 8 44
+arc/logs/10020621-8.out
+START OH_SH 78 8 10
+MASK 8 655 69
+FLOW 3 inf - 1.46
+MASK 18 624 80
+FLOW 3 inf - 0.0
+MASK 28 606 96
+FLOW 3 inf - 2.8
+MASK 38 628 119
+FLOW 3 inf - 1.13
+MASK 48 610 158
+FLOW 3 inf - 2.13
+MASK 58 634 236
+FLOW 3 inf - 3.07
+MASK 68 605 469
+FLOW 3 inf - 0.51
+DONE 8 OH_SH 64 66 7 12
+arc/logs/10020621-9.out
+START OH_SH 78 9 10
+MASK 9 671 69
+FLOW 3 inf - 12.1
+MASK 19 675 78
+FLOW 3 inf - 4.68
+MASK 29 652 93
+FLOW 3 inf - 1.23
+MASK 39 579 115
+FLOW 3 inf - 3.19
+MASK 49 830 153
+FLOW 3 inf - 2.0
+MASK 59 594 228
+FLOW 3 inf - 6.79
+MASK 69 598 449
+FLOW 3 inf - 1.44
+DONE 9 OH_SH 64 66 7 32
+pool/0.log
+MODEL CA_CD 0 5 3 52 6151
+FLOW 9 39.000000000609084 - 12.0
+RES 41 44
+MODEL IL_CD 0 10 1 22 2351
+FLOW 2 9.0 9.0 0.16
+RES 9 11
+MODEL NE_SS 0 10 3 63 17971
+FLOW 3 inf - 2.75
+RES 29 29
+proof/12.log
+FLOW 3 inf - 23.78
+FLOW 2 71.0 71.0 8.57
+FLOW 3 inf - 50.9
+DONE OK_SH 71 72 83.38
+proof/16.log
+FLOW 3 inf - 0.2
+DONE WV_SH 78 78 0.21
+proof/3.log
+FLOW 3 inf - 0.6
+FLOW 3 inf - 0.59
+FLOW 3 inf - 0.65
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.11
+FLOW 3 inf - 1.28
+FLOW 3 inf - 0.0
+FLOW 3 inf - 0.49
+FLOW 3 inf - 0.54
+FLOW 3 inf - 0.73
+DONE IA_SH 64 64 5.47
+proof/7.log
+FLOW 3 inf - 0.13
+FLOW 3 inf - 1.22
+FLOW 3 inf - 3.42
+FLOW 3 inf - 0.59
+FLOW 3 inf - 0.49
+DONE MN_SH 101 101 5.93
+proof/8.log
+FLOW 3 inf - 2.73
+FLOW 3 inf - 0.26
+FLOW 3 inf - 3.02
+FLOW 3 inf - 1.56
+FLOW 3 inf - 0.36
+FLOW 3 inf - 0.0
+DONE MO_SH 117 117 8.07
+proof/9.log
+FLOW 9 87.00000000000024 - 90.0
+DONE MS_SH 87 88 90.06
+tight/12.log
+FLOW 3 inf - 5.51
+FLOW 3 inf - 22.87
+tight/15.log
+FLOW 3 inf - 2.44
+FLOW 3 inf - 0.08
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.24
+FLOW 3 inf - 0.8
+FLOW 3 inf - 0.76
+FLOW 3 inf - 0.27
+FLOW 3 inf - 0.17
+FLOW 3 inf - 1.27
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.32
+FLOW 3 inf - 0.33
+FLOW 3 inf - 2.92
+FLOW 3 inf - 0.85
+FLOW 3 inf - 0.33
+FLOW 3 inf - 0.57
+FLOW 3 inf - 0.66
+FLOW 3 inf - 0.07
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.1
+FLOW 3 inf - 0.53
+FLOW 3 inf - 0.46
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.16
+FLOW 3 inf - 0.75
+FLOW 3 inf - 0.18
+FLOW 3 inf - 0.3
+FLOW 3 inf - 0.19
+FLOW 3 inf - 0.86
+FLOW 3 inf - 0.79
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.21
+FLOW 3 inf - 0.4
+FLOW 3 inf - 0.11
+FLOW 3 inf - 0.23
+FLOW 3 inf - 0.15
+FLOW 3 inf - 0.69
+FLOW 3 inf - 0.59
+FLOW 3 inf - 0.17
+FLOW 3 inf - 0.15
+tight/5.log
+FLOW 3 inf - 59.12
+tight/9.log
+FLOW 3 inf - 74.54
+tight/ga100.log
+FLOW 3 inf - 61.03
+tight/ga101.log
+FLOW 3 inf - 54.87
+tight/ga23.log
+FLOW 3 inf - 84.53
+tight/ga24.log
+FLOW 3 inf - 68.88
+tight/ga42.log
+FLOW 3 inf - 68.77
+tight/ga71.log
+FLOW 3 inf - 38.56

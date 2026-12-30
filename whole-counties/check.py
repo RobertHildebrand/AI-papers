@@ -35,17 +35,31 @@ with zipfile.ZipFile('data/Plans.zip') as z:
   raw=lzma.decompress(z.read(x['case']+'.xz'))
   assert hashlib.sha256(raw).hexdigest()==x['sha256']
 assert sum(x['arc']==x['arc_lb'] for x in r)==79
-assert sum(x['upper']==x['lower'] for x in r)==123
-assert sum(x['upper']==x['unrestricted'] for x in r)==109
-assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5229,5261,32]
+assert sum(x['upper']==x['lower'] for x in r)==136
+assert sum(x['upper']==x['unrestricted'] for x in r)==110
+assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5245, 5253, 8]
 prior={a['case']:a for a in csv.DictReader(Path('deep/Results.csv').open())}
 new=read('Followup')
 assert len(new)==52 and {a['case'] for a in new}=={k for k,x in prior.items() if int(x['gap'])}
 assert aggregate(new,'closed')==35
 assert aggregate(new,'old_ub')-aggregate(new,'old_lb')==182
+middle={a['case']:a for a in csv.DictReader(Path('tree/Results.csv').open())}
+final=cases
+cases=middle
 for a in new:
  k=a['case']
  assert (a['old_lb'],a['old_ub'])==(prior[k]['lower'],prior[k]['upper'])
+ assert (a['lower'],a['upper'])==(cases[k]['lower'],cases[k]['upper'])
+ assert int(a['old_lb'])<=int(a['lower'])<=int(a['upper'])<=int(a['old_ub'])
+ assert int(a['closed'])==(a['lower']==a['upper'])
+cases=final
+wave=read('Tree')
+assert len(wave)==17 and aggregate(wave,'closed')==13
+assert {a['case'] for a in wave}=={k for k,x in middle.items() if int(x['gap'])}
+assert aggregate(wave,'old_ub')-aggregate(wave,'old_lb')==32
+for a in wave:
+ k=a['case']
+ assert (a['old_lb'],a['old_ub'])==(middle[k]['lower'],middle[k]['upper'])
  assert (a['lower'],a['upper'])==(cases[k]['lower'],cases[k]['upper'])
  assert int(a['old_lb'])<=int(a['lower'])<=int(a['upper'])<=int(a['old_ub'])
  assert int(a['closed'])==(a['lower']==a['upper'])

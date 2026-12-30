@@ -195,6 +195,8 @@ Write $B$ for the strongest available lower bound and $A$ for the smallest verif
 \clearpage
 \input{fragments}
 \clearpage
+\input{centroid}
+\clearpage
 \section{Results with the first optimum fixed}
 The secondary ARC array reached matching bounds in 79 cases. In 76 the best primary incumbent already met the transferred lower bound. Pair search closed Massachusetts Congress, New Hampshire Senate and Wyoming Senate. Across 60 improved cases the search saved 718 splits. The separate support calculations and block constructions then closed nine more cases and saved another 15 splits. The longer runs closed 35 of the next 52 cases and saved 131 more splits.
 
@@ -203,21 +205,21 @@ The secondary ARC array reached matching bounds in 79 cases. In 76 the best prim
 \toprule
 Chamber & Cases & Exact & $\sum E_0$ & Start & Pair & $\sum B$ & $\sum A$\\
 \midrule
-Congress &43&40&181&237&202&184&193\\
-State senate &49&48&1,143&1,270&1,183&1,148&1,149\\
-State house &48&35&3,882&4,618&4,022&3,897&3,919\\
+Congress &43&41&181&237&202&185&191\\
+State senate &49&49&1,143&1,270&1,183&1,149&1,149\\
+State house &48&46&3,882&4,618&4,022&3,911&3,913\\
 \midrule
-Total &140&123&5,206&6,125&5,407&5,229&5,261\\
+Total &140&136&5,206&6,125&5,407&5,245&5,253\\
 \bottomrule
 \end{tabular}
 \end{center}
-Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. Across the suite, 123 cases are exact and the sum of interval widths fell from 182 to 32 in the longer runs.
+Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Across the suite, 136 cases are exact. The sum of interval widths fell from 182 to 32 and then to 8.
 
 \paragraph{What the priority costs.}
-In 109 cases a single plan attains both optima. In 14 more we know the exact positive cost. Arizona's two chambers and Maryland Congress have the enumerations in Table~\ref{tab:three}. In New York Senate the 21,346-column support model gives 44, one above the unrestricted 43. Michigan House and Tennessee House each require three additional splits. Iowa House is unresolved even though its penalty is positive. Its unrestricted score is 62, and requiring 77 whole counties puts the score in $[63,64]$. The combined excess over $E_0$ lies between 23 and 55.
+In 110 cases a single plan attains both optima. In 26 more we know the exact positive cost. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ lies between 39 and 47.
 
 \paragraph{Three ways a gap can change.}
-Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
+Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The best initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
 
 \paragraph{Florida.}
 Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The cost of the priority remains between zero and four.
@@ -226,6 +228,7 @@ Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, th
 Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. The maps are computational benchmarks. They do not implement all legal requirements or identify maps for adoption.
 \clearpage
 \section{Replication and limitations}
+\begingroup\small
 \paragraph{Inputs.}
 The suite contains 43 congressional, 49 state senate and 48 state house cases. Hawaii is absent. Across states there are 3,137 counties or equivalents and 8,112,224 Census blocks. We use 2020 Census PL 94-171 populations, the benchmark's integer population windows, rook adjacency from the Redistricting Data Hub, and supplemental links from the published connector notebooks \cite{links}. We symmetrize edges and include zero-population units. Every split count is a count of district incidences. The 140 cases share 49 graphs. On a graph with different island connections, both a construction and a bound may change.
 
@@ -238,8 +241,11 @@ We screened the open cases for a forced divided set and a manageable support enu
 \paragraph{Longer runs.}
 ARC array 10019912 targeted the 52 open cases with a nominal 360 seconds each, including input loading. A final call can run past this budget. The support solver uses zero relative gap and feasibility and integrality tolerances of $10^{-8}$. We subtract $10^{-4}$ before rounding a finite lower bound up to an integer. Twenty cases closed in that array. Three tasks stopped on a nonfinite solver bound. We reran those locally with a finite-value check. We also ran selected cluster searches and support tests locally, with details in the companion files. We use the best checked endpoints across runs. These totals do not measure a single timed algorithm.
 
+\paragraph{Tree experiments.}
+ARC array 10020621 used 39 tasks for bounds and 26 for construction, with a nominal 480 seconds per task. We supplemented these with local solves, including six Georgia House branches that hit time limits on ARC. We take the minimum bound over all surviving divided sets. If a set lacks a new bound, its earlier bound remains in force. We use contractions based on the incumbent only for construction. The final comparison is cumulative.
+
 \paragraph{Evidence.}
-We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. We re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. We also rely on the published maximum cluster counts. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
+We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. In the earlier 52-case follow-up we re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. We also rely on the published maximum cluster counts. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
 
 \smallskip
 \noindent This analysis was conducted using data from the Redistricting Data Hub.
@@ -248,6 +254,7 @@ This data was generated using data from the Redistricting Data Hub.
 \smallskip
 \noindent\textbf{Disclosure.} Robert Hildebrand directed the study. OpenAI Codex developed the implementations, conducted the computations and drafted this manuscript. Independent review is pending.
 \clearpage
+\endgroup
 \section*{References and data sources}
 \renewcommand{\refname}{}
 \vspace{-2em}
@@ -271,13 +278,37 @@ The appendix lists every unresolved case and all exact positive penalties. Its i
 \clearpage
 \appendix
 \section{Open secondary optima}
-For each case we report the maximum whole count $W$, unrestricted split minimum $E_0$ and interval $[B,A]$ for $\lex$. CD denotes Congress, SS the state senate and SH the state house. The columns are read top to bottom.
+For each case we report the maximum whole count $W$, unrestricted split minimum $E_0$ and interval $[B,A]$ for $\lex$. CD denotes Congress, SS the state senate and SH the state house.
 \input{open}
 \subsection*{Exact positive penalties}
 Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance. Cases with positive lower bounds on the penalty but unresolved optima remain in the first table.
 \begin{center}\small\begin{tabular}{rl}\toprule Extra splits & Cases \\ \midrule
-1 & AZ SH, AZ SS, LA SH, MD CD, NM SS, NY SS, OK SS, WI SS\\
-2 & AR SH, IN SH, NJ CD, PA SH\\
+1 & AZ SH, AZ SS, GA SH, IL CD, LA SH, MD CD, MN SH\\
+ & MO SH, NE SS, NM SS, NY SS, OK SH, OK SS, WI SH\\
+ & WI SS\\
+2 & AR SH, IA SH, IL SH, IN SH, MS SH, NJ CD, OH SH\\
+ & PA SH, WV SH\\
 3 & MI SH, TN SH\\
+\bottomrule\end{tabular}\end{center}
+\subsection*{The last seventeen cases}
+The table shows the intervals before and after the tree experiments. Equal endpoints mean that a checked block assignment meets the bound. A bound gain increases the lower endpoint. A saving reduces the upper endpoint.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule Case & Previous interval & Bound gain & Splits saved & Final interval \\ \midrule
+CA CD & [41,44] & 0 & 1 & [41,43]\\
+FL CD & [19,23] & 0 & 0 & [19,23]\\
+GA SH & [123,124] & 1 & 0 & [124,124]\\
+IA SH & [63,64] & 1 & 0 & [64,64]\\
+IL CD & [9,11] & 1 & 1 & [10,10]\\
+IL SH & [87,91] & 2 & 2 & [89,89]\\
+KS SH & [91,92] & 0 & 0 & [91,92]\\
+MN SH & [100,101] & 1 & 0 & [101,101]\\
+MO SH & [116,117] & 1 & 0 & [117,117]\\
+MS SH & [86,88] & 2 & 0 & [88,88]\\
+NE SS & [28,29] & 1 & 0 & [29,29]\\
+OH SH & [64,66] & 2 & 0 & [66,66]\\
+OK SH & [71,72] & 1 & 0 & [72,72]\\
+TX SH & [100,103] & 0 & 2 & [100,101]\\
+VA SH & [62,64] & 0 & 2 & [62,62]\\
+WI SH & [69,70] & 1 & 0 & [70,70]\\
+WV SH & [76,78] & 2 & 0 & [78,78]\\
 \bottomrule\end{tabular}\end{center}
 \end{document}

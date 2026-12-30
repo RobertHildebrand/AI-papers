@@ -1,0 +1,18 @@
+case,old_lb,old_ub,lower,upper,closed,plan,sets,bound
+CA_CD,41,44,41,43,0,ARC 39,1,prior
+FL_CD,19,23,19,23,0,prior,226,prior
+GA_SH,123,124,124,124,1,prior,120,ARC + tight
+IA_SH,63,64,64,64,1,prior,10,local
+IL_CD,9,11,10,10,1,Illinois region,1,integer
+IL_SH,87,91,89,89,1,ARC 46,1,ARC
+KS_SH,91,92,91,92,0,prior,4,prior
+MN_SH,100,101,101,101,1,prior,5,local
+MO_SH,116,117,117,117,1,prior,4,local
+MS_SH,86,88,88,88,1,prior,1,ARC
+NE_SS,28,29,29,29,1,prior,1,pool
+OH_SH,64,66,66,66,1,prior,78,ARC
+OK_SH,71,72,72,72,1,prior,2,ARC + tight
+TX_SH,100,103,100,101,0,ARC 51,1,prior
+VA_SH,62,64,62,62,1,ARC 53,4,prior
+WI_SH,69,70,70,70,1,prior,40,ARC
+WV_SH,76,78,78,78,1,prior,1,local

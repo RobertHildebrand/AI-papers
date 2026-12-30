@@ -26,7 +26,7 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
-- [Keeping counties whole and minimizing the remaining splits](whole-counties/main.pdf) ([LaTeX](whole-counties/main.tex), [code and results](whole-counties/), [citation](whole-counties/citation.bib)). Robert Hildebrand · OpenAI Codex. **AI-generated working draft, pending independent review.** An exact comparison of two county objectives in 123 of 140 cases, with bounds for the remaining 17 and a randomized computational study of the whole-county solver.
+- [Keeping counties whole and minimizing the remaining splits](whole-counties/main.pdf) ([LaTeX](whole-counties/main.tex), [code and results](whole-counties/), [citation](whole-counties/citation.bib)). Robert Hildebrand · OpenAI Codex. **AI-generated working draft, pending independent review.** An exact comparison of two county objectives in 136 of 140 cases, with bounds for the remaining 4 and a randomized computational study of the whole-county solver.
 
 - [Critical regions on restricted parameter domains](restricted-domains/main.pdf) ([Video](https://roberthildebrand.github.io/AI-papers/restricted-domains/video.html), [LaTeX](restricted-domains/main.tex), [Lean and experiments](restricted-domains/), [BibTeX](restricted-domains/citation.bib)). Robert Hildebrand · OpenAI Codex. Ordering two parameters changes the growth rate of the maximum number of critical regions even when their individual ranges stay fixed. The draft gives matching bounds for fixed rational polyhedral domains, with partial Lean verification. AI-generated working draft, pending independent review.
 
