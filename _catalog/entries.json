@@ -7,8 +7,16 @@
     "summary": "How much information must a counting algorithm retain? A chain of n elements requires 2ⁿ⁻¹ supported formulas for all upper bounds. For a single count, a much smaller summary can suffice. On 1,000 synthetic problems, forests and subtotals accounted for all 95 additional answers from CarryCount a17 over a16.",
     "links": [
       [
+        "carrycount/methodology/",
+        "Interactive website"
+      ],
+      [
+        "carrycount/methodology/CarryCount-Methodology-Owl.pdf",
+        "Full book · 361 pages"
+      ],
+      [
         "carrycount/main.pdf",
-        "PDF"
+        "Monograph PDF"
       ],
       [
         "carrycount/owl.html",
@@ -16,7 +24,7 @@
       ],
       [
         "carrycount/main.tex",
-        "LaTeX"
+        "Monograph LaTeX"
       ],
       [
         "https://github.com/RobertHildebrand/CarryCount",
