@@ -2,7 +2,7 @@
 
 Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independent review.
 
-[Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
+[Interactive atlas](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/) · [Map images, assignments and statistics](atlas/) · [Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
 
 A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 111 common optima, 26 exact positive penalties and 3 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 

@@ -1,0 +1,39 @@
+\section{Reading the block assignments}
+\begin{center}
+\includegraphics[width=.88\linewidth]{collin.pdf}
+\end{center}
+\noindent\textbf{How Texas saved a split.} Each panel colors the districts meeting Collin County. Other districts are gray. The heavy outlines mark Collin and Grayson. The left panel shows the 101-split plan and the right panel the 100-split plan. Colors distinguish districts within each panel. They do not identify the same district across panels.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{intervals.pdf}
+\end{center}
+\noindent\textbf{What remains open.} The Florida plan on the left attains 57 whole counties with 23 splits. White lines mark district boundaries and dark lines mark counties. The plot measures the cost of maximizing the whole count relative to the unrestricted minimum. Labels report total splits. The filled endpoint is attained by a checked plan.
+
+\smallskip
+\noindent The \href{https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/}{interactive atlas} covers all 140 plans. Select a district to see the population it takes from each county. The tables count even intersections that contain only unpopulated blocks. Maps use 2020 Census TIGER/Line geometry including water, with simplified outlines in the interactive view. The assignment files preserve every block.
+\clearpage
+\section{Progress across the experiments}
+\begin{center}
+\includegraphics[width=.98\linewidth]{progress.pdf}
+\end{center}
+\noindent\textbf{Cumulative results.} The initial stage includes the first nine local improvements after the paired search. The right plot sums interval widths across chambers. It measures the largest further reduction in total splits compatible with our bounds. The experiments used different time budgets.
+
+\paragraph{Reconstructing a plan.}
+The state archives contain 8,112,224 distinct block identifiers. Join the 15-character identifier to the 2020 tabulation blocks, preserving leading zeros. Group polygons by the chosen chamber's district number. Public CSV numbers start at one. Subtracting one and encoding in increasing block order recovers the binary labels for all 140 plans byte for byte.
+
+\paragraph{What can be checked from the tables?}
+The atlas records 7,390 districts, 9,129 county--chamber pairs and 14,381 nonempty county--district intersections. For example, subtracting the second count from the third gives 5,252 splits. Counting county--chamber pairs with exactly one intersection gives the number kept whole. These checks require no optimizer. Connectivity requires the adjacency graph.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Open case & Blocks & Zero population & District minimum & Maximum\\
+\midrule
+California CD &519,723&142,132&756,558&764,114\\
+Florida CD &390,066&100,414&765,527&773,005\\
+Kansas SH &172,529&63,380&22,328&24,661\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The middle count is the number of blocks with zero residents. Retaining them matters for connectivity and county contacts. A visual inspection alone cannot establish either property.
+\clearpage

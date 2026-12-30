@@ -1,0 +1,24 @@
+\section{Testing the remaining intervals}
+A tree solution can send population across an edge even when the individual fragments cannot carry it. We test the following refinements on the remaining cases. The cuts are necessary conditions. A solution of the relaxation may still fail to give a districting plan.
+
+\paragraph{Capacity at the two ends of an edge.}
+Let $w_F$ denote the whole population of fragment $F$ and $M=\lfloor U/2\rfloor$. Write $\mathcal F_a$ for the fragments anchored at $a$ and $z_+=\max(0,z)$. For each directed edge $ab$ and $0\le h\le M$, impose
+\begin{align*}
+ f_{ab}&\ge h y_{ab}-\sum_{F\in\mathcal F_a}(h-w_F)_+x_F,\\
+ f_{ab}&\le h y_{ab}+\sum_{F\in\mathcal F_b}(\min\{M,U-w_F\}-h)_+x_F.
+\end{align*}
+Each child subtree carries at least its fragment's whole population. At the parent it leaves room for the parent's whole population. For fixed $a,b$ each edge occurrence uses a distinct occurrence at each end. Charging the shortfall or excess to all available occurrences therefore gives the two inequalities.
+
+If $a,b$ are nonadjacent, at least one endpoint must witness the edge. Choose thresholds $h,k\in[0,M]$. Count a child fragment if its weight is at most $h$ when it witnesses the edge, or at most $k$ otherwise. Count a parent fragment if its residual capacity $U-w_F$ exceeds $\min(h,k)$ when it witnesses the edge, or exceeds $h$ otherwise. The combined count bounds $y_{ab}$ from above. Indeed, a child that fails its test forces sufficient residual capacity at the parent. If that child is not a witness, the parent must be one.
+
+\paragraph{Forced whole counties.}
+For an anchor set $A$, let $J(A)$ consist of whole counties whose every covering option is anchored in $A$, excluding any county with a pure option. Then
+\[
+ \sum_{a\in A} d_a-\sum_{a,b\in A}y_{ab}
+ \ \ge\ \left\lceil\frac{\sum_{a\in A}p_a+\sum_{j\in J(A)}p_j}{U}\right\rceil.
+\]
+In each district the tree induced on $A$ is a forest. Its vertex count minus its edge count is at least one when it is nonempty. Those districts must accommodate all population in the numerator. We tested connected sets of up to four anchors.
+
+\paragraph{Local tests.}
+For Kansas House both regional contractions admitted a relaxed solution at 91 for each of four divided sets. In California the first test reached 300 seconds and the coarser one admitted a relaxed solution below the known bound. In Florida we also grouped full supports by their set of anchors, summing the population intervals within each group. This reduces the number of flow variables. The 360-second test on choice 212 did not decide feasibility at 19. Partitioning this test by the three possible supports of Brevard County gave three further time limits of 480 seconds each. The restricted searches in California and Kansas likewise left the verified plans unchanged.
+\clearpage

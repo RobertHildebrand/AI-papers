@@ -19,3 +19,20 @@ Run from a copy with NetworkX, gurobipy and the compiled kernel. Use `python3 pr
 The Slurm scripts assume the Virginia Tech environment and private inputs in the parent directory. Use a clean working copy. The checksum manifest covers the files uploaded for the array. The published table is cumulative across experiments.
 
 Array 10022695 finished all 40 tasks. The 16 construction workers used nominal 460-second budgets and found no improvement. The 24 bound workers used 390 or 410 solver seconds each at most. Of the 226 candidates, 216 have lower bound 23, one has 22, six have 21, two have 20 and one has 19. Index 212 has optional divided counties 12071, 12103 and 12131. Its full support solve timed out. An additional local cutoff test at 19 also timed out after 220 solver seconds. The earlier valid lower bound remains in force.
+
+## Capacity inequalities and support aggregation
+
+These follow-up tests ran locally using Gurobi 12.0.3. Run in this directory after compiling the kernel. The code loads the previous snapshot to keep indices stable. Only the first three open rows are tested. Use the following commands in Bash.
+
+    python3 enhanced.py 1 212 300
+    python3 enhanced.py 0 0 300
+    python3 vary.py 0 0
+    for j in 0 1 2 3; do python3 enhanced.py 2 "$j" 300; python3 vary.py 2 "$j"; done
+    python3 hall.py
+    for j in 0 1 2; do python3 branch.py "$j"; done
+
+The first two methods add threshold and forced-coverage inequalities on the contracted tree model. The Florida tree model still allows 19. Both contractions allow 91 in each Kansas branch. The California tests time out or admit a relaxed objective below the previous certified bound. A weaker objective cannot replace that bound. The Hall-type population model pools the residual capacity of districts that touch the same set of anchors. The last three tests fix each possible support containing county index 4. A line reporting BOUND 19 is the earlier floor unless infeasibility at 19 was established. Neither timeout nor a relaxed solution establishes a block optimum.
+
+The additional construction runs used `python3 seek.py i 867 300` for i equal to 0 and 2 with private graph inputs. They used the grouped formulation on restricted neighborhoods. The outer clock is checked between calls. No improvement was found.
+
+The three Florida branch runs all timed out after 480 seconds each without a feasible relaxation or an infeasibility proof. All four Florida support tests leave 19 as the lower bound. See transfer.tex in the parent directory for the proof of the inequalities. The staged, historical branch tables retain their original scope.
