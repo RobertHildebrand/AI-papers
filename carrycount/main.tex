@@ -3238,6 +3238,96 @@ The last step in the Lean replay regenerates the arithmetic checks from the two 
 
 \paragraph{Birkhoff computations.}
 Run \texttt{python3 audit.py} from \texttt{birkhoff/} for the diagonal and prefix arithmetic. The separate \texttt{checkseries.py} compares the compiled results with direct joins. The files \texttt{kernel/all.log} and \texttt{kernel/center.log} record the two enumerations. Their agreement tests implementation choices within a shared formula. These computational records have not been formally verified.
+\chapter{When structure makes counting practical}
+\label{ch:owl}
+On Virginia Tech's Owl cluster, CarryCount a17 returned complete answers for 799 of 1,000 synthetic models. The earlier a16 returned 704 and ISL returned 549. Every model answered by either comparator was also answered by a17. Two families account for the entire gain over a16. Subtotal constraints added 81 answers and forests added 14.
+
+\section{What can the counter forget?}
+Consider four variables in $\{0,1,2\}$ with $1\le x_1+x_2\le 3$,
+$1\le x_3+x_4\le 3$ and $\sum_i x_i=4$. For either pair the possible
+subtotals $1,2,3$ have multiplicities $2,3,2$. Once the first pair is
+chosen, the second pair needs only the remaining sum. Thus the answer is
+\[
+ [z^4](2z+3z^2+2z^3)^2=2\cdot 2+3\cdot 3+2\cdot 2=17.
+\]
+The same calculation works for many pairs by multiplying their polynomials.
+It would fail if a later test singled out $x_1$ and the counter had already
+discarded its value.
+
+A forest has a different boundary. Delete an edge of a tree of order
+constraints. Given the value $t$ at the parent, the child subtree contributes
+the sum of its counts over values allowed by that edge. For $x_c\le t$,
+the message is $\sum_{s=0}^t F_c(s)$, where $F_c(s)$ counts the subtree with
+child value $s$. Reverse the inequality and the sum runs from $t$ to the cap.
+Sibling subtrees multiply because the parent value separates them.
+The observed gains are consistent with these small summaries. The comparison
+changes the entire software version, so it cannot assign a causal effect to
+one implementation choice.
+
+\section{Independent checks}
+We checked the subtotal counts by extracting coefficients using exact
+integer arithmetic. For each forest on $n$ vertices we evaluated the order
+polynomial on domain sizes $0,\ldots,n$ and used finite differences to
+evaluate it at the requested size. Both checks used the original matrices
+and separate code. They agreed with a17 on all 200 models, including the
+95 additional answers. ISL agreed on 549 models, two of them among those
+200. Thus $549+200-2=747$ answers have a separate check. The remaining 52
+have only agreement between versions that share code.
+
+\clearpage
+\section{Coverage and time on the Broad panel}
+Each row covers 100 models. Each solver had 600 seconds per model, including
+all queries in a batch. Times include launch, parsing, construction, solving
+and result transfer. We recorded one trial per solver and model.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & a17 & a16 & ISL & Unsolved & Median $t_{16}/t_{17}$\\
+\midrule
+Subtotal &100&19&1&0&821.31\\
+Forest &100&86&1&0&253.33\\
+\midrule
+Shifts &100&100&100&0&1.27\\
+Budgets &100&100&100&0&1.10\\
+Assignment &100&100&100&0&0.57\\
+Clauses &100&100&100&0&0.96\\
+Projection &100&100&100&0&0.94\\
+\midrule
+Random integer programs &54&54&37&46&0.99\\
+Birkhoff &33&33&5&67&1.01\\
+Transportation &12&12&5&88&0.99\\
+\midrule
+All models &799&704&549&201&1.013\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three columns count answers. The median uses only matching
+complete answers from both versions. A ratio above one favors a17.
+The subtotal ratio covers just 19 pairs and the forest ratio covers 86.
+Across all 704 pairs the typical difference is small. On assignments a16
+took about 57\% of a17's time at the median. Shifts and budgets compare a
+batch interface with sequential queries. Projection uses a separate
+wrapper to count distinct partial assignments.
+
+\paragraph{Where the methods stop.}
+A transportation table can require a vector of remaining column totals.
+Many such vectors may survive even when the table looks regular. All 66
+state limits per CarryCount version occurred on transportation models.
+The other stops were timeouts, with 135 for a17, 230 for a16 and 451 for
+ISL. No calls were missing and no returned counts conflicted. A single
+Birkhoff count says nothing by itself about the cost of recovering an
+entire Ehrhart polynomial.
+
+\paragraph{A separate replication.}
+At profit floors $1128,1129,1136,1112,1122$ for GAP8 instances 1 through 5,
+both versions reproduced the respective reference counts $62{,}407$,
+$3{,}263$, $15{,}446$, $105{,}253$ and $4{,}475$. Each took under 16 seconds
+per instance. ISL reached the 1,800-second limit on all five. These five
+queries do not test lower profit floors or replicate comparisons with
+commercial solution pools. See the
+\href{https://roberthildebrand.github.io/AI-papers/carrycount/owl.html}{Owl study and data}
+for individual timings and verification details.
 \cleardoublepage
 \phantomsection\addcontentsline{toc}{chapter}{Bibliography}
 \begin{thebibliography}{99}

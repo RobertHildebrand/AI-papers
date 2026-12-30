@@ -4,11 +4,15 @@
     "topic": "Integer programming",
     "title": "CarryCount: Representation and exact integer point counting",
     "credit": "AI-generated working draft, pending independent review · December 2026",
-    "summary": "How much information must a counting algorithm retain? A chain of n elements requires 2ⁿ⁻¹ supported formulas to describe all upper bounds. A single count can be much cheaper. The monograph develops the distinction for order polytopes, contingency tables and near-optimal airline schedules.",
+    "summary": "How much information must a counting algorithm retain? A chain of n elements requires 2ⁿ⁻¹ supported formulas for all upper bounds. For a single count, a much smaller summary can suffice. On 1,000 synthetic problems, forests and subtotals accounted for all 95 additional answers from CarryCount a17 over a16.",
     "links": [
       [
         "carrycount/main.pdf",
         "PDF"
+      ],
+      [
+        "carrycount/owl.html",
+        "Owl results"
       ],
       [
         "carrycount/main.tex",
