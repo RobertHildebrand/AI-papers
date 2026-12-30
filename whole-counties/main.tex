@@ -199,6 +199,7 @@ Write $B$ for the strongest available lower bound and $A$ for the smallest verif
 \clearpage
 \input{four}
 \input{transfer}
+\input{regions}
 \section{Results with the first optimum fixed}
 The secondary ARC array reached matching bounds in 79 cases. In 76 the best primary incumbent already met the transferred lower bound. Pair search closed Massachusetts Congress, New Hampshire Senate and Wyoming Senate. Across 60 improved cases the search saved 718 splits. The separate support calculations and block constructions then closed nine more cases and saved another 15 splits. The longer runs closed 35 of the next 52 cases and saved 131 more splits.
 
@@ -207,24 +208,24 @@ The secondary ARC array reached matching bounds in 79 cases. In 76 the best prim
 \toprule
 Chamber & Cases & Exact & $\sum E_0$ & Start & Pair & $\sum B$ & $\sum A$\\
 \midrule
-Congress &43&41&181&237&202&185&191\\
+Congress &43&42&181&237&202&189&190\\
 State senate &49&49&1,143&1,270&1,183&1,149&1,149\\
 State house &48&47&3,882&4,618&4,022&3,911&3,912\\
 \midrule
-Total &140&137&5,206&6,125&5,407&5,245&5,252\\
+Total &140&138&5,206&6,125&5,407&5,249&5,251\\
 \bottomrule
 \end{tabular}
 \end{center}
-Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Texas House brings the total to 137 exact cases. The sum of interval widths fell from 182 to 32, then to 8 and finally to 7.
+Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Texas House and California Congress bring the total to 138. The sum of interval widths fell from 182 to 32, then to 8, 7 and finally 2.
 
 \paragraph{What the priority costs.}
-In 111 cases a single plan attains both optima. In 26 more we know the exact positive cost. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ lies between 39 and 46.
+In 111 cases a single plan attains both optima. In 27 more we know the exact positive cost. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ lies between 43 and 45.
 
 \paragraph{Three ways a gap can change.}
 Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The best initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
 
 \paragraph{Florida.}
-Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The cost of the priority remains between zero and four.
+Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The cost of the priority remains between three and four.
 
 \paragraph{Scope.}
 Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. The maps are computational benchmarks. They do not implement all legal requirements or identify maps for adoption.
@@ -286,7 +287,7 @@ For each case we report the maximum whole count $W$, unrestricted split minimum 
 \subsection*{Exact positive penalties}
 Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance. Cases with positive lower bounds on the penalty but unresolved optima remain in the first table.
 \begin{center}\small\begin{tabular}{rl}\toprule Extra splits & Cases \\ \midrule
-1 & AZ SH, AZ SS, GA SH, IL CD, LA SH, MD CD, MN SH\\
+1 & AZ SH, AZ SS, CA CD, GA SH, IL CD, LA SH, MD CD, MN SH\\
  & MO SH, NE SS, NM SS, NY SS, OK SH, OK SS, WI SH\\
  & WI SS\\
 2 & AR SH, IA SH, IL SH, IN SH, MS SH, NJ CD, OH SH\\

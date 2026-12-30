@@ -7,7 +7,7 @@
 \begin{center}
 \includegraphics[width=.91\linewidth]{intervals.pdf}
 \end{center}
-\noindent\textbf{What remains open.} The Florida plan on the left attains 57 whole counties with 23 splits. White lines mark district boundaries and dark lines mark counties. The plot measures the cost of maximizing the whole count relative to the unrestricted minimum. Labels report total splits. The filled endpoint is attained by a checked plan.
+\noindent\textbf{Two intervals and one exact result.} The Florida plan on the left attains 57 whole counties with 23 splits. White lines mark district boundaries and dark lines mark counties. The plot measures the cost of maximizing the whole count relative to the unrestricted minimum. Labels report total splits. The filled endpoint is attained by a checked plan.
 
 \smallskip
 \noindent The \href{https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/}{interactive atlas} covers all 140 plans. Select a district to see the population it takes from each county. The tables count even intersections that contain only unpopulated blocks. Maps use 2020 Census TIGER/Line geometry including water, with simplified outlines in the interactive view. The assignment files preserve every block.
@@ -22,14 +22,14 @@
 The state archives contain 8,112,224 distinct block identifiers. Join the 15-character identifier to the 2020 tabulation blocks, preserving leading zeros. Group polygons by the chosen chamber's district number. Public CSV numbers start at one. Subtracting one and encoding in increasing block order recovers the binary labels for all 140 plans byte for byte.
 
 \paragraph{What can be checked from the tables?}
-The atlas records 7,390 districts, 9,129 county--chamber pairs and 14,381 nonempty county--district intersections. For example, subtracting the second count from the third gives 5,252 splits. Counting county--chamber pairs with exactly one intersection gives the number kept whole. These checks require no optimizer. Connectivity requires the adjacency graph.
+The atlas records 7,390 districts, 9,129 county--chamber pairs and 14,380 nonempty county--district intersections. For example, subtracting the second count from the third gives 5,251 splits. Counting county--chamber pairs with exactly one intersection gives the number kept whole. These checks require no optimizer. Connectivity requires the adjacency graph.
 
 \begin{center}\small
 \begin{tabular}{lrrrr}
 \toprule
-Open case & Blocks & Zero population & District minimum & Maximum\\
+Case & Blocks & Zero population & District minimum & Maximum\\
 \midrule
-California CD &519,723&142,132&756,558&764,114\\
+California CD &519,723&142,132&756,558&764,064\\
 Florida CD &390,066&100,414&765,527&773,005\\
 Kansas SH &172,529&63,380&22,328&24,661\\
 \bottomrule

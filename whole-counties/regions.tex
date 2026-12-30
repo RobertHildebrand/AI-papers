@@ -1,0 +1,38 @@
+\section{Enumerating components with the divided counties fixed}
+How can we use the identity~\eqref{eq:rank} when we know the divided set $D$? Call its members anchors. For a proposed incidence component with county set $R$ and $q$ districts, put
+\[
+ b(R)=\sum_{c\in D\cap R}\bigl(\max\{2,\lceil p_c/U\rceil\}-1\bigr).
+\]
+For a plan with $E\le T$, the number $h$ of components satisfies
+\[
+ k-T\le h\le |D|+\left\lfloor\sum_{c\notin D}p_c/L\right\rfloor,\qquad
+ \sum_R \max\{0,b(R)+1-q_R\}\le T-k+h.
+\]
+Indeed a component without anchors consists of one district. Every other component consumes at least one anchor. Each component contributes at least $q_R-1$ splits by connectivity and at least $b(R)$ by county capacities. Summing the larger of the two bounds gives the second inequality.
+
+\paragraph{Paths inside a component.}
+A whole county in a component with anchors must reach an anchor within its own district. Otherwise the district would form a separate component. The path up to the first anchor costs at most $U$, charging the population of every whole county on it. Also join two anchors when some path within $R$ between them has only whole interior counties of total population at most $U$. This graph must be connected. Indeed a path between anchors in the incidence graph cannot use a whole county internally since its degree is one. Consecutive anchors on this path share a district. Project a path within that district to counties and break it at any intervening anchors.
+
+\paragraph{Enumeration.}
+For Congress in California and Florida, $k(U-L)<L$. Hence a component of population $p$ has at most one possible count, $\lceil p/U\rceil$. We check its lower population limit as well. With $n$ counties and $r$ components left, enumerate the next connected set of size at most $\lfloor n/r\rfloor$ in order of nondecreasing size. Starting at its smallest vertex, include or exclude each frontier vertex. Every partition has a smallest part, so this recursion loses none. Each connected piece of the residual graph must admit an integer district count. We also test the paths and charge excess splits against the remaining budget above.
+
+\paragraph{California Congress.}
+All 15 divided counties are forced by population. At $T=41$ we tested $11\le h\le24$. No partition survived. A second implementation reverses the county order and postpones the path tests. It sent 63 rows at $h=11$ and none at larger counts to the path checker, which rejected all 63. At $h=10$ we used the support model to select promising components and constructed districts on the block graph. The ten groups use $16,3,3,12,1,6,1,1,6,3$ districts. The resulting plan keeps 43 counties whole with 42 splits. Thus the cost of keeping the maximum number whole is exactly one.
+\clearpage
+\section{Testing the last two cases}
+\paragraph{Florida Congress.}
+The earlier bounds leave indices 43, 44 and 212 to test at $T=20$. With $k=28$, a plan would need at least eight components. No partition survived the path and population tests for any of the three choices. This also rules out 19 on the last choice, independently of the three longer Brevard searches.
+
+At $T=21$ nine divided sets remain. We delete edges between whole counties whose combined population exceeds $U$. No single district can use such an edge. In particular the projected paths used to connect an incidence component never need it. For each surviving partition we test individual components with the support model. If there are $h$ components, a component with $q$ districts can spend at most $q-1+21-28+h$ splits, because all others together spend at least $(28-q)-(h-1)$. A component that exceeds the enumeration limit is left undecided.
+
+At seven components the enumeration returned 38 rows for choice 29, 424 for choice 55 and 1947 for choice 198. There were no others, including at larger component counts. Every row failed a local test. The Florida interval therefore narrows from $[19,23]$ to $[22,23]$. The population and path checks use integer arithmetic. The component support tests rely on numerical mixed integer solves.
+
+\paragraph{Kansas House.}
+In this chamber the population windows for different district counts overlap. We branch on contact counts instead. Number counties from zero in increasing Census code order. For each of the four surviving choices of 25 divided counties, put $m_c=\max\{2,\lceil p_c/U\rceil\}$ on those counties. The sum of $m_c-1$ is 88. At 91 splits only three extra contacts are available.
+
+County 10 must meet 18 because its other neighbor 49 is whole and too large to join it. The population of 10 and 18 forces a third contact at 18. County 49 must meet 18 or 62. Including it forces either a fourth contact at 18 or a third at 62.
+
+A further contact is needed among 22, 45, 51 and 104. Otherwise 51 cannot share a district with any of its divided neighbors $j$ since $p_{51}+p_j>(m_{51}+m_j-1)U$. Its whole neighbor 43 would give $p_{51}+p_{43}>4U$. Its other whole neighbor 2 must stay with 21. Without 2, county 21 can only join 6, which gives too little population and no next neighbor that fits. But $p_{51}+p_2+p_{21}>4U$. This leaves 51 alone with $81881<4L$.
+
+These requirements give $4\cdot2\cdot4=32$ branches. For fixed counts $d_c$, each district touching $c$ takes at least $(p_c-(d_c-1)U)_+$ people there. We use these charges when generating supports. In each branch we first retain the incumbent all-whole districts of at least five counties that avoid the chosen divided set. All 32 restricted models are infeasible. Releasing those districts leaves the global question open. The checked plan has 80 whole counties and 92 splits.
+\clearpage

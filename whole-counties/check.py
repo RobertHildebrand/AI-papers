@@ -35,9 +35,9 @@ with zipfile.ZipFile('data/Plans.zip') as z:
   raw=lzma.decompress(z.read(x['case']+'.xz'))
   assert hashlib.sha256(raw).hexdigest()==x['sha256']
 assert sum(x['arc']==x['arc_lb'] for x in r)==79
-assert sum(x['upper']==x['lower'] for x in r)==137
+assert sum(x['upper']==x['lower'] for x in r)==138
 assert sum(x['upper']==x['unrestricted'] for x in r)==111
-assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5245, 5252, 7]
+assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5249, 5251, 2]
 prior={a['case']:a for a in csv.DictReader(Path('deep/Results.csv').open())}
 new=read('Followup')
 assert len(new)==52 and {a['case'] for a in new}=={k for k,x in prior.items() if int(x['gap'])}
@@ -64,6 +64,15 @@ for a in wave:
  assert int(a['old_lb'])<=int(a['lower'])<=int(a['upper'])<=int(a['old_ub'])
  assert int(a['closed'])==(a['lower']==a['upper'])
 assert sum(int(x['gap'])>0 for x in cases.values())==4
+latest=final
+final={a['case']:a for a in csv.DictReader(Path('regions/Results.csv').open())}
+assert sum(int(x['gap'])>0 for x in final.values())==3
+for k,x in latest.items():
+ old=final[k]
+ assert int(old['lower'])<=int(x['lower'])<=int(x['upper'])<=int(old['upper'])
+ if k!='CA_CD':assert x['sha256']==old['sha256']
+assert latest['CA_CD']['lower']==latest['CA_CD']['upper']=='42'
+assert latest['FL_CD']['lower']=='22'
 for k,x in final.items():
  assert int(cases[k]['lower'])<=int(x['lower'])<=int(x['upper'])<=int(cases[k]['upper'])
  if k!='TX_SH':assert x['sha256']==cases[k]['sha256']
@@ -71,7 +80,7 @@ assert final['TX_SH']['upper']=='100' and cases['TX_SH']['upper']=='101'
 bounds=json.loads(Path('four/bounds.json').read_text())
 assert len(bounds)==len(json.loads(Path('four/sets/1.json').read_text()))==226
 assert min(bounds)==int(final['FL_CD']['lower'])
-cases=final
+cases=latest
 records=list(csv.DictReader(Path('four/branches.csv').open()))
 assert len(records)==250
 assert sorted(int(x['index']) for x in records if x['worker'].startswith('p'))==list(range(226))
