@@ -50,7 +50,7 @@ Here $\mathbf{1}$ denotes an indicator. A district that enters the same county t
 
 Shahmizad and Buchanan study $E_0$ through county clustering \cite{split} and maximize $|\mathcal C|-S$ through necessary split sets \cite{whole}. Their whole-county manuscript reports one unresolved congressional case, Florida, with 56 whole counties attained and an upper bound of 57. We find 57 on our reconstruction. This establishes feasibility on the graph we tested. An edge discrepancy can invalidate a plan on another graph. We cannot certify identity with their original block files.
 
-The first computational question concerns time to prove $\opt$ from a supplied plan. The second concerns the choices left at $\opt$. Even a correct proof of the first optimum gives no reason to expect the returned map to attain the second. We use county structure twice, first to rule out split sets and then to bound the number of contacts inside surviving plans.
+The first computational question concerns time to prove $\opt$ from a supplied plan. The second concerns the choices left at $\opt$. Even a correct proof of the first optimum gives no reason to expect the returned map to attain the second. We first rule out split sets. To bound the remaining contacts we represent a district meeting many divided counties by a collection of rooted fragments.
 \clearpage
 \section{Finding and certifying the whole-county count}
 Let $H$ be the graph obtained by projecting edges of $G$ onto distinct counties. Write $p_c$ for county population. A conflict set $B$ certifies that at least one of its counties must be divided. Hence a binary vector $y$ of divided counties must satisfy $\sum_{c\in B} y_c\ge1$. The minimum cover size bounds $S$ from below. An oversized county gives a singleton row. We also search for rows by testing separators, then examine candidate sets of the current target cardinality.
@@ -155,7 +155,7 @@ subject to
  (L-w_B)_+ x_B &\le \sum_{c\in B\cap D}f_{Bc}
  \le (U-w_B)x_B &&&& (B\cap D\ne\varnothing).
 \end{align*}
-Every feasible map yields these counts and flows. Only divided counties contribute to the objective. Conversely, continuous flows need not correspond to connected block sets. We discard a model if the enumeration exceeds 60,000 search visits, since an incomplete column list could give a false lower bound. For the remaining instances the bound is a solver result, subject to integer programming tolerances.
+Every feasible map yields these counts and flows. Only divided counties contribute to the objective. Conversely, continuous flows need not correspond to connected block sets. In the first support experiment we discard a model if the enumeration exceeds 60,000 search visits, since an incomplete column list could give a false lower bound. For the remaining instances the bound is a solver result, subject to integer programming tolerances.
 
 \paragraph{An independent test for three oversized counties.}
 Call a district pure if it avoids $D$. Suppose $|D|=3$ and $E\le T$. Then at least $k-T-3$ districts are pure, because the other districts use at least one of the $T+3$ available contacts. Enumerate every disjoint packing of feasible pure supports satisfying this threshold. In the two examples below the largest packing exceeds the threshold by at most one. Thus at most one remaining district can use two oversized counties, and none can use three.
@@ -193,45 +193,53 @@ The search can become trapped. In particular, it cannot replace one divided coun
 \paragraph{What a gap means.}
 Write $B$ for the strongest available lower bound and $A$ for the smallest verified split count. Then $B-E_0\le\lex-E_0\le A-E_0$. The difference $A-E_0$ can greatly overstate the cost of the priority rule. The initial portfolio incumbents illustrate that distinction particularly clearly.
 \clearpage
+\input{fragments}
+\clearpage
 \section{Results with the first optimum fixed}
-The secondary ARC array reached matching bounds in 79 cases. In 76 the best primary incumbent already met the transferred lower bound. Pair search closed Massachusetts Congress, New Hampshire Senate and Wyoming Senate. Across 60 improved cases the search saved 718 splits. The separate support calculations and block constructions then closed nine more cases and saved another 15 splits. We keep both sets of results.
+The secondary ARC array reached matching bounds in 79 cases. In 76 the best primary incumbent already met the transferred lower bound. Pair search closed Massachusetts Congress, New Hampshire Senate and Wyoming Senate. Across 60 improved cases the search saved 718 splits. The separate support calculations and block constructions then closed nine more cases and saved another 15 splits. The longer runs closed 35 of the next 52 cases and saved 131 more splits.
 
 \begin{center}
 \begin{tabular}{lrrrrrrr}
 \toprule
-Chamber & Cases & Exact & $\sum E_0$ & Start & ARC & $\sum B$ & $\sum A$\\
+Chamber & Cases & Exact & $\sum E_0$ & Start & Pair & $\sum B$ & $\sum A$\\
 \midrule
-Congress &43&36&181&237&202&182&201\\
-State senate &49&34&1,143&1,270&1,183&1,145&1,174\\
-State house &48&18&3,882&4,618&4,022&3,883&4,017\\
+Congress &43&40&181&237&202&184&193\\
+State senate &49&48&1,143&1,270&1,183&1,148&1,149\\
+State house &48&35&3,882&4,618&4,022&3,897&3,919\\
 \midrule
-Total &140&88&5,206&6,125&5,407&5,210&5,392\\
+Total &140&123&5,206&6,125&5,407&5,229&5,261\\
 \bottomrule
 \end{tabular}
 \end{center}
-Start and ARC are sums of feasible split counts at $\opt$. Summing across cases describes the benchmark, counting each chamber once. No statewide plan combines these totals. The 733 fewer splits remove about 80\% of the initial excess of 919 above the unrestricted reference. Of the remaining 186, four are provably necessary. The available bounds leave 182 undecided.
+Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. Across the suite, 123 cases are exact and the sum of interval widths fell from 182 to 32 in the longer runs.
 
-\paragraph{Four strict differences.}
-The two Arizona chambers and Maryland Congress are covered by Table~\ref{tab:three}. In New York Senate, 13 oversized counties force the divided set at 49 whole counties. The support formulation has 21,346 columns. Its integer optimum is 44, matching a feasible plan, compared with 43 unrestricted. This fourth comparison relies on a mixed-integer solver bound. The four chamber results represent three distinct geographic problems.
+\paragraph{What the priority costs.}
+In 109 cases a single plan attains both optima. In 14 more we know the exact positive cost. Arizona's two chambers and Maryland Congress have the enumerations in Table~\ref{tab:three}. In New York Senate the 21,346-column support model gives 44, one above the unrestricted 43. Michigan House and Tennessee House each require three additional splits. Iowa House is unresolved even though its penalty is positive. Its unrestricted score is 62, and requiring 77 whole counties puts the score in $[63,64]$. The combined excess over $E_0$ lies between 23 and 55.
 
-\paragraph{Two open cases.}
-For Florida Congress the unrestricted plan divides 14 of 67 counties with 19 splits. The primary solver divides ten, with a best initial 28 splits. Pair search reduces 28 to 23. Hence the price of requiring 57 whole counties lies between zero and four. Pennsylvania House shows why search effort matters. The best primary return incurs 283 splits. Recombination reduces that to 178 while keeping the number of divided counties at 37. The lower bound remains 164.
+\paragraph{Three ways a gap can change.}
+Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
+
+\paragraph{Florida.}
+Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The cost of the priority remains between zero and four.
 
 \paragraph{Scope.}
-A plan can have small $S$ while concentrating many contacts in a few counties. Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. These are optimization benchmarks. They do not implement all legal requirements or identify maps for adoption. The largest remaining computational opportunity is in the state houses, which account for 134 of the 182 units of unresolved gap.
+Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. The maps are computational benchmarks. They do not implement all legal requirements or identify maps for adoption.
 \clearpage
 \section{Replication and limitations}
 \paragraph{Inputs.}
 The suite contains 43 congressional, 49 state senate and 48 state house cases. Hawaii is absent. Across states there are 3,137 counties or equivalents and 8,112,224 Census blocks. We use 2020 Census PL 94-171 populations, the benchmark's integer population windows, rook adjacency from the Redistricting Data Hub, and supplemental links from the published connector notebooks \cite{links}. We symmetrize edges and include zero-population units. Every split count is a count of district incidences. The 140 cases share 49 graphs. On a graph with different island connections, both a construction and a bound may change.
 
 \paragraph{Computation.}
-Each ARC task was allocated one AMD CPU and 14 GB. Runs used Gurobi 12.0.3, NetworkX 3.4.2 and compiled C++17 kernels. The secondary experiment uses a nominal 120-second search budget after loading and selecting primary incumbents. It allows about 41 seconds for the cluster model when needed. A check between calls permits small overruns. This is separate from the strict primary test. New York House initially returned a solver status outside the accepted set. We retried this case alone with numerical focus 2 and feasibility and integrality tolerances of $10^{-6}$. Its restricted bound was weaker than the published county bound. We retained 124 as lower bound and obtained 125 splits.
+Each ARC task was allocated one AMD CPU and 14 GB. Runs used Gurobi 12.0.3, NetworkX 3.4.2 and compiled C++17 kernels. The first secondary experiment uses a nominal 120-second search budget after loading and selecting primary incumbents. It allows about 41 seconds for the cluster model when needed. A check between calls permits small overruns. This is separate from the strict primary test. New York House initially returned a solver status outside the accepted set. We retried this case alone with numerical focus 2 and feasibility and integrality tolerances of $10^{-6}$. Its restricted bound was weaker than the published county bound. We retained 124 as lower bound and obtained 125 splits.
 
 \paragraph{Follow-up.}
 We screened the open cases for a forced divided set and a manageable support enumeration. Fourteen support models were run locally on the initial open cases excluding the New York House retry, with a 24-second solver limit each. We also attempted selected lifts outside those clocks. Arizona and Maryland received additional case-specific attention. Identical chamber parameters allow reuse of Arizona and Washington assignments after separate checks. These results are separate from the timed general portfolio.
 
+\paragraph{Longer runs.}
+ARC array 10019912 targeted the 52 open cases with a nominal 360 seconds each, including input loading. A final call can run past this budget. The support solver uses zero relative gap and feasibility and integrality tolerances of $10^{-8}$. We subtract $10^{-4}$ before rounding a finite lower bound up to an integer. Twenty cases closed in that array. Three tasks stopped on a nonfinite solver bound. We reran those locally with a finite-value check. We also ran selected cluster searches and support tests locally, with details in the companion files. We use the best checked endpoints across runs. These totals do not measure a single timed algorithm.
+
 \paragraph{Evidence.}
-We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. The checks do not reproduce every branch-and-bound decision. We rely on the published maximum cluster counts and solver bounds. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
+We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. We re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. We also rely on the published maximum cluster counts. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
 
 \smallskip
 \noindent This analysis was conducted using data from the Redistricting Data Hub.
@@ -259,10 +267,17 @@ This data was generated using data from the Redistricting Data Hub.
 \section*{Guide to the computational files}
 The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties}{companion directory} separates the paired development experiment, the portfolio and the secondary analysis. The final case table is \texttt{data/Results.csv}. To reproduce the aggregate counts run \texttt{python3 check.py}. The separate checker \texttt{lex/cert.py} enumerates the small support obstructions. Checking a full block assignment additionally requires the matching population and adjacency inputs.
 
-The appendix lists every unresolved case. Its intervals show where a better feasible assignment would help and where a stronger impossibility argument is still needed. In particular a lower endpoint equal to the unrestricted score does not establish a common optimum.
+The appendix lists every unresolved case and all exact positive penalties. Its intervals show where a better feasible assignment would help and where a stronger impossibility argument is still needed. In particular a lower endpoint equal to the unrestricted score does not establish a common optimum.
 \clearpage
 \appendix
 \section{Open secondary optima}
 For each case we report the maximum whole count $W$, unrestricted split minimum $E_0$ and interval $[B,A]$ for $\lex$. CD denotes Congress, SS the state senate and SH the state house. The columns are read top to bottom.
 \input{open}
+\subsection*{Exact positive penalties}
+Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance. Cases with positive lower bounds on the penalty but unresolved optima remain in the first table.
+\begin{center}\small\begin{tabular}{rl}\toprule Extra splits & Cases \\ \midrule
+1 & AZ SH, AZ SS, LA SH, MD CD, NM SS, NY SS, OK SS, WI SS\\
+2 & AR SH, IN SH, NJ CD, PA SH\\
+3 & MI SH, TN SH\\
+\bottomrule\end{tabular}\end{center}
 \end{document}

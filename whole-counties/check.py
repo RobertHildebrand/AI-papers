@@ -35,10 +35,20 @@ with zipfile.ZipFile('data/Plans.zip') as z:
   raw=lzma.decompress(z.read(x['case']+'.xz'))
   assert hashlib.sha256(raw).hexdigest()==x['sha256']
 assert sum(x['arc']==x['arc_lb'] for x in r)==79
-assert sum(x['upper']==x['lower'] for x in r)==88
-assert sum(x['upper']==x['unrestricted'] for x in r)==84
-assert sum(x['upper']!=x['start'] for x in r)==62
-assert {x['case'] for x in r if int(x['lower'])>int(x['unrestricted'])}=={'MD_CD','NY_SS','AZ_SH','AZ_SS'}
+assert sum(x['upper']==x['lower'] for x in r)==123
+assert sum(x['upper']==x['unrestricted'] for x in r)==109
+assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5229,5261,32]
+prior={a['case']:a for a in csv.DictReader(Path('deep/Results.csv').open())}
+new=read('Followup')
+assert len(new)==52 and {a['case'] for a in new}=={k for k,x in prior.items() if int(x['gap'])}
+assert aggregate(new,'closed')==35
+assert aggregate(new,'old_ub')-aggregate(new,'old_lb')==182
+for a in new:
+ k=a['case']
+ assert (a['old_lb'],a['old_ub'])==(prior[k]['lower'],prior[k]['upper'])
+ assert (a['lower'],a['upper'])==(cases[k]['lower'],cases[k]['upper'])
+ assert int(a['old_lb'])<=int(a['lower'])<=int(a['upper'])<=int(a['old_ub'])
+ assert int(a['closed'])==(a['lower']==a['upper'])
 for g in ['CD','SS','SH','']:
  R=[x for x in r if x['case'].endswith(g)]
  print(g or 'All',len(R),sum(int(x['gap'])==0 for x in R),[aggregate(R,f) for f in ('unrestricted','start','arc','lower','upper','saved','gap')])

@@ -4,11 +4,11 @@ Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independe
 
 [Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
 
-A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 84 common optima, four cases with a proven one-split penalty, and 52 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
+A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 109 common optima, 14 exact positive penalties and 17 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
 ## Read the results
 
-- In Results.csv, whole and divided are complementary primary counts. Unrestricted is the minimum split count without the primary restriction. Start is the best split count among twelve primary optima. Arc and arc_lb give the separate secondary ARC search result and bound. Lower and upper incorporate the additional local support calculations. Upper is always attained. Gap is upper minus lower. Saved is start minus upper. The SHA-256 covers the uncompressed final district labels.
+- In Results.csv, whole and divided are complementary primary counts. Unrestricted is the minimum split count without the primary restriction. Start is the best split count among twelve primary optima. Arc and arc_lb give the separate secondary ARC search result and bound. Lower and upper incorporate the local support calculations and longer runs. Upper is always attained. Gap is upper minus lower. Saved is start minus upper. The SHA-256 covers the uncompressed final district labels.
 - Plans.zip contains one xz file per case. Decompress it as little-endian unsigned 16-bit district labels starting at zero, one per block in ascending 15-digit GEOID order, including zero-population blocks. Starts.zip contains the twelve primary returns per case in the same format. Group g0 corresponds to A, through g3 for D. The primary solver retains the published starting map when it is already optimal. Credit for these starts belongs to Shahmizad and Buchanan.
 - Frozen-140.csv and Frozen-summary.csv describe a paired comparison with an earlier tuned solver. Trials.csv, Cases.csv, Schedule.csv, Sweeps.csv and Summary.csv describe the later general portfolio. Do not interpret the difference between these experiments as an isolated effect of a restart. Lex.csv records the secondary ARC computation. The file support.jsonl records the subsequent support relaxations. Times for a secondary method do not include the earlier primary stage.
 
@@ -21,7 +21,7 @@ Use a little-endian system, Python 3.11 or newer with assertions enabled and a C
     c++ -std=c++17 -shared -fPIC -O3 lex/replay.cpp -o verify_blocks.so
     python3 check_plans.py .
 
-The first command checks reported counts and plan hashes. The second runs the integer enumeration for Arizona and Maryland. The last command needs the graph and population files below. It independently traverses every final district, checks the population interval, and counts both objectives. These checks do not independently prove the prior clustering optima, all whole-county bounds or the New York support solver bound. To rebuild the PDF use pdfLaTeX twice on main.tex. Regenerate the timing profile with Python and Matplotlib via profile.py.
+The first command checks reported counts and plan hashes. The second runs the integer enumeration for Arizona and Maryland. The last command needs the graph and population files below. It independently traverses every final district, checks the population interval, and counts both objectives. These checks do not independently prove the prior clustering optima, all whole-county bounds or the support solver bounds. To rebuild the PDF use pdfLaTeX twice on main.tex. Regenerate the timing profile with Python and Matplotlib via profile.py.
 
 ## Reconstruct the inputs
 
@@ -51,3 +51,22 @@ Use Linux, Gurobi 12 with a suitable license, NetworkX 3.4.2 and Python 3.12. La
 5. The archival scripts audit.py and final.py are for the original ARC logs, run identifiers, manifest hashes and compressed replay inputs. They are separate from the portable public checker. To replicate the score checks on the released assignments use check_plans.py.
 
 The primary and secondary scripts include experiment settings for timing and provenance. The results depend on both the reconstruction and the population windows. An observed upper bound above the unrestricted score is insufficient evidence of an unavoidable trade-off.
+
+## Longer secondary runs
+
+The folder [deep](deep/) contains the prior 88-case result table and all 140 prior assignments. The follow-up targets the 52 rows with positive gap in that table, indexed from zero in file order. [Followup.csv](data/Followup.csv) compares the endpoints. [Followup.json](data/Followup.json) records candidate bounds and timings. Each support record gives a sorted list of zero-based county indices, the cutoff and the conditional bound. A cluster record gives the status and bound. A restricted construction never supplies a lower bound.
+
+In a fresh copy of deep, link the same packed directory and state ZIPs used by lex. Run the following commands from that copy.
+
+    mkdir results retry quick polish follow
+    c++ -std=c++17 -shared -fPIC -O3 contact.cpp -o kernel.so
+    c++ -std=c++17 -shared -fPIC -O3 region.cpp -o region.so
+    python3 deep.py 0 360
+    python3 guarded.py 49 255
+    python3 regional0.py 19 215
+    python3 regional.py 7 72
+    python3 polish.py 27 32
+    python3 finalbound.py 29,5,11,18
+    python3 replay_bounds.py NJ_CD
+
+Use separate output directories for independent searches on the same case. The last command reads the final data directory one level above deep and re-solves a bound at one below the reported lower endpoint. Omit the case name to attempt all strengthened bounds. It requires Gurobi and kernel.so but no block inputs. A time limit may leave a replay inconclusive. The block checker verifies feasibility independently of these computations.

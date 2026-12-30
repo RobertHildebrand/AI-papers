@@ -1,0 +1,23 @@
+\section{Bounding districts with many divided counties}
+The number of connected supports can be large even when the county graph is small. In particular, adding a divided county to a support adds no whole population. We can stop enumerating after a few such additions if we account for the omitted districts.
+
+Fix a possible divided set $D$ of size $\opt$ and a cutoff $t\ge1$. Keep the preceding support variables only for $|B\cap D|\le t$. Introduce an integer $h\ge0$ for the number of omitted districts. A \emph{fragment} $F$ is a connected support with exactly one member of $D$, its root. It can consist of the root alone. Use nonnegative integer multiplicities $z_F$ and set $b_c=\sum_{F\ni c}z_F$ for $c\in D$. Let $v_c$ be the population supplied by $c$ to omitted districts. Require
+\begin{align*}
+ \sum_B x_B+h &= k, & \sum_F z_F &\ge (t+1)h,\\
+ b_c &\le h, &0\le v_c &\le U b_c \quad(c\in D),\\
+ hL &\le \sum_F w_F z_F + \sum_{c\in D} v_c \le hU.
+\end{align*}
+Include fragments in whole-county coverage and in the contact requirements for divided counties. Add $v_c$ to the population supplied through ordinary supports in the balance equation for $c$. Add $\sum_F z_F$ to the objective.
+
+\begin{proposition}
+The modified minimum is a lower bound for the split count at fixed $D$.
+\end{proposition}
+\begin{proof}
+Keep each district with at most $t$ divided counties intact. In the county projection of any other district, start a simultaneous breadth-first search at all its divided counties. Assign each newly discovered whole county to the root of its predecessor. The resulting rooted trees give connected fragments. Every whole county appears exactly once and its population fits in the district. Each root contributes one fragment, even when its intersection has zero population. Thus this district produces at least $t+1$ fragments and at most one at any given root. Summing its actual populations and those of the other omitted districts gives the stated inequalities. Every contact is charged once.
+\end{proof}
+
+\paragraph{Global bounds.}
+We enumerate sets $D$ containing the oversized counties. If a whole county cannot reach $D$ on a path of whole population at most $U$, it must lie in a pure district. We branch on all such districts containing that county, remove each candidate in turn and repeat. We retain undecided branches at a search limit. For a given $D$ we keep the best valid bound across cutoffs. The minimum over surviving sets is valid globally. If set enumeration stops early, we retain the previous global bound. If support generation exceeds 80,000 visits, we use any restricted search only to find plans.
+
+\paragraph{Constructing maps.}
+With $h=0$ we can use the selected supports to define regions by joining counties that share a district. We also search directly for connected county clusters by random tree cuts, penalizing distance from feasible population intervals for their district counts. Within a region we contract connected units at tract, block group or block resolution. A second annealing search penalizes population violations and charges 0.48 per county contact. It can change the proposed supports. Only an assignment checked on the full graph can improve the upper bound.

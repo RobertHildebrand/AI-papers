@@ -1,0 +1,53 @@
+case,old_lb,old_ub,lower,upper,bound,plan,closed
+AL_SH,76,85,76,76,initial,deep arc/results,1
+AL_SS,16,18,16,16,initial,deep alternate,1
+AR_SH,67,69,69,69,arc/results,lift AR_SH,1
+CA_CD,41,48,41,44,initial,deep results,0
+CA_SH,60,63,60,60,initial,deep arc/results,1
+CA_SS,26,27,26,26,initial,deep results,1
+FL_CD,19,23,19,23,initial,ARC,0
+FL_SS,24,26,24,24,initial,deep results,1
+GA_SH,123,125,123,124,initial,deep polish,0
+IA_SH,62,65,63,64,follow,deep arc/results,0
+IL_CD,9,11,9,11,initial,ARC,0
+IL_SH,87,94,87,91,initial,deep polish,0
+IN_SH,61,70,63,63,arc/results,deep arc/results,1
+IN_SS,22,24,22,22,initial,deep packet,1
+KS_SH,91,92,91,92,initial,ARC,0
+KY_SH,55,61,55,55,initial,deep arc/results,1
+LA_SH,76,84,77,77,arc/results,deep arc/results,1
+MI_SH,78,81,81,81,follow,ARC,1
+MI_SS,20,21,20,20,initial,deep packet,1
+MN_CD,2,3,2,2,initial,deep results,1
+MN_SH,100,107,100,101,initial,deep arc/results,0
+MN_SS,41,44,41,41,initial,deep arc/results,1
+MO_SH,116,126,116,117,initial,deep arc/results,0
+MS_SH,86,88,86,88,initial,ARC,0
+MS_SS,23,27,23,23,initial,deep arc/results,1
+MT_SH,78,81,78,78,initial,deep arc/results,1
+NC_SH,80,81,80,80,initial,deep arc/results,1
+NC_SS,22,26,22,22,initial,deep polish,1
+NE_SS,28,30,28,29,initial,deep results,0
+NJ_CD,9,11,11,11,follow,ARC,1
+NJ_SH,30,31,30,30,initial,deep arc/results,1
+NJ_SS,30,31,30,30,initial,deep arc/results,1
+NM_SH,55,57,55,55,initial,deep arc/results,1
+NM_SS,29,31,30,30,arc/results,deep arc/results,1
+NY_CD,18,20,18,18,initial,deep packet,1
+NY_SH,124,125,124,124,initial,deep arc/results,1
+OH_CD,4,5,4,4,initial,deep results,1
+OH_SH,64,68,64,66,initial,deep arc/results,0
+OH_SS,13,14,13,13,initial,deep results,1
+OK_SH,71,75,71,72,initial,deep arc/results,0
+OK_SS,23,24,24,24,retry,ARC,1
+OR_SH,47,48,47,47,initial,deep arc/results,1
+PA_SH,164,178,166,166,arc/results,deep arc/results,1
+SC_SH,100,106,100,100,initial,deep arc/results,1
+SC_SS,30,31,30,30,initial,deep arc/results,1
+TN_SH,63,67,66,66,follow,deep arc/results,1
+TX_SH,100,107,100,103,initial,deep packet,0
+VA_SH,62,68,62,64,initial,deep arc/results,0
+WI_SH,69,72,69,70,initial,deep arc/results,0
+WI_SS,13,15,14,14,retry,deep retry,1
+WV_SH,76,79,76,78,initial,deep arc/results,0
+WY_SH,52,54,52,52,initial,deep arc/results,1
