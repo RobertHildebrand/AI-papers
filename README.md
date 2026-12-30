@@ -26,6 +26,8 @@ The November 28, 2026 edition collects 174 questions with references, difficulty
 
 ## Papers
 
+- [Keeping counties whole and minimizing the remaining splits](whole-counties/main.pdf) ([LaTeX](whole-counties/main.tex), [code and results](whole-counties/), [citation](whole-counties/citation.bib)). Robert Hildebrand · OpenAI Codex. **AI-generated working draft, pending independent review.** An exact comparison of two county objectives in 88 of 140 cases, with bounds for the remaining 52 and a randomized computational study of the whole-county solver.
+
 - [Critical regions on restricted parameter domains](restricted-domains/main.pdf) ([Video](https://roberthildebrand.github.io/AI-papers/restricted-domains/video.html), [LaTeX](restricted-domains/main.tex), [Lean and experiments](restricted-domains/), [BibTeX](restricted-domains/citation.bib)). Robert Hildebrand · OpenAI Codex. Ordering two parameters changes the growth rate of the maximum number of critical regions even when their individual ranges stay fixed. The draft gives matching bounds for fixed rational polyhedral domains, with partial Lean verification. AI-generated working draft, pending independent review.
 
 - [CarryCount: Representation and exact integer point counting](carrycount/main.pdf) ([LaTeX](carrycount/main.tex), [code, data and Lean proofs](https://github.com/RobertHildebrand/CarryCount), [BibTeX](carrycount/citation.bib)). Robert Hildebrand · OpenAI Codex. A research monograph on the cost of representing a family of counts, evaluating a single instance and answering repeated questions about near-optimal solutions. AI-generated working draft, pending independent review.

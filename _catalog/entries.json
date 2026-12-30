@@ -562,5 +562,39 @@
       "Why the triangle matters",
       "Divide by the first parameter when it is positive. In the triangle, the ratio of the second parameter to the first stays at most one. In the square it can grow without bound."
     ]
+  },
+  {
+    "id": "whole-counties",
+    "topic": "Applied optimization",
+    "title": "Keeping counties whole and minimizing the remaining splits",
+    "credit": "AI-generated working draft, pending independent review · December 2026",
+    "summary": "Can a plan keep as many counties whole as possible and still minimize total splits? Among 140 chamber instances, 84 admit both optima, four require one extra split and 52 remain open. The study gives verified block assignments and bounds for every case.",
+    "links": [
+      [
+        "whole-counties/main.pdf",
+        "PDF"
+      ],
+      [
+        "whole-counties/main.tex",
+        "LaTeX"
+      ],
+      [
+        "whole-counties/data/Results.csv",
+        "Results"
+      ],
+      [
+        "https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties",
+        "Code and data"
+      ],
+      [
+        "whole-counties/citation.bib",
+        "BibTeX"
+      ]
+    ],
+    "aside": [
+      "Two objectives",
+      "One extra split",
+      "Maryland can keep 21 counties whole. Doing so raises the minimum number of congressional county splits from four to five."
+    ]
   }
 ]

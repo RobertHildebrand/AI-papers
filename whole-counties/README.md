@@ -1,0 +1,53 @@
+# Keeping counties whole and minimizing the remaining splits
+
+Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independent review.
+
+[Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
+
+A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 84 common optima, four cases with a proven one-split penalty, and 52 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
+
+## Read the results
+
+- In Results.csv, whole and divided are complementary primary counts. Unrestricted is the minimum split count without the primary restriction. Start is the best split count among twelve primary optima. Arc and arc_lb give the separate secondary ARC search result and bound. Lower and upper incorporate the additional local support calculations. Upper is always attained. Gap is upper minus lower. Saved is start minus upper. The SHA-256 covers the uncompressed final district labels.
+- Plans.zip contains one xz file per case. Decompress it as little-endian unsigned 16-bit district labels starting at zero, one per block in ascending 15-digit GEOID order, including zero-population blocks. Starts.zip contains the twelve primary returns per case in the same format. Group g0 corresponds to A, through g3 for D. The primary solver retains the published starting map when it is already optimal. Credit for these starts belongs to Shahmizad and Buchanan.
+- Frozen-140.csv and Frozen-summary.csv describe a paired comparison with an earlier tuned solver. Trials.csv, Cases.csv, Schedule.csv, Sweeps.csv and Summary.csv describe the later general portfolio. Do not interpret the difference between these experiments as an isolated effect of a restart. Lex.csv records the secondary ARC computation. The file support.jsonl records the subsequent support relaxations. Times for a secondary method do not include the earlier primary stage.
+
+## Check without an optimizer
+
+Use a little-endian system, Python 3.11 or newer with assertions enabled and a C++17 compiler for the block check.
+
+    python3 check.py
+    (cd lex && python3 cert.py)
+    c++ -std=c++17 -shared -fPIC -O3 lex/replay.cpp -o verify_blocks.so
+    python3 check_plans.py .
+
+The first command checks reported counts and plan hashes. The second runs the integer enumeration for Arizona and Maryland. The last command needs the graph and population files below. It independently traverses every final district, checks the population interval, and counts both objectives. These checks do not independently prove the prior clustering optima, all whole-county bounds or the New York support solver bound. To rebuild the PDF use pdfLaTeX twice on main.tex. Regenerate the timing profile with Python and Matplotlib via profile.py.
+
+## Reconstruct the inputs
+
+This analysis was conducted using data from the Redistricting Data Hub.
+This data was generated using data from the Redistricting Data Hub.
+
+Use the [Data Hub catalog](https://redistrictingdatahub.org/data/download-data/) and [terms](https://redistrictingdatahub.org/terms-and-conditions/) for noncommercial, nonpartisan research. The raw archives and access links are excluded. Download each benchmark state's 2020 Census adjacency archive into ~/Downloads using the name ss_census_2020_adjacencies.zip, with ss the lowercase state abbreviation. Compare hashes with data/RDH-graphs.csv. The seven states without a congressional case consist of six single-seat states and Hawaii. Hawaii is absent from the suite.
+
+The pinned [experiment notebook](https://github.com/maralshahmizad/Political-Districting-to-Maximize-Whole-Counties/blob/54c37565b12617257231925a51175c071a72f061/src/max_whole_experiments.ipynb) specifies blocks. Save it as runs.ipynb and the [repository ZIP](https://codeload.github.com/maralshahmizad/Political-Districting-to-Maximize-Whole-Counties/zip/54c37565b12617257231925a51175c071a72f061) as paper.zip. Save Buchanan’s [block connector](https://github.com/AustinLBuchanan/data-downloader/blob/579c5b484644588fedf26635ffdb230e9f060d1a/lat_lon_connecter_2020_block_intracounty_then_intercounty.ipynb) as links.ipynb and the [tract connector](https://github.com/AustinLBuchanan/data-downloader/blob/579c5b484644588fedf26635ffdb230e9f060d1a/lat_lon_connecter_2020_tract_intracounty_then_intercounty.ipynb) as tract.ipynb. The three notebook Git blob IDs were checked against the repository trees. pack.py reads saved cell outputs without executing notebook code. Use the [Census PL files](https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/) from each state's directory, saved as lowercase postal codes with .zip appended.
+
+Put those notebooks, the PL archives and paper.zip in this directory. Run the following from here.
+
+    mkdir packed
+    python3 pack.py
+    python3 check_plans.py .
+
+The county reference graph and clustering values in lex/reference.json and lex/ref.csv are drawn from the [Shahmizad–Buchanan minimum-splits benchmark](https://github.com/maralshahmizad/Political-Districting-to-Minimize-County-Splits). The projected county edges and populations must match to transfer the published bounds. The block adjacency is a reconstruction and may differ from the authors' private block files.
+
+## Repeat the searches
+
+Use Linux, Gurobi 12 with a suitable license, NetworkX 3.4.2 and Python 3.12. Launch scripts record the ARC environment, allocation and Slurm setup. Adapt them to an authorized account and local modules in a separate run directory. Source hashes apply before any edits. Timing, Gurobi tie-breaking and particular assignments can vary.
+
+1. The paired directory contains the development solver and comparison harness. Put the pinned whole-counties repository's src Python files in paired/upstream and install its dependencies, including the projection utilities. Check pinned.sha256. The original method is invoked from the pinned code. The comparison is from ARC job 10002425.
+2. The portfolio directory contains the general solver, including the previous construction as the second attempt. The original primary array was 10008559. Each task runs four trials in a rotated order. The portfolio uses a common 120-second clock.
+3. For the secondary array use the archived primary outputs. Copy data/Starts.zip to portfolio-results.zip in this directory. From lex, compile merge.cpp as merge.so and link the parent directory's packed directory, two-letter PL ZIPs and portfolio-results.zip. Run python3 lex.py INDEX with a fresh results directory and a zero-based row index from instances.csv. The ARC array 10010173 covered all cases. For New York House, index 93, job 10010345 used the replacement bound.py and launch.sh from lex/retry in a separate folder. The original nonaccepted solver status was not logged numerically. The replacement used numeric focus 2, relaxed feasibility tolerances and a fallback to capacity if needed. Its restricted optimization reached the time limit. The 120 seconds here are a nominal budget and calls can overrun slightly.
+4. In a fresh lex directory run python3 support.py Lex.csv to screen all unresolved cases and append solver bounds to support.jsonl. The actual screen used the first 139 records. New York House was absent. The support enumeration stops after 60,000 visits and omits truncated models. For targeted lifting, compile tree.cpp, anneal.cpp and reservoir.cpp from portfolio as shared objects in lex, link the inputs as above, create a lift folder and set PYTHONPATH=../portfolio. Use python3 lift.py MD_CD or other eligible cases, and python3 bridge.py for the additional Arizona construction. The recorded lifts tried AR_SH, AZ_SH, MA_SS, MD_CD, ME_SS, NJ_SH, SC_SS, UT_SH and WA_SH. Case-specific work is limited to the follow-up and the earlier tuned baseline comparison.
+5. The archival scripts audit.py and final.py are for the original ARC logs, run identifiers, manifest hashes and compressed replay inputs. They are separate from the portable public checker. To replicate the score checks on the released assignments use check_plans.py.
+
+The primary and secondary scripts include experiment settings for timing and provenance. The results depend on both the reconstruction and the population windows. An observed upper bound above the unrestricted score is insufficient evidence of an unavoidable trade-off.

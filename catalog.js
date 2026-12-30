@@ -1,4 +1,5 @@
 const subjects = {
+  "whole-counties": {"authors": "Robert Hildebrand · OpenAI Codex", "topics": ["Applied optimization", "Integer programming", "Graph algorithms"], "keywords": ["political districting", "county splits", "branch and cut", "local search"], "aliases": "redistricting census blocks apportionment county preservation lexicographic optimization"},
   "restricted-domains": {"authors": "Robert Hildebrand · OpenAI Codex", "topics": ["Integer programming", "Geometry", "Complexity"], "keywords": ["parametric linear programming", "critical regions", "integer grids", "convex geometry"], "aliases": "multiparametric LP polyhedral domains ordered parameters lattice polytopes"},
   "carrycount": {"authors": "Robert Hildebrand · OpenAI Codex", "topics": ["Integer programming", "Complexity", "Applied optimization"], "keywords": ["integer points", "order polytopes", "contingency tables", "dynamic programming"], "aliases": "lattice point counting Ehrhart Birkhoff integer programming sensitivity analysis crew scheduling"},
   "lot-streaming": {

@@ -450,5 +450,16 @@
       "integer grids",
       "convex geometry"
     ]
+  },
+  {
+    "path": "whole-counties/main.pdf",
+    "key": "whole-counties",
+    "topic": "Applied optimization",
+    "keywords": [
+      "political districting",
+      "county splits",
+      "branch and cut",
+      "local search"
+    ]
   }
 ]

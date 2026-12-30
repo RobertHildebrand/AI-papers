@@ -1,0 +1,14 @@
+{"case": "AR_SH", "columns": 56301, "lb": 67, "status": 9, "seconds": 26.096}
+{"case": "AZ_SH", "columns": 451, "lb": 25, "status": 2, "seconds": 0.016}
+{"case": "AZ_SS", "columns": 451, "lb": 25, "status": 2, "seconds": 0.015}
+{"case": "MA_SS", "columns": 1114, "lb": 34, "status": 2, "seconds": 0.125}
+{"case": "MD_CD", "columns": 7271, "lb": 5, "status": 2, "seconds": 1.622}
+{"case": "ME_SS", "columns": 668, "lb": 27, "status": 2, "seconds": 0.061}
+{"case": "NJ_SH", "columns": 52685, "lb": 0, "status": 9, "seconds": 26.458}
+{"case": "NJ_SS", "columns": 52685, "lb": 0, "status": 9, "seconds": 26.305}
+{"case": "NY_SS", "columns": 21346, "lb": 44, "status": 2, "seconds": 24.415}
+{"case": "SC_SS", "columns": 14505, "lb": 30, "status": 2, "seconds": 8.403}
+{"case": "UT_SH", "columns": 7262, "lb": 63, "status": 2, "seconds": 2.525}
+{"case": "WA_SH", "columns": 40629, "lb": 36, "status": 2, "seconds": 25.052}
+{"case": "WA_SS", "columns": 40629, "lb": 36, "status": 9, "seconds": 25.257}
+{"case": "WY_SH", "columns": 41574, "lb": 50, "status": 9, "seconds": 25.877}
