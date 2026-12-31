@@ -1,0 +1,45 @@
+\subsection{Literature review}
+Contiguity constrains how district boundaries can follow county lines. Validi, Buchanan and Lykhovyd~\cite{contiguity} study cut formulations for connected districts. DeFord, Duchin and Solomon~\cite{recom} use tree cuts to recombine neighboring districts. We use cuts for verification and repair, and recombination to search for improvements.
+
+\paragraph{Minimizing splits.}
+Shahmizad and Buchanan~\cite[Theorem~1]{split} credit Carter et al.~\cite[Theorem~2]{carter} for the bound $E\ge k-h_0$.
+Here $h_0$ is the largest number of connected clusters in a partition of the counties.
+Each cluster must admit a positive integer district count $q$ with population between $qL$ and $qU$.
+The counts must sum to $k$.
+Shahmizad and Buchanan report equality $E_0=k-h_0$ in all 140 cases~\cite[p.~34]{split}.
+The bound depends on geography. Buchanan, Ezazipour and Shahmizad~\cite{belief} give examples requiring zero splits even with tight population balance.
+
+\paragraph{Maximizing whole counties.}
+The number of whole counties is $|\mathcal C|-S$.
+Shahmizad and Buchanan~\cite[pp.~26--27]{whole} solved 126 cases with their default approach and 13 more with tailored measures or manual work.
+Only Florida's congressional problem remained open, with bounds of 56 and 57 whole counties.
+Their methods include clustering, coarsening, and a sketch followed by a detailed plan.
+They also give vicinity, articulation, and vertex cut inequalities~\cite[Theorems~2, 3, 5 and Proposition~4]{whole}.
+They break ties by minimizing the population of whole counties~\cite[p.~9]{whole}.
+Our second objective counts splits over \emph{all} plans attaining $\opt$, including plans with different sets of divided counties.
+
+\subsection{Contributions}
+\begin{enumerate}
+\item \textbf{Certifying both minima.}
+We branch on which counties must divide and prove that the branches cover every feasible plan.
+For each surviving set of divided counties, we derive necessary conditions for a plan to improve the split count.
+We bound contacts by assigning a district count to each component of the county--district incidence graph and routing population along trees of county fragments.
+
+\item \textbf{Measuring the cost.}
+On the reconstructed graphs we check the clustering data and verify plans attaining the reference split counts.
+The cost $\lex-E_0$ is zero in 111 cases and positive in 29, totaling 45 splits.
+Florida Congress has the largest increase, from 19 to 23.
+Our plan keeps 57 counties whole, matching the published upper bound on our reconstruction.
+
+\item \textbf{Comparing searches.}
+In paired 120-second runs with identical starts, Shahmizad and Buchanan's code~\cite{code} proved 98 primary optima and our development solver proved all 140.
+The difference of 42 measures performance within this experiment.
+Prior work had already solved 139 cases.
+
+\item \textbf{Checking the computations.}
+Integer checks cover all 140 primary bounds.
+For the secondary bounds, 110 checks require no solver.
+The other 30 use the OR-Tools integer solver CP-SAT on necessary conditions that may share inequalities with the original optimization models.
+\end{enumerate}
+The computational results concern only the reconstructed graphs and await independent human review.
+\clearpage

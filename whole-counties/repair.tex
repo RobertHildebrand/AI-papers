@@ -1,0 +1,6 @@
+\paragraph{Restricted exact repair.}
+Contract connected pieces and use simulated annealing to find a nearly balanced partition. With up to five violations in a component, grow a neighborhood of adjacent districts. Fix its exterior and a large vertex in each affected district. Use assignment variables $x_{vj}$ and population bounds as in Section~\ref{model}. Eliminate labels whose minimum-population path to the fixed vertex exceeds $U$. For a disconnected piece $Q$ missing that vertex, add
+\[
+ x_{vj}\le\sum_{u\in\partial Q}x_{uj}\qquad(v\in Q).
+\]
+Every path to the fixed vertex exits $Q$. Infeasibility of this restricted problem gives no global bound. At finer scales, transfer leaves of a donor spanning tree to an adjacent district. Subset sums select a feasible transfer within counties allowed to split. Removing leaves preserves the donor's connectivity. Each added vertex has a neighbor in the recipient.

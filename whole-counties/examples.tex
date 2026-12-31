@@ -1,0 +1,65 @@
+\section{Case analyses and construction details}\label{examples}
+\paragraph{An independent test for three oversized counties.}
+Call a district pure if it avoids $D$. Suppose $|D|=3$ and $E\le T$. Then at least $k-T-3$ districts are pure, because the other districts use at least one of the $T+3$ available contacts. Enumerate every disjoint packing of feasible pure supports satisfying this threshold. In the two examples below the largest packing exceeds the threshold by at most one. Thus at most one remaining district can use two oversized counties, and none can use three.
+
+For each packing, choose the first remaining whole county and branch over all connected supports containing it and one or two oversized counties. Charge the second contact against the remaining allowance. Once all whole counties are covered, consider a possible remaining double contact and distribute the single-county districts by integer compositions. This covers all plans because each whole county occurs exactly once.
+
+For oversized county $c$, let $n_c$ be its number of single-contact districts and $v_c$ the total population of their whole counties. Without a double contact, require $n_cL\le v_c+p_c\le n_cU$. With a double contact, its draw from each participating county must lie in
+\[
+ [\,\max(0,v_c+p_c-n_cU),\ \min(p_c,v_c+p_c-n_cL)\,].
+\]
+Adding both intervals to the whole population of that district must allow a value in $[L,U]$. These necessary tests reject all branches at the thresholds in Table~\ref{tab:three}.
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & $k$ & $T=E_0$ & Pure sets & Max.\ disjoint & Packings & $\lex$\\
+\midrule
+Arizona House and Senate &30&24&9&4&10&25\\
+Maryland Congress &8&4&15&1&15&5\\
+\bottomrule
+\end{tabular}
+\caption{Pure-set counts and disjoint packings reaching the threshold. The integer checker tests 2,600 completed configurations per Arizona case and 861 for Maryland. Arizona uses the same graph, district count and limits twice.}\label{tab:three}
+\end{table}
+
+\paragraph{Matching upper bounds.}
+For Maryland we group districts whose proposed supports share counties, then rebalance each resulting cluster on connected tract pieces. This yields 21 whole counties and five splits. Our chosen Arizona support uses a district crossing between Maricopa and Pinal. We grow a connected piece of Pinal touching Maricopa, keep the remaining eastern region connected and attach the piece as one indivisible unit on the Maricopa side. Balancing the two regions separately gives 12 whole counties and 25 splits. The block checks establish feasibility independently of the relaxed support solutions. In each example the three oversized counties already prove $\opt\ge3$.
+\clearpage
+\paragraph{An integer check for Illinois Congress.}
+Here $[L,U]=[749909,757445]$. Cook and DuPage are the two oversized counties and hence the only divided ones. Lake must meet Cook since its only other neighbor, McHenry, cannot fit beside it. Will must meet Cook or DuPage. Only Grundy fits beside Will among whole neighbors, and together they total $748888<L$ with too little space for another neighbor. These four counties total $7619115>10U$. At most nine splits would allow at most eleven contacts with Cook and DuPage combined. At least eleven distinct districts are needed, so no district could meet both.
+
+Cook and Lake total $5989883>7U$ but fall short of $8L=5999272$. No other whole neighbor fits in the remaining $8U-5989883$. Thus Cook needs at least nine contacts, leaving exactly two for DuPage. DuPage and Will together exceed $2U$, so Will must meet Cook. Cook, Lake and Will total $6686238$. Only Grundy can be added within $9U=6817005$, leaving at most $6738771<9L$. This contradiction proves the lower bound of ten. We attained ten by balancing eleven districts in a region containing the two divided counties and covering the rest with six pure districts.
+\paragraph{Constructing maps.}
+When no district support is omitted, we can use the selected supports to define regions by joining counties that share a district. We also search directly for connected county clusters by random tree cuts, penalizing distance from feasible population intervals for their district counts. Within a region we contract connected units at tract, block group or block resolution. A second annealing search penalizes population violations and charges 0.48 per county contact. It can change the proposed supports. Only an assignment checked on the full graph can improve the upper bound.
+\paragraph{Local tests.}
+For Kansas House both regional contractions admitted a relaxed solution at 91 for each of four divided sets. In California the first test reached 300 seconds and the coarser one admitted a relaxed solution below the known bound. In Florida we also grouped full supports by their set of anchors, summing the population intervals within each group. This reduces the number of flow variables. The 360-second test on choice 212 did not decide feasibility at 19. Partitioning this test by the three possible supports of Brevard County gave three further time limits of 480 seconds each. The restricted searches in California and Kansas likewise left the verified plans unchanged.
+\clearpage
+\input{four}
+\subsection{An exact cover obstruction in North Carolina}\label{pivot}
+A district need not use a positive population in every county it meets. The next test avoids inferring contacts from positive populations.
+
+\begin{theorem}[Two separated divided counties]\label{thm:pivot}
+Suppose the only divided counties are nonadjacent counties $a,b$ and the split budget is two. If
+\[
+ p_a+p_b+\min_{c\in N_H(a)}p_c>3U,
+\]
+a necessary condition is a disjoint cover of all counties by connected sets of these types.
+\begin{enumerate}
+\item One set containing $a$ but not $b$ and one containing $b$ but not $a$, each with population in $[2L,2U]$.
+\item Sets containing neither, each with population in $[L,U]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each divided county meets exactly two districts. If a district meets both, at most three districts together cover both counties. A county path inside the common district leaves $a$ through a whole neighbor. The three districts would then need more than $3U$ people. Thus the two pairs of districts are disjoint. Each pair projects to a connected set because its districts share a county. All other counties are whole, so the projected pairs and remaining single districts partition the counties.
+\end{proof}
+
+\paragraph{Application.}
+In North Carolina Congress $k=14$, $L=741{,}943$ and $U=749{,}398$. Mecklenburg and Wake have populations $1{,}115{,}482$ and $1{,}129{,}410$. Both exceed $U$, exhausting the two divisions in the checked plan. Even the smallest neighbor of Mecklenburg adds $86{,}810$ people. The resulting $2{,}331{,}702$ exceeds $3U=2{,}248{,}194$.
+
+\paragraph{Reproducible exclusion.}
+The checker grows each connected set from a required county. At each frontier vertex it either includes the vertex and exposes its neighbors or forbids it in that branch. Every connected completion either includes or omits the vertex. Positive populations justify stopping above the appropriate upper limit. The two lists containing divided counties must be complete or the program stops with an error. A whole county whose single-district list exceeds the search limit is skipped as a pivot until direct enumeration is needed.
+
+At a residual set, choose a county with the fewest compatible rows among complete lists, counting also the rows containing a divided county. Branch over each row covering that county. Once the indexed counties are gone, enumerate single districts directly. A disconnected residual set separates into independent searches. A component of population $p$ needs an integer district count in $[p/U,p/L]$ and at least two districts per remaining divided county. Failure of either test excludes the component. A cached failure depends only on the remaining set.
+
+The search visits 1,175 nonempty uncached states and finds no cover. Hence two splits are impossible. Our final plan attains three, proving $(\opt,\lex)=(2,3)$ on this graph.
+\clearpage

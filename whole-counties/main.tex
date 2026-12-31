@@ -2,8 +2,14 @@
 \usepackage[letterpaper,margin=0.90in,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
 \usepackage{graphicx}
+\usepackage{algorithm,algpseudocode}
+\usepackage{tikz,capt-of}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\setcounter{tocdepth}{2}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\opt}{S^\star}
@@ -38,287 +44,21 @@
 \medskip
 \noindent\textit{AI-generated working draft, pending independent review.}
 \input{abstract}
-\section{Two ways to count a split}
-Consider two incidence patterns. One county meeting five districts and four counties each meeting two districts both incur four extra intersections. They divide one and four counties, respectively. Conversely, three counties each meeting two districts incur just three extra intersections. Which count should a solver minimize?
-
-Let $G=(V,A)$ be a Census block graph with nonnegative integer populations, including blocks with zero residents. The counties $\mathcal C$ partition $V$. A plan partitions $V$ into $k$ nonempty connected districts, each of population in $[L,U]$. Write $d_c$ for the number of districts meeting county $c$, counting even an intersection consisting only of zero-population blocks. Define
-\[
- S=\sum_{c\in\mathcal C}\mathbf{1}\{d_c>1\},\qquad
- E=\sum_{c\in\mathcal C}(d_c-1),\qquad
- \opt=\min S,\qquad \lex=\min\{E:S=\opt\}.
-\]
-Here $\mathbf{1}$ denotes an indicator. A district that enters the same county twice counts once. Set $E_0=\min E$ over all feasible plans. We ask whether $\lex-E_0$ vanishes and, if it does not, how large it must be.
-
-Shahmizad and Buchanan study $E_0$ through county clustering \cite{split} and maximize $|\mathcal C|-S$ through necessary split sets \cite{whole}. Their whole-county manuscript reports one unresolved congressional case, Florida, with 56 whole counties attained and an upper bound of 57. We find 57 on our reconstruction. This establishes feasibility on the graph we tested. An edge discrepancy can invalidate a plan on another graph. We cannot certify identity with their original block files.
-
-The first computational question concerns time to prove $\opt$ from a supplied plan. The second concerns the choices left at $\opt$. Even a correct proof of the first optimum gives no reason to expect the returned map to attain the second. We first rule out split sets. To bound the remaining contacts we represent a district meeting many divided counties by a collection of rooted fragments.
-\clearpage
+\input{intro}
+\input{related}
 \input{model}
-\section{Finding and certifying the whole-county count}
-Let $H$ be the graph obtained by projecting edges of $G$ onto distinct counties. Write $p_c$ for county population. A conflict set $B$ certifies that at least one of its counties must be divided. Hence a binary vector $y$ of divided counties must satisfy $\sum_{c\in B} y_c\ge1$. The minimum cover size bounds $S$ from below. An oversized county gives a singleton row. We also search for rows by testing separators, then examine candidate sets of the current target cardinality.
-
-\paragraph{Separator test.}
-Suppose every county of a separator $B$ is whole. Enumerate groupings of its counties by district. Discard any grouping that exceeds a district capacity or cannot connect a group even after contracting each component of $H-B$. For a group $J$ write $p(J)=\sum_{c\in J}p_c$. For each component $R$ of population $w_R$, set
-\[
- a_R=w_R-\sum_{J\sim R}(U-p(J)),\qquad
- b_R=w_R-\sum_{J:\,N(J)=\{R\}}(L-p(J))_+ .
-\]
-Here $N(J)$ lists adjacent outside components, and $J\sim R$ means $R\in N(J)$. A group with no neighbor must already reach $L$. Every district missing $B$ lies inside a component. Districts meeting $B$ remove at most the first sum from $R$, and groups with only neighbor $R$ must remove at least the second sum. Thus the number of districts avoiding $B$ in $R$ lies between $\max(0,\lceil a_R/U\rceil)$ and $\lfloor b_R/L\rfloor$. If the intervals cannot supply the remaining district count for any grouping, $B$ is a conflict set. The search for separators can be incomplete without invalidating a row it finds.
-
-\paragraph{Conditional shortest paths.}
-Fix a candidate set $D$ of divided counties. For an adjacent pair $a\notin D$, $b\in D$, let $e_{ab}$ be the least population of a block in $b$ adjacent to $a$. Give a county path ending with this edge the weight of all whole counties on its prefix plus $e_{ab}$. A whole county in a district meeting $D$ has a path of weight at most $U$. Indeed, follow a block path in that district to its first entry into $D$, delete loops in the projection, and charge each preceding county once. All its blocks belong to this district.
-
-A reverse shortest-path search therefore identifies whole counties forced into districts made entirely of whole counties. For one forced county enumerate connected whole-county sets containing it and satisfying the population window. Remove each candidate district in turn, recompute component district-count bounds and repeat. Failure of all branches excludes $D$. A truncated enumeration leaves the case open. This is a necessary test because county contraction may hide disconnected block sets.
-
-\paragraph{Search safeguards.}
-The solver keeps at most 64 candidate patterns for construction at a time. Reaching this cap, exhausting a local budget or failing to lift a coarse solution supplies no exclusion certificate. A checkpoint records a proof only when the feasible count equals the global bound.
-\clearpage
-\section{Constructing a plan and measuring the first stage}
-The search contracts connected pieces of the starting plan, tries whole-county districts suggested by conditional enumeration, and balances the remainder. In some attempts it leaves those suggested districts free. The most useful input to repair is a connected partition near the population window. The annealer retains that partition even when it misses the target.
-
-\paragraph{Restricted exact repair.}
-For up to five violations in a component we grow a neighborhood of adjacent districts. Fix the outside and anchor a large vertex in each affected district. Binary assignments give every inside vertex one district, with population bounds on the resulting districts. Delete labels for which even a minimum-population path to the anchor exceeds capacity. For a disconnected component $Q$ of label $j$ missing its anchor, add the inequalities
-\[
- z_{vj}\le \sum_{u\in N(Q)\setminus Q}z_{uj}\qquad(v\in Q).
-\]
-Any path to the anchor leaves $Q$. The inequality remains valid when the next assignment changes $Q$. This model can repair the plan, but infeasibility with the given anchors has no global implication. At finer resolution we also transfer leaves of a donor spanning tree adjacent to a recipient, using subset sums to choose a feasible transfer from counties allowed to split. Every retained donor vertex remains connected to the remaining tree, and each added vertex has a recipient neighbor. The final audit uses blocks.
-
-\paragraph{Paired experiment.}
-We ran the authors' implementation \cite{code} and a development version of our solver sequentially on the same AMD CPU per case on Virginia Tech ARC TinkerCliffs, alternating order by case index. Both received the same published minimum-split block assignment and a separate 120-second wall limit. Shared loading, baseline environment warm-up and independent checking were outside the timers. The harness ignored provisional bounds following inconclusive subproblems. The development version included tuned geographic routines, including branching for Florida. This experiment measures the two implementations under a short time limit. It does not reproduce the authors' longer runs.
-
-\begin{center}
-\begin{tabular}{lrrr}
-\toprule
- & Cases & Shahmizad--Buchanan & Development solver\\
-\midrule
-Optimal start, proofs &73&72&73\\
-Improvement needed, proofs &67&26&67\\
-All proofs &140&98&140\\
-Optimal plans found &140&99&140\\
-Mean capped seconds &140&47.32&3.10\\
-\bottomrule
-\end{tabular}
-\end{center}
-An unproved case contributes 120 seconds to the mean. Among the 98 common proofs, the development version was faster on 95. The large difference on the 67 starts requiring improvement motivates the separate test of a general construction policy.
-\clearpage
-\section{Randomized validation without geographic exceptions}
-We removed case identifiers from the search policy. The portfolio first runs the hybrid construction, then our earlier randomized construction with its own annealer, then a hybrid with up to six neighborhood rings instead of four and a nominal repair allowance of 0.76 instead of 0.38 seconds. The last attempt omits regional cover search. Each worker receives the original plan. The controller keeps the best objective and tightest bound. A 40-second alarm stops each worker, subject to one common 120-second clock including process creation, preprocessing, restarts and checkpoint recovery. It stops on equality.
-
-Three fresh initial seeds (4698811, 2250685, 1196399) crossed with four shuffle schedules give twelve sweeps of 140 cases. Each schedule has three county rankings. A restart changes both the ranking and the solver seed. The shuffles change internal ranks, preserving block order and adjacency. They yield twelve distinct planned rankings per instance except in Delaware, with just three counties. All schedules were fixed before submission. The instances themselves were used during development.
-
-\begin{center}
-\begin{tabular}{lrrrr}
-\toprule
-Trials & Count & First & Second & Third\\
-\midrule
-Optimal start &876&876&0&0\\
-Improvement needed &804&799&4&1\\
-All &1,680&1,675&4&1\\
-\bottomrule
-\end{tabular}
-\end{center}
-All twelve sweeps reached 140 proofs. The median was 1.43 seconds, the mean 3.31 and the nearest-rank 95th percentile 12.48. Four Georgia House trials and one Kentucky House trial required restarts. Georgia House gave the longest time, 97.01 seconds, and the only third-attempt proof. No timeouts occurred. The observations share graphs, initial plans and seed schedules. Treating them as independent draws of new districting problems would exaggerate the evidence.
-
-\begin{center}
-\includegraphics[width=.96\linewidth]{profile.pdf}
-\end{center}
-\noindent{\small\textbf{Figure 1.} Cumulative proofs as the time budget increases. The paired development comparison uses one run per case. The separate portfolio curve averages twelve sweeps. Curves include early certificates for optimal starts.}
-\clearpage
-\section{Bounding splits at the best whole-county count}
-Construct the bipartite incidence graph with one vertex for each county and each district. Join them whenever they intersect. Let $h$ count its components and let $\beta$ be its cycle rank, the number of edges outside a spanning forest. Counting edges gives the identity
-\begin{equation}\label{eq:rank}
- E=k-h+\beta.
-\end{equation}
-Indeed, there are $|\mathcal C|+E$ edges and $|\mathcal C|+k$ vertices. Every component induces a connected county set in $H$ since each district projects to a connected set. A component with $q$ districts has population between $qL$ and $qU$.
-
-Let $h_0$ be the largest number of connected county clusters satisfying these population conditions, with positive integer district counts summing to $k$. The weak split duality bound of Shahmizad and Buchanan \cite{split} is $E\ge k-h_0$. For every case we checked that the county identifiers, total populations, projected edge set, $k,L,U$ match the reference data. We use the published optimal cluster counts. The supplied feasible block plans attain $k-h_0$ on the reconstructed graphs, so we use this value for $E_0$. This argument transfers a county bound even if the block graphs differ. It would fail for a different county graph.
-
-\begin{proposition}\label{prop:cluster}
-Restrict the clustering problem by marking exactly $\opt$ counties, including every county with $p_c>U$. Clusters with $q=1$ have no marks. Clusters with $q>1$ have at least one. Each unmarked county $c$ in the latter clusters must have a neighbor in its cluster that is marked or has population at most $U-p_c$. If $\bar h$ is an upper bound for the restricted maximum, then $\lex\ge k-\lfloor\bar h\rfloor$.
-\end{proposition}
-\begin{proof}
-Mark the divided counties of a plan attaining $\lex$. A component with one district contains only whole counties. In a component with multiple districts, every district meets a divided county, since otherwise it and its incident counties form a separate component. From an unmarked county follow its district to a divided county. The first distinct county on this path is either marked or entirely in the same district. In the latter case the two populations sum to at most $U$. Thus the components are admissible, and \eqref{eq:rank} gives the claim.
-\end{proof}
-
-We order possible cluster roots by decreasing population, letting a cluster use its first county as root. Binary assignment variables link each member to one open root. Each root carries an integer district count and a flag for multiple districts. We allocate a county's mark only to its assigned root, enforce the neighbor test, and separate disconnected assignments by boundary inequalities. We retain a valid maximization bound at a time limit. We also use $d_c\ge\lceil p_c/U\rceil$ and $d_c\ge2$ for every marked county.
-
-\clearpage
-\section{District supports and an exhaustive check}
-When exactly $\opt$ counties exceed $U$, their set $D$ is forced. For every district its support $B$ is the set of counties it meets. Enumerate connected sets with $w_B=\sum_{c\in B\setminus D}p_c\le U$. For $B\cap D=\varnothing$ also require $w_B\ge L$. Let $x_B$ be the nonnegative integer multiplicity of $B$ and $f_{Bc}\ge0$ the aggregate population that districts of this support draw from $c\in B\cap D$. A lower bound is the minimum of
-\[
- \sum_B |B\cap D|x_B-|D|
-\]
-subject to
-\begin{align*}
- \sum_B x_B &= k,&
- \sum_{B\ni c}x_B&=1 &&(c\notin D),\\
- \sum_{B\ni c} f_{Bc}&=p_c,&
- \sum_{B\ni c} x_B&\ge\max(2,\lceil p_c/U\rceil) &&(c\in D),\\
- (L-w_B)_+ x_B &\le \sum_{c\in B\cap D}f_{Bc}
- \le (U-w_B)x_B &&&& (B\cap D\ne\varnothing).
-\end{align*}
-Every feasible map yields these counts and flows. Only divided counties contribute to the objective. Conversely, continuous flows need not correspond to connected block sets. In the first support experiment we discard a model if the enumeration exceeds 60,000 search visits, since an incomplete column list could give a false lower bound. For the remaining instances the bound is a solver result, subject to integer programming tolerances.
-
-\paragraph{An independent test for three oversized counties.}
-Call a district pure if it avoids $D$. Suppose $|D|=3$ and $E\le T$. Then at least $k-T-3$ districts are pure, because the other districts use at least one of the $T+3$ available contacts. Enumerate every disjoint packing of feasible pure supports satisfying this threshold. In the two examples below the largest packing exceeds the threshold by at most one. Thus at most one remaining district can use two oversized counties, and none can use three.
-
-For each packing, choose the first remaining whole county and branch over all connected supports containing it and one or two oversized counties. Charge the second contact against the remaining allowance. Once all whole counties are covered, consider a possible remaining double contact and distribute the single-county districts by integer compositions. This covers all plans because each whole county occurs exactly once.
-
-For oversized county $c$, let $n_c$ be its number of single-contact districts and $v_c$ the total population of their whole counties. Without a double contact, require $n_cL\le v_c+p_c\le n_cU$. With a double contact, its draw from each participating county must lie in
-\[
- [\,\max(0,v_c+p_c-n_cU),\ \min(p_c,v_c+p_c-n_cL)\,].
-\]
-Adding both intervals to the whole population of that district must allow a value in $[L,U]$. These necessary tests reject all branches at the thresholds in Table~\ref{tab:three}.
-\clearpage
-\section{Block constructions and the price of an extra whole county}
-\begin{table}[ht]
-\centering
-\begin{tabular}{lrrrrrr}
-\toprule
-Case & $k$ & $T=E_0$ & Pure sets & Max.\ disjoint & Packings & $\lex$\\
-\midrule
-Arizona House and Senate &30&24&9&4&10&25\\
-Maryland Congress &8&4&15&1&15&5\\
-\bottomrule
-\end{tabular}
-\caption{Pure-set counts and disjoint packings reaching the threshold. The integer checker tests 2,600 completed configurations per Arizona case and 861 for Maryland. Arizona uses the same graph, district count and limits twice.}\label{tab:three}
-\end{table}
-
-\paragraph{Matching upper bounds.}
-For Maryland we group districts whose proposed supports share counties, then rebalance each resulting cluster on connected tract pieces. This yields 21 whole counties and five splits. Our chosen Arizona support uses a district crossing between Maricopa and Pinal. We grow a connected piece of Pinal touching Maricopa, keep the remaining eastern region connected and attach the piece as one indivisible unit on the Maricopa side. Balancing the two regions separately gives 12 whole counties and 25 splits. The block checks establish feasibility independently of the relaxed support solutions. In each example the three oversized counties already prove $\opt\ge3$.
-
-\paragraph{Search over the full suite.}
-For each case take the lowest $E$ among the twelve plans at $\opt$. To improve it, merge two neighboring districts as in recombination~\cite{recom} and build a random spanning tree of their union, favoring edges within counties. Contract only connected pieces, preserving whole counties. For each tree edge whose deletion meets both population limits, count the counties occurring on both sides. If $r$ such counties occur before a move and $r'$ afterward, then $\Delta E=r'-r$. The counties meeting the union are fixed and all outside contacts are unchanged. We reject new divisions of previously whole counties and accept nonincreasing moves, including ties. Both parts remain connected, and their lifted block assignments are checked again.
-
-The search can become trapped. In particular, it cannot replace one divided county by another. Multiple starting plans give it access to alternative patterns, but do not exhaust them. The global bounds range over all admissible patterns. We separately try to lift selected support solutions, freeing the search from the original district boundaries.
-
-\paragraph{What a gap means.}
-Write $B$ for the strongest available lower bound and $A$ for the smallest verified split count. Then $B-E_0\le\lex-E_0\le A-E_0$. The difference $A-E_0$ can greatly overstate the cost of the priority rule. The initial portfolio incumbents illustrate that distinction particularly clearly.
-\clearpage
-\input{fragments}
-\clearpage
-\input{centroid}
-\clearpage
-\input{four}
-\input{transfer}
-\input{regions}
-\section{Results with the first optimum fixed}
-The secondary ARC array reached matching bounds in 79 cases. In 76 the best primary incumbent already met the transferred lower bound. Pair search closed Massachusetts Congress, New Hampshire Senate and Wyoming Senate. Across 60 improved cases the search saved 718 splits. The separate support calculations and block constructions then closed nine more cases and saved another 15 splits. The longer runs closed 35 of the next 52 cases and saved 131 more splits.
-
-\begin{center}
-\begin{tabular}{lrrrrrrr}
-\toprule
-Chamber & Cases & Exact & $\sum E_0$ & Start & Pair & $\sum B$ & $\sum A$\\
-\midrule
-Congress &43&43&181&237&202&190&190\\
-State senate &49&49&1,143&1,270&1,183&1,149&1,149\\
-State house &48&48&3,882&4,618&4,022&3,912&3,912\\
-\midrule
-Total &140&140&5,206&6,125&5,407&5,251&5,251\\
-\bottomrule
-\end{tabular}
-\end{center}
-Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Texas House closed by neighborhood search. The component tests settled California Congress, Florida Congress and Kansas House. The sum of interval widths fell from 182 to 32, then to 8, 7 and finally zero.
-
-\paragraph{What the priority costs.}
-In 111 cases a single plan attains both optima. The other 29 require extra splits. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ is 45.
-
-\paragraph{Three ways a gap can change.}
-Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The best initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
-
-\paragraph{Florida.}
-Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The Panhandle separation proves that 23 is optimal. Florida is the only case with a penalty of four.
-
-\paragraph{Scope.}
-Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. The maps are computational benchmarks. They do not implement all legal requirements or identify maps for adoption.
-\clearpage
-\input{atlas}
-\section{Replication and limitations}
-\begingroup\small
-\paragraph{Inputs.}
-The suite contains 43 congressional, 49 state senate and 48 state house cases. Hawaii is absent. Across states there are 3,137 counties or equivalents and 8,112,224 Census blocks. We use 2020 Census PL 94-171 populations, the benchmark's integer population windows, rook adjacency from the Redistricting Data Hub, and supplemental links from the published connector notebooks \cite{links}. We symmetrize edges and include zero-population units. Every split count is a count of district incidences. The 140 cases share 49 graphs. On a graph with different island connections, both a construction and a bound may change.
-
-\paragraph{Computation.}
-Each ARC task was allocated one AMD CPU and 14 GB. Runs used Gurobi 12.0.3, NetworkX 3.4.2 and compiled C++17 kernels. The first secondary experiment uses a nominal 120-second search budget after loading and selecting primary incumbents. It allows about 41 seconds for the cluster model when needed. A check between calls permits small overruns. This is separate from the strict primary test. New York House initially returned a solver status outside the accepted set. We retried this case alone with numerical focus 2 and feasibility and integrality tolerances of $10^{-6}$. Its restricted bound was weaker than the published county bound. We retained 124 as lower bound and obtained 125 splits.
-
-\paragraph{Follow-up.}
-We screened the open cases for a forced divided set and a manageable support enumeration. Fourteen support models were run locally on the initial open cases excluding the New York House retry, with a 24-second solver limit each. We also attempted selected lifts outside those clocks. Arizona and Maryland received additional case-specific attention. Identical chamber parameters allow reuse of Arizona and Washington assignments after separate checks. These results are separate from the timed general portfolio.
-
-\paragraph{Longer runs.}
-ARC array 10019912 targeted the 52 open cases with a nominal 360 seconds each, including input loading. A final call can run past this budget. The support solver uses zero relative gap and feasibility and integrality tolerances of $10^{-8}$. We subtract $10^{-4}$ before rounding a finite lower bound up to an integer. Twenty cases closed in that array. Three tasks stopped on a nonfinite solver bound. We reran those locally with a finite-value check. We also ran selected cluster searches and support tests locally, with details in the companion files. We use the best checked endpoints across runs. These totals do not measure a single timed algorithm.
-
-\paragraph{Tree experiments.}
-ARC array 10020621 used 39 tasks for bounds and 26 for construction, with a nominal 480 seconds per task. We supplemented these with local solves, including six Georgia House branches that hit time limits on ARC. We take the minimum bound over all surviving divided sets. If a set lacks a new bound, its earlier bound remains in force. We use contractions based on the incumbent only for construction. The final comparison is cumulative.
-
-\paragraph{Evidence.}
-We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. In the earlier 52-case follow-up we re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. For $E_0$ we use the published maximum cluster counts. Section~\ref{cert} gives a separate audit. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
-
-\smallskip
-\noindent This analysis was conducted using data from the Redistricting Data Hub.
-This data was generated using data from the Redistricting Data Hub.
-
-\smallskip
-\noindent\textbf{Disclosure.} Robert Hildebrand directed the study. OpenAI Codex developed the implementations, conducted the computations and drafted this manuscript. Independent review is pending.
-\clearpage
-\endgroup
+\input{primary}
+\input{bounds}
+\input{algorithms}
+\input{experiments}
 \input{certification}
-\input{auditmodels}
-\section*{References and data sources}
-\renewcommand{\refname}{}
-\vspace{-2em}
-\begin{thebibliography}{9}
-\bibitem{split} M. Shahmizad and A. Buchanan.
-\href{https://austinlbuchanan.github.io/files/Political_districting_to_minimize_county_splits_OO_format.pdf}{Political districting to minimize county splits}.
-\emph{Operations Research} 73(2), 752--774, 2025. See the cluster model and computational tables.
-\bibitem{whole} M. Shahmizad and A. Buchanan.
-\href{https://doi.org/10.1007/s12532-026-00342-1}{Political districting to maximize whole counties}.
-\emph{Mathematical Programming Computation}, 2026. The Florida comparison refers to the \href{https://optimization-online.org/wp-content/uploads/2025/10/manuscript.pdf}{Optimization Online manuscript}, p.~27.
-\bibitem{code} M. Shahmizad and A. Buchanan.
-\href{https://github.com/maralshahmizad/Political-Districting-to-Maximize-Whole-Counties/tree/54c37565b12617257231925a51175c071a72f061}{Whole-county code and plan archive}, revision \texttt{54c3756}. See also their \href{https://github.com/maralshahmizad/Political-Districting-to-Minimize-County-Splits}{minimum-splits repository}.
-\bibitem{links} A. Buchanan. \href{https://github.com/AustinLBuchanan/data-downloader/tree/579c5b484644588fedf26635ffdb230e9f060d1a}{Data downloader and connector notebooks}, revision \texttt{579c5b4}. \href{https://redistrictingdatahub.org/data/download-data/}{Redistricting Data Hub}, 2020 Census adjacency files. \href{https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/}{US Census Bureau, 2020 redistricting data}.
-\bibitem{recom} D. DeFord, M. Duchin and J. Solomon.
-\href{https://doi.org/10.1162/99608f92.eb30390f}{Recombination: A family of Markov chains for redistricting}. \emph{Harvard Data Science Review}, 2021.
-\end{thebibliography}
-\section*{Guide to the computational files}
-The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties}{companion directory} separates the paired development experiment, the portfolio and the secondary analysis. The final case table is \texttt{data/Results.csv}. To reproduce the aggregate counts run \texttt{python3 check.py}. The separate checker \texttt{lex/cert.py} enumerates the small support obstructions. Checking a full block assignment additionally requires the matching population and adjacency inputs.
-
-The appendix lists all positive penalties and preserves the intermediate bounds from the tree experiments. The final case table and atlas use the same assignments. Appendix~\ref{maps} collects the 140 maps and links to their interactive versions.
-\clearpage
+\input{discussion}
+\input{references}
 \appendix
-\section{Final results and earlier bounds}
-For the final three cases we report the maximum whole count $W$, the unrestricted minimum $E_0$ and the split minimum $\lex$ subject to that whole count. CD denotes Congress, SS the state senate and SH the state house.
-\input{open}
-\subsection*{Exact positive penalties}
-Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance.
-\begin{center}\small\begin{tabular}{rl}\toprule Extra splits & Cases \\ \midrule
-1 & AZ SH, AZ SS, CA CD, GA SH, IL CD, LA SH, MD CD, MN SH\\
- & MO SH, NE SS, NM SS, NY SS, OK SH, OK SS, WI SH\\
- & WI SS, KS SH\\
-2 & AR SH, IA SH, IL SH, IN SH, MS SH, NJ CD, OH SH\\
- & PA SH, WV SH\\
-3 & MI SH, TN SH\\
-4 & FL CD\\
-\bottomrule\end{tabular}\end{center}
-\subsection*{The seventeen cases before neighborhood search}
-The table shows the intervals before and after the tree experiments. Equal endpoints mean that a checked block assignment meets the bound. A bound gain increases the lower endpoint. A saving reduces the upper endpoint.
-\begin{center}\small\begin{tabular}{lrrrr}\toprule Case & Previous interval & Bound gain & Splits saved & After tree search \\ \midrule
-CA CD & [41,44] & 0 & 1 & [41,43]\\
-FL CD & [19,23] & 0 & 0 & [19,23]\\
-GA SH & [123,124] & 1 & 0 & [124,124]\\
-IA SH & [63,64] & 1 & 0 & [64,64]\\
-IL CD & [9,11] & 1 & 1 & [10,10]\\
-IL SH & [87,91] & 2 & 2 & [89,89]\\
-KS SH & [91,92] & 0 & 0 & [91,92]\\
-MN SH & [100,101] & 1 & 0 & [101,101]\\
-MO SH & [116,117] & 1 & 0 & [117,117]\\
-MS SH & [86,88] & 2 & 0 & [88,88]\\
-NE SS & [28,29] & 1 & 0 & [29,29]\\
-OH SH & [64,66] & 2 & 0 & [66,66]\\
-OK SH & [71,72] & 1 & 0 & [72,72]\\
-TX SH & [100,103] & 0 & 2 & [100,101]\\
-VA SH & [62,64] & 0 & 2 & [62,62]\\
-WI SH & [69,70] & 1 & 0 & [70,70]\\
-WV SH & [76,78] & 2 & 0 & [78,78]\\
-\bottomrule\end{tabular}\end{center}
+\input{replication}
+\input{atlas}
+\input{examples}
+\input{regions}
+\input{details}
 \input{compendium}
 \end{document}

@@ -1,0 +1,77 @@
+\section{Computational results and independent checks}\label{experiments}
+\subsection{Data and paired comparison}
+The suite contains 43 congressional, 49 state senate and 48 state house cases. Hawaii is absent. Across states there are 3,137 counties or equivalents and 8,112,224 Census blocks. We use 2020 Census PL 94-171 populations, the benchmark's integer population windows, rook adjacency from the Redistricting Data Hub, and supplemental links from the published connector notebooks \cite{links}. We symmetrize edges and include zero-population units. Each county contributes one split per district after its first. The 140 cases share 49 graphs. On a graph with different island connections, both a construction and a bound may change.
+\paragraph{Paired experiment.}
+We ran the authors' implementation \cite{code} and a development version of our solver sequentially on the same AMD CPU per case on Virginia Tech ARC TinkerCliffs, alternating order by case index. Both received the same published minimum-split block assignment and a separate 120-second wall limit. Shared loading, baseline environment warm-up and independent checking were outside the timers. The harness ignored provisional bounds following inconclusive subproblems. The development version included tuned geographic routines, including branching for Florida. This experiment measures the two implementations under a short time limit. It does not reproduce the authors' longer runs.
+
+\begin{center}
+\captionof{table}{Primary solves with the same initial assignment and 120 seconds per implementation.}\label{tab:paired}
+\begin{tabular}{lrrr}
+\toprule
+ & Cases & Shahmizad--Buchanan & Development solver\\
+\midrule
+Optimal start, proofs &73&72&73\\
+Improvement needed, proofs &67&26&67\\
+All proofs &140&98&140\\
+Optimal plans found &140&99&140\\
+Mean capped seconds &140&47.32&3.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+An unproved case contributes 120 seconds to the mean. Among the 98 common proofs, the development version was faster on 95. The large difference on the 67 starts requiring improvement motivates the separate test of a general construction policy.
+\clearpage
+\input{comparison}
+\subsection{Randomized validation without geographic exceptions}
+We removed case identifiers from the search policy. The portfolio first runs the hybrid construction, then our earlier randomized construction with its own annealer, then a hybrid with up to six neighborhood rings instead of four and a nominal repair allowance of 0.76 instead of 0.38 seconds. The last attempt omits regional cover search. Each worker receives the original plan. The controller keeps the best objective and tightest bound. A 40-second alarm stops each worker, subject to one common 120-second clock including process creation, preprocessing, restarts and checkpoint recovery. It stops on equality.
+
+Three fresh initial seeds (4698811, 2250685, 1196399) crossed with four shuffle schedules give twelve sweeps of 140 cases. Each schedule has three county rankings. A restart changes both the ranking and the solver seed. The shuffles change internal ranks, preserving block order and adjacency. They yield twelve distinct planned rankings per instance except in Delaware, with just three counties. All schedules were fixed before submission. The instances themselves were used during development.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Trials & Count & First & Second & Third\\
+\midrule
+Optimal start &876&876&0&0\\
+Improvement needed &804&799&4&1\\
+All &1,680&1,675&4&1\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Restart on which the proof finished, over twelve sweeps.}\end{center}
+All twelve sweeps reached 140 proofs. The median was 1.43 seconds, the mean 3.31 and the nearest-rank 95th percentile 12.48. Four Georgia House trials and one Kentucky House trial required restarts. Georgia House gave the longest time, 97.01 seconds, and the only third-attempt proof. No timeouts occurred. The observations share graphs, initial plans and seed schedules. Treating them as independent draws of new districting problems would exaggerate the evidence.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{profile.pdf}
+\caption{Cumulative proofs as the time budget increases. The paired development comparison uses one run per case. The separate portfolio curve averages twelve sweeps. Curves include early certificates for optimal starts.}\end{figure}
+\clearpage
+\subsection{Results with the first optimum fixed}
+The secondary ARC array reached matching bounds in 79 cases. In 76 the best primary incumbent already met the transferred lower bound. Pair search closed Massachusetts Congress, New Hampshire Senate and Wyoming Senate. Across 60 improved cases the search saved 718 splits. The separate support calculations and block constructions then closed nine more cases and saved another 15 splits. The longer runs closed 35 of the next 52 cases and saved 131 more splits.
+
+Let $B$ be the best lower bound and $A$ the smallest verified split count at each stage. Then $B-E_0\le\lex-E_0\le A-E_0$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Chamber & Cases & Exact & $\sum E_0$ & Start & Pair & $\sum B$ & $\sum A$\\
+\midrule
+Congress &43&43&181&237&202&190&190\\
+State senate &49&49&1,143&1,270&1,183&1,149&1,149\\
+State house &48&48&3,882&4,618&4,022&3,912&3,912\\
+\midrule
+Total &140&140&5,206&6,125&5,407&5,251&5,251\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Split counts at successive stages. Exact counts refer to the final computation.}\end{center}
+Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Texas House closed by neighborhood search. The component tests settled California Congress, Florida Congress and Kansas House. The sum of interval widths fell from 182 to 32, then to 8, 7 and finally zero.
+
+\paragraph{What the priority costs.}
+In 111 cases a single plan attains both optima. The other 29 require extra splits. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ is 45.
+
+\paragraph{Three ways a gap can change.}
+Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The best initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
+
+\paragraph{Florida.}
+Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The Panhandle separation proves that 23 is optimal. Florida is the only case with a penalty of four.
+
+\paragraph{Scope.}
+Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. The maps are computational benchmarks. They do not implement all legal requirements or identify maps for adoption.
+\clearpage

@@ -1,4 +1,4 @@
-\section{Enumerating components with the divided counties fixed}
+\subsection{Enumerating components with the divided counties fixed}\label{regional}
 How can we use the identity~\eqref{eq:rank} when we know the divided set $D$? Call its members anchors. For a proposed incidence component with county set $R$ and $q$ districts, put
 \[
  b(R)=\sum_{c\in D\cap R}\bigl(\max\{2,\lceil p_c/U\rceil\}-1\bigr).
@@ -19,7 +19,7 @@ For Congress in California and Florida, $k(U-L)<L$. Hence a component of populat
 \paragraph{California Congress.}
 All 15 divided counties are forced by population. At $T=41$ we tested $11\le h\le24$. No partition survived. A second implementation reverses the county order and postpones the path tests. It sent 63 rows at $h=11$ and none at larger counts to the path checker, which rejected all 63. At $h=10$ we used the support model to select promising components and constructed districts on the block graph. The ten groups use $16,3,3,12,1,6,1,1,6,3$ districts. The resulting plan keeps 43 counties whole with 42 splits. Thus the cost of keeping the maximum number whole is exactly one.
 \clearpage
-\section{Testing the last two cases}
+\subsection{Florida and Kansas branch reductions}
 \paragraph{Florida Congress.}
 The earlier bounds leave indices 43, 44 and 212 to test at $T=20$. With $k=28$, a plan would need at least eight components. No partition survived the path and population tests for any of the three choices. This also rules out 19 on the last choice, independently of the three longer Brevard searches. On ARC we gave each Brevard branch six hours. All three proved infeasibility at 19, using 2,291, 793 and 1,010 solver seconds in branch order.
 
@@ -36,7 +36,7 @@ A further contact is needed among 22, 45, 51 and 104. Otherwise 51 cannot share 
 
 These requirements give $4\cdot2\cdot4=32$ branches. For fixed counts $d_c$, each district touching $c$ takes at least $(p_c-(d_c-1)U)_+$ people there. We use these charges when generating supports. In each branch we first retain the incumbent all-whole districts of at least five counties that avoid the chosen divided set. All 32 restricted models are infeasible. Without the fixing, the support searches reached their time limits. We therefore enumerate components.
 \clearpage
-\section{Exact cover for Kansas House}
+\subsection{Exact cover for Kansas House}
 With $d$ fixed, a component containing the anchor set $A$ can contain at most
 \[
  q_{\max}(A)=1+\sum_{a\in A}(d_a-1)
@@ -65,7 +65,7 @@ Choose an uncovered county and branch over all remaining rows containing it. Rem
 
 The 32 lists contain between 36,709 and 42,454 rows each. Two exact-cover searches exhausted every branch without a cover. As a positive control we regenerated the rows with the contact counts from the 92-split plan. Every component of that plan appears in the list and a cover exists. Thus keeping 80 counties whole costs one extra split.
 \clearpage
-\section{A two-district separation in Florida}
+\subsection{A two-district separation in Florida}
 At $T=22$, the previous tests leave ten possible divided sets. In every one, Jefferson County (index 31) stays whole. Deleting it separates a western set $V$ of 15 counties from the rest of the state. Only Walton (65) is divided in $V$. The western population is
 \[
  U=773067 < p(V)=1482437 < 2L=1530750.
@@ -91,7 +91,7 @@ people from that side. Indeed, after reserving $w$, at most $\lfloor(p-w)/L\rflo
 
 For six components statewide we tested 37,218 partition rows. For seven we tested 2,419. No larger count survived. Every row failed a local test, even allowing a component to use the entire surplus $22-28+h$. The verified plan attains 23 splits and therefore settles Florida Congress.
 \clearpage
-\section{Checking component failures with integers}
+\subsection{Checking component failures with integers}
 We checked the Florida partitions twice, once with the support model and once by the following enumeration. Both tests start with the same candidate partitions and the same county inputs. They check the new component bounds. Section~\ref{cert} checks the divided sets separately and bypasses the numerical screens.
 
 \paragraph{Cover the whole counties.}
@@ -116,4 +116,6 @@ For a selected support $s$ let $A_s$ be its anchors and $w_s$ its whole populati
 The left side counts demands that cannot leave $J$. The right side counts all capacity accessible to $J$. Singleton tests and the two-contact requirement bound each $x_i$. We bound their sum on $J$ using those intervals, their complements and the known number of districts left. If even the smallest possible left side is too large or the largest right side too small, reject.
 
 Enumeration limits leave a component undecided. We discard a partition only when a component fails a necessary condition or its search is exhausted. This integer calculation eliminated all 2,409 rows at 21 and all 39,637 at 22.
+\paragraph{Florida without numerical screening.}
+In addition to Walton, a plan must divide at least one county in the separator with indices $25,33,39,50,52,59,63$. The grouping test verifies this before any split bound is read. All 28 choices satisfy the two-district separation in the Panhandle. We repeat the test at 22 directly, omitting the historical bounds at 19 through 21. With six, seven and eight statewide components we check 81,559, 9,646 and 529 partition rows, respectively. No larger count produces a row. The integer support test rejects all 91,734. The checked plan attains 23.
 \clearpage

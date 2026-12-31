@@ -1,0 +1,17 @@
+\section{Experimental protocol and replication}\label{replication}
+\begingroup\small
+\paragraph{Computation.}
+Each ARC task was allocated one AMD CPU and 14 GB. Runs used Gurobi 12.0.3, NetworkX 3.4.2 and compiled C++17 kernels. The first secondary experiment uses a nominal 120-second search budget after loading and selecting primary incumbents. It allows about 41 seconds for the cluster model when needed. A check between calls permits small overruns. This is separate from the strict primary test. New York House initially returned a solver status outside the accepted set. We retried this case alone with numerical focus 2 and feasibility and integrality tolerances of $10^{-6}$. Its restricted bound was weaker than the published county bound. We retained 124 as lower bound and obtained 125 splits.
+
+\paragraph{Follow-up.}
+We screened the open cases for a forced divided set and a manageable support enumeration. Fourteen support models were run locally on the initial open cases excluding the New York House retry, with a 24-second solver limit each. We also attempted selected lifts outside those clocks. Arizona and Maryland received additional case-specific attention. Identical chamber parameters allow reuse of Arizona and Washington assignments after separate checks. These results are separate from the timed general portfolio.
+
+\paragraph{Longer runs.}
+ARC array 10019912 targeted the 52 open cases with a nominal 360 seconds each, including input loading. A final call can run past this budget. The support solver uses zero relative gap and feasibility and integrality tolerances of $10^{-8}$. We subtract $10^{-4}$ before rounding a finite lower bound up to an integer. Twenty cases closed in that array. Three tasks stopped on a nonfinite solver bound. We reran those locally with a finite-value check. We also ran selected cluster searches and support tests locally, with details in the companion files. We use the best checked endpoints across runs. These totals do not measure a single timed algorithm.
+
+\paragraph{Tree experiments.}
+ARC array 10020621 used 39 tasks for bounds and 26 for construction, with a nominal 480 seconds per task. We supplemented these with local solves, including six Georgia House branches that hit time limits on ARC. We take the minimum bound over all surviving divided sets. If a set lacks a new bound, its earlier bound remains in force. We use contractions based on the incumbent only for construction. The final comparison is cumulative.
+
+\paragraph{Evidence.}
+We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. In the earlier 52-case follow-up we re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. For $E_0$ we use the published maximum cluster counts. Section~\ref{cert} gives a separate audit. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
+\endgroup\clearpage

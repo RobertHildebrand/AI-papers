@@ -1,5 +1,5 @@
-\section{Population flow on a tree of fragments}
-The previous relaxation pools population across omitted districts. It can send population between counties even when no district can connect them. We retain a tree for each mixed district and sum its flows over districts. For a fixed divided set $D$ we need only pure supports and fragments meeting one member of $D$.
+\subsection{Population flow on a tree of fragments}
+We retain a tree for each mixed district and sum its flows over districts. For a fixed divided set $D$ we need only pure supports and fragments meeting one member of $D$.
 
 \paragraph{Constructing the trees.}
 In each mixed district, remove $D$ from the connected county projection. Assign each remaining component to one adjacent member of $D$ in that district. Each $a\in D$ in the district now has one fragment consisting of $a$ and its assigned counties. Its weight is the district's actual population in those counties and in $a$. Contract the fragments and take a spanning tree. If two fragments are adjacent, either their anchors are adjacent or one fragment contains a whole county adjacent to the other anchor. Indeed distinct whole components have no edge between them.
@@ -20,7 +20,7 @@ Use integer counts $x_F$ of fragments, including singletons, and retain pure dis
 \end{align*}
 At a nonroot vertex the outgoing flow equals its weight plus incoming flow. At a root the retained mass equals district population. Each edge between $a,b$ witnesses a common district, so $m_a+m_b\le U(d_a+d_b-y_{ab}-y_{ba})$. We impose nonnegativity on all counts and flows. Minimizing $k-r+\sum_{ab} y_{ab}-|D|$ gives a lower bound since this expression counts exactly the extra contacts of a projected plan.
 \clearpage
-\section{Using adjacency to tighten the bound}
+\subsection*{Witnesses for edges between fragments}
 For nonadjacent $a,b$, call a fragment a witness if it is anchored at one endpoint and contains a neighbor of the other. Require $y_{ab}+y_{ba}$ to be at most the number of selected witnesses, counting multiplicity. For this pair an occurrence can witness at most one edge because each anchor occurs once in a district tree.
 
 \paragraph{A capacity on each crossing.}
@@ -28,8 +28,4 @@ A witness with whole population $w_F$ permits flow at most $\min(M,U-w_F)$. When
 
 \paragraph{Pooling small whole counties.}
 For large enumerations we can contract a connected group of small whole counties to a temporary anchor. If it represents $s$ counties, $b$ of which have outside neighbors, it touches at most $s$ districts and at least $\lceil p/U\rceil$ for group population $p$. At most $b$ of its fragments contain another county, since each such district uses a distinct boundary county. We subtract the full contact count of each temporary anchor from the objective, leaving $|D|$ unchanged. This preserves the objective of every original plan. The relaxation allows a group to divide arbitrarily. For Nebraska Senate we grouped connected components of two or more whole counties of individual population at most $0.10U$. The model excludes 28 splits and the checked plan attains 29.
-
-\paragraph{An integer check for Illinois Congress.}
-Here $[L,U]=[749909,757445]$. Cook and DuPage are the two oversized counties and hence the only divided ones. Lake must meet Cook since its only other neighbor, McHenry, cannot fit beside it. Will must meet Cook or DuPage. Only Grundy fits beside Will among whole neighbors, and together they total $748888<L$ with too little space for another neighbor. These four counties total $7619115>10U$. At most nine splits would allow at most eleven contacts with Cook and DuPage combined. At least eleven distinct districts are needed, so no district could meet both.
-
-Cook and Lake total $5989883>7U$ but fall short of $8L=5999272$. No other whole neighbor fits in the remaining $8U-5989883$. Thus Cook needs at least nine contacts, leaving exactly two for DuPage. DuPage and Will together exceed $2U$, so Will must meet Cook. Cook, Lake and Will total $6686238$. Only Grundy can be added within $9U=6817005$, leaving at most $6738771<9L$. This contradiction proves the lower bound of ten. We attained ten by balancing eleven districts in a region containing the two divided counties and covering the rest with six pure districts.
+\clearpage

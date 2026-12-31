@@ -136,7 +136,7 @@ async function init(){
   NC_CD:'Mecklenburg and Wake must both be divided. With only two splits they would need separate pairs of districts. A search found no way to cover the state with these groups and the remaining districts.',
   NC_SH:'The audit ruled out 79 splits on all 56 choices of divided counties. Filtering incompatible rows resolved the last two.'
  };
- const detail=finalChecks[key]?'<p>'+finalChecks[key]+'</p><a href="../main.pdf#page='+(key==='NC_CD'?27:key==='CA_SS'?26:28)+'">Read the argument</a><br>':'';
+ const detail=finalChecks[key]?'<p>'+finalChecks[key]+'</p><a href="../main.pdf#page='+(key==='NC_CD'?30:key==='CA_SS'?8:21)+'">Read the argument</a><br>':'';
  if(evidence[info.evidence])$('summary').insertAdjacentHTML('beforeend','<details><summary>How was this result checked?</summary><p>The block assignment passed the connectivity and population checks. An independent search verified the maximum number of whole counties.</p><p>'+evidence[info.evidence]+'</p>'+detail+'<a href="https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert">Audit guide</a> · <a href="../cert/status.csv">All cases CSV</a></details>');
  $('csv').disabled=false;$('csv').onclick=download;
  [data,cs]=await Promise.all([unpack(key),unpack(key.slice(0,2))]);names=Object.fromEntries(cs.map(a=>a.slice(0,2)));

@@ -1,0 +1,56 @@
+\section{Algorithms for constructing and certifying plans}\label{search}
+We use two different stopping rules. The timed experiment tries to prove the first objective quickly. The second procedure takes a verified first optimum as input and checks whether one fewer split is possible. Algorithm~\ref{alg:portfolio} describes the randomized experiment. The paired comparison uses an earlier implementation.
+
+\begin{algorithm}[H]
+\caption{Primary search with a common deadline}\label{alg:portfolio}
+\begin{algorithmic}[1]\small
+\Require Block graph, county partition, $k,L,U$, checked start $P_0$, seeds and orderings
+\Ensure A checked plan $P$ and a global lower bound $b\le\opt$
+\State Start the 120-second clock. Set $P\gets P_0$ and $b\gets |\{c:p_c>U\}|$.
+\For{each policy in (hybrid, randomized, expanded hybrid)}
+  \If{$b=S(P)$ or the common clock has expired} \State \textbf{break} \EndIf
+  \State Start from $P_0$ with the next seed and county ranking. Allow at most 40 seconds.
+  \While{time remains and the worker has a candidate or bound to process}
+    \State Apply county tests. Save $b\gets\max(b,b')$ for any valid global bound $b'$.
+    \State Try to realize a candidate on connected pieces. Repair population violations.
+    \If{the lifted plan $Q$ passes block checks and $S(Q)<S(P)$}
+       \State Save $P\gets Q$.
+    \EndIf
+    \If{$b=S(P)$} \State \Return $(P,b)$ \EndIf
+  \EndWhile
+  \State Recover the best completed checkpoints, including after a worker timeout.
+\EndFor
+\State \Return $(P,b)$
+\end{algorithmic}
+\end{algorithm}
+
+\input{repair}
+
+\paragraph{Invariant.}
+Only global bounds update $b$. We retain at most 64 patterns at a time for construction. A timeout or a failed lift cannot eliminate a pattern. Thus $b\le\opt\le S(P)$ holds at every completed checkpoint.
+\clearpage
+\subsection{Searching for a cheaper plan and excluding improvements}\label{secondary}
+\begin{algorithm}[H]
+\caption{Certification of the secondary objective}\label{alg:second}
+\begin{algorithmic}[1]\small
+\Require A checked plan $P$ with $S(P)=s=\opt$ and a complete candidate list $\mathcal A_s$
+\Ensure A checked plan and either a proof of optimality or a list of unresolved choices
+\State Try construction and pair moves. Set $P$ to a checked plan with $S=s$ of smallest $E$ found.
+\State $T\gets E(P)-1$ using the retained plan. Set $\mathcal U\gets\varnothing$.
+\For{each $D\in\mathcal A_s$}
+   \State Test capacity and component conditions at budget $T$.
+   \If{no contradiction has been established}
+      \State Try a complete support model, fragment bound or regional cover at $T$.
+      \State Check the argument or record the solver and its infeasibility status.
+   \EndIf
+   \If{no valid exclusion was obtained} \State $\mathcal U\gets\mathcal U\cup\{D\}$ \EndIf
+\EndFor
+\State \Return $(P,\mathcal U)$, with optimality certified exactly when $\mathcal U=\varnothing$.
+\end{algorithmic}
+\end{algorithm}
+
+\input{moves}
+
+\paragraph{Reusing earlier work.}
+Algorithm~\ref{alg:second} presents the logical test at the final incumbent. Construction and bounding were interleaved in the experiments. If a better checked plan lowers $T$, an exclusion at the old, higher cutoff remains valid for the same $D$. A feasible relaxation supplies no plan. Failed construction supplies no bound. An empty unresolved list suffices by Theorem~\ref{thm:certificate}.
+\clearpage

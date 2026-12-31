@@ -1,0 +1,35 @@
+\section{Final results and earlier bounds}
+For the final three cases we report the maximum whole count $W$, the unrestricted minimum $E_0$ and the split minimum $\lex$ subject to that whole count. CD denotes Congress, SS the state senate and SH the state house.
+\input{open}
+\subsection*{Exact positive penalties}
+Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance.
+\begin{center}\small\begin{tabular}{rl}\toprule Extra splits & Cases \\ \midrule
+1 & AZ SH, AZ SS, CA CD, GA SH, IL CD, LA SH, MD CD, MN SH\\
+ & MO SH, NE SS, NM SS, NY SS, OK SH, OK SS, WI SH\\
+ & WI SS, KS SH\\
+2 & AR SH, IA SH, IL SH, IN SH, MS SH, NJ CD, OH SH\\
+ & PA SH, WV SH\\
+3 & MI SH, TN SH\\
+4 & FL CD\\
+\bottomrule\end{tabular}\end{center}
+\subsection*{The seventeen cases before neighborhood search}
+The table shows the intervals before and after the tree experiments. Equal endpoints mean that a checked block assignment meets the bound. A bound gain increases the lower endpoint. A saving reduces the upper endpoint.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule Case & Previous interval & Bound gain & Splits saved & After tree search \\ \midrule
+CA CD & [41,44] & 0 & 1 & [41,43]\\
+FL CD & [19,23] & 0 & 0 & [19,23]\\
+GA SH & [123,124] & 1 & 0 & [124,124]\\
+IA SH & [63,64] & 1 & 0 & [64,64]\\
+IL CD & [9,11] & 1 & 1 & [10,10]\\
+IL SH & [87,91] & 2 & 2 & [89,89]\\
+KS SH & [91,92] & 0 & 0 & [91,92]\\
+MN SH & [100,101] & 1 & 0 & [101,101]\\
+MO SH & [116,117] & 1 & 0 & [117,117]\\
+MS SH & [86,88] & 2 & 0 & [88,88]\\
+NE SS & [28,29] & 1 & 0 & [29,29]\\
+OH SH & [64,66] & 2 & 0 & [66,66]\\
+OK SH & [71,72] & 1 & 0 & [72,72]\\
+TX SH & [100,103] & 0 & 2 & [100,101]\\
+VA SH & [62,64] & 0 & 2 & [62,62]\\
+WI SH & [69,70] & 1 & 0 & [70,70]\\
+WV SH & [76,78] & 2 & 0 & [78,78]\\
+\bottomrule\end{tabular}\end{center}

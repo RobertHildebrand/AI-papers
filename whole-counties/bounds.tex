@@ -1,0 +1,51 @@
+\section{County relaxations for the second objective}\label{relax}
+\subsection{Incidence components and the reference bound}
+Construct the bipartite incidence graph with one vertex for each county and each district. Join them whenever they intersect. Let $h$ count its components and let $\beta$ be its cycle rank, the number of edges outside a spanning forest. Counting edges gives the identity
+\begin{equation}\label{eq:rank}
+ E=k-h+\beta.
+\end{equation}
+Indeed, there are $|\mathcal C|+E$ edges and $|\mathcal C|+k$ vertices. Every component induces a connected county set in $H$ since each district projects to a connected set. A component with $q$ districts has population between $qL$ and $qU$.
+
+Let $h_0$ be the largest number of connected county clusters satisfying these population conditions, with positive integer district counts summing to $k$. The weak split duality bound~\cite{carter,split} is $E\ge k-h_0$. For every case we checked that the county identifiers, total populations, projected edge set, $k,L,U$ match the reference data. We use the published optimal cluster counts. The supplied feasible block plans attain $k-h_0$ on the reconstructed graphs, so we use this value for $E_0$. This argument transfers a county bound even if the block graphs differ. It would fail for a different county graph.
+
+\begin{proposition}\label{prop:cluster}
+Restrict the clustering problem by marking exactly $\opt$ counties, including every county with $p_c>U$. Clusters with $q=1$ have no marks. Clusters with $q>1$ have at least one. Each unmarked county $c$ in the latter clusters must have a neighbor in its cluster that is marked or has population at most $U-p_c$. If $\bar h$ is an upper bound for the restricted maximum, then $\lex\ge k-\lfloor\bar h\rfloor$.
+\end{proposition}
+\begin{proof}
+Mark the divided counties of a plan attaining $\lex$. A component with one district contains only whole counties. In a component with multiple districts, every district meets a divided county, since otherwise it and its incident counties form a separate component. From an unmarked county follow its district to a divided county. The first distinct county on this path is either marked or entirely in the same district. In the latter case the two populations sum to at most $U$. Thus the components are admissible, and \eqref{eq:rank} gives the claim.
+\end{proof}
+
+We order possible cluster roots by decreasing population, letting a cluster use its first county as root. Binary assignment variables link each member to one open root. Each root carries an integer district count and a flag for multiple districts. We allocate a county's mark only to its assigned root, enforce the neighbor test, and separate disconnected assignments by boundary inequalities. We retain a valid maximization bound at a time limit. We also use $d_c\ge\lceil p_c/U\rceil$ and $d_c\ge2$ for every marked county.
+\paragraph{Which relaxation to use.}
+A component model retains total population and the number of districts in a region. A support model keeps the counties met by each district. A fragment model compresses large supports at the cost of losing some information about which counties share a district. We use any valid exclusion for a given $D$. No dominance ordering among these tests is required.
+\clearpage
+\input{auditmodels}
+\subsection{District supports and fragments}\label{supports}
+Fix any surviving divided set $D$ of size $\opt$.
+\begin{definition}[Supports]
+A district's support $B$ consists of all counties it meets. Call members of $D$ anchors. A district is pure if its support avoids $D$, and mixed otherwise.
+\end{definition}
+Write $(u)_+=\max\{0,u\}$. Enumerate connected sets with $w_B=\sum_{c\in B\setminus D}p_c\le U$. For $B\cap D=\varnothing$ also require $w_B\ge L$. Let $x_B$ be the nonnegative integer multiplicity of $B$ and $f_{Bc}\ge0$ the aggregate population that districts of this support draw from $c\in B\cap D$. A lower bound is the minimum of
+\[
+ \sum_B |B\cap D|x_B-|D|
+\]
+subject to
+\begin{align*}
+ \sum_B x_B &= k,&
+ \sum_{B\ni c}x_B&=1 &&(c\notin D),\\
+ \sum_{B\ni c} f_{Bc}&=p_c,&
+ \sum_{B\ni c} x_B&\ge\max(2,\lceil p_c/U\rceil) &&(c\in D),\\
+ (L-w_B)_+ x_B &\le \sum_{c\in B\cap D}f_{Bc}
+ \le (U-w_B)x_B &&&& (B\cap D\ne\varnothing).
+\end{align*}
+Every feasible map yields these counts and flows. Only divided counties contribute to the objective. Conversely, continuous flows need not correspond to connected block sets. In the first support experiment we discard a model if the enumeration exceeds 60,000 search visits, since an incomplete column list could give a false lower bound. For the remaining instances the bound is a solver result, subject to integer programming tolerances.
+\begin{proposition}[Deleting incompatible rows]\label{prop:filter}
+Fix $D$ and project a plan to pure districts and one fragment per divided county in each mixed district. For each row $F$ let $W(F)$ be its whole counties. Delete a row $F$ if some whole county outside $W(F)$ occurs in no remaining row $B$ with $W(B)\cap W(F)=\varnothing$. Repetition preserves the projection of every feasible plan.
+\end{proposition}
+\begin{proof}
+The projected rows cover each whole county exactly once. Suppose $F$ were the first row of a feasible projection deleted. For every whole county outside $W(F)$ the projection supplies a disjoint covering row still present at deletion, a contradiction. The argument does not require disjointness of the divided counties.
+\end{proof}
+\clearpage
+\input{fragments}
+\input{centroid}
+\input{transfer}

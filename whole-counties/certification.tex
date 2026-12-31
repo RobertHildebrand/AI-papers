@@ -1,30 +1,37 @@
-\section{Do the screens cover every possible plan?}\label{cert}
+\subsection{Independent computational checks}\label{audit}\label{cert}
 A lower bound at a single divided set need not apply at another. Our previous calculation required two facts. First, the candidate lists had to include every possible divided set at the whole-county optimum. Second, the bound recorded for each candidate had to exclude every improvement, even if an earlier run supplied that bound. We tested these requirements separately.
-
-\paragraph{A second search for divided sets.}
-Start with all counties larger than $U$. At a node $D$ we allow further divisions. We seek a set $B$ of counties outside $D$ that any feasible extension must hit. If successful, branch on the first member of $B$ divided in the extension. Otherwise keep $D$ and branch on every possible first addition. Stop adding counties at the number divided in our checked plan. An inconclusive test keeps the branch alive.
-
-To obtain $B$, remove any pure districts already fixed by this recursion. First check the component population intervals. If their sum cannot accommodate the remaining district count, no further divisions can help. Otherwise give every entry into $D$ zero cost. Choose a county $a$ unable to reach $D$ within $U$. Collect $a$, the whole counties reachable from it within $U$ and their neighbors. If this entire set stays whole, the district containing $a$ must be pure. Indeed a path to its first divided county would reach that county from a whole prefix of weight at most $U$.
-
-Enumerate all connected pure districts containing $a$. For each, remove the district and repeat. When all children return conflicts, take their union together with the collected set. An extension avoiding the union would use one of the listed districts and violate the corresponding child conflict. This proves the branching rule by induction. We also check the separator inequalities and forced first neighbors. For example, when two counties below $L$ have the same unique whole exit, the three counties must fit together.
-
 \paragraph{What survives?}
 Across all 140 instances the search retains 623 choices. None divides fewer counties than our map. A separate union--find traversal of the block graphs checks the maps, recomputes their scores and recovers the county populations and projected edges. Thus we can verify every whole-county optimum without using a published optimum as a bound.
 
 For the 17 cases with archived tree lists, all 190 surviving choices occur among the original 500. Florida Congress drops from 226 to 28 and Georgia House from 120 to eight. The other 15 counts agree. The Kansas House list contains exactly the four independently recovered choices. We test coverage, so an impossible choice left on a list causes no problem.
-\clearpage
-\section{Which split bounds can be checked without a solver?}
 \input{evidence}
-\paragraph{Florida without numerical screening.}
-In addition to Walton, a plan must divide at least one county in the separator with indices $25,33,39,50,52,59,63$. The grouping test verifies this before any split bound is read. All 28 choices satisfy the two-district separation in the Panhandle. We repeat the test at 22 directly, omitting the historical bounds at 19 through 21. With six, seven and eight statewide components we check 81,559, 9,646 and 529 partition rows, respectively. No larger count produces a row. The integer support test rejects all 91,734. The checked plan attains 23.
-
 \paragraph{Certificates for linear inequalities.}
-Write a necessary system for a plan improving the incumbent as $Ax\le b$, with finite integer bounds $l\le x\le u$. Counts and flows can all be integral because we can use the actual population of each set of blocks. Each internal node splits an integer variable at $x_i\le t$ or $x_i\ge t+1$. At a leaf the file supplies nonnegative integer multipliers $y$. Put $a=y^\top A$. The checker requires
+Write a necessary system for a plan improving the incumbent as $Ax\le b$, with finite integer bounds $l\le x\le u$. Counts and flows can all be integral because we can use the actual population of each set of blocks. At each node, $l,u$ include the branch restrictions along the path from the root. Each internal node uses an integer $t$ and splits an integer variable at $x_i\le t$ or $x_i\ge t+1$. At a leaf the file supplies nonnegative integer multipliers $y$. Put $a=y^\top A$. The checker requires
 \[
   \sum_{i:a_i\ge0} a_i l_i + \sum_{i:a_i<0} a_i u_i > y^\top b .
 \]
 The left side is the minimum over the entire box. Hence no solution can reach the leaf. Induction proves infeasibility at the root. A numerical LP solver suggested multipliers and branch points. The checker reconstructs the rows and verifies the strict inequalities with arbitrary-precision integers. Rounding cannot certify a leaf unless the rounded multipliers themselves work.
+\clearpage
+\subsection*{Evidence for the five cases requiring further checks}\label{five}
+The previous audit left five instances in which at least one branch relied on an earlier bound. The table lists every surviving divided set in those instances by count. A row has one common split cutoff $T=\lex-1$. We must exclude a plan at or below that cutoff on \emph{every} choice.
+\begin{center}\small
+\begin{tabular}{lrrrrl}
+\toprule
+Instance & Whole & $\lex$ & $T$ & Choices & Exclusion methods\\\midrule
+California Senate & 48&26&25&8&6 trees, 2 component models\\
+Illinois House &86&89&88&1&1 filtered tree\\
+Missouri House &86&117&116&4&4 trees\\
+North Carolina Congress &98&3&2&1&1 integer cover search\\
+North Carolina House &68&80&79&56&54 trees, 2 filtered trees\\\bottomrule
+\end{tabular}
+\end{center}
+Here a tree denotes the fragment flow model solved by CP-SAT, distinct from a stored proof tree whose leaves are checked by integer arithmetic. The counts include branches settled in the previous audit.
+\paragraph{Why the distinction matters.}
+With some small counties pooled, the Illinois relaxation admitted an assignment at 88 splits. That assignment does not produce a block plan. Removing the pooling and applying Proposition~\ref{prop:filter} reduced the model from 37,172 to 25,929 variables. CP-SAT excluded 88. In North Carolina House the same filter reduced the two remaining models from 2,408 and 2,416 variables to 1,717 and 1,725, respectively. A four-worker search excluded 79 in both.
 
-\paragraph{Scope.}
-The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert}{audit files} distinguish exhaustive integer checks, saved branch trees, independent solver repeats and earlier bounds. A repeated solver status supplies corroboration. Only a complete exclusion at every surviving choice earns an integer check. These checks concern $\opt$ and $\lex$ on the specified graphs. Comparisons to the unrestricted $E_0$ still use the published clustering results. We have no formal verification of the checker implementations.
+\paragraph{Positive controls.}
+At the attained split count, we mapped each of our 140 final plans into the component model of Section~\ref{componentmodel}. The checker constructs every assignment, flow and budget allowance and tests each inequality with integers. All 140 passed. Moreover, each plan has exactly $k-E$ incidence components, so \eqref{eq:rank} gives $\beta=0$. Thus all 140 reported plans have forest incidence graphs. We did not impose this property on competing plans.
+
+\paragraph{What can be replayed.}
+The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert}{companion files} specify the divided sets, pooling percentages, model types and worker counts. For each branch the test requires an infeasibility result. A timeout leaves the replay incomplete. Theorem~\ref{thm:certificate} now applies computationally to all 140 instances without borrowing earlier split bounds. The 30 solver-dependent results still lack complete solver-free certificates.
 \clearpage

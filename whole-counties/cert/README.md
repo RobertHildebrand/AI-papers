@@ -46,7 +46,7 @@ Each xz branch file contains a JSON tree. An internal [i,t,left,right] covers va
 
 ## The last five cases
 
-The five cases have 70 surviving choices in total. See [pages 26–28](../main.pdf#page=26) for the model, proofs and scores.
+The five cases have 70 surviving choices in total. See the [component model](../main.pdf#page=8), [five results](../main.pdf#page=21) and [North Carolina proof](../main.pdf#page=30).
 
 * North Carolina Congress has one choice. Run `python3 -B pivot.py` after compiling pivot.cpp. The population argument excludes a shared district. The program exhausts connected groups for the two pairs and for single districts. Truncation skips a possible pivot, never a necessary row. Incomplete anchor lists are fatal. The expected output is `NC_CD excluded 1175`.
 * California Senate uses the connected component model in clusters.py on choices 5 and 7. The other six use fragment flows. In the component model a root can only serve counties no earlier in the ordering. The code allows a superset of paths during preliminary screening. The final flow constraints remove edges between whole counties whose combined population exceeds U.

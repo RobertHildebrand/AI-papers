@@ -1,0 +1,51 @@
+\subsection{Screening the divided counties}\label{primary}
+Let $H$ be the graph obtained by projecting edges of $G$ onto distinct counties. Write $p_c$ for county population. A conflict set $B$ certifies that at least one of its counties must be divided. Hence a binary vector $y$ of divided counties must satisfy $\sum_{c\in B} y_c\ge1$. The minimum cover size bounds $S$ from below. An oversized county gives a singleton row. Building on the cut inequalities of \cite{whole}, we test how much population a group of whole separator counties can draw from each side.
+
+\paragraph{Separator test.}
+Suppose every county of a separator $B$ is whole. Enumerate groupings of its counties by district. Discard any grouping that exceeds a district capacity or cannot connect a group even after contracting each component of $H-B$. For a group $J$ write $p(J)=\sum_{c\in J}p_c$. For each component $R$ of population $w_R$, set
+\[
+ a_R=w_R-\sum_{J\sim R}(U-p(J)),\qquad
+ b_R=w_R-\sum_{J:\,N(J)=\{R\}}(L-p(J))_+ .
+\]
+Here $N(J)$ lists adjacent outside components, and $J\sim R$ means $R\in N(J)$. A group with no neighbor must already reach $L$. Every district missing $B$ lies inside a component. Districts meeting $B$ remove at most the first sum from $R$, and groups with only neighbor $R$ must remove at least the second sum. Thus the number of districts avoiding $B$ in $R$ lies between $\max(0,\lceil a_R/U\rceil)$ and $\lfloor b_R/L\rfloor$. If the intervals cannot supply the remaining district count for any grouping, $B$ is a conflict set. The search for separators can be incomplete without invalidating a row it finds.
+
+\paragraph{Conditional shortest paths.}
+Fix a candidate set $D$ of divided counties. For an adjacent pair $a\notin D$, $b\in D$, let $e_{ab}$ be the least population of a block in $b$ adjacent to $a$. Give a county path ending with this edge the weight of all whole counties on its prefix plus $e_{ab}$. A whole county in a district meeting $D$ has a path of weight at most $U$. Indeed, follow a block path in that district to its first entry into $D$, delete loops in the projection, and charge each preceding county once. All its blocks belong to this district.
+
+A reverse shortest-path search therefore identifies whole counties forced into districts made entirely of whole counties. For one forced county enumerate connected whole-county sets containing it and satisfying the population window. Remove each candidate district in turn, recompute component district-count bounds and repeat. Failure of all branches excludes $D$. A truncated enumeration leaves the case open. This is a necessary test because county contraction may hide disconnected block sets.
+\paragraph{Construction and audit.}
+The construction test can charge the least boundary block population. The independent coverage audit uses the weaker zero entry cost. This distinction lets the audit work directly on the projected county graph. Each version must retain every feasible choice.
+\clearpage
+\subsection*{Enumerating a safe list}\label{enumerate}
+\begin{algorithm}[H]
+\caption{Candidate sets with at most $s$ divisions}\label{alg:list}
+\begin{algorithmic}[1]\small
+\Require County graph $H$, populations, $k,L,U$ and a checked incumbent with $s$ divisions
+\Ensure A superset $\mathcal A$ of all feasible divided sets of cardinality at most $s$
+\State $\mathcal A\gets\varnothing$. Let $I_0\gets\{c:p_c>U\}$.
+\Procedure{Visit}{$I,W$}
+    \State Test whether some additional division is necessary, as described below.
+    \If{the test proves no extension exists} \State \Return \EndIf
+    \If{the test yields a necessary set $B$} \State $B\gets B\setminus W$
+    \Else
+       \State Insert $I$ in $\mathcal A$. Set $B\gets\mathcal C\setminus(I\cup W)$.
+    \EndIf
+    \If{$|I|=s$} \State \Return \EndIf
+    \For{each $c\in B$ in fixed order}
+       \State \Call{Visit}{$I\cup\{c\},W$}
+       \State $W\gets W\cup\{c\}$ \Comment{Local to this call}
+    \EndFor
+\EndProcedure
+\State \Call{Visit}{$I_0,\varnothing$}. Remove choices violating proved separator or exit tests.
+\State \Return $\mathcal A$
+\end{algorithmic}
+\end{algorithm}
+\paragraph{A second search for divided sets.}
+Call a district pure if it meets only whole counties. Write $D=I$ at the current node. We seek a set $B$ of counties outside $D$ that any feasible extension must hit. If successful, branch on the first member of $B$ divided in the extension. Otherwise keep $D$ and branch on every possible first addition. Stop adding counties at the number divided in our checked plan. An inconclusive test keeps the branch alive.
+
+To obtain $B$, remove any pure districts already fixed by this recursion. First check the component population intervals. If their sum cannot accommodate the remaining district count, no further divisions can help. Otherwise give every entry into $D$ zero cost. Choose a county $a$ unable to reach $D$ within $U$. Collect $a$, the whole counties reachable from it within $U$ and their neighbors. If this entire set stays whole, the district containing $a$ must be pure. Indeed a path to its first divided county would reach that county from a whole prefix of weight at most $U$.
+
+Enumerate all connected pure districts containing $a$. For each, remove the district and repeat. When all children return conflicts, take their union together with the collected set. An extension avoiding the union would use one of the listed districts and violate the corresponding child conflict. This proves the branching rule by induction. We also check the separator inequalities and forced first neighbors. For example, if two whole counties below $L$ each have the same whole county as their only feasible first neighbor, all three share a district.
+\paragraph{Completeness.}
+Theorem~\ref{thm:branch} partitions extensions by the first additional division. In the inconclusive case the current set is also retained. Each recursive call adds a division, so depth is at most $s-|I_0|$. At most $\sum_{i=0}^s\binom{|\mathcal C|}{i}$ distinct sets are visited. A node can itself require exponential enumeration of connected districts. A stopped test returns inconclusive.
+\clearpage

@@ -1,4 +1,4 @@
-\section{An exact model on Census blocks}\label{model}
+\section{Exact formulation and certification}\label{model}
 Let $J=\{1,\ldots,k\}$ and let $p_v$ be block population. For $v\in V$, $c\in\mathcal C$ and $j\in J$, introduce three families of binary variables. They answer three questions.
 \begin{center}
 \begin{tabular}{ll}
@@ -31,14 +31,14 @@ Conversely, \eqref{m:block} and \eqref{m:balance} partition all blocks into none
 \end{proof}
 The program specifies the problem. We avoid instantiating its exponentially many cuts on millions of blocks. Instead we check one assignment directly and exclude better objective pairs on successively smaller county models.
 \clearpage
-\section{What certifies both objectives?}\label{logic}
-For a plan $P$, let $D(P)=\{c:d_c>1\}$. For an integer $s$, let $\mathcal A_s$ be a list of possible divided sets of size $s$. A list may include impossible sets. A screen is safe if it preserves $D(P)$ for every feasible plan with $S(P)=s$.
+\subsection{What certifies both objectives?}\label{logic}
+For a plan $P$, let $D(P)=\{c:d_c>1\}$. For an integer $s$, let $\mathcal A_s$ be a list of possible divided sets of size $s$. Call the list complete if it contains $D(P)$ for every feasible plan with $S(P)=s$.
 
 \begin{theorem}[Two-stage certificate]\label{thm:certificate}
-Suppose a checked block plan $P$ has scores $(s,e)$. Suppose the lists are safe for all $t\le s$ and $\mathcal A_t$ is empty for $t<s$. For each $D\in\mathcal A_s$, let $R_D$ be a system to which every plan with divided set $D$ and at most $e-1$ splits maps. If every $R_D$ is infeasible, then $(\opt,\lex)=(s,e)$.
+Suppose a checked block plan $P$ has scores $(s,e)$. Suppose the lists are complete for all $t\le s$ and $\mathcal A_t$ is empty for $t<s$. For each $D\in\mathcal A_s$, let $R_D$ be a system to which every plan with divided set $D$ and at most $e-1$ splits maps. If every $R_D$ is infeasible, then $(\opt,\lex)=(s,e)$.
 \end{theorem}
 \begin{proof}
-An improvement in the first objective would occur on an empty list. Hence $\opt=s$. An improvement at $s$ has an integer split count at most $e-1$ and must occur on the list at $s$. Its image would satisfy the corresponding system. The checked plan attains both bounds.
+If $S(Q)=t<s$ for a feasible plan $Q$, completeness implies $D(Q)\in\mathcal A_t=\varnothing$, a contradiction. Hence $\opt=s$. An improvement at $s$ has an integer split count at most $e-1$ and must occur on the list at $s$. Its image would satisfy the corresponding system. The checked plan attains both bounds.
 \end{proof}
 
 \paragraph{Two consequences for the computation.}
@@ -49,10 +49,10 @@ The systems need only be necessary conditions. We may use different relaxations 
 The maximum combines tests of one choice. The minimum protects against every possible choice. We use this rule only with a complete list and a valid bound for every member.
 
 \begin{theorem}[Branching on a necessary division]\label{thm:branch}
-At a search node let $I$ be the counties already divided and $W$ those required whole. Suppose every feasible extension divides at least one member of an ordered set $B=(b_1,\ldots,b_m)$ of undecided counties. Child $i$ adds $b_i$ to $I$ and $b_1,\ldots,b_{i-1}$ to $W$. The children partition the feasible extensions. An empty $B$ under this hypothesis proves infeasibility.
+At a search node let $I$ be the counties already divided and $W$ those required whole. A feasible extension divides all members of $I$ and keeps all members of $W$ whole. Suppose every feasible extension divides at least one member of an ordered set $B=(b_1,\ldots,b_m)$ of undecided counties. Child $i$ adds $b_i$ to $I$ and $b_1,\ldots,b_{i-1}$ to $W$. The children partition the feasible extensions. An empty $B$ under this hypothesis proves infeasibility.
 \end{theorem}
 \begin{proof}
 Each extension has a unique first divided member of $B$. Exactly its corresponding child accepts the extension. If no member exists, no extension can satisfy the hypothesis.
 \end{proof}
-Section~\ref{cert} derives such sets by removing districts consisting entirely of whole counties. If the test is inconclusive, we retain the current possibility and enumerate further divisions up to the target. This distinction lets us check the coverage of old lists independently of their numerical bounds.
+Section~\ref{primary} derives such sets by removing districts consisting entirely of whole counties. If the test is inconclusive, we retain the current possibility and enumerate further divisions up to the target.
 \clearpage

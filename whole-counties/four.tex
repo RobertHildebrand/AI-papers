@@ -1,11 +1,5 @@
-\section{Searching the four remaining cases}
+\subsection{Regional search in the last four construction cases}
 A district can be difficult to repair because changing a whole county affects every block in it. We choose a neighborhood that lets the solver move entire counties while keeping most of the plan fixed.
-
-\paragraph{Which districts can change together?}
-Join two districts when they meet a common county. Each connected component of this graph uses a set of counties disjoint from those of every other component. Start with a divided county $c$ whose contact count exceeds $\max(2,\lceil p_c/U\rceil)$. Take its component and add neighboring components along county edges. Fix all districts outside the resulting region.
-
-Within the region we retain the number of districts and the set of divided counties. We enumerate connected supports up to a limit on the number of divided counties per district. We ask the support model to save at least one split. For a proposed solution we balance each new component on the block graph, reusing earlier assignments when possible. A failed search has no implication for the global lower bound. Our implementation also tries a larger search in which selected connected groups of whole counties from an earlier district move together.
-
 \paragraph{Texas House.}
 Exactly 24 counties exceed $U=204018$ and the plan divides only those counties. The sum of $\lceil p_c/U\rceil-1$ over them is 99. Kaufman has 145310 people, below $L=184589$. It must be whole. Among its neighbors only Dallas is divided. Even its smallest whole neighbor would give a combined population of 204851. Thus Kaufman's district meets Dallas. The districts meeting Dallas must accommodate at least
 \[

@@ -1,0 +1,41 @@
+\section{Introduction}
+A mapmaker can preserve more counties by concentrating boundary crossings in fewer of them. That choice can leave a divided county spread across more districts.
+How many extra splits must we accept to keep as many counties whole as possible?
+
+\begin{definition}[Plans and scores]
+Let $G=(V,A)$ be a finite undirected graph of Census blocks with nonnegative integer populations. Edges represent allowed adjacencies.
+Let $\mathcal C$ partition $V$ into nonempty counties.
+For integers $k\ge1$ and $0<L\le U$, a \emph{feasible plan} $P$ partitions $V$ into $k$ nonempty connected districts of population in $[L,U]$.
+Assume one exists.
+
+A county and district are in contact if they share a block, even one with zero population. Let $d_c$ count distinct districts in contact with county $c$.
+The numbers of divided counties and splits are
+\[
+ S(P)=|\{c\in\mathcal C:d_c>1\}|,\qquad E(P)=\sum_{c\in\mathcal C}(d_c-1).
+\]
+Over feasible plans define
+$\opt=\min_P S(P)$, $\lex=\min_{P:S(P)=\opt} E(P)$ and $E_0=\min_P E(P)$.
+The extra cost is $\lex-E_0$.
+\end{definition}
+
+\noindent\textbf{Example.}
+Each block on this path has population one.
+County $A$ contains the three $a_i$.
+Each endpoint forms its own county.
+Take $k=3$ and $[L,U]=[1,2]$.
+Vertical bars separate districts.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.76cm,font=\small]
+\foreach \row/\cut/\score in {1/2.5/2,0/3.5/1}{
+  \draw (0,\row)--(4,\row);
+  \foreach \pos/\block in {0/B,1/a_1,2/a_2,3/a_3,4/C}
+    \node[circle,draw,fill=white,minimum size=16pt,inner sep=1pt] at (\pos,\row) {$\block$};
+  \foreach \gap in {1.5,\cut}
+    \draw[very thick] (\gap,\row) ++(0,-.31)--++(0,.62);
+  \node[anchor=west] at (4.6,\row) {$S=1,\quad d_A=\the\numexpr\score+1\relax,\quad E=\score$};
+}
+\end{tikzpicture}
+\end{center}
+County $A$ exceeds the district limit, so both plans attain $\opt=1$.
+Since $E\ge S$, the second attains $\lex=E_0=1$. The extra cost here is zero.
+\clearpage
