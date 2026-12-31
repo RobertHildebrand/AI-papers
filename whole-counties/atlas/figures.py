@@ -27,12 +27,12 @@ def charts():
   ax.grid(axis='x',color=light,linewidth=.7);ax.set_axisbelow(True)
  a,b=axs
  a.set_title('Secondary optima proved',loc='left',weight='bold',fontsize=10,pad=11,color=ink)
- for i,(t,v) in enumerate(zip(['Initial','Support tests','Tree bounds','Neighborhood','Components'],[88,123,136,137,138])):
+ for i,(t,v) in enumerate(zip(['Initial','Support tests','Tree bounds','Neighborhood','Components'],[88,123,136,137,140])):
   a.barh(i,140,color=light,height=.54);a.barh(i,v,color=teal,height=.54)
   a.text(v-3,i,str(v),ha='right',va='center',color='white',weight='bold')
  a.set_yticks(range(5),['Initial','Support tests','Tree bounds','Neighborhood','Components']);a.set_xticks([0,70,140]);a.set_xlim(0,140)
  b.set_title('Total unresolved splits',loc='left',weight='bold',fontsize=10,pad=11,color=ink)
- for i,v in enumerate([182,32,8,7,2]):
+ for i,v in enumerate([182,32,8,7,0]):
   b.barh(i,v,color=rust,height=.54);b.text(v+5,i,str(v),va='center',color=rust,weight='bold')
  b.set_xlim(0,220);b.set_xticks([0,100,200]);b.set_yticks(range(5),['Initial','Support tests','Tree bounds','Neighborhood','Components'])
  save(fig,'progress')
@@ -42,12 +42,13 @@ def fl():
  fig.subplots_adjust(left=.01,right=.95,top=.87,bottom=.14,wspace=.32)
  paint(a,D['FL_CD'],D['county'],colors(D['FL_CD']),thin=.34);a.set_rasterization_zorder(2)
  a.set_title('Florida   /   28 districts',weight='bold',color=ink,fontsize=10,pad=12)
- b.set_title('Split counts',weight='bold',color=ink,fontsize=10,pad=12)
- b.spines[:].set_visible(False);b.set_xlim(-.3,4.3);b.set_ylim(-.5,2.5);b.set_xticks(range(5));b.set_yticks([2,1,0],['Florida CD','California CD','Kansas SH']);b.tick_params(length=0);b.grid(axis='x',color=light);b.set_axisbelow(True)
+ b.set_title('Cost of keeping counties whole',weight='bold',color=ink,fontsize=10,pad=12)
+ b.spines[:].set_visible(False);b.set_xlim(-.3,4.6);b.set_ylim(-.5,2.5);b.set_xticks(range(5));b.set_yticks([2,1,0],['Florida CD','California CD','Kansas SH']);b.tick_params(length=0);b.grid(axis='x',color=light);b.set_axisbelow(True)
  for y,k in zip([2,1,0],['FL_CD','CA_CD','KS_SH']):
   r=rows[k];l,u,e=map(int,[r['lower'],r['upper'],r['unrestricted']])
-  b.plot([l-e,u-e],[y,y],lw=2,color=teal);b.scatter([l-e,u-e],[y,y],edgecolor=teal,c=['white',teal],s=38,zorder=4)
-  b.text((l+u)*.5-e,y+.18,f'{l}–{u} splits' if l!=u else f'{u} splits',ha='center',fontsize=8)
+  assert l==u
+  b.barh(y,u-e,color=teal,height=.20)
+  b.text(0,y+.18,f'{e} to {u} splits    (+{u-e})',ha='left',fontsize=8)
  b.set_xlabel('Extra splits above unrestricted minimum',fontsize=8,labelpad=7)
  save(fig,'intervals')
 if __name__=='__main__':tx();charts();fl()

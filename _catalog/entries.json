@@ -584,7 +584,7 @@
     "topic": "Applied optimization",
     "title": "Keeping counties whole and minimizing the remaining splits",
     "credit": "AI-generated working draft, pending independent review · December 2026",
-    "summary": "Can a plan keep as many counties whole as possible and still minimize total splits? Among 140 chamber instances, 111 admit both optima, 27 have an exact positive cost and 2 remain open. The study gives verified block assignments and bounds for every case.",
+    "summary": "Can a plan keep as many counties whole as possible and still minimize total splits? We solve all 140 instances on reconstructed block graphs. In 111 cases one plan attains both optima. The other 29 require one to four extra splits. The interactive atlas includes every plan.",
     "links": [
       [
         "whole-counties/main.pdf",

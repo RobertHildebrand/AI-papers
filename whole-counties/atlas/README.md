@@ -1,6 +1,6 @@
 # County splits · 140-plan atlas
 
-[Browse maps and filter by state, chamber or status](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/) · [Paper](../main.pdf) · [Verification](../README.md)
+[Browse maps and filter by state, chamber or extra splits](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/) · [Paper](../main.pdf) · [Verification](../README.md)
 
 Select a map in the atlas to zoom, pan, or look up a district or county. In the [Florida example](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/map.html?plan=FL_CD), switch to Counties and select Hillsborough to see which four districts meet it. Population counts use every block. Interactive outlines are simplified for display.
 

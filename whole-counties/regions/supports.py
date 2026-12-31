@@ -2,7 +2,7 @@ import networkx as nx, json,csv,math,sys,random
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
-import gurobipy as gp
+
 root=Path(__file__).resolve().parents[1]/'four'
 def gen(H,W,D,L,U,t=2,limit=100000):
  seen=0;out=[]
@@ -20,6 +20,7 @@ def gen(H,W,D,L,U,t=2,limit=100000):
   visit({i},{j for j in H[i] if j>i},set(range(i)),0 if i in D else W[i],int(i in D))
  return out
 def model(D,R,t,sec,relax,cut,rand=0):
+ import gurobipy as gp
  m=gp.Model();m.Params.OutputFlag=0;m.Params.Threads=1;m.Params.TimeLimit=sec
  m.Params.MIPGap=0;m.Params.FeasibilityTol=1e-8;m.Params.IntFeasTol=1e-8
  m.Params.Seed=rng.randrange(100000)

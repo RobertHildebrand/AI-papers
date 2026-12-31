@@ -35,9 +35,9 @@ with zipfile.ZipFile('data/Plans.zip') as z:
   raw=lzma.decompress(z.read(x['case']+'.xz'))
   assert hashlib.sha256(raw).hexdigest()==x['sha256']
 assert sum(x['arc']==x['arc_lb'] for x in r)==79
-assert sum(x['upper']==x['lower'] for x in r)==138
+assert sum(x['upper']==x['lower'] for x in r)==140
 assert sum(x['upper']==x['unrestricted'] for x in r)==111
-assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5249, 5251, 2]
+assert [aggregate(r,t) for t in ('lower','upper','gap')]==[5251, 5251, 0]
 prior={a['case']:a for a in csv.DictReader(Path('deep/Results.csv').open())}
 new=read('Followup')
 assert len(new)==52 and {a['case'] for a in new}=={k for k,x in prior.items() if int(x['gap'])}
@@ -72,7 +72,9 @@ for k,x in latest.items():
  assert int(old['lower'])<=int(x['lower'])<=int(x['upper'])<=int(old['upper'])
  if k!='CA_CD':assert x['sha256']==old['sha256']
 assert latest['CA_CD']['lower']==latest['CA_CD']['upper']=='42'
-assert latest['FL_CD']['lower']=='22'
+assert latest['FL_CD']['lower']=='23' and latest['KS_SH']['lower']=='92'
+penalties=[int(x['upper'])-int(x['unrestricted']) for x in latest.values()]
+assert [penalties.count(i) for i in range(5)]==[111,17,9,2,1] and sum(penalties)==45
 for k,x in final.items():
  assert int(cases[k]['lower'])<=int(x['lower'])<=int(x['upper'])<=int(cases[k]['upper'])
  if k!='TX_SH':assert x['sha256']==cases[k]['sha256']
@@ -89,3 +91,17 @@ assert bounds.count(23)==216 and [i for i,b in enumerate(bounds) if b==19]==[212
 for g in ['CD','SS','SH','']:
  R=[x for x in r if x['case'].endswith(g)]
  print(g or 'All',len(R),sum(int(x['gap'])==0 for x in R),[aggregate(R,f) for f in ('unrestricted','start','arc','lower','upper','saved','gap')])
+
+# Consistency checks on final enumeration logs. See regions/ for full replay.
+ks=Path('regions/kansas_counts.txt').read_text().splitlines()
+assert ks.pop()=='Control passed at 92'
+rows=[s.split() for s in ks]
+assert len(rows)==len({tuple(r[:3]) for r in rows})==32
+assert all(r[-1]=='False' for r in rows) and sum(int(r[3]) for r in rows)==1233416
+fl=[s.split() for s in Path('regions/counts.txt').read_text().splitlines()]
+assert sum(int(r[-2]) for r in fl if r[:1]==['FL_CD'] and r[2]=='21')==2409
+assert all(r[-1]=='0' for r in fl)
+tests=[s.rsplit(' ',3) for s in Path('regions/florida_counts.txt').read_text().splitlines()]
+assert len(tests)==len({(g,h) for g,h,_,_ in tests})==1208
+assert {int(g.split()[0]) for g,_,_,_ in tests}=={i for i,b in enumerate(bounds) if b<=22}
+assert sum(int(n) for _,_,n,_ in tests)==39637 and all(k=='0' for _,_,_,k in tests)

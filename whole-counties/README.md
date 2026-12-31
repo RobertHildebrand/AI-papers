@@ -4,7 +4,7 @@ Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independe
 
 [Interactive atlas](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/) · [Map images, assignments and statistics](atlas/) · [Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
 
-A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. The final table contains 111 common optima, 27 exact positive penalties and 2 open intervals. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
+A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. Both objectives are solved in all 140 instances on the reconstructed graphs. There are 111 common optima and 29 positive penalties. The total cost of the priority is 45 splits. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
 ## Read the results
 
@@ -81,4 +81,4 @@ The [neighborhood search and Florida tests](four/) start with the 136-case relea
 
 ## Component enumeration
 
-The [component tests](regions/) start from the 137-case snapshot and retain the earlier divided-set screens. They close California Congress with a new assignment and improve the Florida lower bound. The Kansas restrictions are exploratory. For the current plan labels and bounds use data/Plans.zip and data/Results.csv.
+The [component tests](regions/) start from the 137-case snapshot and retain the earlier divided-set screens. They close California Congress with a new assignment, Florida Congress by separating the Panhandle, and Kansas House by exact cover. For the current plan labels and bounds use data/Plans.zip and data/Results.csv.

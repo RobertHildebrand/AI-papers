@@ -11,7 +11,7 @@ alt="--alt" in sys.argv
 for i,case,T in [(0,"CA_CD",41),(1,"FL_CD",20)]:
     if "--support" in sys.argv:
         if not i:continue
-        from supports import check
+        from integer_test import check
         T=21
     row=rows[case]
     L,U,k,S=[int(row[f]) for f in ("L","U","k","divided")]

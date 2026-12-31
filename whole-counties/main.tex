@@ -208,24 +208,24 @@ The secondary ARC array reached matching bounds in 79 cases. In 76 the best prim
 \toprule
 Chamber & Cases & Exact & $\sum E_0$ & Start & Pair & $\sum B$ & $\sum A$\\
 \midrule
-Congress &43&42&181&237&202&189&190\\
+Congress &43&43&181&237&202&190&190\\
 State senate &49&49&1,143&1,270&1,183&1,149&1,149\\
-State house &48&47&3,882&4,618&4,022&3,911&3,912\\
+State house &48&48&3,882&4,618&4,022&3,912&3,912\\
 \midrule
-Total &140&138&5,206&6,125&5,407&5,249&5,251\\
+Total &140&140&5,206&6,125&5,407&5,251&5,251\\
 \bottomrule
 \end{tabular}
 \end{center}
-Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Texas House and California Congress bring the total to 138. The sum of interval widths fell from 182 to 32, then to 8, 7 and finally 2.
+Start is the best of twelve primary plans in each case. Pair is the first secondary ARC result. The last two columns include the longer runs. The totals count each chamber once, including pairs with identical parameters. The tree formulation and additional searches closed 13 of the last 17 cases, saving 8 splits. Texas House closed by neighborhood search. The component tests settled California Congress, Florida Congress and Kansas House. The sum of interval widths fell from 182 to 32, then to 8, 7 and finally zero.
 
 \paragraph{What the priority costs.}
-In 111 cases a single plan attains both optima. In 27 more we know the exact positive cost. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ lies between 43 and 45.
+In 111 cases a single plan attains both optima. The other 29 require extra splits. The appendix lists these cases by penalty. Iowa House illustrates how a new lower bound can change the interpretation of an existing plan. The unrestricted minimum is 62 splits. Keeping 77 counties whole requires 64. The tree model excluded 63 for all ten surviving choices of divided counties. The combined excess over $E_0$ is 45.
 
 \paragraph{Three ways a gap can change.}
 Alabama House went from 85 splits to a verified 76 at the existing bound. Arkansas House retained its plan with 69 splits. The fragment model with $t=3$ excluded every plan with at most 68. Pennsylvania House needed both steps. The best initial plan incurred 283 splits and pair search reached 178. The longer search found 166 and raised the lower bound from 164 to 166, all at 37 divided counties.
 
 \paragraph{Florida.}
-Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The cost of the priority remains between three and four.
+Florida Senate now attains 24 splits, the unrestricted minimum. For Congress, the unrestricted plan divides 14 counties with 19 splits. Keeping 57 counties whole leaves ten divided. The best primary return incurs 28 splits and pair search reaches 23. The Panhandle separation proves that 23 is optimal. Florida is the only case with a penalty of four.
 
 \paragraph{Scope.}
 Neither score measures residents outside a county's principal district, geographic compactness or representational outcomes. The maps are computational benchmarks. They do not implement all legal requirements or identify maps for adoption.
@@ -278,21 +278,22 @@ This data was generated using data from the Redistricting Data Hub.
 \section*{Guide to the computational files}
 The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties}{companion directory} separates the paired development experiment, the portfolio and the secondary analysis. The final case table is \texttt{data/Results.csv}. To reproduce the aggregate counts run \texttt{python3 check.py}. The separate checker \texttt{lex/cert.py} enumerates the small support obstructions. Checking a full block assignment additionally requires the matching population and adjacency inputs.
 
-The appendix lists every unresolved case and all exact positive penalties. Its intervals show where a better feasible assignment would help and where a stronger impossibility argument is still needed. In particular a lower endpoint equal to the unrestricted score does not establish a common optimum.
+The appendix lists all positive penalties and preserves the intermediate bounds from the tree experiments. The final case table and atlas use the same assignments.
 \clearpage
 \appendix
-\section{Open secondary optima}
-For each case we report the maximum whole count $W$, unrestricted split minimum $E_0$ and interval $[B,A]$ for $\lex$. CD denotes Congress, SS the state senate and SH the state house.
+\section{Final results and earlier bounds}
+For the final three cases we report the maximum whole count $W$, the unrestricted minimum $E_0$ and the split minimum $\lex$ subject to that whole count. CD denotes Congress, SS the state senate and SH the state house.
 \input{open}
 \subsection*{Exact positive penalties}
-Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance. Cases with positive lower bounds on the penalty but unresolved optima remain in the first table.
+Each row groups chambers by $E^\star-E_0$. The Arizona entries share one geographic instance.
 \begin{center}\small\begin{tabular}{rl}\toprule Extra splits & Cases \\ \midrule
 1 & AZ SH, AZ SS, CA CD, GA SH, IL CD, LA SH, MD CD, MN SH\\
  & MO SH, NE SS, NM SS, NY SS, OK SH, OK SS, WI SH\\
- & WI SS\\
+ & WI SS, KS SH\\
 2 & AR SH, IA SH, IL SH, IN SH, MS SH, NJ CD, OH SH\\
  & PA SH, WV SH\\
 3 & MI SH, TN SH\\
+4 & FL CD\\
 \bottomrule\end{tabular}\end{center}
 \subsection*{The seventeen cases before neighborhood search}
 The table shows the intervals before and after the tree experiments. Equal endpoints mean that a checked block assignment meets the bound. A bound gain increases the lower endpoint. A saving reduces the upper endpoint.

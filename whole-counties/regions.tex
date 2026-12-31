@@ -21,11 +21,11 @@ All 15 divided counties are forced by population. At $T=41$ we tested $11\le h\l
 \clearpage
 \section{Testing the last two cases}
 \paragraph{Florida Congress.}
-The earlier bounds leave indices 43, 44 and 212 to test at $T=20$. With $k=28$, a plan would need at least eight components. No partition survived the path and population tests for any of the three choices. This also rules out 19 on the last choice, independently of the three longer Brevard searches.
+The earlier bounds leave indices 43, 44 and 212 to test at $T=20$. With $k=28$, a plan would need at least eight components. No partition survived the path and population tests for any of the three choices. This also rules out 19 on the last choice, independently of the three longer Brevard searches. On ARC we gave each Brevard branch six hours. All three proved infeasibility at 19, using 2,291, 793 and 1,010 solver seconds in branch order.
 
 At $T=21$ nine divided sets remain. We delete edges between whole counties whose combined population exceeds $U$. No single district can use such an edge. In particular the projected paths used to connect an incidence component never need it. For each surviving partition we test individual components with the support model. If there are $h$ components, a component with $q$ districts can spend at most $q-1+21-28+h$ splits, because all others together spend at least $(28-q)-(h-1)$. A component that exceeds the enumeration limit is left undecided.
 
-At seven components the enumeration returned 38 rows for choice 29, 424 for choice 55 and 1947 for choice 198. There were no others, including at larger component counts. Every row failed a local test. The Florida interval therefore narrows from $[19,23]$ to $[22,23]$. The population and path checks use integer arithmetic. The component support tests rely on numerical mixed integer solves.
+At seven components the enumeration returned 38 rows for choice 29, 424 for choice 55 and 1947 for choice 198. There were no others, including at larger component counts. Every row failed a local test. At this stage the Florida interval narrowed from $[19,23]$ to $[22,23]$. We repeated the component tests with integer arithmetic.
 
 \paragraph{Kansas House.}
 In this chamber the population windows for different district counts overlap. We branch on contact counts instead. Number counties from zero in increasing Census code order. For each of the four surviving choices of 25 divided counties, put $m_c=\max\{2,\lceil p_c/U\rceil\}$ on those counties. The sum of $m_c-1$ is 88. At 91 splits only three extra contacts are available.
@@ -34,5 +34,86 @@ County 10 must meet 18 because its other neighbor 49 is whole and too large to j
 
 A further contact is needed among 22, 45, 51 and 104. Otherwise 51 cannot share a district with any of its divided neighbors $j$ since $p_{51}+p_j>(m_{51}+m_j-1)U$. Its whole neighbor 43 would give $p_{51}+p_{43}>4U$. Its other whole neighbor 2 must stay with 21. Without 2, county 21 can only join 6, which gives too little population and no next neighbor that fits. But $p_{51}+p_2+p_{21}>4U$. This leaves 51 alone with $81881<4L$.
 
-These requirements give $4\cdot2\cdot4=32$ branches. For fixed counts $d_c$, each district touching $c$ takes at least $(p_c-(d_c-1)U)_+$ people there. We use these charges when generating supports. In each branch we first retain the incumbent all-whole districts of at least five counties that avoid the chosen divided set. All 32 restricted models are infeasible. Releasing those districts leaves the global question open. The checked plan has 80 whole counties and 92 splits.
+These requirements give $4\cdot2\cdot4=32$ branches. For fixed counts $d_c$, each district touching $c$ takes at least $(p_c-(d_c-1)U)_+$ people there. We use these charges when generating supports. In each branch we first retain the incumbent all-whole districts of at least five counties that avoid the chosen divided set. All 32 restricted models are infeasible. Without the fixing, the support searches reached their time limits. We therefore enumerate components.
+\clearpage
+\section{Exact cover for Kansas House}
+With $d$ fixed, a component containing the anchor set $A$ can contain at most
+\[
+ q_{\max}(A)=1+\sum_{a\in A}(d_a-1)
+\]
+districts, by connectivity of its incidence graph. This expression is useful even when the population windows overlap. We enumerate the anchor sets first.
+
+\paragraph{Which anchors can belong together?}
+Join two anchors if some enumerated district support contains both. The anchors in a component must be connected in this graph, by the incidence path argument above. For a whole county $j$, intersect the supports containing $j$. Every member of the intersection must be in the component of $j$. Add the requirement that county 49 belongs to the component of 18 or 62 according to the branch. If these tests force $j$ to one or more anchors, charge its population to just one of them. Write $w_a$ for the total charged to $a$, excluding $a$ itself.
+
+Any anchor set $A$ of a component must satisfy
+\[
+ \sum_{a\in A}\bigl(p_a+w_a-(d_a-1)U\bigr)\le U.
+\]
+Indeed the component must accommodate the charged population and the anchors in at most $q_{\max}(A)$ districts. To prune a partial set, allow every negative term in the entire state before limiting the sum of positive terms. This avoids rejecting an extension that would restore the inequality.
+
+\paragraph{From anchor sets to components.}
+Start with $A$ and its charged counties. Grow the set by adjacent whole counties not charged elsewhere, stopping above $q_{\max}(A)U$. The initial set need not be connected. In any connected completion every added vertex can be reached from that set, so some order of additions generates it. Keep connected sets $R$ consistent with every forced membership. Each whole county in $R$ must have a support inside $R$ containing an anchor. List all integer counts
+\[
+ \max\bigl\{\max_{a\in A}d_a,\lceil p(R)/U\rceil\bigr\}
+ \le q\le\min\bigl\{q_{\max}(A),\lfloor p(R)/L\rfloor\bigr\}.
+\]
+This allows cycles in the incidence graph. Add all feasible all-whole supports with $q=1$ separately.
+
+\paragraph{Exact-cover test.}
+Choose an uncovered county and branch over all remaining rows containing it. Remove the covered counties and decrease the number of available districts by $q$. A row uses $p(R)-qL$ units of the remaining population above the lower limits. Discard it if this exceeds what remains. Cache failed states by uncovered set and district count. Every plan supplies such a cover, even though a cover need not give a plan.
+
+The 32 lists contain between 36,709 and 42,454 rows each. Two exact-cover searches exhausted every branch without a cover. As a positive control we regenerated the rows with the contact counts from the 92-split plan. Every component of that plan appears in the list and a cover exists. Thus keeping 80 counties whole costs one extra split.
+\clearpage
+\section{A two-district separation in Florida}
+At $T=22$, the previous tests leave ten possible divided sets. In every one, Jefferson County (index 31) stays whole. Deleting it separates a western set $V$ of 15 counties from the rest of the state. Only Walton (65) is divided in $V$. The western population is
+\[
+ U=773067 < p(V)=1482437 < 2L=1530750.
+\]
+At least two districts meet $V$, and at most one can extend outside it because every such district uses Jefferson. At most one district lies entirely in $V$. Thus exactly two districts meet $V$. Walton must meet both, so they belong to the same incidence component.
+
+\paragraph{How far east can that component extend?}
+The two districts have room for at most $2U-p(V)-p_{31}=49187$ people beyond $V$ and Jefferson. If the crossing district touches another divided county, the whole counties on its way to the first such county must fit inside this allowance. Growing connected sets from Jefferson within the allowance reaches no neighbor that is a possible additional anchor. Consequently the component ends with these two districts. Enumerating the connected extensions with total population between $2L$ and $2U$ gives exactly eight possibilities. Their additional county indices are
+\[
+\begin{array}{llll}
+\{13,32,38\}&\{13,32,61\}&\{13,61\}&\{19,32,38\}\\
+\{19,32,61\}&\{22,32,38\}&\{32,38,61\}&\{38,61\}.
+\end{array}
+\]
+We remove each possibility in turn. The remaining 26 districts must use at least five incidence components by~\eqref{eq:rank}.
+
+\paragraph{A bridge test before solving for supports.}
+Consider an edge whose removal disconnects the county graph of a proposed component, after deleting incompatible whole-county edges. If at least one endpoint is whole, exactly one district crosses the edge. At least one must cross to connect the component, and two would divide the whole endpoint. For a side of population $p$ let $w$ be the population of the endpoint on that side if whole, and zero otherwise. The crossing district needs at least
+\[
+ \max\{w,\ p-U\lfloor(p-w)/L\rfloor\}
+\]
+people from that side. Indeed, after reserving $w$, at most $\lfloor(p-w)/L\rfloor$ complete districts can remain there. The two bounds must sum to at most $U$. This test is useful when a large part admits too many supports to list economically.
+
+For six components statewide we tested 37,218 partition rows. For seven we tested 2,419. No larger count survived. Every row failed a local test, even allowing a component to use the entire surplus $22-28+h$. The verified plan attains 23 splits and therefore settles Florida Congress.
+\clearpage
+\section{Checking component failures with integers}
+We checked the Florida partitions twice, once with the support model and once by the following enumeration. Both tests start with the same candidate partitions and the same county inputs. They check the new component bounds. They do not independently certify the earlier divided-set screens.
+
+\paragraph{Cover the whole counties.}
+Consider one component with $q>1$ districts, $a$ anchors and an allowance of $q-1+e$ splits. Each district must touch an anchor. Enumerate connected supports with this property and with whole population at most $U$. Select a whole county and branch over supports containing it that avoid all previously covered whole counties. Continue until all are covered. Add any multiset of supports containing only anchors and meeting at least two of them, leaving any remaining districts inside single anchors.
+
+Each support touching $t$ anchors uses $t-1$ units of a budget of $a-1+e$. Indeed the sum of $t$ over the districts is $a$ plus the number of splits. Connectivity also requires the total charge to reach $a-1$. When $e=0$, the incidence graph must be a tree. We reject a support joining two anchors already connected through selected supports.
+
+\paragraph{Partial assignments.}
+Suppose anchor $i$ has appeared in $c_i$ selected supports whose whole populations sum to $w_i$. At least
+\[
+ \max\{0,\ 2-c_i,\ \lceil(p_i+w_i)/U\rceil-c_i\}
+\]
+further contacts are needed there. The districts meeting $i$ must accommodate all $p_i+w_i$ people. Sum these lower bounds and compare with the number of districts left plus the unused budget.
+
+\paragraph{Testing a completion.}
+For a selected support $s$ let $A_s$ be its anchors and $w_s$ its whole population. Its demand on those anchors lies in $[\ell_s,u_s]=[(L-w_s)_+,U-w_s]$. Let $x_i$ count the remaining single-anchor districts in $i$. For any subset $J$ of anchors we must have
+\[
+ L\sum_{i\in J}x_i+\sum_{s:A_s\subseteq J}\ell_s
+ \ \le\ \sum_{i\in J}p_i\ \le\
+ U\sum_{i\in J}x_i+\sum_{s:A_s\cap J\ne\varnothing}u_s .
+\]
+The left side counts demands that cannot leave $J$. The right side counts all capacity accessible to $J$. Singleton tests and the two-contact requirement bound each $x_i$. We bound their sum on $J$ using those intervals, their complements and the known number of districts left. If even the smallest possible left side is too large or the largest right side too small, reject.
+
+Enumeration limits leave a component undecided. We discard a partition only when a component fails a necessary condition or its search is exhausted. This integer calculation eliminated all 2,409 rows at 21 and all 39,637 at 22.
 \clearpage
