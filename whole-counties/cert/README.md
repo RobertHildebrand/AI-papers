@@ -2,13 +2,22 @@
 
 This analysis was conducted using data from the Redistricting Data Hub. This data was generated using data from the Redistricting Data Hub.
 
-The independent audit covers both objectives in all 140 cases. For the split bounds, 110 have solver-free checks and 30 rely on CP-SAT. No case is classified as prior.
+Both objectives have solver-free checks in all 140 cases. [Download the lower-bound replay kit](proofs.zip) and work in its `cert` directory. The block assignments, original graph inputs, optional solver models and proof search code are separate from the kit.
+
+## Replay the 30 new certificates
+
+Use Python 3.12 with assertions enabled and a C++17 compiler. No third-party Python package or optimizer is needed for this step. From the extracted `cert` directory run
+
+    c++ -O3 -std=c++17 components.cpp -o components
+    python3 -BS portable.py
+
+The expected result is **Verified 272 exclusions in 30 instances**. [portable.csv](portable.csv) links every zero-based choice to its evidence. The 270 compressed JSON proofs have 23,837 leaves in total. The two California Senate choices use 22 fixed-contact enumerations. Run the full check below to also establish that the candidate sets cover all possibilities.
 
 Each result requires a feasible assignment and two lower bounds. All 140 primary bounds can be checked without a solver. [status.csv](status.csv) distinguishes the evidence for the second bound. These tests concern the reconstructed graph with the specified population limits. They do not certify identity to another block graph, the unrestricted reference optima, or legal compliance.
 
 * **integer** means every retained choice is covered by integer arithmetic, an exhaustive search or a checked branch tree. The regional cases need a longer replay.
-* **solver** means at least one remaining choice uses an independent CP-SAT infeasibility result. Every choice has either this evidence or an integer check.
-* **prior** means some earlier bounds are still required. A pending choice is a gap in the independent audit. It does not imply a better plan exists. No timeout or feasible relaxation establishes a lower bound.
+* **cuts** uses [translated population inequalities and modular cuts](../main.pdf#page=36). Each file specifies the initial anchor group size, whether to propagate bounds, an ordered cut list and a branch tree. The translated column in the CSV excludes the initial rows from cuts.py. A translated record gives anchor indices, whole counties and a signed scale. A modular record gives a modulus, integer row multipliers, upper-bound shifts and a coefficient scale. The checker derives the rows from scratch. No solver basis or tolerance enters verification.
+* **components** exhausts possible incidence components with fixed contact counts. For each California Senate choice the first line of components.txt uses −1 for no extra contact. Subsequent lines identify the county receiving the sole extra contact. The last two columns count uncached search states and connected-set generation calls. A memoization limit only prevents storing additional failures.
 
 ## Run from this directory
 
@@ -17,11 +26,12 @@ Use Python 3.12 with assertions on, NetworkX 3.4.2 and Clang or GCC with unsigne
     c++ -std=c++17 -O3 ../regions/wide.cpp -o wide
     c++ -std=c++17 -O3 ../regions/hallcheck.cpp -o hallcheck
     c++ -std=c++17 -O3 pivot.cpp -o pivot
+    c++ -std=c++17 -O3 components.cpp -o components
     python3 -B verify.py
     (cd ../regions && c++ -std=c++17 -O3 wide.cpp -o wide && c++ -std=c++17 -O3 hallcheck.cpp -o hallcheck && c++ -std=c++17 -O3 cover.cpp -o cover)
     python3 -B regional.py
 
-The first check rebuilds the divided sets, compares them to candidates.json, checks their coverage by all 17 historical lists, checks the county intersections and replays the short integer arguments. It checks the classification against status.csv. For the long cases, regional.py reruns Florida at 22 directly for all 28 sets and both Kansas exact covers at 91 with the 92 control. It compares every output line against florida_all.txt and ../regions/kansas_counts.txt. Equivalently run verify.py --regional after compiling everything. The label “regional” in a quick run means these jobs are still required. To split the Florida computation, run panhandle.py --cert INDEX from ../regions for every distinct first field in florida_all.txt and concatenate in increasing index order. Florida indices here are the historical indices in ../four/sets/1.json.
+The first check rebuilds the divided sets, compares them to candidates.json, checks their coverage by all 17 historical lists, checks the county intersections and replays the integer arguments including all 272 new exclusions. It checks the classification against status.csv. For the long cases, regional.py reruns Florida at 22 directly for all 28 sets and both Kansas exact covers at 91 with the 92 control. It compares every output line against florida_all.txt and ../regions/kansas_counts.txt. Equivalently run verify.py --regional after compiling everything. The label “regional” in a quick run means these jobs are still required. To split the Florida computation, run panhandle.py --cert INDEX from ../regions for every distinct first field in florida_all.txt and concatenate in increasing index order. Florida indices here are the historical indices in ../four/sets/1.json.
 
 Check the upper bounds and inputs separately. Follow [the graph reconstruction instructions](../README.md). If the PL ZIPs and packed directory are in the parent directory, run
 
@@ -49,7 +59,7 @@ Each xz branch file contains a JSON tree. An internal [i,t,left,right] covers va
 The five cases have 70 surviving choices in total. See the [component model](../main.pdf#page=8), [five results](../main.pdf#page=21) and [North Carolina proof](../main.pdf#page=30).
 
 * North Carolina Congress has one choice. Run `python3 -B pivot.py` after compiling pivot.cpp. The population argument excludes a shared district. The program exhausts connected groups for the two pairs and for single districts. Truncation skips a possible pivot, never a necessary row. Incomplete anchor lists are fatal. The expected output is `NC_CD excluded 1175`.
-* California Senate uses the connected component model in clusters.py on choices 5 and 7. The other six use fragment flows. In the component model a root can only serve counties no earlier in the ordering. The code allows a superset of paths during preliminary screening. The final flow constraints remove edges between whole counties whose combined population exceeds U.
+* California Senate uses the enumeration above on choices 5 and 7. The earlier solver check used clusters.py. The other six use fragment flows. In the component model a root can only serve counties no earlier in the ordering. The code allows a superset of paths during preliminary screening. The final flow constraints remove edges between whole counties whose combined population exceeds U.
 * Illinois House and choices 37 and 53 in North Carolina House use prune.py. If selecting a row would make another whole county impossible to cover disjointly, remove that row and repeat. The other 54 North Carolina House choices use the original fragment flow model.
 * All four Missouri House choices use the fragment flow model. No new geographic restriction is imposed.
 
@@ -61,7 +71,11 @@ The five cases have 70 surviving choices in total. See the [component model](../
 
 The first command runs the solver models in sequence. The second uses nine processes and can be used with fewer by changing the argument. Each run uses one solver worker except for the two filtered North Carolina branches, which use four. Parallel search times can vary. Model hashes use Python 3.12 and integer county indices in the supplied order. A mismatch calls for inspection before accepting a rerun.
 
-## All independent solver repeats
+## Optional proof search
+
+The repository includes a search driver. The replay kit omits the generator. For example, from this directory in the repository run `python3 -B dynamic.py GA_SH 6 60 2 trial.xz` with Gurobi 12.0.3 and its matching native library. Set GRB_LIB to that library path. The arguments are case, choice, time budget in seconds, initial group size and a new output file. The driver uses the Gurobi 12 Python model capsule and C basis routines. Search configurations varied across the archive. New trees can differ or time out. Check the published files with portable.py.
+
+## Optional independent solver repeats
 
 Run `python3 -B verify.py --solver` to repeat all 272 listed exclusions. Add `--regional` after compiling the regional programs to include the long integer replays. Run the block checks separately as described above. The alternative `python3 -B replay.py 9 --all` writes solver model records for the full suite to standard output.
 

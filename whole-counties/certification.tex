@@ -12,12 +12,12 @@ Write a necessary system for a plan improving the incumbent as $Ax\le b$, with f
 \]
 The left side is the minimum over the entire box. Hence no solution can reach the leaf. Induction proves infeasibility at the root. A numerical LP solver suggested multipliers and branch points. The checker reconstructs the rows and verifies the strict inequalities with arbitrary-precision integers. Rounding cannot certify a leaf unless the rounded multipliers themselves work.
 \clearpage
-\subsection*{Evidence for the five cases requiring further checks}\label{five}
-The previous audit left five instances in which at least one branch relied on an earlier bound. The table lists every surviving divided set in those instances by count. A row has one common split cutoff $T=\lex-1$. We must exclude a plan at or below that cutoff on \emph{every} choice.
+\subsection*{From solver checks to integer proofs}\label{five}
+An early audit left five instances in which at least one branch relied on an earlier bound. The table lists every surviving divided set in those instances by count. A row has one common split cutoff $T=\lex-1$. We must exclude a plan at or below that cutoff on \emph{every} choice.
 \begin{center}\small
 \begin{tabular}{lrrrrl}
 \toprule
-Instance & Whole & $\lex$ & $T$ & Choices & Exclusion methods\\\midrule
+Instance & Whole & $\lex$ & $T$ & Choices & Earlier exclusion methods\\\midrule
 California Senate & 48&26&25&8&6 trees, 2 component models\\
 Illinois House &86&89&88&1&1 filtered tree\\
 Missouri House &86&117&116&4&4 trees\\
@@ -33,5 +33,5 @@ With some small counties pooled, the Illinois relaxation admitted an assignment 
 At the attained split count, we mapped each of our 140 final plans into the component model of Section~\ref{componentmodel}. The checker constructs every assignment, flow and budget allowance and tests each inequality with integers. All 140 passed. Moreover, each plan has exactly $k-E$ incidence components, so \eqref{eq:rank} gives $\beta=0$. Thus all 140 reported plans have forest incidence graphs. We did not impose this property on competing plans.
 
 \paragraph{What can be replayed.}
-The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert}{companion files} specify the divided sets, pooling percentages, model types and worker counts. For each branch the test requires an infeasibility result. A timeout leaves the replay incomplete. Theorem~\ref{thm:certificate} now applies computationally to all 140 instances without borrowing earlier split bounds. The 30 solver-dependent results still lack complete solver-free certificates.
+The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert}{companion directory} preserves the solver runs and provides a solver-free replay. For Illinois House we now check a tree at 88. For the two California Senate component models we test all 22 contact patterns. Theorem~\ref{thm:certificate} thus applies to all 140 instances without borrowing earlier split bounds.
 \clearpage

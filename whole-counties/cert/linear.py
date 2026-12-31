@@ -72,11 +72,12 @@ def tree(name,D,pct=0,pruned=False):
     M.equal(k,(1,pure),(1,n.values()))
     z={i:M.var(0,high[i]*U-w[i]) for i in A}
     parents=defaultdict(list);out=defaultdict(list);inc=defaultdict(list)
+    edges={}
     for a,j in sorted(pair):
         witnesses=pair[a,j]
         ys=[];fs=[]
         for i,t in [(a,j),(j,a)]:
-            y=M.var(0,min(high[i],high[t]));ys.append(y)
+            y=M.var(0,min(high[i],high[t]));ys.append(y);edges[i,t]=y
             f=M.var(0,U*k);fs.append(f)
             M.add(0,(1,[f]),(-(U//2),[y]))
             parents[i].append(y);out[i].append(f);inc[t].append(f)
@@ -92,6 +93,8 @@ def tree(name,D,pct=0,pruned=False):
         M.add(-w[i],(1,[z[i]]),(-U,[n[i]]),(-(U//2),parents[i]))
         M.add(-w[i],(1,[z[i]]),(-U,[n[i]]),(1,inc[i]),(-1,out[i]))
         M.add(w[i],(-1,[z[i]]),(L,[n[i]]),(-1,inc[i]),(1,out[i]))
+    M.data=G,w,L,U,A,d,n,parents,whole,edges
+    M.covers={i:cover[i] for i in range(len(w)) if i not in removed and i not in D}
     M.order=[list(d.values()),list(n.values()),sorted(i for t in parents.values() for i in t),sorted(set(i for t in cover.values() for i in t))]
     return M
 

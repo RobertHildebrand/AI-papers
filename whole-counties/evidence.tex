@@ -1,10 +1,10 @@
-The split count in a checked plan is an upper bound. We classify its matching lower bound by the strongest tools needed across all surviving divided sets.
+The split count of a checked plan is an upper bound. We group instances by the proof needed to match it.
 \begin{center}\small
 \begin{tabular}{lr}\toprule
 Evidence for $\lex$ & Instances\\\midrule
-Integer enumeration or checked branch trees & 110\\
-Additional CP-SAT infeasibility results needed & 30\\
-Earlier bound still needed & 0\\\bottomrule
+Earlier solver-free checks & 110\\
+New integer certificates & 30\\
+Still requiring an optimizer & 0\\\bottomrule
 \end{tabular}
 \end{center}
-All 140 assignments passed the block checks. For the second group we rely on OR-Tools CP-SAT for 272 exclusions. This solver is independent of the original Gurobi runs. Some models share the same necessary inequalities. The table on page~\pageref{five} accounts for the last five cases.
+The first audit used OR-Tools CP-SAT for 272 exclusions. We now replace 270 with independently checkable cut lists and trees and two with exhaustive component searches. Of the 270 trees, 104 close at the root. Section~\ref{portable} gives the proofs.

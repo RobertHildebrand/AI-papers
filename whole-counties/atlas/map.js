@@ -116,7 +116,7 @@ async function download(){
  }catch(e){btn.textContent='Download DRA CSV';fail(e)}finally{btn.disabled=false}
 }
 async function init(){
- const catalog=await (await read('catalog.json?v=5')).json();
+ const catalog=await (await read('catalog.json?v=7')).json();
  if(!Object.hasOwn(catalog,key))throw Error('Unknown case');
  info=catalog[key];
  for(const [k,v] of Object.entries(catalog).sort((a,b)=>a[1].state.localeCompare(b[1].state)))plan.add(new Option(v.state+' · '+v.chamber,k));
@@ -126,18 +126,17 @@ async function init(){
  $('summary').innerHTML='<p>'+info.whole+' of '+info.counties+' counties whole<br><strong>'+info.upper+' splits</strong> · '+(+info.gap?'Optimum '+info.lower+'–'+info.upper:'Checked optimum')+'</p><small>District population range<br>'+fmt(info.min_population)+' to '+fmt(info.max_population)+'<br>Allowed '+fmt(info.L)+' to '+fmt(info.U)+'</small>';
  const evidence={
   integer:'The split lower bound can be checked by integer enumeration or a saved proof tree without an optimizer.',
-  solver:'An independent CP-SAT run confirmed the remaining split exclusions. A complete solver-free certificate is still missing.',
-  prior:'Some split exclusions still depend on the earlier computational bounds. The independent audit is incomplete for this plan.'
  };
  const finalChecks={
-  CA_SS:'Six choices failed the fragment test. A connected component model excluded the two remaining choices at 25 splits.',
-  IL_SH:'Removing incompatible rows reduced the model from 37,172 to 25,929 variables. CP-SAT excluded 88 splits.',
+  CA_SS:'Six choices failed the fragment test. A connected component search excluded the other two choices at 25 splits across 22 contact patterns.',
+  IL_SH:'Removing incompatible rows reduced the model from 37,172 to 25,929 variables. A checked proof tree excluded 88 splits.',
   MO_SH:'All four possible sets of divided counties failed the fragment test at 116 splits.',
   NC_CD:'Mecklenburg and Wake must both be divided. With only two splits they would need separate pairs of districts. A search found no way to cover the state with these groups and the remaining districts.',
   NC_SH:'The audit ruled out 79 splits on all 56 choices of divided counties. Filtering incompatible rows resolved the last two.'
  };
- const detail=finalChecks[key]?'<p>'+finalChecks[key]+'</p><a href="../main.pdf#page='+(key==='NC_CD'?30:key==='CA_SS'?8:21)+'">Read the argument</a><br>':'';
- if(evidence[info.evidence])$('summary').insertAdjacentHTML('beforeend','<details><summary>How was this result checked?</summary><p>The block assignment passed the connectivity and population checks. An independent search verified the maximum number of whole counties.</p><p>'+evidence[info.evidence]+'</p>'+detail+'<a href="https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert">Audit guide</a> · <a href="../cert/status.csv">All cases CSV</a></details>');
+ const proofInfo=info.proofs?'<p>For this plan the new checker verifies '+fmt(info.proofs)+' proof '+(info.proofs===1?'tree':'trees')+' with '+fmt(info.leaves)+' '+(info.leaves===1?'leaf':'leaves')+' in total. <a href="../cert/portable.csv">Proof records</a></p>':'';
+ const detail=finalChecks[key]?'<p>'+finalChecks[key]+'</p><a href="../main.pdf#page='+(key==='NC_CD'?30:key==='CA_SS'?37:21)+'">Read the argument</a><br>':'';
+ if(evidence[info.evidence])$('summary').insertAdjacentHTML('beforeend','<details><summary>How was this result checked?</summary><p>The block assignment passed the connectivity and population checks. An independent search verified the maximum number of whole counties.</p><p>'+evidence[info.evidence]+'</p>'+proofInfo+detail+'<a href="../cert/proofs.zip">Replay kit</a> · <a href="https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert">Audit guide</a> · <a href="../cert/status.csv">All cases CSV</a></details>');
  $('csv').disabled=false;$('csv').onclick=download;
  [data,cs]=await Promise.all([unpack(key),unpack(key.slice(0,2))]);names=Object.fromEntries(cs.map(a=>a.slice(0,2)));
  metrics=(await (await read('vectors/'+key.slice(0,2)+'.metrics.json')).json())[key];

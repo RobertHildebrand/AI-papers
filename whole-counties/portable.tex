@@ -1,0 +1,58 @@
+\subsection{From population balances to checkable cuts}\label{portable}
+The first audit left 272 exclusions in 30 instances dependent on solver answers. We now give two ways to check these exclusions. For 270 choices we strengthen the fragment inequalities and supply branch trees. For two choices we enumerate incidence components. Neither check uses the previous solver status as a lower bound.
+
+\paragraph{Translating a population balance.}
+For a set $S$ of fragment anchors write $n(S)=\sum_{a\in S} n_a$ and $m(S)=\sum_{a\in S}m_a$. Let $Y^+$ and $Y^-$ count the directed tree edges leaving and entering $S$. Adding the flow balances cancels internal flows. With $M=\lfloor U/2\rfloor$ we obtain
+\[
+ L n(S)-M Y^-\le m(S)\le U n(S)+M Y^+ .
+\]
+Each whole county $c$ outside the pools has a cover equation $\sum_{F\ni c}x_F=1$, including pure districts. For any collection $T$ of these counties, replace $m(S)$ by
+\[
+ m(S)+\sum_{c\in T}p_c\Big(1-\sum_{F\ni c}x_F\Big).
+\]
+This expression is unchanged on feasible points. It moves population from coefficients to the constant before rounding. In particular, a county nearly always assigned inside $S$ in the current relaxation can be charged at full weight, with a correction for assignments outside.
+
+\begin{proposition}\label{prop:translated}
+Write either translated inequality, after a positive integer scaling and rearrangement, as $u y\ge v+\sum_j a_j z_j$, where $y$ is integral, $z_j$ are nonnegative integers and all coefficients are integers with $u>0$. Let $r=v\bmod u>0$ and use least nonnegative residues. Then
+\[
+ r y\ge r\lceil v/u\rceil+
+ \sum_j\left(r\lfloor a_j/u\rfloor+\max\{0,(a_j\bmod u)+r-u\}\right)z_j .
+\]
+\end{proposition}
+\begin{proof}
+Subtract integer parts. Put $t=y-\lfloor v/u\rfloor-\sum_j\lfloor a_j/u\rfloor z_j$ and $b_j=a_j\bmod u$. Then $ut\ge r+\sum_j b_jz_j$, so $t\ge1$. If $J=\{j:b_j>u-r\}$ and $s=\sum_{j\in J}z_j\le t-1$, each positive residual coefficient is at most $r$. Otherwise $s\ge t$ by integrality, and
+\[
+ \sum_{j\in J}(b_j+r-u)z_j\le ut-r-(u-r)s\le r(t-1).
+\]
+Both cases give the claimed bound.
+\end{proof}
+
+The upper row uses $u=U$ and $y=n(S)$, the lower row $u=L$ and $y=-n(S)$ before scaling. We also double the upper row and use $2M\le U$ to absorb $Y^+$ into the integer left side. The rounding argument is standard mixed-integer rounding. The choice of county translations and anchor groups exploits the fragment model.
+\clearpage
+\subsection*{Replaying the proof files}
+\paragraph{Modular cuts.}
+Introduce a nonnegative integer slack for every inequality. An integer combination of the resulting equations gives a congruence $\sum_i a_i z_i\equiv r\pmod q$ with $0\le r<q$. Here $z_i$ are nonnegative slacks or distances from integral lower or upper bounds. For $b_i=a_i\bmod q$ impose
+\[
+ \sum_i \min\{(q-r)b_i,\ r(q-b_i)\} z_i\ \ge\ r(q-r).
+\]
+The case $r=0$ is trivial. Otherwise represent each residue by $b_i$ or $b_i-q$, whichever gives the cheaper term. Their weighted sum is either at least $r$ or at most $r-q$. In the first case the positive part alone pays at least $(q-r)r$. In the second the negative part pays at least $r(q-r)$.
+
+After substitution, write the inequality as $a^\top x\ge b$. To store smaller coefficients choose a positive integer scale $s$ and integer vector $c$. On the current box $B$ subtraction and integrality give
+\[
+ c^\top x\ge\left\lceil\big(b-\max_{x\in B}(a-sc)^\top x\big)/s\right\rceil .
+\]
+The maximum uses one endpoint per coordinate. Bound propagation likewise minimizes all other terms of a row and rounds the resulting bound on one integer variable.
+
+\paragraph{Proof search and replay.}
+We used Gurobi simplex bases to propose modular cuts and fractional solutions to choose translations and branches. The checker reconstructs each row in sequence from its integer parameters. It then verifies every leaf as on page~\pageref{audit}. Only the proof search uses floating point. The 270 files contain \proofleaves{} leaves. Stopping separation early can weaken the search but cannot validate a missing leaf.
+
+\paragraph{California Senate.}
+For choices 5 and 7 at 25 splits the minimum contact counts sum to 24 splits after subtracting one contact per county. Each choice has ten divided counties. We test the minimum vector and each of ten ways to add one contact. Fix such a vector $d$. Remove a county edge if the two minimum contributions $\max\{0,p_i-(d_i-1)U\}$ sum to more than $U$.
+
+The county set $R$ of any incidence component remains connected. Each district projects to a connected set of retained edges, and districts in the component link through shared counties. Its district count $q$ must satisfy
+\[
+ \max\{\lceil p(R)/U\rceil,\max_{i\in R}d_i\}\le q\le
+ \min\{\lfloor p(R)/L\rfloor,1+\sum_{i\in R}(d_i-1)\}.
+\]
+The last bound counts edges in a connected incidence graph. Enumerate connected sets containing a pivot, remove each possible component and recurse with $q$ fewer districts. Disconnected remainders require all allocations of the remaining district count across pieces. Adding county $i$ reduces the excess $p(R)-U(1+\sum_{j\in R}(d_j-1))$ by at most $\max\{0,(d_i-1)U-p_i\}$. Prune a partial set if the excess exceeds all remaining possible reductions combined. No partition survives any of the 22 patterns.
+\clearpage

@@ -14,7 +14,7 @@ The [comparison table](main.pdf#page=17) covers all 14 exceptions. Under matched
 
 ## Independent audit and maps
 
-The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) reports independent checks of all 140 split optima. There are 110 solver-free checks and 30 that require a second solver. The [final five cases](main.pdf#page=21) include one integer enumeration and [69 CP-SAT runs](cert/five.csv). The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
+The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) reports independent checks of all 140 split optima. All 140 have solver-free checks. The [30 new certificates](cert/portable.csv) replace 272 CP-SAT exclusions with 270 checked cut-and-branch proofs and two component enumerations. [Download the replay kit](cert/proofs.zip) or read the [proofs](main.pdf#page=36). The [earlier solver results](cert/five.csv) are retained for comparison. The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
 
 ## Read the results
 

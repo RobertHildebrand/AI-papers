@@ -37,9 +37,7 @@ The difference of 42 measures performance within this experiment.
 Prior work had already solved 139 cases.
 
 \item \textbf{Checking the computations.}
-Integer checks cover all 140 primary bounds.
-For the secondary bounds, 110 checks require no solver.
-The other 30 use the OR-Tools integer solver CP-SAT on necessary conditions that may share inequalities with the original optimization models.
+All 140 pairs of bounds can be checked without an optimizer. We replace 272 earlier solver exclusions with 270 cutting-plane proofs and two component enumerations. The checker uses integer arithmetic.
 \end{enumerate}
 The computational results concern only the reconstructed graphs and await independent human review.
 \clearpage
