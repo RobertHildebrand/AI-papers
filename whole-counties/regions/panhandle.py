@@ -4,9 +4,15 @@ else:from integer_test import check
 import subprocess
 if not __debug__:raise RuntimeError("Enable assertions")
 choices=json.load(open(root/'sets/1.json'))
-bounds=json.load(open(root/'bounds.json'))
-indices=[j for j,b in enumerate(bounds) if b<=22]
-assert len(indices)==10
+if '--cert' in sys.argv:
+    sys.argv.remove('--cert')
+    kept=json.load(open(root.parent/'cert/candidates.json'))['FL_CD']
+    indices=[j for j,b in enumerate(choices) if b in kept]
+    assert len(indices)==len(kept)==28 and sorted(choices[j] for j in indices)==kept
+else:
+    bounds=json.load(open(root/'bounds.json'))
+    indices=[j for j,b in enumerate(bounds) if b<=22]
+    assert len(indices)==10
 west=min(nx.connected_components(hh.subgraph(set(hh)-{31})),key=len)
 assert len(west)==15 and len(list(nx.connected_components(hh.subgraph(set(hh)-{31}))))==2
 def population(C):return sum(W[i] for i in C)

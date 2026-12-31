@@ -249,7 +249,7 @@ ARC array 10019912 targeted the 52 open cases with a nominal 360 seconds each, i
 ARC array 10020621 used 39 tasks for bounds and 26 for construction, with a nominal 480 seconds per task. We supplemented these with local solves, including six Georgia House branches that hit time limits on ARC. We take the minimum bound over all surviving divided sets. If a set lacks a new bound, its earlier bound remains in force. We use contractions based on the incumbent only for construction. The final comparison is cumulative.
 
 \paragraph{Evidence.}
-We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. In the earlier 52-case follow-up we re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. We also rely on the published maximum cluster counts. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
+We checked plan labels, coverage, population, connectivity and county scores by traversal, and compared primary bounds against earlier reference results. In the earlier 52-case follow-up we re-solved all eleven strengthened lower bounds at a cutoff one below the reported value. These repeats rely on the same solver. For $E_0$ we use the published maximum cluster counts. Section~\ref{cert} gives a separate audit. The small enumeration in Table~\ref{tab:three} uses integer arithmetic only. The companion files provide inputs at county resolution, solver code, plans indexed by block order, raw score tables, hashes and instructions for obtaining the block inputs. No raw Data Hub files are redistributed.
 
 \smallskip
 \noindent This analysis was conducted using data from the Redistricting Data Hub.
@@ -259,6 +259,7 @@ This data was generated using data from the Redistricting Data Hub.
 \noindent\textbf{Disclosure.} Robert Hildebrand directed the study. OpenAI Codex developed the implementations, conducted the computations and drafted this manuscript. Independent review is pending.
 \clearpage
 \endgroup
+\input{certification}
 \section*{References and data sources}
 \renewcommand{\refname}{}
 \vspace{-2em}
@@ -278,7 +279,7 @@ This data was generated using data from the Redistricting Data Hub.
 \section*{Guide to the computational files}
 The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties}{companion directory} separates the paired development experiment, the portfolio and the secondary analysis. The final case table is \texttt{data/Results.csv}. To reproduce the aggregate counts run \texttt{python3 check.py}. The separate checker \texttt{lex/cert.py} enumerates the small support obstructions. Checking a full block assignment additionally requires the matching population and adjacency inputs.
 
-The appendix lists all positive penalties and preserves the intermediate bounds from the tree experiments. The final case table and atlas use the same assignments.
+The appendix lists all positive penalties and preserves the intermediate bounds from the tree experiments. The final case table and atlas use the same assignments. Appendix~\ref{maps} collects the 140 maps and links to their interactive versions.
 \clearpage
 \appendix
 \section{Final results and earlier bounds}
@@ -316,4 +317,5 @@ VA SH & [62,64] & 0 & 2 & [62,62]\\
 WI SH & [69,70] & 1 & 0 & [70,70]\\
 WV SH & [76,78] & 2 & 0 & [78,78]\\
 \bottomrule\end{tabular}\end{center}
+\input{compendium}
 \end{document}

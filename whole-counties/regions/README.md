@@ -1,6 +1,6 @@
 # Component enumeration and fixed contact counts
 
-Results.csv and Plans.zip here are the **input** snapshot after Texas. The current release is in [data](../data/). Run the commands below in this directory with assertions enabled. County numbers are zero-based indices into each state's ordered list in ../four/reference.json. The candidate lists and prior bounds are in ../four/sets and ../four/bounds.json. See [four](../four/) for how those screens were generated. The Florida conclusions depend on the earlier screens covering all possible divided sets.
+Results.csv and Plans.zip here are the **input** snapshot after Texas. The current release is in [data](../data/). Run the commands below in this directory with assertions enabled. County numbers are zero-based indices into each state's ordered list in ../four/reference.json. The candidate lists and prior bounds are in ../four/sets and ../four/bounds.json. See [four](../four/) for how those screens were generated. The historical Florida runs used those earlier screens. The [independent audit](../cert/) checks coverage and bypasses their numerical bounds with `python3 -B panhandle.py --cert` at 22 on all 28 independently retained sets.
 
 ## Congress
 

@@ -6,6 +6,10 @@ Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independe
 
 A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. Both objectives are solved in all 140 instances on the reconstructed graphs. There are 111 common optima and 29 positive penalties. The total cost of the priority is 45 splits. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
+## Independent audit and maps
+
+The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) separates integer checks of the split bound from independent solver repeats and cases still relying on earlier results. The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
+
 ## Read the results
 
 - In Results.csv, whole and divided are complementary primary counts. Unrestricted is the minimum split count without the primary restriction. Start is the best split count among twelve primary optima. Arc and arc_lb give the separate secondary ARC search result and bound. Lower and upper incorporate the local support calculations and longer runs. Upper is always attained. Gap is upper minus lower. Saved is start minus upper. The SHA-256 covers the uncompressed final district labels.
