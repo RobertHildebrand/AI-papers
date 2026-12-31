@@ -4,7 +4,8 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
 \usepackage{graphicx}
-\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\opt}{S^\star}
 \newcommand{\lex}{E^\star}
 \setlength{\emergencystretch}{2em}
@@ -52,6 +53,7 @@ Shahmizad and Buchanan study $E_0$ through county clustering \cite{split} and ma
 
 The first computational question concerns time to prove $\opt$ from a supplied plan. The second concerns the choices left at $\opt$. Even a correct proof of the first optimum gives no reason to expect the returned map to attain the second. We first rule out split sets. To bound the remaining contacts we represent a district meeting many divided counties by a collection of rooted fragments.
 \clearpage
+\input{model}
 \section{Finding and certifying the whole-county count}
 Let $H$ be the graph obtained by projecting edges of $G$ onto distinct counties. Write $p_c$ for county population. A conflict set $B$ certifies that at least one of its counties must be divided. Hence a binary vector $y$ of divided counties must satisfy $\sum_{c\in B} y_c\ge1$. The minimum cover size bounds $S$ from below. An oversized county gives a singleton row. We also search for rows by testing separators, then examine candidate sets of the current target cardinality.
 
@@ -260,6 +262,7 @@ This data was generated using data from the Redistricting Data Hub.
 \clearpage
 \endgroup
 \input{certification}
+\input{auditmodels}
 \section*{References and data sources}
 \renewcommand{\refname}{}
 \vspace{-2em}

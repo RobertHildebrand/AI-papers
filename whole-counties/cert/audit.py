@@ -27,6 +27,9 @@ def classify(name):
             assert all(region(name,B) for B in C[name])
             return ['cover']
         return ['regional']
+    if name=='NC_CD':
+        subprocess.run([sys.executable,'-B','pivot.py'],check=True,stdout=subprocess.DEVNULL)
+        return ['pivot']
     methods=[]
     for j,D in enumerate(C[name]):
         if name in ('NJ_CD','NY_CD','PA_CD'):

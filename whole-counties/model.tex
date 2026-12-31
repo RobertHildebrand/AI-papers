@@ -1,0 +1,58 @@
+\section{An exact model on Census blocks}\label{model}
+Let $J=\{1,\ldots,k\}$ and let $p_v$ be block population. For $v\in V$, $c\in\mathcal C$ and $j\in J$, introduce three families of binary variables. They answer three questions.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Variable & When is its value one?\\\midrule
+$x_{vj}$ & Block $v$ belongs to district $j$.\\
+$z_{cj}$ & District $j$ contains at least one block of county $c$.\\
+$y_c$ & At least two districts meet county $c$.\\\bottomrule
+\end{tabular}
+\end{center}
+For $T\subset V$, let $\partial T$ be the blocks outside $T$ with a neighbor in $T$. Write $d_c=\sum_{j\in J}z_{cj}$. Consider the following lexicographic integer program.
+\begin{align}
+ \operatorname{lex\,min}\quad &\left(\sum_c y_c,\ \sum_c(d_c-1)\right) \label{m:obj}\\
+ \sum_j x_{vj}&=1 &&v\in V \label{m:block}\\
+ \sum_v x_{vj}&\ge 1,\qquad L\le\sum_v p_vx_{vj}\le U &&j\in J \label{m:balance}\\
+ x_{vj}&\le z_{cj}\le\sum_{u\in c}x_{uj} &&v\in c,\ j\in J \label{m:contact}\\
+ y_c&\le d_c-1\le (k-1)y_c &&c\in\mathcal C \label{m:div}\\
+ x_{uj}+x_{vj}-1&\le\sum_{w\in\partial T}x_{wj}
+ &&u\in T,\ v\notin T\cup\partial T,\ j\in J. \label{m:cut}
+\end{align}
+The last family ranges over every nonempty proper subset $T$. The first solve minimizes $\sum_c y_c$. The second fixes that sum at $\opt$ and minimizes total contacts minus $|\mathcal C|$.
+
+\begin{theorem}[Exactness]\label{thm:exact}
+Feasible binary solutions correspond bijectively to feasible plans with labeled districts. Their objective pairs are $(S,E)$, including contacts containing only zero-population blocks.
+\end{theorem}
+\begin{proof}
+For a plan, use its assignments and the indicated contacts. Whenever both endpoints on the left of \eqref{m:cut} belong to district $j$, a path in that district must exit $T$ through $\partial T$. All remaining inequalities follow from the definitions.
+
+Conversely, \eqref{m:block} and \eqref{m:balance} partition all blocks into nonempty, balanced sets. If a set is disconnected, take one of its components as $T$ and choose $v$ in another component of that set. No block of $\partial T$ belongs to the set, violating \eqref{m:cut}. Finally \eqref{m:contact} fixes the contacts uniquely, regardless of population, and \eqref{m:div} fixes each division indicator.
+\end{proof}
+The program specifies the problem. We avoid instantiating its exponentially many cuts on millions of blocks. Instead we check one assignment directly and exclude better objective pairs on successively smaller county models.
+\clearpage
+\section{What certifies both objectives?}\label{logic}
+For a plan $P$, let $D(P)=\{c:d_c>1\}$. For an integer $s$, let $\mathcal A_s$ be a list of possible divided sets of size $s$. A list may include impossible sets. A screen is safe if it preserves $D(P)$ for every feasible plan with $S(P)=s$.
+
+\begin{theorem}[Two-stage certificate]\label{thm:certificate}
+Suppose a checked block plan $P$ has scores $(s,e)$. Suppose the lists are safe for all $t\le s$ and $\mathcal A_t$ is empty for $t<s$. For each $D\in\mathcal A_s$, let $R_D$ be a system to which every plan with divided set $D$ and at most $e-1$ splits maps. If every $R_D$ is infeasible, then $(\opt,\lex)=(s,e)$.
+\end{theorem}
+\begin{proof}
+An improvement in the first objective would occur on an empty list. Hence $\opt=s$. An improvement at $s$ has an integer split count at most $e-1$ and must occur on the list at $s$. Its image would satisfy the corresponding system. The checked plan attains both bounds.
+\end{proof}
+
+\paragraph{Two consequences for the computation.}
+The systems need only be necessary conditions. We may use different relaxations on different branches. A feasible relaxation or a time limit leaves that branch open. For several valid lower bounds $\ell_{Dt}$ on the same divided set, the global rule is
+\[
+ \lex\ \ge\ \min_{D\in\mathcal A_{\opt}}\;\max_t\ell_{Dt}.
+\]
+The maximum combines tests of one choice. The minimum protects against every possible choice. We use this rule only with a complete list and a valid bound for every member.
+
+\begin{theorem}[Branching on a necessary division]\label{thm:branch}
+At a search node let $I$ be the counties already divided and $W$ those required whole. Suppose every feasible extension divides at least one member of an ordered set $B=(b_1,\ldots,b_m)$ of undecided counties. Child $i$ adds $b_i$ to $I$ and $b_1,\ldots,b_{i-1}$ to $W$. The children partition the feasible extensions. An empty $B$ under this hypothesis proves infeasibility.
+\end{theorem}
+\begin{proof}
+Each extension has a unique first divided member of $B$. Exactly its corresponding child accepts the extension. If no member exists, no extension can satisfy the hypothesis.
+\end{proof}
+Section~\ref{cert} derives such sets by removing districts consisting entirely of whole counties. If the test is inconclusive, we retain the current possibility and enumerate further divisions up to the target. This distinction lets us check the coverage of old lists independently of their numerical bounds.
+\clearpage

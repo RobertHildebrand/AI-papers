@@ -1,0 +1,83 @@
+\section{A connected component model for split exclusions}\label{componentmodel}
+Fix a candidate divided set $D$ and a proposed split budget $T$. In the county graph delete every edge joining two whole counties with combined population above $U$. Order the divided counties first, breaking ties within each class by decreasing population and then by index. Each component of the county--district incidence graph has a unique first county in this order.
+
+For root $i$, let $V_i$ contain $i$ and the later counties reachable from it without visiting an earlier county. For $i\notin D$ retain only paths with total vertex population at most $U$, including both endpoints. Binary $a_{ij}$ assigns $j\in V_i$ to root $i$. Set $r_i=a_{ii}$. Use integers $q_i,z_i\in[0,k]$ for the district count and a budget allowance. Define $m_j=\max\{2,\lceil p_j/U\rceil\}$ for $j\in D$. Impose
+\begin{align}
+ \sum_{i:j\in V_i}a_{ij}&=1, & a_{ij}&\le r_i,\\
+ Lq_i\le \sum_{j\in V_i}p_j a_{ij}&\le Uq_i, & q_i&\le kr_i,\\
+ \sum_i q_i&=k, & \sum_i r_i&\ge k-T,\\
+ q_i&\ge m_j a_{ij}\quad(j\in V_i\cap D), & q_i&=r_i\quad(i\notin D),\\
+ q_i-r_i&\le z_i+\sum_{j\in V_i\cap D}(m_j-1)a_{ij}, &
+ \sum_i z_i&\le T-\sum_{j\in D}(m_j-1).\label{m:excess}
+\end{align}
+For each $i$ direct both ways the retained edges inside $V_i$. Every assigned nonroot supplies one unit of flow to $i$. On arc $uv$, bound this nonnegative integer flow by $(|V_i|-1)\min\{a_{iu},a_{iv}\}$, implemented with two linear inequalities. An unused root has zero flow.
+
+\begin{theorem}[Component exclusion]\label{thm:clustercheck}
+If this system is infeasible, every plan with divided set $D$ has more than $T$ splits.
+\end{theorem}
+\begin{proof}
+Map each incidence component to its first county. Every district projects to a connected county set using only retained edges, since any two whole counties it meets fit together. Projections in the same component join through common counties. A component rooted outside $D$ contains just one district, which justifies the path restriction. Route one unit per nonroot on a spanning tree. Population and district counts give the first four rows, using \eqref{eq:rank} for the component count.
+
+Within an active component, the same edge count gives $q_i-1\le\sum_{j\in D:a_{ij}=1}(d_j-1)$. Set $z_i=\max\{0,q_i-1-\sum_{j\in V_i\cap D}(m_j-1)a_{ij}\}$. This is at most the sum of $d_j-m_j$ in that component. Summing gives the budget. Unused roots need no allowance.
+\end{proof}
+For California Senate, $T=25$ requires at least 15 components. The individual minima cost 24 splits. Thus only one extra contact is available across all components. The model excludes choices 5 and 7 (zero-based) independently of the earlier clustering bound.
+\clearpage
+\section{An exact cover obstruction in North Carolina}\label{pivot}
+A district need not use a positive population in every county it meets. The next test avoids inferring contacts from positive populations.
+
+\begin{theorem}[Two separated divided counties]\label{thm:pivot}
+Suppose the only divided counties are nonadjacent counties $a,b$ and the split budget is two. If
+\[
+ p_a+p_b+\min_{c\in N_H(a)}p_c>3U,
+\]
+a necessary condition is a disjoint cover of all counties by connected sets of these types.
+\begin{enumerate}
+\item One set containing $a$ but not $b$ and one containing $b$ but not $a$, each with population in $[2L,2U]$.
+\item Sets containing neither, each with population in $[L,U]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each divided county meets exactly two districts. If a district meets both, at most three districts together cover both counties. A county path inside the common district leaves $a$ through a whole neighbor. The three districts would then need more than $3U$ people. Thus the two pairs of districts are disjoint. Each pair projects to a connected set because its districts share a county. All other counties are whole, so the projected pairs and remaining single districts partition the counties.
+\end{proof}
+
+\paragraph{Application.}
+In North Carolina Congress $k=14$, $L=741{,}943$ and $U=749{,}398$. Mecklenburg and Wake have populations $1{,}115{,}482$ and $1{,}129{,}410$. Both exceed $U$, exhausting the two divisions in the checked plan. Even the smallest neighbor of Mecklenburg adds $86{,}810$ people. The resulting $2{,}331{,}702$ exceeds $3U=2{,}248{,}194$.
+
+\paragraph{Reproducible exclusion.}
+The checker grows each connected set from a required county. At each frontier vertex it either includes the vertex and exposes its neighbors or forbids it in that branch. Every connected completion either includes or omits the vertex. Positive populations justify stopping above the appropriate upper limit. The two lists containing divided counties must be complete or the program stops with an error. A whole county whose single-district list exceeds the search limit is skipped as a pivot until direct enumeration is needed.
+
+At a residual set, choose a county with the fewest compatible rows among complete lists, counting also the rows containing a divided county. Branch over each row covering that county. Once the indexed counties are gone, enumerate single districts directly. A disconnected residual set separates into independent searches. A component of population $p$ needs an integer district count in $[p/U,p/L]$ and at least two districts per remaining divided county. Failure of either test excludes the component. A cached failure depends only on the remaining set.
+
+The search visits 1,175 nonempty uncached states and finds no cover. Hence two splits are impossible. The published plan attains three, proving $(\opt,\lex)=(2,3)$ on this graph.
+\clearpage
+\section{Closing the last five independent checks}\label{five}
+The previous audit left five instances in which at least one branch relied on an earlier bound. The table lists every surviving divided set in those instances by count. A row has one common split cutoff $T=\lex-1$. We must exclude a plan at or below that cutoff on \emph{every} choice.
+\begin{center}\small
+\begin{tabular}{lrrrrl}
+\toprule
+Instance & Whole & $\lex$ & $T$ & Choices & Exclusion methods\\\midrule
+California Senate & 48&26&25&8&6 trees, 2 component models\\
+Illinois House &86&89&88&1&1 filtered tree\\
+Missouri House &86&117&116&4&4 trees\\
+North Carolina Congress &98&3&2&1&1 integer cover search\\
+North Carolina House &68&80&79&56&54 trees, 2 filtered trees\\\bottomrule
+\end{tabular}
+\end{center}
+Here a tree denotes the fragment flow model solved by CP-SAT, distinct from a stored proof tree whose leaves are checked by integer arithmetic. The counts include branches settled in the previous audit.
+
+\begin{proposition}[Deleting incompatible rows]\label{prop:filter}
+Fix $D$ and project a plan to pure districts and one fragment per divided county in each mixed district. For each row $F$ let $W(F)$ be its whole counties. Delete a row $F$ if some whole county outside $W(F)$ occurs in no remaining row $B$ with $W(B)\cap W(F)=\varnothing$. Repetition preserves the projection of every feasible plan.
+\end{proposition}
+\begin{proof}
+The projected rows cover each whole county exactly once. Suppose $F$ were the first row of a feasible projection deleted. For every whole county outside $W(F)$ the projection supplies a disjoint covering row still present at deletion, a contradiction. The argument does not require disjointness of the divided counties.
+\end{proof}
+
+\paragraph{Why the distinction matters.}
+With some small counties pooled, the Illinois relaxation admitted an assignment at 88 splits. That assignment does not produce a block plan. Removing the pooling and applying Proposition~\ref{prop:filter} reduced the model from 37,172 to 25,929 variables. CP-SAT excluded 88. In North Carolina House the same filter reduced the two remaining models from 2,408 and 2,416 variables to 1,717 and 1,725, respectively. A four-worker search excluded 79 in both.
+
+\paragraph{Positive controls.}
+At the attained split count, we mapped each of the 140 published plans into the component model of Section~\ref{componentmodel}. The checker constructs every assignment, flow and budget allowance and tests each inequality with integers. All 140 passed. Moreover, each plan has exactly $k-E$ incidence components, so \eqref{eq:rank} gives $\beta=0$. Thus all 140 reported plans have forest incidence graphs. We did not impose this property on competing plans.
+
+\paragraph{What can be replayed.}
+The \href{https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert}{companion files} specify the divided sets, pooling percentages, model types and worker counts. For each branch the test requires an infeasibility result. A timeout leaves the replay incomplete. Theorem~\ref{thm:certificate} now applies computationally to all 140 instances without borrowing earlier split bounds. The 30 solver-dependent results still lack complete solver-free certificates.
+\clearpage

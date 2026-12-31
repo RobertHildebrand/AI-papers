@@ -2,6 +2,8 @@
 
 This analysis was conducted using data from the Redistricting Data Hub. This data was generated using data from the Redistricting Data Hub.
 
+The independent audit covers both objectives in all 140 cases. For the split bounds, 110 have solver-free checks and 30 rely on CP-SAT. No case is classified as prior.
+
 Each result requires a feasible assignment and two lower bounds. All 140 primary bounds can be checked without a solver. [status.csv](status.csv) distinguishes the evidence for the second bound. These tests concern the reconstructed graph with the specified population limits. They do not certify identity to another block graph, the unrestricted reference optima, or legal compliance.
 
 * **integer** means every retained choice is covered by integer arithmetic, an exhaustive search or a checked branch tree. The regional cases need a longer replay.
@@ -14,6 +16,7 @@ Use Python 3.12 with assertions on, NetworkX 3.4.2 and Clang or GCC with unsigne
 
     c++ -std=c++17 -O3 ../regions/wide.cpp -o wide
     c++ -std=c++17 -O3 ../regions/hallcheck.cpp -o hallcheck
+    c++ -std=c++17 -O3 pivot.cpp -o pivot
     python3 -B verify.py
     (cd ../regions && c++ -std=c++17 -O3 wide.cpp -o wide && c++ -std=c++17 -O3 hallcheck.cpp -o hallcheck && c++ -std=c++17 -O3 cover.cpp -o cover)
     python3 -B regional.py
@@ -41,6 +44,35 @@ Each split test asks for at most one fewer split than the verified plan. The che
 
 Each xz branch file contains a JSON tree. An internal [i,t,left,right] covers variable i at most t and at least t+1. Each leaf lists nonnegative multipliers by zero-based row index. All rows have sense ≤. The checker multiplies, adds and minimizes over that node's box, requiring a strict contradiction with arbitrary-precision integers. Gurobi 12 proposed branches and multipliers using derive.py and strong.py. The verifier imports neither Gurobi nor its results as trusted bounds.
 
-## Independent solver repeats
+## The last five cases
 
-With ortools 9.15.6755 installed, run python3 -B verify.py --solver to also repeat the listed CP-SAT exclusions. A separate run can use batch.py INPUT WORKERS, with space-separated case, zero-based choice, pooling percentage and seconds in each input row. repeats.csv records only successful exclusions needed for the audit. The linear model has bounded integer variables and integer coefficients, one worker per model and exact LP reasons enabled. The solver remains part of the trusted computation for these rows. A timeout at the replay limit makes the check fail. These are independent of the original Gurobi solves but share the mathematical relaxation. They are not branch files.
+The five cases have 70 surviving choices in total. See [pages 26–28](../main.pdf#page=26) for the model, proofs and scores.
+
+* North Carolina Congress has one choice. Run `python3 -B pivot.py` after compiling pivot.cpp. The population argument excludes a shared district. The program exhausts connected groups for the two pairs and for single districts. Truncation skips a possible pivot, never a necessary row. Incomplete anchor lists are fatal. The expected output is `NC_CD excluded 1175`.
+* California Senate uses the connected component model in clusters.py on choices 5 and 7. The other six use fragment flows. In the component model a root can only serve counties no earlier in the ordering. The code allows a superset of paths during preliminary screening. The final flow constraints remove edges between whole counties whose combined population exceeds U.
+* Illinois House and choices 37 and 53 in North Carolina House use prune.py. If selecting a row would make another whole county impossible to cover disjointly, remove that row and repeat. The other 54 North Carolina House choices use the original fragment flow model.
+* All four Missouri House choices use the fragment flow model. No new geographic restriction is imposed.
+
+[The 69 solver runs](five.csv) list the cutoff, number of integer variables, number of inequalities, SHA-256 of the canonical bounds and rows, and returned status. Each digest identifies the exact tested model. It cannot establish infeasibility on its own. The quick check above reconstructs the models and checks these digests. It reads the archived solver statuses. To rerun the solves, install OR-Tools 9.15.6755 and use one of the following commands from this folder.
+
+    python3 -B verify.py --five
+    python3 -B replay.py 9 > rerun.csv
+    diff five.csv rerun.csv
+
+The first command runs the solver models in sequence. The second uses nine processes and can be used with fewer by changing the argument. Each run uses one solver worker except for the two filtered North Carolina branches, which use four. Parallel search times can vary. Model hashes use Python 3.12 and integer county indices in the supplied order. A mismatch calls for inspection before accepting a rerun.
+
+## All independent solver repeats
+
+Run `python3 -B verify.py --solver` to repeat all 272 listed exclusions. Add `--regional` after compiling the regional programs to include the long integer replays. Run the block checks separately as described above. The alternative `python3 -B replay.py 9 --all` writes solver model records for the full suite to standard output.
+
+[repeats.csv](repeats.csv) gives the case, zero-based candidate index, pooling percentage (blank for the component model), formulation and worker count. A solver replay must return INFEASIBLE within 1,800 seconds per model. A feasible relaxation or timeout fails the check. The models have integer bounds and coefficients. CP-SAT uses exact LP reasons, but the solver remains part of the trusted computation. A successful solve is independent of the original Gurobi computation and can share the same mathematical relaxation. These records are not proof trees.
+
+## Positive control at the attained budget
+
+Run `python3 -B control.py --all > positive.csv` and `diff controls.csv positive.csv`. For every published plan the program constructs a complete integer assignment for the component model at the plan's actual split count. It checks every bound and inequality and recomputes the incidence graph's component count and cycle rank. All 140 published assignments have cycle rank zero. The exclusion models never require this property.
+
+## Check the final five with another optimizer
+
+Download [69 integer models in LP format](models.zip). Each file is a feasibility problem with objective zero. File names use the case key and zero-based candidate index from [five.csv](five.csv). Retain all integer declarations. Each model asks whether the indicated necessary conditions could hold at one split below the plan. The expected outcome for each is infeasible. North Carolina Congress uses the separate integer enumeration above.
+
+To rebuild the archive run `python3 -B export.py rebuilt.zip`. Use `--all` to include all 272 solver models. The optional `--test` switch requires gurobipy and reads each exported model back to compare every coefficient, bound, variable type, sense and right-hand side. We ran this round trip on the 69 files. It checks conversion only. The infeasibility runs in five.csv use CP-SAT.

@@ -17,7 +17,7 @@ class Model:
         self.add(rhs,*terms)
         self.add(-rhs,*[(-a,x) for a,x in terms])
 
-def tree(name,D,pct=0):
+def tree(name,D,pct=0,pruned=False):
     G,w,k,L,U,b,E=instance(name)
     D=set(D)
     real=sorted(D)
@@ -41,6 +41,9 @@ def tree(name,D,pct=0):
         G[a]=border
     A=sorted(D)
     R=sorted(supports(G,w,D,L,U,1,320000))
+    if pruned:
+        from prune import filter_rows
+        R=filter_rows(R,D)
     M=Model()
     # d, n, y, x are counts. z is assigned whole population. f is subtree flow.
     m={i:max(1 if i in dummy else 2,(w[i]+U-1)//U) for i in A}

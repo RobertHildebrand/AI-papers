@@ -12,7 +12,7 @@ AZ_SH,12,25,1,,integer,tree
 AZ_SS,12,25,1,,integer,tree
 CA_CD,43,42,1,1,integer,cover
 CA_SH,42,60,1,,solver,CP-SAT
-CA_SS,48,26,8,,prior,CP-SAT pending
+CA_SS,48,26,8,,solver,CP-SAT CP-SAT-cluster
 CO_CD,62,2,4,,integer,capacity
 CO_SH,53,47,1,,integer,capacity
 CO_SS,55,22,1,,integer,capacity
@@ -34,7 +34,7 @@ ID_CD,44,0,1,,integer,capacity
 ID_SH,36,21,12,,integer,capacity
 ID_SS,36,21,12,,integer,capacity
 IL_CD,100,10,1,1,integer,arithmetic
-IL_SH,86,89,1,1,prior,pending
+IL_SH,86,89,1,1,solver,CP-SAT-pruned
 IL_SS,93,39,1,,integer,capacity
 IN_CD,91,1,1,,integer,capacity
 IN_SH,68,63,3,,solver,CP-SAT
@@ -64,7 +64,7 @@ MN_CD,86,2,1,,integer,capacity
 MN_SH,64,101,5,5,solver,CP-SAT
 MN_SS,75,41,1,,solver,CP-SAT
 MO_CD,114,1,1,,integer,capacity
-MO_SH,86,117,4,4,prior,CP-SAT pending
+MO_SH,86,117,4,4,solver,CP-SAT
 MO_SS,108,14,1,,integer,capacity
 MS_CD,82,0,1,,integer,capacity
 MS_SH,46,88,1,1,solver,CP-SAT
@@ -72,8 +72,8 @@ MS_SS,70,23,7,,integer,fixed
 MT_CD,56,0,1,,integer,capacity
 MT_SH,36,78,4,,solver,CP-SAT
 MT_SS,47,31,1,,integer,capacity
-NC_CD,98,3,1,,prior,pending
-NC_SH,68,80,56,,prior,CP-SAT pending
+NC_CD,98,3,1,,integer,pivot
+NC_SH,68,80,56,,solver,CP-SAT CP-SAT-pruned
 NC_SS,88,22,7,,integer,capacity
 ND_SH,44,29,12,,integer,capacity
 ND_SS,44,29,12,,integer,capacity

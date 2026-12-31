@@ -8,7 +8,7 @@ A county touching four districts counts as one divided county and three splits. 
 
 ## Independent audit and maps
 
-The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) separates integer checks of the split bound from independent solver repeats and cases still relying on earlier results. The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
+The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) reports independent checks of all 140 split optima. There are 110 solver-free checks and 30 that require a second solver. The [final five cases](main.pdf#page=28) include one integer enumeration and [69 CP-SAT runs](cert/five.csv). The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
 
 ## Read the results
 
