@@ -21,7 +21,8 @@ def path(p):
   z.append('M'+' '.join('%d,%d'%(x,y) for x,y in r[:-1])+'Z')
  return ''.join(z)
 (out/'vectors').mkdir(exist_ok=True)
-plans={r['case']:r for r in records('plans')};(out/'catalog.json').write_text(json.dumps(plans))
+from evidence import make
+plans=make(out.resolve())
 dr=collections.defaultdict(list);inc=collections.defaultdict(list)
 for a in records('districts'):dr[a['case']].append(a)
 for a in records('intersections'):inc[a['case']].append([a['county_fips'],int(a['district']),int(a['population']),int(a['blocks'])])

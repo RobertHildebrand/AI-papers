@@ -92,7 +92,7 @@ people from that side. Indeed, after reserving $w$, at most $\lfloor(p-w)/L\rflo
 For six components statewide we tested 37,218 partition rows. For seven we tested 2,419. No larger count survived. Every row failed a local test, even allowing a component to use the entire surplus $22-28+h$. The verified plan attains 23 splits and therefore settles Florida Congress.
 \clearpage
 \section{Checking component failures with integers}
-We checked the Florida partitions twice, once with the support model and once by the following enumeration. Both tests start with the same candidate partitions and the same county inputs. They check the new component bounds. They do not independently certify the earlier divided-set screens.
+We checked the Florida partitions twice, once with the support model and once by the following enumeration. Both tests start with the same candidate partitions and the same county inputs. They check the new component bounds. Section~\ref{cert} checks the divided sets separately and bypasses the numerical screens.
 
 \paragraph{Cover the whole counties.}
 Consider one component with $q>1$ districts, $a$ anchors and an allowance of $q-1+e$ splits. Each district must touch an anchor. Enumerate connected supports with this property and with whole population at most $U$. Select a whole county and branch over supports containing it that avoid all previously covered whole counties. Continue until all are covered. Add any multiset of supports containing only anchors and meeting at least two of them, leaving any remaining districts inside single anchors.

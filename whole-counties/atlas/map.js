@@ -23,6 +23,20 @@ function preview(el){
  $('tip').textContent=label(i)+'\n'+(mode==='district'?fmt(d.population)+' people · '+pct(+d.deviation_pct)+' from ideal\nPolsby–Popper '+metrics[i][2].toFixed(3):
  fmt(p.reduce((s,a)=>s+a[2],0))+' people · '+(p.length===1?'Whole county':p.length+' districts · '+(p.length-1)+' split'+(p.length>2?'s':'')));
 }
+function countyExamples(){
+ const counts=new Map(cs.map(([id])=>[id,0]));
+ for(const [id] of data.pieces)counts.set(id,counts.get(id)+1);
+ const n=cs.map(([id])=>counts.get(id));
+ for(const d of new Set([1,Math.max(...n)])){
+  const i=n.indexOf(d);
+  if(i<0)continue;
+  const b=document.createElement('button');
+  b.className='item';
+  b.textContent='Show '+cs[i][1]+' · '+(d===1?'1 district, 0 splits':d+' districts, '+(d-1)+(d===2?' split':' splits'));
+  b.onclick=()=>{switchMode('county',i);$('zoom').click();$('pick').scrollIntoView({block:'nearest'})};
+  $('examples').append(b);
+ }
+}
 function statistics(){
  const rows=measures.map((label,j)=>{
    const a=metrics.map(d=>d[j+2]);
@@ -45,7 +59,7 @@ function choose(i){
  if(i<0){$('info').innerHTML='<p>Select a '+mode+' to inspect its population and county splits.</p><small>White borders separate districts. Colors repeat. Dark lines mark counties. Water blocks are included.</small>';return}
  const isD=mode==='district',p=data.pieces.filter(a=>isD?a[1]===i+1:a[0]===cs[i][0]).sort((a,b)=>b[2]-a[2]);
  const total=p.reduce((s,r)=>s+r[2],0),blocks=p.reduce((s,r)=>s+r[3],0),d=data.stats[i];
- const sub=isD?pct(+d.deviation_pct)+' from ideal · '+d.divided_counties+(d.divided_counties==='1'?' divided county':' divided counties'):(p.length-1)+' splits · FIPS '+cs[i][0];
+ const sub=isD?pct(+d.deviation_pct)+' from ideal · '+d.divided_counties+(d.divided_counties==='1'?' divided county':' divided counties'):(p.length-1)+(p.length===2?' split':' splits')+' · FIPS '+cs[i][0];
  $('info').innerHTML='<h2>'+label(i)+'</h2><div class="stats"><span><b>'+fmt(total)+'</b>Population</span><span><b>'+fmt(blocks)+'</b>Blocks</span></div><p>'+sub+'</p><button id="zoom">Zoom to selection</button><hr><strong>'+(isD?'County':'District')+' intersections · population</strong>';
  if(isD){
   const a=metrics[i];
@@ -102,14 +116,20 @@ async function download(){
  }catch(e){btn.textContent='Download DRA CSV';fail(e)}finally{btn.disabled=false}
 }
 async function init(){
- const catalog=await (await read('catalog.json')).json();
+ const catalog=await (await read('catalog.json?v=4')).json();
  if(!Object.hasOwn(catalog,key))throw Error('Unknown case');
  info=catalog[key];
  for(const [k,v] of Object.entries(catalog).sort((a,b)=>a[1].state.localeCompare(b[1].state)))plan.add(new Option(v.state+' · '+v.chamber,k));
  plan.value=key;plan.onchange=()=>location.search='?plan='+plan.value;
  $('zip').href='assignments/'+key.slice(0,2)+'.zip';$('png').href='maps/'+key+'.png';
  $('title').textContent=info.state;$('ch').textContent=info.chamber+' · '+info.k+' districts';document.title=info.state+' · '+info.chamber+' | County splits';
- $('summary').innerHTML='<p>'+info.whole+' of '+info.counties+' counties whole<br><strong>'+info.upper+' splits</strong> · '+(+info.gap?'Optimum '+info.lower+'–'+info.upper:'Proven optimum')+'</p><small>District population range<br>'+fmt(info.min_population)+' to '+fmt(info.max_population)+'<br>Allowed '+fmt(info.L)+' to '+fmt(info.U)+'</small>';
+ $('summary').innerHTML='<p>'+info.whole+' of '+info.counties+' counties whole<br><strong>'+info.upper+' splits</strong> · '+(+info.gap?'Optimum '+info.lower+'–'+info.upper:'Reported optimum')+'</p><small>District population range<br>'+fmt(info.min_population)+' to '+fmt(info.max_population)+'<br>Allowed '+fmt(info.L)+' to '+fmt(info.U)+'</small>';
+ const evidence={
+  integer:'The split lower bound can be checked by integer enumeration or a saved proof tree without an optimizer.',
+  solver:'An independent CP-SAT run confirmed the remaining split exclusions. A complete solver-free certificate is still missing.',
+  prior:'Some split exclusions still depend on the earlier computational bounds. The independent audit is incomplete for this plan.'
+ };
+ if(evidence[info.evidence])$('summary').insertAdjacentHTML('beforeend','<details><summary>How was this result checked?</summary><p>The block assignment passed the connectivity and population checks. An independent search verified the maximum number of whole counties.</p><p>'+evidence[info.evidence]+'</p><a href="https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert">Audit guide</a> · <a href="../cert/status.csv">All cases CSV</a></details>');
  $('csv').disabled=false;$('csv').onclick=download;
  [data,cs]=await Promise.all([unpack(key),unpack(key.slice(0,2))]);names=Object.fromEntries(cs.map(a=>a.slice(0,2)));
  metrics=(await (await read('vectors/'+key.slice(0,2)+'.metrics.json')).json())[key];
@@ -118,6 +138,7 @@ async function init(){
  fit($('districts').getBBox(),.095);base=box;switchMode('district');
  $('mode').onchange=e=>switchMode(e.target.value);$('lines').onchange=()=>switchMode(mode,selected);$('pick').onchange=e=>choose(+e.target.value);
  enableStreets();
+ countyExamples();
  $('plus').onclick=()=>streetOn?streetMap.zoomIn():zoom(.65);
  $('minus').onclick=()=>streetOn?streetMap.zoomOut():zoom(1/.65);
  $('reset').onclick=()=>{if(streetOn)streetHome();else view(base);choose(-1)};

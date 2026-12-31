@@ -61,7 +61,7 @@ MI_CD,80,4,1,,integer,capacity
 MI_SH,62,81,1,,solver,CP-SAT
 MI_SS,75,20,1,,integer,tree
 MN_CD,86,2,1,,integer,capacity
-MN_SH,64,101,5,5,prior,CP-SAT pending
+MN_SH,64,101,5,5,solver,CP-SAT
 MN_SS,75,41,1,,solver,CP-SAT
 MO_CD,114,1,1,,integer,capacity
 MO_SH,86,117,4,4,prior,CP-SAT pending
@@ -70,7 +70,7 @@ MS_CD,82,0,1,,integer,capacity
 MS_SH,46,88,1,1,solver,CP-SAT
 MS_SS,70,23,7,,integer,fixed
 MT_CD,56,0,1,,integer,capacity
-MT_SH,36,78,4,,prior,CP-SAT pending
+MT_SH,36,78,4,,solver,CP-SAT
 MT_SS,47,31,1,,integer,capacity
 NC_CD,98,3,1,,prior,pending
 NC_SH,68,80,56,,prior,CP-SAT pending
@@ -95,10 +95,10 @@ NY_CD,53,18,6,,integer,cover
 NY_SH,39,124,5,,solver,CP-SAT
 NY_SS,49,44,1,,solver,CP-SAT
 OH_CD,85,4,1,,integer,forced
-OH_SH,64,66,78,78,prior,CP-SAT pending
+OH_SH,64,66,78,78,solver,CP-SAT
 OH_SS,81,13,1,,integer,tree
 OK_CD,76,1,1,,integer,capacity
-OK_SH,52,72,2,2,prior,CP-SAT pending
+OK_SH,52,72,2,2,solver,CP-SAT
 OK_SS,71,24,1,,integer,capacity
 OR_CD,35,1,1,,integer,capacity
 OR_SH,22,47,1,,solver,CP-SAT
