@@ -1,4 +1,18 @@
 {
+  "equivariant-perturbation-iv": [
+    [
+      "https://github.com/RobertHildebrand/AI-papers/tree/main/equivariant-perturbation-iv/verification/lean",
+      "Lean project"
+    ],
+    [
+      "equivariant-perturbation-iv/lean-verification-companion.pdf",
+      "Verification companion"
+    ],
+    [
+      "equivariant-perturbation-iv/finite-witness-proof-slides.pdf",
+      "Beamer slides"
+    ]
+  ],
   "dfs-leaves": [
     [
       "dfs-leaves/main.pdf#page=6",

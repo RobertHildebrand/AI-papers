@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A Companion to the Lean Verification\\of Equivariant Perturbation IV}
+\author{}
+\date{Verification snapshot: October 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note explains the formal verification accompanying the revised
+manuscript \emph{Equivariant Perturbation in Gomory and Johnson's Infinite
+Group Problem. IV. The General Unimodular Two-Dimensional Case}.
+Lean checks the main equivalence on the original groups, relative to four
+explicit literature hypotheses. The finite-witness construction, its
+compatibility with all face equations, and transfer between original and
+quotient groups are proved in the formalization. This is a verification of
+the main result relative to stated background results, not an unconditional
+formalization of every result in the paper.
+\end{abstract}
+
+\section{The result that is checked}
+Let $G_q=q^{-1}\Z^2$, where $q$ is a positive integer. The standard
+triangulation $\mathcal P_q$ has triangles
+\[
+ v\pm q^{-1}\operatorname{conv}\{0,(1,0),(0,1)\},\qquad v\in G_q,
+\]
+together with their edges and vertices. Piecewise linear means continuous
+and affine on each closed triangle; constant terms are allowed.
+
+For $G=\R^2$ or $G=G_r$, a feasible integer vector is a finitely supported
+function $y:G\to\N$ with $\sum_x x\,y(x)\in f+\Z^2$.
+A valid function is a nonnegative function whose evaluation on every such
+vector is at least one. Minimality is pointwise minimality among valid
+functions. Extremality excludes nontrivial valid midpoint decompositions.
+Facetness means that any valid competitor preserving every tight feasible
+vector must equal the reference function. In particular, competitors are
+not assumed continuous or periodic.
+
+\begin{theorem}[Formalized main result, relative to background hypotheses]
+Assume the four hypotheses in Section~\ref{sec:hypotheses}. Let
+$f\in G_q\setminus\Z^2$, and let $\pi:\R^2\to\R$ be a continuous
+piecewise linear minimal valid function over $\mathcal P_q$.
+For every integer $m\ge3$, the following are equivalent:
+\begin{enumerate}
+\item $\pi$ is a facet for the original group problem on $\R^2$;
+\item $\pi$ is extreme for that problem;
+\item $\pi|_{G_{mq}}$ is extreme for the original group problem on $G_{mq}$.
+\end{enumerate}
+\end{theorem}
+The declaration is \code{Equivariant.manuscript_main} in
+\nolinkurl{verification/lean/Equivariant/ManuscriptMain.lean}.
+It takes original-group minimality as input and concludes original-group
+facetness and extremality. No diagonal-constrainedness assumption occurs.
+
+\section{What is assumed from the literature}\label{sec:hypotheses}
+Each background result is defined as a proposition and passed explicitly
+as an argument to the theorem. None is declared as a new Lean axiom.
+Nevertheless, each is a mathematical assumption of the result: defining
+a proposition does not prove it.
+
+\paragraph{1. The continuous convex-domain interval lemma.}
+\code{ConvexDomainIntervalLemma} is the directional form of
+\cite[Corollary 2.14]{bhk3}. If continuous functions $a,b,c$ satisfy
+$a(x)+b(y)=c(x+y)$ on a convex set $\Omega$, if
+$(L\times L)+\Omega\subseteq\operatorname{aff}\Omega$, and if
+$(x_0,y_0)\in\operatorname{relint}\Omega$, their restrictions to
+\[
+(x_0+L)\cap p_1\Omega,\quad
+(y_0+L)\cap p_2\Omega,\quad
+(x_0+y_0+L)\cap p_3\Omega
+\]
+are affine with a common linear part. Here $p_1(x,y)=x$, $p_2(x,y)=y$,
+and $p_3(x,y)=x+y$. The formal statement uses a common real linear
+functional, equivalent to a common gradient in finite Euclidean dimension.
+
+\paragraph{2. Minimality-preserving interpolation.}
+\code{StandardTriangulationExtension} states that a minimal profile on
+$G_r/\Z^2$ extends to a nonnegative minimal profile on $\R^2/\Z^2$
+whose pullback is piecewise affine on $\mathcal P_r$ and agrees at the
+grid vertices. This is the nodal-interpolation consequence of the standard
+triangulation and \cite[Theorem 4.5]{bhk3}. The premise does not assert
+extremality transfer: uniqueness of interpolation, midpoint preservation,
+and the required transfer implication are proved in Lean.
+
+\paragraph{3. Finite additive-face presentation.}
+\code{FiniteAdditiveFacePresentation} states that a periodic,
+subadditive, continuous piecewise affine function on $\mathcal P_q$
+has a finite family of valid additive-face representatives covering its
+additivity set modulo integer translations.
+This is a packaged consequence of \cite[Lemmas 3.5, 3.12, and 4.4(i)]{bhk3}
+and the discussion of periodic representatives following Lemma 3.12 and
+in Example 4.6, rather than a verbatim named theorem.
+The three projections of every selected face must be full coarse faces.
+This requirement is included in the formal premise. Finiteness concerns
+representatives, not the entire periodic additivity set.
+The passage from these geometric cover data to exact functional equations
+is proved in \code{AdditiveFaceCover.exact}.
+
+\paragraph{4. Necessity in the minimality characterization.}
+\code{OriginalMinimalityNecessity} is the needed direction of the
+Gomory--Johnson characterization cited in the manuscript
+\cite{gj1}; see also \cite[Theorem 1.1]{bhk3}.
+For $f\notin\Z^2$, an original-plane minimal valid function is periodic,
+normalized, subadditive, and symmetric. In the formalization a
+\code{MinimalProfile} satisfies
+\[
+ \pi(0)=0,\qquad \pi(f)=1,\qquad
+ \pi(x+y)\le\pi(x)+\pi(y),\qquad \pi(x)+\pi(f-x)=1.
+\]
+Nonnegativity is already part of original validity. This fourth premise
+is needed at the outer manuscript interface; the quotient/profile core
+uses only the first three. The necessity theorem itself is not proved here.
+
+\section{The new structural argument is proved}
+A valid face triple $(I,J,K)$ has feasible set
+\[
+ F(I,J,K)=\{(x,y,z)\in I\times J\times K:x+y=z\}
+\]
+projecting onto all of $I,J,K$. For a finite family $\Sigma$ of
+representatives, let $W_\Sigma$ consist of continuous, integer-periodic
+functions that vanish on $G_q$ and satisfy all the corresponding
+additivity equations. Periodicity imposes all integer translates as well.
+The equations need not come from a minimal valid function.
+
+\begin{theorem}[Checked finite-witness theorem]
+Assuming only the interval-lemma hypothesis, for every such family and
+$m\ge3$,
+\[
+ W_\Sigma\ne\{0\}
+ \quad\Longleftrightarrow\quad
+ \exists v\in W_\Sigma:\quad
+ v\text{ is piecewise affine on }\mathcal P_{mq},\quad
+ v|_{G_{mq}}\ne0.
+\]
+\end{theorem}
+This is \code{finite_witness} in \code{FiniteWitness.lean}.
+It constructs a new witness; it does not claim that sampling detects every
+nonzero continuous solution, or that every such solution is piecewise affine.
+
+The checked proof has two branches. A free triangle component admits a
+periodic tent perturbation. Otherwise, the face equations impose canonical
+forms throughout each component. The proved boundary-determination result
+then forces a nonzero solution to be nonzero on a coarse edge.
+
+For the second branch, a common linear filter acts on all edge traces.
+Writing
+\[
+ h_m(t)=\max\{0,1-|mt-1|\},\qquad
+ (T_s g)(t)=h_m(t)g(s)+h_m(1-t)g(1-s),
+\]
+the filter commutes with reversal $t\mapsto1-t$ and preserves homogeneous
+reflected trace equations. For $m\ge3$, its values at $1/m$ and $1-1/m$
+are respectively $g(s)$ and $g(1-s)$. Choosing $s$ where a trace is
+nonzero therefore gives an explicit nonzero refined-grid value.
+
+The formal proof also checks reconstruction in the triangles, agreement
+on shared boundaries, every argument order and sign change, global
+continuity, periodicity, and preservation of all selected face equations.
+These compatibility steps are proved, not included in a literature premise.
+The implementation uses the common filter directly; it is not a
+line-by-line translation of the manuscript's matrix elimination exposition.
+
+\section{How the structural theorem gives the main result}
+For a minimal reference profile $\pi$, a distinct additive competitor
+would give a difference $u$ preserving every tight additivity equation.
+Lean proves the required regularity: the competitor is globally Lipschitz
+under the applicable hypotheses, without assuming its continuity.
+Finite-grid extremality forces $u$ to vanish on the refined grid, hence
+on the coarse grid. If $u$ were nonzero, the finite-witness theorem would
+produce another solution with a nonzero refined-grid value. The proved
+finite-group kernel criterion rules this out. This yields facetness.
+
+Facetness implies extremality by tightness of both summands in any valid
+midpoint decomposition. Infinite extremality implies finite extremality
+by the interpolation hypothesis and proved uniqueness of nodal
+interpolation. The formal facet criterion on the quotient is itself
+proved using tight pairs and triples.
+
+\paragraph{The original-group bridge.}
+The internal proof uses $\R^2/\Z^2$ and $G_{mq}/\Z^2$. Passing to these
+quotients cannot simply be assumed for arbitrary competitors.
+The formal transfer theorem handles any surjective group homomorphism
+$\varphi:G\to H$. For the plane, it is reduction modulo $\Z^2$;
+for the grid, its domain is the actual subgroup $G_{mq}$.
+
+If a competitor $\psi$ preserves all tight lists of a periodic symmetric
+reference function, then both $[x,f-x]$ and $[x+z,f-x]$, for $z\in\Z^2$,
+give tight equations. Subtracting gives $\psi(x+z)=\psi(x)$.
+Likewise, every reference-tight list is tight for both valid midpoint
+summands. Thus those summands are periodic as well. Lean proves this
+argument, descent to the quotient, and equivalence of facetness and
+extremality before and after descent. The result is not restricted to
+periodic competitors by definition.
+
+\section{A guide to the formal statements}
+All identifiers below lie in the namespace \code{Equivariant}; source
+modules are under \nolinkurl{verification/lean/Equivariant/}.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}
+\toprule
+Mathematical object or result & Lean definition or declaration\\
+\midrule
+Plane and grid & \code{Point}, \code{OnGrid}\\
+Continuous piecewise affinity & \code{PiecewiseAffine}\\
+Finite valid face equations & \code{FaceSystem}, \code{FaceSystem.Solution}\\
+Finite-witness theorem & \code{finite_witness}\\
+Original validity and minimality & \code{OriginalValid}, \code{OriginalMinimal}\\
+Original facetness & \code{OriginalFacet}\\
+Midpoint extremality & \code{MidpointExtreme}\\
+Integer-vector/list equivalence & \code{original_valid_finsupp_iff}\\
+Quotient transfers & \code{original_facet_iff}, \code{original_extreme_iff}\\
+Main theorem on original groups & \code{manuscript_main}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Finite lists encode integer vectors by repetitions. Lean proves both
+representations preserve the group sum and coefficient evaluation; repeated
+arguments are not discarded. Original feasibility is expressed by
+$\varphi(\sum x)=\varphi(f)$, with proved equivalence to integer congruence
+for the plane and grid maps.
+
+There is also a checked finite-dimensional consequence. The refined
+piecewise affine solutions embed by nodal evaluation into
+$\R^{(mq)^2}$, and therefore have dimension at most $(mq)^2$.
+Assuming the interval lemma, $W_\Sigma=\{0\}$ if and only if this refined
+solution space has dimension zero. This does not assert that the full
+continuous solution space is finite dimensional.
+
+\section{Validation and the boundary of the claim}
+At this snapshot, the project contains 142 Lean modules. The integrated
+root check and 145 selected declaration audits passed. Both new
+original-group bridge modules also compiled individually. There are no
+\code{sorry} or \code{admit} placeholders or project axiom declarations
+in the checked development. Reported axiom dependencies are the standard
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+
+An axiom audit does \emph{not} discharge explicit theorem parameters.
+Consequently, the four mathematical premises above remain assumptions even
+though they do not appear as additional axioms in those reports.
+Matching their formal statements to their cited sources is a mathematical
+review obligation, not something Lean can establish merely from a citation.
+
+The correspondence review initially identified two missing outer links:
+minimal validity versus minimal profiles, and original versus quotient
+competitors. The current theorem resolves the former by an explicit
+published premise followed by proved descent, and the latter by proofs.
+The review and its resolution are recorded in
+\code{verification/lean/CORRESPONDENCE-REVIEW.txt}.
+
+The main theorem does not certify every example, figure, appendix, or
+complexity claim in the manuscript. In particular, a finite-dimensional
+criterion is not yet a verified implementation of a computable constraint
+matrix or an extremality-testing program. The present verification is
+of the stated mathematical result, not the entire paper or a numerical solver.
+
+\paragraph{Reproducing the development.}
+The project pins Lean \code{v4.34.0-rc2} and Mathlib commit
+\begin{center}\small
+\code{85e3a25e006c35636f0e53b0e9296caca2685bc0}.
+\end{center}
+From \code{verification/lean}, the intended standard workflow is
+\begin{verbatim}
+lake update
+lake exe cache get
+lake build
+\end{verbatim}
+The reported local checks used the matching installed toolchain and
+read-only cached Mathlib build artifacts from another local project.
+An independent clean dependency download and build has not been tested.
+The root file \code{Equivariant.lean} imports every module and contains
+the selected axiom audits. \code{STATUS.txt} records the current scope
+and validation details. Module and audit counts describe this snapshot;
+they do not measure mathematical completeness.
+
+\begin{thebibliography}{9}
+\bibitem{gj1} R.~E. Gomory and E.~L. Johnson.
+Some continuous functions related to corner polyhedra, I.
+\emph{Mathematical Programming} 3 (1972), 23--85.
+\href{https://doi.org/10.1007/BF01584976}{doi:10.1007/BF01584976}.
+\bibitem{bhk3} A.~Basu, R.~Hildebrand, and M.~K\"oppe.
+Equivariant perturbation in Gomory and Johnson's infinite group problem.
+III. Foundations for the $k$-dimensional case with applications to $k=2$.
+\emph{Mathematical Programming} 163 (2017), 301--358.
+\href{https://doi.org/10.1007/s10107-016-1064-9}{doi:10.1007/s10107-016-1064-9}.
+The numbered background statements discussed here are also available in
+\href{https://arxiv.org/pdf/1403.4628}{arXiv:1403.4628}.
+\end{thebibliography}
+\end{document}

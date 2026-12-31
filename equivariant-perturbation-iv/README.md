@@ -4,6 +4,14 @@ An AI-assisted alternative proof of the theorem of Hildebrand, Köppe, and Xu. A
 
 [Paper (PDF)](main.pdf) · [LaTeX source](main.tex)
 
+## Proof and verification
+
+- [Lean project and replay instructions](verification/lean)
+- [Verification companion](lean-verification-companion.pdf) ([LaTeX](lean-verification-companion.tex))
+- [Beamer slides](finite-witness-proof-slides.pdf) ([LaTeX](finite-witness-proof-slides.tex))
+
+Lean checks the main equivalence under four explicit literature hypotheses. The finite-witness theorem uses only the convex-domain interval lemma.
+
 ## Citation
 
 The entry below identifies this repository version of the proof.

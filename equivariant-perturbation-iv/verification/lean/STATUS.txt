@@ -1,0 +1,203 @@
+Equivariant Perturbation IV — Lean verification
+
+Current result
+--------------
+The general finite-witness theorem is proved in FiniteWitness.lean:
+  finite_witness : ConvexDomainIntervalLemma -> FiniteWitnessStatement.
+The finite-witness statement is no longer an assumed interface. The proof
+covers arbitrary finite valid face systems, q > 0, and every integer m >= 3.
+All reconstruction, face orders, signed transports, periodicity, continuity,
+coarse zeros and nonzero refined-grid detection are checked.
+
+The quotient/profile core is relative to three explicit literature
+premises: the interval lemma, minimal-profile interpolation, and finite
+additive-face presentation. The original-group theorem manuscript_main
+additionally takes OriginalMinimalityNecessity: the necessity direction
+of the paper's cited Gomory--Johnson characterization, with periodicity.
+Thus the literal paper interface has FOUR named literature premises.
+This is NOT an unconditional verification of the entire manuscript.
+The manuscript itself has not been edited during this Lean work.
+
+The two outer bridges identified in CORRESPONDENCE-REVIEW.txt have now
+been implemented in OriginalGroupTransfer.lean and ManuscriptMain.lean:
+* arbitrary original-group tight competitors and midpoint summands descend
+  to the quotient, proved using tight complementary pairs;
+* the published minimality premise yields a periodic minimal profile,
+  and profile descent and the final application are proved in Lean.
+The Gomory--Johnson necessity theorem itself is explicitly assumed, not
+proved. The historical review is retained with a resolution note.
+
+Main proof chain
+----------------
+1. FiniteWitness.lean proves the structural theorem. A free component gives
+   a periodic tent. Otherwise every component has a canonical formula;
+   CanonicalDetection.lean then shows that a nonzero solution must be
+   nonzero on a coarse edge. The common reflected-hat filter produces the
+   refined witness. The older separate zero-edge theorem remains checked
+   in ZeroEdgeWitness.lean but is not needed in the simplified main proof.
+2. VerifiedFacetApplication.lean uses this proved theorem to derive a facet
+   from finite-grid extremality. It assumes the published interval lemma
+   and an exact finite presentation of the function's additive faces.
+3. InterpolationApplication.lean proves extreme_implies_finite_extreme and
+   facet_extreme_finite_equivalence using minimal-profile extension as an
+   explicit literature premise. InterpolationUniqueness.lean proves that
+   nodal values determine an interpolant and that refinement preserves
+   piecewise affinity. Midpoint preservation and extremality transfer are
+   therefore proved, not additionally assumed from the literature.
+4. FiniteSampling.lean defines the actual finite vector indexed by
+   Fin (m*q) x Fin (m*q), proves detection from those representatives, and
+   proves the finite-sampling criterion for triviality of the full solution
+   space. RefinedSolutionSpace.lean embeds refined solutions into that
+   finite vector space and proves the dimension bound (m*q)^2. This does
+   not say that all continuous solutions form a finite-dimensional space.
+   continuous_solutions_zero_iff_refined_finrank_zero proves that the full
+   continuous solution space is trivial exactly when this refined space
+   has dimension zero (using the interval-lemma premise).
+5. MainFromCover.lean packages the three-way equivalence from concrete
+   additive-face cover data and the two literature premises. It uses the
+   proved finite-witness theorem and the proved exactness of the cover.
+
+6. ManuscriptMain.lean states the result with OriginalMinimal on the
+   plane, OriginalFacet, and extremality among OriginalValid functions
+   on the plane and actual refined grid. OriginalGroupTransfer.lean
+   proves validity, tightness, facet and extreme transfer for any
+   surjective group homomorphism. Its finite-list validity predicate is
+   proved equivalent to finitely supported nonnegative integer vectors.
+
+External mathematical boundaries
+--------------------------------
+OriginalMinimalityNecessity (ManuscriptMain.lean):
+  Necessity of the Gomory--Johnson minimality characterization cited in
+  the manuscript, also restated in BHK III Theorem 1.1. For nonintegral f,
+  a minimal valid original-plane function is periodic, normalized,
+  subadditive and symmetric. Nonnegativity is already part of validity.
+  This fourth premise belongs only to the outer original-group interface.
+  No facet, extreme, or quotient-transfer conclusion is assumed in it.
+
+ConvexDomainIntervalLemma (Literature.lean):
+  Explicit proposition matching BHK III, Corollary 2.14, page 15 of
+  https://arxiv.org/pdf/1403.4628 . It specifies continuity, convexity,
+  an intrinsic-interior anchor, the affine-hull direction condition, and
+  a common real linear functional on the three closed slices.
+  It is passed as a theorem parameter, not declared as an axiom.
+
+StandardTriangulationExtension (InterpolationApplication.lean):
+  Explicit minimal-profile extension proposition: every minimal profile
+  on gridTorus r extends to a nonnegative minimal profile on PlaneTorus
+  whose pullback is piecewise affine on P_r and matches the grid values.
+  This is the standard nodal-interpolation corollary of BHK III, Theorem 4.5
+  (pp. 20--21), checked against arXiv:1403.4628. No claim is made that the
+  extension construction or its minimality is proved in this project.
+
+FiniteAdditiveFacePresentation (GeometricPresentationLiterature.lean):
+  The agreed geometric literature premise: every periodic, subadditive,
+  piecewise-affine profile on P_q (q > 0) has a finite AdditiveFaceCover.
+  It is an explicit theorem parameter, not a project axiom.
+  Sources and the mathematical derivation are recorded below.
+
+ExactAdditivityPresentation (FacetApplication.lean):
+  An intermediate interface now supplied by the geometric premise in
+  main_equivalence_from_literature.
+  AdditiveFaceCover.lean gives concrete sufficient data: selected relations
+  are additive, and every additive pair lies in an integer translate of
+  one of them. AdditiveFaceCover.exact proves that these data imply the
+  functional presentation for EVERY periodic perturbation. Existence of
+  such a finite cover for every pi is not yet formalized.
+
+Older conditional helper statements may still take
+GroupMinimalityCharacterization or FiniteWitnessStatement as parameters.
+The new structural theorem and application do not rely on the former,
+and the latter is discharged by finite_witness in the new application.
+An axiom audit cannot discharge explicit theorem parameters.
+
+Verified reconstruction details
+-------------------------------
+TraceFilter and FilteredCanonical apply one common linear operator to all
+edge traces and preserve every canonical condition at every vertex.
+FilteredUniqueness, CanonicalScaling, CanonicalCongruence, TriangleSymmetries
+and SymmetryInverse prove uniqueness and coordinate/sign compatibility.
+TriangleCoordinates, TriangleGridVertices and LocalFilteredWitness transfer
+normalized constructions to actual grid cells and explicit sample nodes.
+EdgeIntersections, TriangleSides and FilteredTriangleAgreement prove all
+cross-cell boundary agreements. FilteredPeriodicity proves periodicity.
+GlobalFilteredReconstruction assembles the global continuous interpolant.
+AffineTriangleSymmetry and EdgePairChart derive the geometric chart changes.
+CanonicalSourceFaces, ConstrainedCanonical and CanonicalComponents derive
+canonical availability from the actual face equations and propagate it.
+FilteredTwoEdgeRelation, FilteredEdgeTriangleRelation and their permutation
+modules retain all signed argument orders without assuming oddness.
+SignedTriangleChart, SignedEdgeChart, FilteredSignedFaces and
+FilteredVertexRelations retain every vertex identification.
+FilteredThreeEdges, FilteredZeroTriangles and FilteredNonvertexRelations
+cover the remaining local cases. FilteredFaceRelations verifies S.Solution.
+
+Geometric presentation work
+--------------------------
+RelativeInteriorZero.lean proves that a nonnegative affine function zero at
+an intrinsic-interior point is identically zero on the set. Convexity is
+not needed for this lemma.
+AdditiveFaceAffineness.lean proves that every coarse face lies in a triangle,
+that a piecewise-affine profile restricts affinely to each face, and that an
+additive pair in the intrinsic interior of its feasible triple forces the
+entire triple to be additive. Projection closure, selection of the minimal
+faces, and the finite orbit cover still need to be connected.
+
+Remaining work
+--------------
+* Unconditional verification would additionally prove the four named
+  literature premises, including original-group minimality necessity.
+  None is claimed proved by the wrapper theorem.
+* Connect the finite detection space to an explicit computable constraint
+  matrix. A finite-dimensional embedding is not yet that matrix algorithm.
+* Formalize additional examples / the algorithm section if full coverage
+  beyond the principal theorem is desired.
+
+Build and validation
+--------------------
+Lean: leanprover/lean4:v4.34.0-rc2.
+Mathlib: 85e3a25e006c35636f0e53b0e9296caca2685bc0.
+The manifest pins transitive dependencies.
+From verification/lean on a configured installation:
+  lake update
+  lake exe cache get
+  lake build
+
+Local checks use the matching installed toolchain and read-only cached
+Mathlib object files from another local project. That project is unchanged.
+No fresh dependency download or independent clean-network build was tested.
+Equivariant.lean imports every module and audits principal declarations.
+The integrated audit on 2026-10-09 passed with 142 modules and 145
+principal declarations. Each added or changed module also compiled locally.
+Every audited axiom list contained only propext, Classical.choice and
+Quot.sound. No project axiom declarations, sorry or admit placeholders were
+found. Explicit external premises remain as documented above.
+
+Geometric literature boundary (agreed 2026-10-09)
+------------------------------------------------
+Source: BHK III, https://arxiv.org/pdf/1403.4628 .
+This is a packaged corollary, not a verbatim named theorem in that paper.
+
+Mathematical derivation (not itself formalized here):
+1. Our PiecewiseAffine includes global continuity and affinity on each
+   triangle; restriction gives affinity on its edges and vertices. These
+   are the continuous piecewise-linear profiles on the standard P_q.
+2. Lemma 3.12 represents E(pi) as a union of additive faces of Delta P_q
+   for subadditive pi. No diagonal-constrainedness is required here.
+3. Lemma 4.4(i) puts all three projections of a nonempty face back in P_q;
+   Lemma 3.5 reconstructs that face from its projections. Using those
+   projections as the triple makes every point participate, precisely
+   the three surjectivity clauses in FaceTriple.Valid. Empty faces can
+   be omitted.
+4. Integer translations preserve additivity by periodicity. As discussed
+   after Lemma 3.12 and in Example 4.6, representatives may be taken with
+   the first two projections in [0,1]^2 and the third in [0,2]^2. Only
+   finitely many P_q faces occur there, so only finitely many triples
+   are needed. These give FaceSystem.count and AdditiveFaceCover.covers;
+   their additivity gives AdditiveFaceCover.additive.
+5. AdditiveFaceCover.exact and main_equivalence_from_literature are Lean
+   proofs of the use of this premise. The geometric derivation above is
+   a human-checked explanation of the assumption, not a Lean certificate.
+
+The premise is independent of the refinement factor m and contains no
+extremality, facet, or finite-witness conclusion. All of those deductions
+remain in the verified argument. Existing lower-level proofs are retained.

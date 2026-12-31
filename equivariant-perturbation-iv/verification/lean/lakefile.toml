@@ -1,0 +1,11 @@
+name = "equivariant_verification"
+version = "0.1.0"
+defaultTargets = ["Equivariant"]
+
+[[lean_lib]]
+name = "Equivariant"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "85e3a25e006c35636f0e53b0e9296caca2685bc0"

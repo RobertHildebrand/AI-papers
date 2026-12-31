@@ -1,0 +1,1470 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{booktabs}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\definecolor{ink}{RGB}{25,55,82}
+\definecolor{accent}{RGB}{0,118,125}
+\definecolor{warm}{RGB}{175,80,30}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{block title}{bg=ink,fg=white}
+\setbeamercolor{block body}{bg=ink!5}
+\setbeamercolor{alerted text}{fg=warm}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Pq}{\mathcal P_q}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+
+\title{One finite witness is enough}
+\subtitle{A detailed proof of the finite-witness theorem\\Equivariant Perturbation IV}
+\author{Reading seminar for Robert, Matthias, and Luze}
+\date{October 11, 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Structure of the proof}
+\begin{enumerate}
+\item State precisely the witness we need.
+\item Derive the local forms forced by the original equations.
+\item Construct a witness and check \emph{every} compatibility obligation.
+\item Return to the main theorem and identify the external assumptions.
+\end{enumerate}
+\medskip
+This follows the fixed-system construction used in the Lean development.
+It reorganizes the manuscript's argument; it is not a line-by-line account
+of the submitted reduction proof.
+
+\end{frame}
+
+\begin{frame}{The key change in objective}
+Start with a nonzero solution $u$ of the original face equations.
+\begin{block}{What we need}
+Construct \emph{some} solution $v$ that is piecewise affine on a fixed refined mesh and has a nonzero grid value.
+\end{block}
+We do not need:
+\begin{itemize}
+\item a parameterization of all solutions;
+\item a bijection between successively reduced solution spaces;
+\item a witness agreeing with $u$ at every point, or even on the sampling grid.
+\end{itemize}
+\alert{We preserve the equations and one nonzero value, not the whole function.}
+\end{frame}
+
+\begin{frame}{The actual geometry: $G_q$ and $\mathcal P_q$}
+\begin{columns}
+\column{.56\textwidth}
+$G_q=q^{-1}\Z^2$, with $q\ge1$ an integer.
+\medskip
+
+Set $e_1=(1,0)$ and $e_2=(0,1)$. The triangles are
+\[
+ v\pm q^{-1}T,\qquad v\in G_q,
+\]
+where $T=\{(s,t):s,t\ge0,\ s+t\le1\}$.
+
+Faces include the closed edges and vertices.
+Edge directions are $e_1,e_2,e_1-e_2$.
+\column{.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=.85]
+\fill[accent!20] (1,1)--(2,1)--(1,2)--cycle;
+\draw[step=1,gray!60] (0,0) grid (4,3);
+\foreach \i in {0,...,3}\foreach \j in {0,...,2}
+ \draw[gray!60] (\i+1,\j)--(\i,\j+1);
+\draw[very thick,accent] (1,1)--(2,1)--(1,2)--cycle;
+\node at (2,-.5) {one coarse triangle};
+\end{tikzpicture}
+\end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Affine on a triangle means barycentric interpolation}
+Write a coarse triangle as $D=v+\varepsilon q^{-1}T$, $\varepsilon=\pm1$.
+If its vertex values are $A_0,A_1,A_2$, the unique affine interpolant is
+\[
+ \pi\bigl(v+\varepsilon q^{-1}(s,t)\bigr)
+ =(1-s-t)A_0+sA_1+tA_2.
+\]
+\begin{columns}
+\column{.55\textwidth}
+On a shared edge, both adjacent interpolants are the unique affine
+function with the prescribed endpoint values. They therefore agree.
+
+\medskip
+Thus consistent nodal values determine a unique continuous function
+piecewise affine over $\mathcal P_q$.
+\column{.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=2.5]
+\draw[thick] (0,0) node[below] {$A_0$} --(1,0) node[below] {$A_1$} --(0,1) node[above] {$A_2$} --cycle;
+\fill[accent] (.3,.35) circle (.025);
+\draw[dashed] (.3,.35)--(0,0) (.3,.35)--(1,0) (.3,.35)--(0,1);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{What does a valid function certify?}
+Let $G=\R^2$ or $G=G_{mq}$, and fix $f\in G\setminus\Z^2$.
+A feasible integer configuration is a finitely supported map
+$y:G\to\Z_{\ge0}$ satisfying
+\[
+ \sum_{x\in G}x\,y(x)\in f+\Z^2.
+\]
+A nonnegative function $\pi:G\to\R$ is \emph{valid} if
+\[
+ \sum_{x\in G}\pi(x)y(x)\ge1
+ \qquad\text{for every feasible }y.
+\]
+It is \emph{minimal} if no distinct valid function is pointwise at most $\pi$.
+
+\end{frame}
+
+\begin{frame}{Minimality turns validity into functional equations}
+The Gomory--Johnson characterization says that a nonnegative $\pi$ is
+minimal valid precisely when
+\begin{align*}
+ \pi(z)&=0 &&(z\in\Z^2),\\
+ \pi(x)+\pi(y)&\ge\pi(x+y) &&(x,y\in G),\\
+ \pi(x)+\pi(f-x)&=1 &&(x\in G).
+\end{align*}
+These imply $\Z^2$-periodicity and $0\le\pi\le1$.
+Define its \emph{additivity set}
+\[
+ E(\pi)=\{(x,y)\in G^2:\pi(x)+\pi(y)=\pi(x+y)\}.
+\]
+
+\end{frame}
+
+\begin{frame}{Extreme functions and facets: the quantifiers matter}
+\textbf{Extreme:} if $\pi=(\pi^1+\pi^2)/2$ with both functions valid,
+then $\pi^1=\pi^2=\pi$.
+
+\medskip
+Let $P(\pi)$ be the feasible integer configurations with
+$\sum_x\pi(x)y(x)=1$.
+
+\medskip
+\textbf{Facet:} if a valid $\pi'$ satisfies $P(\pi)\subseteq P(\pi')$,
+then $\pi'=\pi$.
+
+\medskip
+\textbf{Useful sufficient criterion:} a minimal $\pi$ is a facet if every
+minimal valid $\pi'$ with $E(\pi)\subseteq E(\pi')$ equals $\pi$.
+
+\end{frame}
+
+\begin{frame}{The main theorem and the difficult arrow}
+Let $f\in G_q\setminus\Z^2$, and let $\pi$ be continuous piecewise affine
+on $\Pq$ and minimal valid for the group problem. For every integer $m\ge3$:
+\[
+ \pi\text{ facet}\ \Longleftrightarrow\ \pi\text{ extreme}
+ \ \Longleftrightarrow\ \pi|_{G_{mq}}\text{ extreme}.
+\]
+\begin{itemize}
+\item Facet $\Rightarrow$ extreme: tightness in a valid midpoint decomposition.
+\item Extreme $\Rightarrow$ finite extreme: interpolate finite competitors.
+\item \alert{Finite extreme $\Rightarrow$ facet:} the finite-witness construction.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{The proof architecture}
+\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small},
+ box/.style={draw=ink,rounded corners,align=center,text width=10cm,inner sep=5pt}]
+\node[box] (a) {A distinct minimal competitor $\pi'$ preserving $E(\pi)$};
+\node[box,below=of a] (b) {Regularity and finite extremality\\$u=\pi'-\pi$ is continuous, nonzero, and zero on $G_q$};
+\node[box,below=of b,fill=accent!10] (c) {Structural construction\\a new solution $v$, PL on $\mathcal P_{mq}$, nonzero on $G_{mq}$};
+\node[box,below=of c] (d) {Finite kernel test gives a contradiction};
+\draw[-{Latex}] (a)--(b);\draw[-{Latex}] (b)--(c);\draw[-{Latex}] (c)--(d);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Keep the original equations fixed}
+For coarse faces $I,J,K$, write
+\[
+ F(I,J,K)=\{(x,y):x\in I,\ y\in J,\ x+y\in K\}.
+\]
+A triple is \emph{valid} when its projections onto $x$, $y$, and $x+y$
+are exactly $I,J,K$.
+\[
+ u(x)+u(y)=u(x+y)\quad ((x,y)\in F(I,J,K)).
+\]
+\begin{block}{Why full projections matter}
+A relation cannot constrain values on a portion of a face that never occurs
+in a feasible pair. Validity rules out these unused portions.
+\end{block}
+We choose finitely many representative triples $\Sigma$; periodicity
+imposes their integer translates.
+\end{frame}
+
+
+\begin{frame}{Periodicity of a face system is a paired translation}
+If $(I,J,K)$ is selected, the translated relation is on
+\[
+ (I+z_1,\ J+z_2,\ K+z_1+z_2),\qquad z_1,z_2\in\Z^2.
+\]
+Indeed $(x+z_1)+(y+z_2)=(x+y)+(z_1+z_2)$.
+For a periodic $u$, its equation is identical to the original equation.
+
+\medskip
+Let $\widehat\Sigma$ denote this translation closure. In component arguments
+below we use all relations in $\widehat\Sigma$, and also all integer
+translation links between triangles.
+
+\medskip
+Finitely many representatives do not mean that the full additive set
+contains only finitely many faces in the plane.
+\end{frame}
+
+\begin{frame}{A useful interior point exists for every valid triple}
+Let $F=F(I,J,K)$, and let $p_1,p_2,p_3$ be its three projections.
+For each $i$, choose $r_i\in F$ with $p_i(r_i)\in\operatorname{relint}(p_iF)$;
+validity makes this possible. Put $r=(r_1+r_2+r_3)/3$.
+
+\medskip
+If $a\in\operatorname{relint}C$ and $b\in C$, then
+$\theta a+(1-\theta)b\in\operatorname{relint}C$ for $0<\theta\le1$:
+a small relative ball at $a$ scales to a relative ball at the combination.
+Thus
+\[
+ p_1r\in\operatorname{relint}I,\quad
+ p_2r\in\operatorname{relint}J,\quad
+ p_3r\in\operatorname{relint}K.
+\]
+At $r$, the face inequalities impose no additional local restrictions
+inside the affine space defined by the faces and $x+y=z$.
+This identifies the affine hull of the feasible set in the cases below.
+\end{frame}
+
+
+\begin{frame}{The structural theorem: independent of a reference function}
+Define
+\[
+W_\Sigma=\left\{u:\begin{array}{l}
+ u\text{ continuous and }\Z^2\text{-periodic},\quad u|_{G_q}=0,\\
+ u(x)+u(y)=u(x+y)\text{ on each selected }F(I,J,K)
+\end{array}\right\}.
+\]
+\begin{block}{Finite-witness theorem}
+For $m\ge3$, $W_\Sigma\ne\{0\}$ if and only if there exists $v\in W_\Sigma$
+piecewise affine over $\mathcal P_{mq}$ with $v|_{G_{mq}}\ne0$.
+\end{block}
+The selected equations need not be tight equations of any minimal function.
+
+\end{frame}
+
+\begin{frame}{What information can each kind of face relation carry?}
+\small
+\begin{tabular}{ll}
+\toprule
+Faces (up to permutation) & Consequence for a coarse-grid-zero solution\\
+\midrule
+Three vertices & Automatically satisfied\\
+Vertex, two edges & Signed identification of edge traces\\
+Vertex, two triangles & Signed identification of triangle functions\\
+Three parallel edges & All three traces are zero\\
+Three edges in distinct directions & A reflected one-parameter equation\\
+Two nonparallel edges, triangle & Boundary identifications and separability\\
+Edge, two triangles & Zero edge; constant parallel fibers; trace identification\\
+Three triangles & Zero on each triangle\\
+\bottomrule
+\end{tabular}
+\medskip
+Validity excludes the other dimension/direction configurations.
+
+\end{frame}
+
+
+\begin{frame}{Why the list of face types is exhaustive}
+\small
+Write the dimensions in increasing order.
+\begin{itemize}
+\item If one face is a vertex, solving $x+y=z$ identifies the other two
+by a translation or central reflection. They must have equal dimensions.
+This gives $(0,0,0),(0,1,1),(0,2,2)$.
+\item Without vertices, the possibilities are $(1,1,1),(1,1,2),(1,2,2),(2,2,2)$.
+\item In $(1,1,2)$, parallel edge directions would force the triangle
+projection into a line. Thus the edges are nonparallel.
+\item In $(1,1,1)$, if exactly two directions were parallel, a linear
+functional annihilating that direction would be constant on those two
+edges. The equation would make it constant on the third edge too,
+contradicting full projection onto a nonparallel edge.
+\end{itemize}
+Hence three edges are either all parallel or have all three distinct grid
+directions. There are no further valid cases.
+\end{frame}
+
+\begin{frame}{All argument orders: the signed notation used locally}
+For a single relation, label its faces in any convenient order and write
+\[
+ \sigma_1x_1+\sigma_2x_2+\sigma_3x_3=c,\qquad
+ \sigma_1u_1(x_1)+\sigma_2u_2(x_2)+\sigma_3u_3(x_3)=0,
+\]
+where $u_i=u|_{D_i}$ is the restriction to the $i$th face and
+$\sigma_i\in\{\pm1\}$. Initially the signs are $(1,1,-1)$ and $c=0$;
+translations of coordinates may introduce $c$.
+
+Set $z_i=\sigma_i x_i$, $a_i(z_i)=\sigma_i u_i(\sigma_i z_i)$.
+Then $z_3=c-z_1-z_2$, and the equation is
+\[
+ a_1(z_1)+a_2(z_2)=b(z_1+z_2),\qquad b(w)=-a_3(c-w).
+\]
+This is an ordinary additive equation for continuous functions. It justifies
+using the interval lemma in every argument order, without assuming $u(-x)=-u(x)$.
+\end{frame}
+
+
+\begin{frame}{Signed relations have not disappeared}
+If the fixed argument is a coarse vertex $a$, then $u(a)=0$:
+\[
+ u(a)+u(x)=u(a+x)\quad\Rightarrow\quad u(a+x)=u(x).
+\]
+If the \emph{sum} is the coarse vertex:
+\[
+ u(x)+u(a-x)=u(a)=0\quad\Rightarrow\quad u(a-x)=-u(x).
+\]
+Both have the form
+\[
+ g(x)=\varepsilon x+c,\qquad u(g(x))=\varepsilon u(x),
+ \qquad \varepsilon\in\{1,-1\},\quad c\in G_q.
+\]
+
+\end{frame}
+
+\begin{frame}{Why transport around a triangle cycle is consistent}
+Composing signed maps gives another map $g(x)=\varepsilon x+c$,
+with the same multiplier $\varepsilon$ on function values.
+\begin{itemize}
+\item If $g$ takes a bounded triangle onto itself and $\varepsilon=1$, then $c=0$.
+\item If $\varepsilon=-1$, the triangle would be centrally symmetric, which a nondegenerate triangle is not.
+\end{itemize}
+Thus a transport cycle returning to the same actual triangle is the identity,
+including its value multiplier.
+
+\end{frame}
+
+
+\begin{frame}{The cycle argument in full}
+Composition and inversion preserve the form $g(x)=\varepsilon x+c$;
+for example
+\[
+ (\varepsilon_2 x+c_2)\circ(\varepsilon_1 x+c_1)
+ =\varepsilon_2\varepsilon_1x+\varepsilon_2c_1+c_2.
+\]
+If $g(D)=D$ and $\varepsilon=1$, then $x+nc\in D$ for all positive integers
+$n$ and $x\in D$. Boundedness gives $c=0$.
+
+If $\varepsilon=-1$, $g$ permutes the three vertices and is an involution.
+An involution of a three-element set has a fixed vertex, necessarily $c/2$.
+The remaining two vertices are either fixed as well (impossible for an
+invertible central reflection) or exchanged, making their midpoint $c/2$.
+The three vertices would be collinear, a contradiction.
+
+Thus any two paths from a root triangle to the same triangle give the
+same spatial map and the same value multiplier.
+\end{frame}
+
+\begin{frame}{Transport carries values as well as points}
+\centering
+\begin{tikzpicture}[scale=1.1]
+\filldraw[fill=accent!12,draw=accent,thick] (0,0)--(2,0)--(0,2)--cycle;
+\filldraw[fill=warm!12,draw=warm,thick] (6,2)--(4,2)--(6,0)--cycle;
+\fill[accent] (.5,.6) circle (.045) node[left] {$x$};
+\fill[warm] (5.5,1.4) circle (.045) node[right] {$c-x$};
+\draw[-{Latex},thick] (.6,.7)--(5.4,1.3) node[midway,above] {$g(x)=c-x$};
+\node at (1,-.4) {$v(x)=\phi(x)$};
+\node at (5,-.4) {$v(c-x)=-\phi(x)$};
+\node at (3,2.5) {$c=(6,2)$ in this schematic};
+\end{tikzpicture}
+
+A root function $\phi$ defines a function on a reached triangle $D$ by
+\[
+ v|_D=\varepsilon\,\phi\circ g^{-1}.
+\]
+The cycle result makes this definition independent of the chosen path.
+\end{frame}
+
+
+\begin{frame}{External theorem: the continuous convex-domain interval lemma}
+\small
+Let $a,b,c:\R^k\to\R$ be continuous and let $\Omega\subseteq\R^k\times\R^k$
+be nonempty and convex, with $a(x)+b(y)=c(x+y)$ on $\Omega$.
+Write $p_1(x,y)=x$, $p_2(x,y)=y$, $p_3(x,y)=x+y$.
+
+Let $L$ be a linear subspace such that
+\[
+ \Omega+(L\times L)\subseteq\operatorname{aff}\Omega.
+\]
+At every $(x_0,y_0)\in\operatorname{relint}\Omega$ there is a linear
+functional $\ell$ and constants $\beta_1,\beta_2,\beta_3$ such that
+\begin{align*}
+ a(x)&=\ell(x)+\beta_1 &&x\in(x_0+L)\cap p_1\Omega,\\
+ b(y)&=\ell(y)+\beta_2 &&y\in(y_0+L)\cap p_2\Omega,\\
+ c(z)&=\ell(z)+\beta_3 &&z\in(x_0+y_0+L)\cap p_3\Omega.
+\end{align*}
+This is the imported analytic theorem (BHK III, Corollary 2.14).
+The constants may differ; the linear functional is common.
+\end{frame}
+
+\begin{frame}{Why the interval lemma applies to the zero cases}
+\textbf{Three triangles.} The simultaneous interior point has a neighborhood
+in $\R^2\times\R^2$ contained in the feasible pair set. Its affine hull is
+all of $\R^4$. Take $L=\R^2$: the slices are the full projections.
+
+\medskip
+\textbf{Three parallel edges.} In signed coordinates, let $L$ be their
+common direction. At a simultaneous interior point, independent small
+variations $v,w\in L$ preserve feasibility, with the third point changing
+by $v+w$. Thus $\operatorname{aff}\Omega=\Omega_0+(L\times L)$ for an anchor
+$\Omega_0$, and the slices are the full edges.
+
+\medskip
+In both cases the interval lemma gives an affine restriction on each
+whole face. Its vertex values are zero, so the restriction vanishes.
+\end{frame}
+
+
+
+
+\begin{frame}{Two edges and a triangle: first check the geometry}
+After solving a signed spatial relation for its triangle argument,
+\[
+ z=z_0+s d_1+t d_2,\qquad (s,t)\in[0,1]^2.
+\]
+The edges cannot be parallel if their sum projects onto a triangle.
+\begin{enumerate}
+\item Any two nonparallel primitive grid directions form a unimodular basis.
+\item Coarse triangle vertices therefore have integer parameter coordinates.
+\item Validity puts the triangle's parameter image inside the unit square.
+\item Its three vertices are three corners of that square. Reverse parameters to obtain $T$.
+\end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}{The two-edge parameter domain is an elementary triangle}
+\begin{columns}
+\column{.57\textwidth}
+After scaling by $q$, edge displacements are in
+$\{\pm e_1,\pm e_2,\pm(e_1-e_2)\}$.
+Every nonparallel pair has determinant $\pm1$.
+
+\medskip
+The inverse parameter map therefore takes every coarse vertex to an
+integer pair. The triangle lies in $[0,1]^2$, so its three vertices are
+three of $(0,0),(1,0),(0,1),(1,1)$.
+
+\medskip
+Reflections $s\mapsto1-s$, $t\mapsto1-t$ take any such triangle to $T$.
+\column{.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=2.6]
+\fill[accent!18] (0,0)--(1,0)--(0,1)--cycle;
+\draw[gray] (0,0) rectangle (1,1);
+\draw[accent,thick] (0,0)--(1,0)--(0,1)--cycle;
+\foreach \x in {0,1}\foreach \y in {0,1}\fill (\x,\y) circle (.015);
+\node at (.3,.3) {$T$};
+\node[below] at (.5,0) {$s$};\node[left] at (0,.5) {$t$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Two edges and a triangle: then check the equation}
+In these coordinates let $i(s),j(t)$ be the input edge traces and $U(s,t)$
+the triangle function. The signed equation is
+\[
+ \sigma_1 i(s)+\sigma_2 j(t)+\sigma_3 U(s,t)=0.
+\]
+Setting $t=0$ and $s=0$, using zero vertex values, gives
+\[
+ a(s)=-\sigma_3\sigma_1 i(s),\qquad
+ b(t)=-\sigma_3\sigma_2 j(t).
+\]
+The remaining condition is exactly
+\[
+ \boxed{U(s,t)=a(s)+b(t)\qquad((s,t)\in T).}
+\]
+
+\end{frame}
+
+
+\begin{frame}{The converse for a two-edge relation is an identity}
+Suppose the reconstructed edge traces $I_*(s),J_*(t)$ and the triangle
+traces $A(s),B(t)$ satisfy
+\[
+ A=-\sigma_3\sigma_1 I_*,\qquad
+ B=-\sigma_3\sigma_2 J_*.
+\]
+If $V(s,t)=A(s)+B(t)$, then at every feasible parameter pair
+\begin{align*}
+ \sigma_1 I_*(s)+\sigma_2 J_*(t)+\sigma_3V(s,t)
+ &=\sigma_1 I_*(s)+\sigma_2 J_*(t)\\
+ &\quad-\sigma_3^2\sigma_1 I_*(s)-\sigma_3^2\sigma_2 J_*(t)\\
+ &=0.
+\end{align*}
+Thus the edge identifications and canonical formula are sufficient;
+no other condition on the triangle interior has been discarded.
+\end{frame}
+
+
+\begin{frame}{A canonical formula determines the third edge too}
+\begin{columns}
+\column{.53\textwidth}
+Set $a(s)=U(s,0)$, $b(t)=U(0,t)$, and $c(t)=U(1-t,t)$.
+\[
+ U(s,t)=a(s)+b(t)
+\]
+requires
+\[
+ \boxed{c(t)=a(1-t)+b(t).}
+\]
+All three traces have zero endpoints.
+\column{.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=3]
+\fill[accent!6] (0,0)--(1,0)--(0,1)--cycle;
+\draw[thick,accent] (0,0)--(1,0) node[midway,below] {$a$};
+\draw[thick,ink] (0,0)--(0,1) node[midway,left] {$b$};
+\draw[thick,warm] (1,0)--(0,1) node[midway,above right] {$c$};
+\fill (.3,.35) circle (.018) node[right] {$U(s,t)$};
+\draw[dashed] (.3,0)--(.3,.35)--(0,.35);
+\end{tikzpicture}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{An edge and two triangles: why the slope vanishes}
+Let $d$ be the edge direction. Apply the directional interval lemma with
+$L=\operatorname{span}(d)$.
+\begin{enumerate}
+\item The edge trace is affine on the whole edge.
+\item Its two endpoints are zero, so the edge and its slope are zero.
+\item Each interior base triple uses that same edge slice. Thus the common slope on each triangle slice is again zero.
+\item Relative-interior projection and continuity cover all slices and their boundaries.
+\end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}{Why every parallel fiber is reached}
+Let $\Omega$ be the signed feasible pair set and let $L$ be the edge direction.
+At a simultaneous interior point, the edge allows small $L$ changes and
+both triangles allow small changes in every direction. In particular,
+independent $(L\times L)$ variations are feasible locally.
+
+\medskip
+Hence $\Omega+(L\times L)\subseteq\operatorname{aff}\Omega$.
+At any relative-interior anchor, the first slice is the \emph{whole edge}.
+Its zero endpoints force the common functional to vanish on $L$.
+
+\medskip
+For a linear projection of a nonempty convex polytope,
+$p_i(\operatorname{relint}\Omega)=\operatorname{relint}(p_i\Omega)$.
+Therefore each interior point of a triangle is reached by such an anchor,
+and its whole parallel slice is constant. Boundary slices follow by
+continuity. The boundary edge parallel to $L$ is consequently zero.
+\end{frame}
+
+\begin{frame}{Projection of relative interiors: the fact used above}
+Let $P$ be a nonempty polytope, $A$ a linear map, and $p_0\in\operatorname{relint}P$.
+A relative neighborhood of $p_0$ maps onto a relative neighborhood of $Ap_0$;
+thus $A(\operatorname{relint}P)\subseteq\operatorname{relint}(AP)$.
+
+\medskip
+Conversely, take $y\in\operatorname{relint}(AP)$.
+If $y=Ap_0$ there is nothing to prove. Otherwise extend the segment from
+$Ap_0$ to $y$ a little beyond $y$, to a point $y_1\in AP$.
+Choose $p_1\in P$ with $Ap_1=y_1$ and write
+\[
+ y=(1-\theta)Ap_0+\theta Ap_1,\quad 0<\theta<1.
+\]
+Then $p=(1-\theta)p_0+\theta p_1\in\operatorname{relint}P$ and $Ap=y$.
+This proves the reverse inclusion used to cover every interior fiber.
+\end{frame}
+
+
+\begin{frame}{An edge and two triangles: what remains}
+\begin{columns}
+\column{.55\textwidth}
+Choose $n$ perpendicular to the edge:
+\[
+ n(x)=x_2,\ x_1,\text{ or }x_1+x_2.
+\]
+Its range on each coarse triangle has length $1/q$.
+
+The spatial equation identifies the two normalized transverse parameters
+by $t\mapsto t$ or $t\mapsto1-t$.
+
+Only a signed identification of transverse traces remains.
+\column{.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=3]
+\draw[thick] (0,0)--(1,0)--(0,1)--cycle;
+\foreach \y in {.2,.4,.6,.8}\draw[accent,thick] (0,\y)--(1-\y,\y);
+\draw[warm,very thick] (0,0)--(1,0);
+\node at (.5,-.15) {zero parallel edge};
+\end{tikzpicture}
+\end{columns}
+
+\end{frame}
+
+
+\begin{frame}{The transverse relation is exactly a reflected trace relation}
+Use the signed equation $\sigma_1x+\sigma_2y+\sigma_3z=c$ with $x$ on the
+edge. Let $n(x)=\alpha$ there. Applying $n$ gives
+\[
+ n(z)=\sigma_3\bigl(n(c)-\sigma_1\alpha-\sigma_2n(y)\bigr).
+\]
+The intervals $n(J)$ and $n(K)$ both have length $1/q$. Validity makes
+this affine map onto, with slope $\pm1$. After normalizing both intervals
+to $[0,1]$, it is $r(t)=t$ or $r(t)=1-t$.
+
+\medskip
+Choose transverse edges meeting each fiber once and let their traces be
+$b_J,b_K$. Since the first edge is zero, the original equation becomes
+\[
+ \sigma_2b_J(t)+\sigma_3b_K(r(t))=0.
+\]
+Necessity uses full projection onto $J$; sufficiency uses fiber constancy:
+every feasible triple has exactly these paired transverse coordinates.
+\end{frame}
+
+\begin{frame}{Fiber constancy is preserved by canonical reconstruction}
+\begin{columns}
+\column{.55\textwidth}
+For horizontal fibers on $T$, constancy means $U(s,t)=b(t)$.
+Since $U(s,0)=0$, this is equivalent to
+\[
+ C_0\quad\text{and}\quad a=0.
+\]
+The filter sends $a=0$ to $A=0$. Reconstruction then gives
+\[
+ V(s,t)=A(s)+B(t)=B(t),
+\]
+so the entire new fiber is constant, not just its endpoints.
+Other edge directions follow by permuting the triangle vertices.
+\column{.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=3]
+\draw[thick] (0,0)--(1,0)--(0,1)--cycle;
+\foreach \t in {.2,.4,.6,.8}\draw[accent,thick] (0,\t)--(1-\t,\t);
+\node[left] at (0,.4) {$B(t)$};
+\node[below] at (.5,0) {$A=0$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{There are three possible canonical corners}
+On $T$, the three canonical formulas are
+\begin{align*}
+ C_0:&\quad U(s,t)=U(s,0)+U(0,t),\\
+ C_1:&\quad U(s,t)=U(s+t,0)+U(1-t,t),\\
+ C_2:&\quad U(s,t)=U(0,s+t)+U(s,1-s).
+\end{align*}
+They correspond to the three choices of incident edge pair.
+\begin{block}{The compatibility question}
+A triangle may inherit more than one formula. We cannot choose one and
+ignore the others when building the witness.
+\end{block}
+\end{frame}
+
+\begin{frame}{Two canonical formulas force a common edge to be zero}
+Suppose $C_0$ and $C_1$ hold. With traces $a,b,c$:
+\[
+ a(s)+b(t)=a(s+t)+c(t).
+\]
+At $s=0$, $b(t)=a(t)+c(t)$. Hence
+\[
+ a(s+t)=a(s)+a(t)\qquad (s,t)\in T.
+\]
+Continuity gives $a(s)=s a(1)=0$.
+
+Conversely, $C_0$ plus $a=0$ gives $U(s,t)=b(t)=c(t)$, hence $C_1$.
+
+\end{frame}
+
+
+\begin{frame}{The local Cauchy step uses only continuity}
+From $a(s+t)=a(s)+a(t)$ on $T$ and $a(0)=a(1)=0$, induction gives
+\[
+ a(1)=n\,a(1/n),\qquad a(k/n)=k\,a(1/n)=0
+ \quad(0\le k\le n).
+\]
+For any $t\in[0,1]$, take rationals $k_j/n_j\to t$; continuity gives $a(t)=0$.
+
+\medskip
+The three canonical formulas have a coordinate-free description: at a
+chosen vertex, the value at a point is the sum of the values at its
+projections along the two incident edge directions. An affine permutation
+of vertices carries one such statement to the corresponding new corner.
+
+\medskip
+Therefore the proof for $(C_0,C_1)$ applies to any pair: their common edge
+must vanish, and that zero edge plus either formula implies the other.
+\end{frame}
+
+
+\begin{frame}{Organize triangle identifications into components}
+\begin{columns}
+\column{.60\textwidth}
+Link triangles when an original vertex relation identifies their functions.
+Also link integer translates.
+
+Mark a triangle if it occurs in a relation with no vertex.
+The local analysis gives every marked triangle at least one canonical formula
+(the zero function satisfies all three).
+
+Canonical behavior transfers along the links.
+\column{.36\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=7mm},scale=.8]
+\node[fill=accent!35] (a) at (0,1) {};
+\node (b) at (1.2,1.6) {};
+\node (c) at (1.8,.3) {};
+\draw (a)--(b)--(c)--(a);
+\node (d) at (0,-1) {};
+\node (e) at (1.5,-1) {};
+\draw (d)--(e);
+\end{tikzpicture}
+
+\small Top: constrained component.\\Bottom: free component.
+\end{columns}
+\end{frame}
+
+\begin{frame}{The decisive dichotomy}
+\begin{block}{A free component exists}
+No triangle in that component occurs in a nonvertex relation.
+Construct an interior tent and transport it through the component.
+\end{block}
+\begin{block}{Every component contains a marked triangle}
+Every triangle has a canonical formula. If all edge traces of $u$ were zero,
+these formulas would force $u=0$ everywhere. Thus a nonzero $u$ has a nonzero edge trace.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Free component: construct a genuine refined-mesh tent}
+\begin{columns}
+\column{.58\textwidth}
+On a root triangle use the refined-grid nodal hat at
+\[
+ p=(1/m,1/m)\in\operatorname{int}T.
+\]
+Give it value $1$ at $p$ and $0$ at every other refined node; interpolate.
+It is zero on the coarse boundary.
+
+Transport with the required signs through the free component; set the
+function zero on other components and all coarse edges.
+\column{.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=3]
+\draw[thick] (0,0)--(1,0)--(0,1)--cycle;
+\foreach \t in {.333333,.666667}{
+\draw[gray] (\t,0)--(\t,1-\t);
+\draw[gray] (0,\t)--(1-\t,\t);
+\draw[gray] (\t,0)--(0,\t);}
+\fill[accent] (.333333,.333333) circle (.025) node[above right] {$p$};
+\node at (.4,-.15) {$m=3$};
+\end{tikzpicture}
+\end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Why the free tent has every required geometric property}
+In normalized coordinates, the fine nodes are $(i/m,j/m)$ with
+$i,j\ge0$ and $i+j\le m$. The point $(1/m,1/m)$ is interior because $2<m$.
+
+\medskip
+Each fine boundary edge has two zero endpoint values. Its affine interpolant
+is zero, so the entire coarse boundary is zero. Fine triangles agree on
+shared edges by uniqueness of affine interpolation.
+
+\medskip
+Every transport map is $g(x)=\varepsilon x+c$ with $c\in G_q$.
+It takes $G_{mq}$ to itself and takes elementary fine triangles to elementary
+fine triangles. Transport therefore preserves piecewise affinity on the
+specified mesh. Integer translations are among the links, ensuring periodicity.
+
+\medskip
+On the root triangle the identity path assigns value one at the chosen
+node. The cycle argument shows that no alternative path changes that value.
+\end{frame}
+
+
+\begin{frame}{Free component: verify the original equations}
+\begin{itemize}
+\item Vertex--triangle relations hold by signed transport.
+\item A vertex relation cannot connect the selected component to another component.
+\item No nonvertex relation contains a selected triangle, by freeness.
+\item All remaining relations see zero values, since edges and unselected triangles are zero.
+\item Boundary zeros give gluing; integer-translation links give periodicity.
+\end{itemize}
+The root node has value $1$, so the witness is nonzero on $G_{mq}$.
+
+\end{frame}
+
+\begin{frame}{Constrained case: choose one parameter once}
+Pick an edge $e$ whose normalized trace $g_e:[0,1]\to\R$ is nonzero.
+Choose $s\in(0,1)$ with $g_e(s)\ne0$.
+
+For \emph{every} edge trace $g$, use the same operator
+\[
+ (T_sg)(t)=h_m(t)g(s)+h_m(1-t)g(1-s),
+ \qquad h_m(t)=\max\{0,1-|mt-1|\}.
+\]
+\begin{block}{Why one common operator?}
+Different choices of $s$ for different edges would generally destroy
+relations between them. Linearity alone is not enough unless the operator
+is shared.
+\end{block}
+\end{frame}
+
+\begin{frame}{The two hats put a nonzero value on the fixed grid}
+\centering
+\begin{tikzpicture}[x=9cm,y=1.4cm]
+\draw[->] (-.02,0)--(1.06,0) node[right] {$t$};
+\draw[->] (0,0)--(0,1.2);
+\draw[very thick,accent] (0,0)--(.2,1)--(.4,0)--(1,0);
+\draw[very thick,warm,dashed] (0,0)--(.6,0)--(.8,1)--(1,0);
+\node[below] at (.2,0) {$1/m$};\node[below] at (.8,0) {$1-1/m$};
+\node[above,accent] at (.2,1) {$h_m(t)$};
+\node[above,warm] at (.8,1) {$h_m(1-t)$};
+\node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\medskip
+\[
+ (T_sg)(1/m)=g(s),\qquad (T_sg)(1-1/m)=g(1-s).
+\]
+The trace is continuous, affine on each grid interval, and zero at $0,1$.
+
+\end{frame}
+
+
+\begin{frame}{All filter properties follow from four hat values}
+For $m\ge3$,
+\[
+ h_m(0)=h_m(1)=0,\quad h_m(1/m)=1,\quad
+ h_m(1-1/m)=\max\{0,3-m\}=0.
+\]
+The breakpoints of $h_m$ are $0,1/m,2/m$; those of $Rh_m$ are
+$1-2/m,1-1/m,1$. They are all refined-grid points.
+
+Consequently $T_sg$ is continuous, piecewise affine on the grid intervals,
+zero at both endpoints, and
+\[
+ \begin{pmatrix}(T_sg)(1/m)\\(T_sg)(1-1/m)\end{pmatrix}
+ =\begin{pmatrix}1&0\\0&1\end{pmatrix}
+ \begin{pmatrix}g(s)\\g(1-s)\end{pmatrix}.
+\]
+For $m=2$ the two sample nodes coincide, so this particular two-value
+construction fails. This proof specifically uses $m\ge3$.
+\end{frame}
+
+\begin{frame}{The smallest refinement: overlapping hats still work}
+\centering
+\begin{tikzpicture}[x=9cm,y=2cm]
+\fill[accent!8] (1/3,0)--(1/3,1)--(2/3,0)--cycle;
+\draw[-{Latex}] (0,0)--(1.08,0) node[right] {$t$};
+\draw[accent,very thick] (0,0)--(1/3,1)--(2/3,0)--(1,0);
+\draw[warm,very thick,dashed] (0,0)--(1/3,0)--(2/3,1)--(1,0);
+\node[below] at (1/3,0) {$1/3$};\node[below] at (2/3,0) {$2/3$};
+\node[above,accent] at (1/3,1) {$h_3$};\node[above,warm] at (2/3,1) {$Rh_3$};
+\end{tikzpicture}
+\medskip
+Here $T_sg(1/3)=g(s)$ and $T_sg(2/3)=g(1-s)$.
+The overlap affects intermediate values but not the two samples or any
+linear reflected relation.
+\end{frame}
+
+
+\begin{frame}{The filter commutes with reflection}
+Let $(Rg)(t)=g(1-t)$. Directly,
+\begin{align*}
+ T_s(Rg)(t)&=h_m(t)g(1-s)+h_m(1-t)g(s),\\
+ R(T_sg)(t)&=h_m(1-t)g(s)+h_m(t)g(1-s).
+\end{align*}
+Thus $T_sR=RT_s$, and $T_s$ is linear.
+
+Every equation
+\[
+ \sum_i\alpha_i g_i(t)+\sum_i\beta_i g_i(1-t)=0
+\]
+is preserved by replacing every $g_i$ by $T_sg_i$.
+
+\end{frame}
+
+
+\begin{frame}{Edge orientations do not affect the new function}
+For an oriented edge $e(t)=(1-t)p+tq$, let $g_e(t)=u(e(t))$ and prescribe
+$v(e(t))=(T_sg_e)(t)$.
+
+For the reverse orientation $\bar e(t)=e(1-t)$, the old trace is $Rg_e$.
+The new prescription at the same geometric point is
+\[
+ (T_sg_{\bar e})(1-t)
+ =\bigl(RT_sRg_e\bigr)(t)
+ =\bigl(T_sR^2g_e\bigr)(t)
+ =(T_sg_e)(t).
+\]
+Thus each geometric edge receives an unambiguous function.
+
+\medskip
+More generally, if $g(x)=\varepsilon x+c$ identifies two edges, their traces
+satisfy $g_{e'}=\varepsilon R^\delta g_e$ for some $\delta\in\{0,1\}$.
+Then $T_sg_{e'}=\varepsilon R^\delta T_sg_e$.
+This covers translations, reflections, and their required value signs.
+\end{frame}
+
+
+\begin{frame}{Why the remaining three-edge equations fit the filter}
+For three nonparallel grid edges, the feasible triple set is a segment.
+Its endpoints have coarse-grid coordinates; validity projects it onto
+\emph{each full edge}.
+
+Consequently, normalized parameters on the three edges are $t$ or $1-t$.
+The functional equation is a homogeneous reflected row, for example
+\[
+ g_1(t)+g_2(1-t)-g_3(t)=0.
+\]
+For vertex--edge relations the same conclusion follows directly from the
+signed translation/reflection map.
+
+\end{frame}
+
+
+\begin{frame}{Three distinct edge directions: a direct parameter proof}
+Parameterize the three edges by $x_i=p_i+t_id_i$, $0\le t_i\le1$.
+The signed spatial equation gives two independent linear equations in
+$(t_1,t_2,t_3)$: the coefficient matrix has rank two because the directions
+are distinct. Its solution set in the cube is a line segment.
+
+\medskip
+Choose an affine parameter $\tau\in[0,1]$ running from one endpoint to the
+other. Each $t_i(\tau)$ is affine. Validity says its range is all of $[0,1]$;
+hence its endpoint values are $0,1$ in some order. Therefore
+\[
+ t_i(\tau)=\tau\quad\text{or}\quad t_i(\tau)=1-\tau.
+\]
+The functional equation is exactly
+$\sum_i\sigma_iR^{\delta_i}g_i=0$.
+Linearity and $T_sR=RT_s$ preserve it identically.
+\end{frame}
+
+
+\begin{frame}{Reconstruct one triangle and check all three edges}
+Suppose $U(s,t)=a(s)+b(t)$ on $T$. Put
+\[
+ A=T_sa,\quad B=T_sb,\quad C=T_sc,\qquad V(x,y)=A(x)+B(y).
+\]
+The two incident traces match because $A(0)=B(0)=0$.
+For the opposite trace:
+\[
+ c=Ra+b\ \Longrightarrow\ C=RA+B
+ \ \Longrightarrow\ V(1-t,t)=C(t).
+\]
+
+\end{frame}
+
+
+\begin{frame}{A concrete local reconstruction}
+This example illustrates one triangle and its boundary equations; it is
+not an assertion that these data satisfy an arbitrary global face system.
+
+Take $a(t)=\sin(2\pi t)$, $b(t)=0$, and $U(x,y)=a(x)$ on $T$.
+The opposite trace is $c(t)=a(1-t)=-a(t)$.
+For sample parameter $s=1/4$,
+\[
+ a(s)=1,\quad a(1-s)=-1,\qquad
+ A=h_m-Rh_m,\quad B=0,\quad C=-A.
+\]
+Reconstruction gives $V(x,y)=h_m(x)-h_m(1-x)$. On the diagonal,
+\[
+ V(1-t,t)=h_m(1-t)-h_m(t)=C(t).
+\]
+The new trace has $V(1/m,0)=1$ even though its shape differs from the original
+sine trace. The canonical equation and all three boundary traces still match.
+\end{frame}
+
+
+\begin{frame}{Reconstruction preserves every canonical formula}
+Choose any canonical corner available for the original triangle.
+\begin{enumerate}
+\item Reconstruct from its incident filtered traces.
+\item Any second original canonical formula is equivalent to a zero common-edge trace.
+\item Filtering preserves that zero trace.
+\item The converse of the two-formula lemma restores the second formula.
+\end{enumerate}
+The same argument handles the third corner.
+
+\end{frame}
+
+
+\begin{frame}{A commuting diagram for triangle reconstruction}
+\centering
+\begin{tikzpicture}[node distance=20mm and 30mm,
+ every node/.style={align=center,font=\normalsize}]
+\node (a) {old boundary $(a,b,c)$\\$c=Ra+b$};
+\node[right=of a] (b) {new boundary $(A,B,C)$\\$C=RA+B$};
+\node[below=of a] (c) {$U(x,y)=a(x)+b(y)$};
+\node[below=of b] (d) {$V(x,y)=A(x)+B(y)$};
+\draw[-{Latex},thick] (a)--(b) node[midway,above] {$T_s$};
+\draw[-{Latex},thick] (a)--(c) node[midway,left] {reconstruct};
+\draw[-{Latex},thick] (b)--(d) node[midway,right] {reconstruct};
+\end{tikzpicture}
+
+\medskip
+The same boundary may support several canonical corners. The two-formula
+lemma ensures the lower-right function satisfies every corner originally
+available, so the construction is independent of that choice.
+\end{frame}
+
+
+\begin{frame}{Why the reconstruction uses exactly $\mathcal P_{mq}$}
+At the origin corner, $V(x,y)=A(x)+B(y)$ changes formula only across
+\[
+ x=k/m\quad\text{or}\quad y=k/m.
+\]
+It is therefore affine on each triangle of the standard refined mesh.
+
+For the other corners, vertex permutations introduce $x+y$ and complements
+such as $1-x-y$. Their break lines are still
+\[
+ x=k/m,\qquad y=k/m,\qquad x+y=k/m.
+\]
+Scale and translate to a coarse triangle: the mesh is $\mathcal P_{mq}$.
+
+\end{frame}
+
+
+\begin{frame}{The three permitted families of break lines}
+\begin{columns}
+\column{.50\textwidth}
+In normalized triangle coordinates the refined mesh consists of
+\[
+ x=k/m,\quad y=k/m,\quad x+y=k/m.
+\]
+Every canonical reconstruction is a sum of one-variable PL functions
+whose arguments are among
+\[
+ x,\ y,\ x+y,\ 1-x,\ 1-y,\ 1-x-y.
+\]
+On any fine triangle, each argument stays in a single grid interval.
+Each summand, and hence their sum, is affine there.
+\column{.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=3.4]
+\fill[accent!10] (0,0)--(1,0)--(0,1)--cycle;
+\foreach \t in {.2,.4,.6,.8}{
+\draw[accent] (\t,0)--(\t,1-\t);
+\draw[warm] (0,\t)--(1-\t,\t);
+\draw[ink] (\t,0)--(0,\t);}
+\draw[thick] (0,0)--(1,0)--(0,1)--cycle;
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Transport, gluing, and periodicity}
+\begin{enumerate}
+\item A signed triangle map induces a permutation of its vertices and edge orientations.
+\item The common filter respects these edge reversals and value signs.
+\item The transported reconstruction and the reconstruction on the target have the same boundary data and a common canonical formula.
+\item Uniqueness makes them equal on the whole triangle.
+\end{enumerate}
+Shared edges therefore agree. On this locally finite mesh, the pieces glue
+continuously. Applying the same argument to integer translations gives
+periodicity.
+
+\end{frame}
+
+
+\begin{frame}{A precise uniqueness argument for transported triangles}
+Let $g:D\to D'$ be a required signed identification with multiplier
+$\varepsilon$. Define $\widetilde V=\varepsilon V_D\circ g^{-1}$ on $D'$.
+
+\begin{enumerate}
+\item Edge-filter equivariance shows that $\widetilde V$ has the prescribed
+filtered trace on every boundary edge of $D'$.
+\item A canonical formula of the old function on $D$ transports to a
+canonical formula on $D'$, since $g$ permutes vertices and preserves affine
+combinations. Multiplying a sum by $\varepsilon$ preserves the formula.
+\item $V_{D'}$ satisfies this formula: reconstruction preserves every
+canonical formula held by the old function on $D'$.
+\item That formula expresses every interior value in terms of two boundary
+values. Thus $V_{D'}=\widetilde V$ on all of $D'$.
+\end{enumerate}
+Taking $g(x)=x+z$, $z\in\Z^2$, proves periodicity by the same argument.
+\end{frame}
+
+\begin{frame}{Gluing across edges proves global continuity}
+\begin{columns}
+\column{.56\textwidth}
+Every triangle reconstruction has the assigned trace on all three edges.
+Two triangles meeting in an edge therefore agree on its whole length;
+triangles meeting only at a vertex both take value zero there.
+
+\medskip
+The standard triangulation is locally finite. A sufficiently small closed
+neighborhood of any point meets finitely many triangles. The finite closed-set
+pasting lemma makes the glued function continuous on that neighborhood,
+and hence on the plane.
+\column{.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=2.6]
+\fill[accent!12] (0,0)--(1,0)--(0,1)--cycle;
+\fill[warm!12] (1,1)--(1,0)--(0,1)--cycle;
+\draw (0,0) rectangle (1,1);
+\draw[ink,very thick] (1,0)--(0,1);
+\node at (.23,.23) {$V_D$};\node at (.77,.77) {$V_{D'}$};
+\node[above] at (.5,1.1) {one shared trace};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Preservation of every original face equation}
+\small
+\begin{tabular}{ll}
+\toprule
+Original relation & Why the reconstructed witness satisfies it\\
+\midrule
+Vertex--triangle & Signed transport and uniqueness\\
+Vertex--edge & Filter commutes with reversal and signs\\
+Two edges--triangle & Filtered edge identifications + canonical formula\\
+Edge--two triangles & Zero edge + preserved fiber constancy + trace relation\\
+Three triangles & Their zero functions reconstruct as zero\\
+Parallel edges & Zero traces remain zero\\
+Distinct edge directions & Reflected row preserved\\
+Three vertices & All coarse vertices remain zero\\
+\bottomrule
+\end{tabular}
+\medskip
+Every argument order is included. An order change may require the transformed
+profile $x\mapsto-u(-x)$; this is not an assertion that $u$ is odd.
+\end{frame}
+
+\begin{frame}{Finish the finite-witness theorem}
+In the constrained case, the selected edge $e$ satisfies
+\[
+ v(e(1/m))=(T_sg_e)(1/m)=g_e(s)\ne0.
+\]
+Its point $e(1/m)$ belongs to $G_{mq}$.
+
+We have checked:
+\[
+ \boxed{v\text{ continuous, periodic, coarse-grid-zero, PL on }\mathcal P_{mq}}
+\]
+and every original face equation.
+
+Together with the free-component construction, this proves the forward
+implication. The reverse implication is immediate.
+
+\end{frame}
+
+
+\begin{frame}{External geometric result: an exact finite face cover}
+For a periodic, subadditive $\pi$ affine on $\mathcal P_q$, there is a finite
+system $\Sigma_\pi$ of valid triples such that
+\[
+ E(\pi)=\bigcup_{(I,J,K)\in\widehat\Sigma_\pi}F(I,J,K).
+\]
+Both directions of this equality matter:
+\begin{itemize}
+\item Every selected face is additive, so a competitor preserving $E(\pi)$
+satisfies its equation.
+\item Every additive pair lies on a selected translated face, so a function
+satisfying the selected equations satisfies every tight finite equation.
+\end{itemize}
+This is the packaged geometric result from BHK III used here. It concerns
+full projections onto grid faces; an arbitrary subdivision of a zero set
+would not suffice.
+\end{frame}
+
+\begin{frame}{Back to facets: where does the first continuous $u$ come from?}
+Take a minimal valid competitor $\pi'$ with $E(\pi)\subseteq E(\pi')$,
+and put $u=\pi'-\pi$.
+
+On each short signed coordinate ray, $\pi$ is linear, so
+\[
+ g_d(s+t)=g_d(s)+g_d(t),\qquad g_d(t)=\pi'(td).
+\]
+Nonnegativity makes $g_d$ monotone; rational subdivision gives $g_d(t)=c_dt$.
+Subadditivity then yields, for small $h$,
+\[
+ 0\le\pi'(\pm h)\le C\|h\|_1,\qquad
+ -\pi'(-h)\le\pi'(x+h)-\pi'(x)\le\pi'(h).
+\]
+Subdivision proves global Lipschitz continuity.
+
+\end{frame}
+
+
+\begin{frame}{Regularity: the one-dimensional argument without assumed continuity}
+For $d\in\{e_1,-e_1,e_2,-e_2\}$, choose $\delta>0$ so that
+$\pi(td)$ is linear for $0\le t\le\delta$. Since $\pi(0)=0$, pairs
+$(sd,td)$ with $s+t\le\delta$ belong to $E(\pi)$.
+
+Thus $g(t)=\pi'(td)\ge0$ satisfies $g(s+t)=g(s)+g(t)$ on that interval.
+For $a\le b$, $g(b)=g(a)+g(b-a)\ge g(a)$, so $g$ is monotone.
+Rational subdivision gives
+\[
+ g(k\delta/n)=\frac{k}{n}g(\delta).
+\]
+For $t/\delta\in[0,1]$, squeeze it between rationals converging from below
+and above. Monotonicity implies $g(t)=t\,g(\delta)/\delta$.
+
+This establishes linearity on the four short rays without any initial
+measurability or continuity assumption on $\pi'$.
+\end{frame}
+
+\begin{frame}{Regularity: from four rays to a Lipschitz bound}
+Let $C$ be the maximum of the four nonnegative ray slopes. For
+$h=(h_1,h_2)$ with $|h_i|\le\delta$, subadditivity gives
+\[
+ 0\le\pi'(h)\le\pi'(h_1e_1)+\pi'(h_2e_2)
+ \le C(|h_1|+|h_2|).
+\]
+Applying subadditivity to $x+h$ and to $x=(x+h)+(-h)$ yields
+\[
+ -\pi'(-h)\le\pi'(x+h)-\pi'(x)\le\pi'(h).
+\]
+Hence $|\pi'(x+h)-\pi'(x)|\le C\|h\|_1$ for small $h$.
+For arbitrary $h$, divide it into $N$ small equal increments and sum:
+\[
+ |\pi'(x+h)-\pi'(x)|\le N C\|h/N\|_1=C\|h\|_1.
+\]
+Therefore $u=\pi'-\pi$ is continuous and periodic.
+\end{frame}
+
+
+\begin{frame}{The finite-group kernel test: why homogeneous equations suffice}
+On the finite group $H=G_{mq}/\Z^2$, the relevant system is
+\[
+ w(0)=w(f)=0,\qquad
+ w(x)+w(y)=w(x+y)\text{ whenever }(x,y)\in E(\pi|_H).
+\]
+For a minimal profile, finite extremality is equivalent to its only solution
+being $w=0$.
+\begin{itemize}
+\item A valid midpoint decomposition preserves every tight inequality.
+\item Conversely, choose $\varepsilon>0$ small enough for the finitely many positive slacks; tight slacks remain zero for $\pi\pm\varepsilon w$.
+\item Normalization, symmetry, and subadditivity give the required finite minimal profiles. Nonnegativity follows on the finite group.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Finite kernel: an explicit admissible perturbation size}
+Write $p=\pi|_H$, $\Delta p(x,y)=p(x)+p(y)-p(x+y)$, and similarly $\Delta w$.
+If $w\ne0$ is in the displayed kernel, put
+\[
+ \varepsilon=\min\left(\{1\}\cup
+ \left\{\frac{\Delta p(x,y)}{2|\Delta w(x,y)|}:
+ \Delta p(x,y)>0,\ \Delta w(x,y)\ne0\right\}\right)>0.
+\]
+For zero slacks, $\Delta w=0$. For positive slacks,
+$\Delta(p\pm\varepsilon w)\ge\Delta p/2\ge0$ whenever $\Delta w\ne0$;
+the remaining slacks are unchanged.
+
+Also $w(0)=w(f)=0$. Each pair $(x,f-x)$ is tight for $p$, so
+$w(x)+w(f-x)=0$. Thus both new profiles are normalized, subadditive,
+and symmetric. On the finite group they are nonnegative: if $x$ has order
+$n$, then $0=p_\pm(nx)\le n p_\pm(x)$.
+\end{frame}
+
+\begin{frame}{Finite kernel: why these profiles really are minimal valid}
+For a nonnegative subadditive profile $r$ with $r(f)=1$, a feasible
+multiset $[x_1,\ldots,x_N]$ in the quotient group satisfies
+\[
+ \sum_i r(x_i)\ge r\Bigl(\sum_i x_i\Bigr)=r(f)=1.
+\]
+So $r$ is valid. If it is also symmetric, and a valid $r'\le r$ exists,
+then for each $x$
+\[
+ 1\le r'(x)+r'(f-x)\le r(x)+r(f-x)=1.
+\]
+Both nonnegative differences must vanish, so $r'=r$.
+
+\medskip
+This proves minimality of $p\pm\varepsilon w$. They are distinct and
+have midpoint $p$, contradicting extremality. Conversely, any valid
+midpoint decomposition of a minimal $p$ has minimal summands: a strictly
+smaller valid summand would give a strictly smaller valid midpoint.
+Their difference therefore satisfies all the kernel equations.
+\end{frame}
+
+
+\begin{frame}{Finite extreme $\Rightarrow$ facet: the contradiction}
+\begin{enumerate}
+\item The finite kernel test gives $u|_{G_{mq}}=0$ for $u=\pi'-\pi$.
+\item Thus $u|_{G_q}=0$, so $u\in W_{\Sigma_\pi}$ for an exact additive-face cover.
+\item If $u\ne0$, construct a new finite witness $v\in W_{\Sigma_\pi}$.
+\item Exactness of the cover gives every tight finite additivity equation for $v|_{G_{mq}}$.
+\item Also $v(0)=v(f)=0$, since $0,f\in G_q$.
+\item The finite kernel test says $v|_{G_{mq}}=0$, a contradiction.
+\end{enumerate}
+Hence $\pi'=\pi$; the facet criterion proves facetness.
+
+\end{frame}
+
+
+\begin{frame}{Why the additive-set criterion implies the original facet property}
+Suppose a valid $\psi$ preserves all configurations tight for $\pi$.
+Choose a minimal valid $\pi'\le\psi$. Then
+\[
+ P(\pi)\subseteq P(\psi)\subseteq P(\pi'),
+\]
+since a valid function below a tight valid function must also be tight.
+For $(x,y)\in E(\pi)$, the multiset $[x,y,f-x-y]$ is tight. Hence
+\[
+ \pi'(x)+\pi'(y)+\pi'(f-x-y)=1,
+\]
+and symmetry gives $(x,y)\in E(\pi')$. The previous proof yields $\pi'=\pi$.
+
+Now $\psi\ge\pi$, and the tight multiset $[x,f-x]$ gives
+$\psi(x)+\psi(f-x)=\pi(x)+\pi(f-x)=1$.
+The nonnegative differences vanish, so $\psi=\pi$ for every $x$.
+\end{frame}
+
+\begin{frame}{Existence of a minimal valid function below a valid function}
+Consider all nonnegative valid functions bounded above by $\psi$, ordered
+pointwise. Every nonempty decreasing chain has a pointwise infimum $r\ge0$.
+It is valid: for a feasible configuration supported on finitely many points,
+choose a chain member approximating the infimum at each of these points.
+A single smaller member of the chain approximates all of them at once.
+
+\medskip
+Its weighted sum is at least one. Letting the finite approximation error
+tend to zero proves that the sum for $r$ is at least one too.
+Thus the chain has a valid lower bound still bounded by $\psi$.
+
+\medskip
+Zorn's lemma, applied to the reversed order, supplies a minimal member.
+Any valid function below that member also lies below $\psi$, so it is
+minimal among all valid functions. This supplies the reduction used on
+the previous slide.
+\end{frame}
+
+
+\begin{frame}{The other arrows and the original-group bridge}
+\textbf{Facet $\Rightarrow$ extreme.}
+Every tight vector of a valid midpoint is tight for both summands.
+
+\medskip
+\textbf{Extreme $\Rightarrow$ finite extreme.}
+Interpolate a finite midpoint decomposition. Nodal uniqueness preserves the
+midpoint; distinct nodal values remain distinct functions.
+
+\medskip
+\textbf{Quotients do not restrict the allowed competitors.}
+For $z\in\Z^2$, both $[x,f-x]$ and $[x+z,f-x]$ are tight for the reference.
+A tightness-preserving competitor therefore satisfies
+\[
+ \psi(x)+\psi(f-x)=1=\psi(x+z)+\psi(f-x).
+\]
+It is periodic and descends. The same applies to midpoint summands.
+\end{frame}
+
+
+\begin{frame}{External interpolation result and the remaining implication}
+For a nonnegative minimal profile $p$ on $G_n/\Z^2$, with $f\in G_n$,
+the nodal interpolant $I_np$ on $\mathcal P_n$ is a minimal valid periodic
+function. This is the standard-triangulation interpolation result used
+from BHK III.
+
+If $\pi|_{G_{mq}}=(p_1+p_2)/2$ is a nontrivial valid decomposition,
+minimality of the restriction makes both summands minimal. Interpolation
+is linear, and $\pi$ is already affine on the refined mesh, so
+\[
+ \pi=I_{mq}(\pi|_{G_{mq}})
+     =\tfrac12(I_{mq}p_1+I_{mq}p_2).
+\]
+Different nodal data give different functions. This contradicts extremality
+of $\pi$, proving extreme $\Rightarrow$ finite extreme.
+
+Facet $\Rightarrow$ extreme follows because a configuration tight for a
+valid midpoint must be tight for both summands.
+\end{frame}
+
+
+\begin{frame}{The resulting finite test is a matrix-kernel computation}
+Represent $H=G_{mq}/\Z^2$ by the $(mq)^2$ points
+\[
+ (i/(mq),j/(mq)),\qquad 0\le i,j<mq.
+\]
+Use one unknown $w_x$ for each point. Form a matrix $M$ whose equations are
+\[
+ w_0=0,\qquad w_f=0,\qquad
+ w_x+w_y-w_{x+y}=0\quad\text{for every tight pair }(x,y).
+\]
+Addition in the indices is modulo $\Z^2$; coefficients at repeated indices
+are added. Then the main theorem gives
+\[
+ \pi\text{ is a facet}\quad\Longleftrightarrow\quad
+ \pi\text{ is extreme}\quad\Longleftrightarrow\quad\ker M=\{0\}.
+\]
+The witness theorem is what makes this finite test conclusive about
+competitors on the whole plane.
+\end{frame}
+
+\begin{frame}{Exact arithmetic and the scope of the conclusion}
+For rational vertex values, all sampled values and slacks are rational.
+Tightness can be decided exactly, and rational row reduction determines
+whether $M$ has full column rank.
+
+\medskip
+For arbitrary real input values, the mathematical equivalence still holds,
+but an algorithm needs a representation supporting exact equality tests.
+A floating-point near-zero slack is not automatically a tight equation.
+
+\medskip
+The detailed argument in these slides establishes the central finite-witness
+and extremality--facetness results, using the explicitly stated literature
+theorems. Separate examples, appendices, and sharper complexity claims in
+the paper require their own verification.
+\end{frame}
+
+
+
+\begin{frame}{Exactly four literature assumptions in the final Lean theorem}
+\small
+\begin{enumerate}
+\item \textbf{Continuous convex-domain interval lemma.} BHK III, Corollary 2.14.
+\item \textbf{Minimal-profile interpolation on the standard triangulation.} Nodal-interpolation consequence of BHK III, Theorem 4.5.
+\item \textbf{Finite valid additive-face presentation.} Packaged consequence of BHK III, Lemmas 3.5, 3.12, 4.4(i), and periodic representatives.
+\item \textbf{Necessity in Gomory--Johnson minimality characterization.} Original minimal validity implies periodicity, normalization, subadditivity, symmetry; also stated in BHK III, Theorem 1.1.
+\end{enumerate}
+The structural finite-witness theorem uses only assumption 1.
+
+\medskip
+\href{https://arxiv.org/pdf/1403.4628}{Basu--Hildebrand--K\"oppe, Equivariant Perturbation III (arXiv:1403.4628).}
+
+\end{frame}
+
+
+
+\begin{frame}{What Lean adds, and what it does not claim}
+\begin{itemize}
+\item \code{finite_witness}: the structural construction, including compatibility.
+\item \code{original_facet_iff}, \code{original_extreme_iff}: original-group transfer.
+\item \code{manuscript_main}: the original-group main theorem, conditional on the four stated results.
+\end{itemize}
+October 9 verification snapshot: 142 modules and 145 selected declaration
+audits passed; no proof placeholders or project axiom declarations.
+
+\medskip
+This does not discharge explicit literature parameters, verify each step of
+the submitted reduction proof, or certify all examples and algorithmic claims.
+
+\end{frame}
+\end{document}
