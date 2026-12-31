@@ -10,16 +10,48 @@ const view=b=>{box=b;svg.setAttribute('viewBox',b.join(' '))};
 function fit(rect,pad){const {x,y,width:w,height:h}=rect;view([x-w*pad,y-h*pad,w*(1+2*pad),h*(1+2*pad)])}
 function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
 function zoom(f,p){const [x,y,w,h]=box;f=Math.max(base[2]/200/w,Math.min(base[2]*1.25/w,f));p=p||{x:x+w/2,y:y+h/2};view([p.x+(x-p.x)*f,p.y+(y-p.y)*f,w*f,h*f])}
+let metrics,hovered=null;
+const measures=['Polsby–Popper','Reock','Convex hull ratio'];
+const pct=v=>(v>0?'+':'')+Number(v).toFixed(3)+'%';
+function preview(el){
+ if(el===hovered)return;
+ hovered=el;
+ $('hover').setAttribute('d',el?el.getAttribute('d'):'');
+ $('tip').hidden=!el;
+ if(!el)return;
+ const i=+el.dataset.i,d=data.stats[i],p=data.pieces.filter(a=>a[0]===cs[i]?.[0]);
+ $('tip').textContent=label(i)+'\n'+(mode==='district'?fmt(d.population)+' people · '+pct(+d.deviation_pct)+' from ideal\nPolsby–Popper '+metrics[i][2].toFixed(3):
+ fmt(p.reduce((s,a)=>s+a[2],0))+' people · '+(p.length===1?'Whole county':p.length+' districts · '+(p.length-1)+' split'+(p.length>2?'s':'')));
+}
+function statistics(){
+ const rows=measures.map((label,j)=>{
+   const a=metrics.map(d=>d[j+2]);
+   return '<tr><td>'+label+'</td>'+[a.reduce((s,x)=>s+x,0)/a.length,Math.min(...a),Math.max(...a)].map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'</tr>'
+ }).join('');
+ const tile=(value,label)=>'<span><b>'+value+'</b>'+label+'</span>';
+ const range=100*(info.max_population-info.min_population)/info.ideal;
+ $('metrics').innerHTML='<div class="stats">'+tile(fmt(Math.round(+info.ideal)),'Ideal population ≈')+tile(Number(info.max_abs_pct).toFixed(3)+'%','Max. absolute deviation')+tile(range.toFixed(3)+'%','Total deviation')+tile(info.divided,'Divided counties')+'</div>'+
+ '<div class="kicker">Compactness</div><table><thead><tr><th>Measure</th><th>Mean</th><th>Min</th><th>Max</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<details><summary>Plan details &amp; methods</summary><p>'+fmt(info.population)+' people · '+fmt(info.blocks)+' blocks<br>'+info.single_county_districts+' districts within one county<br>Up to '+info.max_districts_per_county+' districts per county<br>'+fmt(info.people_in_divided_counties)+' people in divided counties</p>'+
+ '<small>A county touching three districts counts as two splits. Total deviation is the largest population minus the smallest, divided by the ideal. The ideal is state population divided by district count.</small>'+
+ '<small>Scores approach 1 for more compact shapes. Polsby–Popper is 4π × area / perimeter². Reock divides area by the area of the smallest enclosing circle. The hull ratio divides it by the area of the convex hull. Means weight each district equally.</small>'+
+ '<small>Scores use unsimplified 2020 TIGER boundaries including water, projected in Albers equal area (EPSG 5070, Alaska 3338). Coastlines, islands and holes affect perimeter. Display outlines are simplified.</small><a href="compactness.csv">District scores CSV</a></details>'
+}
 function choose(i){
- selected=i;$('pick').value=i;
+ preview(null);
+ selected=i;paintStreets();$('pick').value=i;
  $('focus').setAttribute('d',i<0?'':items[i].getAttribute('d'));
  for(const el of $('districts').children)el.classList.toggle('muted',i>=0&&mode==='district'&&el!==items[i]);
  if(i<0){$('info').innerHTML='<p>Select a '+mode+' to inspect its population and county splits.</p><small>White borders separate districts. Colors repeat. Dark lines mark counties. Water blocks are included.</small>';return}
  const isD=mode==='district',p=data.pieces.filter(a=>isD?a[1]===i+1:a[0]===cs[i][0]).sort((a,b)=>b[2]-a[2]);
  const total=p.reduce((s,r)=>s+r[2],0),blocks=p.reduce((s,r)=>s+r[3],0),d=data.stats[i];
- const sub=isD?Number(d.deviation_pct).toFixed(3)+'% from ideal · '+d.divided_counties+(d.divided_counties==='1'?' divided county':' divided counties'):(p.length-1)+' splits · FIPS '+cs[i][0];
+ const sub=isD?pct(+d.deviation_pct)+' from ideal · '+d.divided_counties+(d.divided_counties==='1'?' divided county':' divided counties'):(p.length-1)+' splits · FIPS '+cs[i][0];
  $('info').innerHTML='<h2>'+label(i)+'</h2><div class="stats"><span><b>'+fmt(total)+'</b>Population</span><span><b>'+fmt(blocks)+'</b>Blocks</span></div><p>'+sub+'</p><button id="zoom">Zoom to selection</button><hr><strong>'+(isD?'County':'District')+' intersections · population</strong>';
- $('zoom').onclick=()=>fit(items[i].getBBox(),.16);
+ if(isD){
+  const a=metrics[i];
+  $('zoom').insertAdjacentHTML('beforebegin','<dl>'+['Area incl. water','Perimeter',...measures].map((name,j)=>'<dt>'+name+'</dt><dd>'+(j<2?fmt(+a[j].toFixed(1))+(j?' km':' km²'):a[j].toFixed(3))+'</dd>').join('')+'</dl>')
+ }
+ $('zoom').onclick=()=>streetOn?streetMap.fitBounds((isD?districtLayers:countyLayers)[i].getBounds(),{padding:[55,75]}):fit(items[i].getBBox(),.16);
  for(const [c,j,pop] of p){
   const b=document.createElement('button');b.className='item';b.innerHTML='<span>'+(isD?names[c]:'District '+j)+'</span><b>'+fmt(pop)+'</b>';
   b.onclick=()=>{switchMode(isD?'county':'district',isD?cs.findIndex(a=>a[0]===c):j-1);$('pick').scrollIntoView({block:'nearest'})};
@@ -77,22 +109,27 @@ async function init(){
  plan.value=key;plan.onchange=()=>location.search='?plan='+plan.value;
  $('zip').href='assignments/'+key.slice(0,2)+'.zip';$('png').href='maps/'+key+'.png';
  $('title').textContent=info.state;$('ch').textContent=info.chamber+' · '+info.k+' districts';document.title=info.state+' · '+info.chamber+' | County splits';
- $('summary').innerHTML='<p>'+info.whole+' of '+info.counties+' counties whole<br><strong>'+info.upper+' splits</strong> · '+(+info.gap?'Optimum '+info.lower+'–'+info.upper:'Proven optimum')+'</p><small>District population range<br>'+fmt(info.min_population)+' to '+fmt(info.max_population)+'</small>';
+ $('summary').innerHTML='<p>'+info.whole+' of '+info.counties+' counties whole<br><strong>'+info.upper+' splits</strong> · '+(+info.gap?'Optimum '+info.lower+'–'+info.upper:'Proven optimum')+'</p><small>District population range<br>'+fmt(info.min_population)+' to '+fmt(info.max_population)+'<br>Allowed '+fmt(info.L)+' to '+fmt(info.U)+'</small>';
  $('csv').disabled=false;$('csv').onclick=download;
  [data,cs]=await Promise.all([unpack(key),unpack(key.slice(0,2))]);names=Object.fromEntries(cs.map(a=>a.slice(0,2)));
+ metrics=(await (await read('vectors/'+key.slice(0,2)+'.metrics.json')).json())[key];
+ statistics();
  layer('districts',data.paths);layer('counties',cs.map(a=>a[2]));
  fit($('districts').getBBox(),.095);base=box;switchMode('district');
  $('mode').onchange=e=>switchMode(e.target.value);$('lines').onchange=()=>switchMode(mode,selected);$('pick').onchange=e=>choose(+e.target.value);
- $('plus').onclick=()=>zoom(.65);$('minus').onclick=()=>zoom(1/.65);$('reset').onclick=()=>{view(base);choose(-1)};
+ enableStreets();
+ $('plus').onclick=()=>streetOn?streetMap.zoomIn():zoom(.65);
+ $('minus').onclick=()=>streetOn?streetMap.zoomOut():zoom(1/.65);
+ $('reset').onclick=()=>{if(streetOn)streetHome();else view(base);choose(-1)};
  svg.onwheel=e=>{e.preventDefault();zoom(Math.exp(Math.max(-.5,Math.min(.5,e.deltaY*.002))),point(e))};
  let drag=null;
- svg.onpointerdown=e=>{if(!e.isPrimary)return;drag={start:point(e),x:e.clientX,y:e.clientY,id:e.target.dataset.i};svg.setPointerCapture(e.pointerId);$('tip').hidden=true};
+ svg.onpointerdown=e=>{if(!e.isPrimary)return;drag={start:point(e),x:e.clientX,y:e.clientY,id:e.target.dataset.i};svg.setPointerCapture(e.pointerId);preview(null)};
  svg.onpointermove=e=>{
   if(drag&&e.isPrimary){const p=point(e);view([box[0]+drag.start.x-p.x,box[1]+drag.start.y-p.y,box[2],box[3]]);return}
-  const tip=$('tip');tip.hidden=e.target.dataset.i===undefined||e.pointerType==='touch';
-  if(!tip.hidden){tip.textContent=label(+e.target.dataset.i);const r=svg.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,e.clientX-r.left+10))+'px';tip.style.top=Math.max(0,e.clientY-r.top-35)+'px'}
+  const tip=$('tip');preview(e.pointerType!=='touch'&&items[+e.target.dataset.i]===e.target?e.target:null);
+  if(!tip.hidden){const r=svg.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,e.clientX-r.left+10))+'px';tip.style.top=Math.max(0,Math.min(r.height-tip.offsetHeight,e.clientY-r.top>tip.offsetHeight+12?e.clientY-r.top-tip.offsetHeight-10:e.clientY-r.top+12))+'px'}
  };
- svg.onpointerleave=()=>$('tip').hidden=true;
+ svg.onpointerleave=()=>preview(null);
  svg.onpointerup=e=>{if(!drag||!e.isPrimary)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)choose(drag.id===undefined?-1:+drag.id);drag=null};
  svg.onpointercancel=()=>drag=null;
 }
