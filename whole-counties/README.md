@@ -1,6 +1,6 @@
 # Keeping counties whole and minimizing the remaining splits
 
-Robert Hildebrand · OpenAI Codex. AI-generated working draft, pending independent review.
+Robert Hildebrand · OpenAI Codex. AI-generated manuscript, pending independent review.
 
 [Interactive atlas](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/) · [Map images, assignments and statistics](atlas/) · [Read the paper](main.pdf) · [All 140 results](data/Results.csv) · [Final assignments](data/Plans.zip) · [Citation](citation.bib)
 
