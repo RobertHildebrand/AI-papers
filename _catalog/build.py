@@ -111,6 +111,7 @@ LEAN={
  'lot-streaming':(3,'Convexity, integer optimization, both hardness reductions and 180 benchmark certificates checked. Source hardness and bit complexity are external.'),
  'coordinate-descent':(1,'Rank-one rectangle covers checked, analytic steps unchecked'),
  'graphic-tsp':(3,'Main theorems checked (Theorems 1, 1A and 6)'),
+ 'equivariant-perturbation-iv':(3,'Main equivalence under four explicit literature hypotheses'),
  'slope-theorem':(3,'Main theorem checked from definitions'),
  'determinant-packing':(2,'Theorem 2, Lemma 24 and Theorem 25 checked. Theorem 3 uses geometric hypotheses. Other results partially checked or outside Lean.'),
  'gradient-polytopes':(2,'Merge, counting and parts of the realization argument'),

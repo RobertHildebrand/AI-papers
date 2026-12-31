@@ -1,0 +1,392 @@
+import Equivariant.OriginalGroupTransfer
+import Equivariant.ManuscriptMain
+import Equivariant.GeometricPresentationLiterature
+import Equivariant.AdditiveFaceAffineness
+import Equivariant.AdditiveFaceCover
+import Equivariant.CanonicalDetection
+import Equivariant.FiniteSampling
+import Equivariant.InterpolationApplication
+import Equivariant.InterpolationUniqueness
+import Equivariant.MainFromCover
+import Equivariant.RefinedSolutionSpace
+import Equivariant.RelativeInteriorZero
+import Equivariant.CanonicalComponents
+import Equivariant.CanonicalSourceFaces
+import Equivariant.CanonicalTransportEquivalence
+import Equivariant.ConstrainedCanonical
+import Equivariant.EdgeDirectionCases
+import Equivariant.FilteredData
+import Equivariant.FilteredEdgeTrianglePermutations
+import Equivariant.FilteredFaceRelations
+import Equivariant.FilteredNonvertexRelations
+import Equivariant.FilteredSignedFaces
+import Equivariant.FilteredSignedTransport
+import Equivariant.FilteredThreeEdges
+import Equivariant.FilteredTwoEdgePermutations
+import Equivariant.FilteredVertexRelations
+import Equivariant.FilteredZeroTriangles
+import Equivariant.FiniteWitness
+import Equivariant.SignedEdgeChart
+import Equivariant.SignedTriangleChart
+import Equivariant.VerifiedFacetApplication
+import Equivariant.VertexTriangleIdentifications
+import Equivariant.AffineTriangleSymmetry
+import Equivariant.CanonicalCongruence
+import Equivariant.CanonicalScaling
+import Equivariant.EdgeIntersections
+import Equivariant.EdgePairChart
+import Equivariant.FilteredBoundary
+import Equivariant.FilteredCanonical
+import Equivariant.FilteredEdgeAgreement
+import Equivariant.FilteredEdgeTriangleRelation
+import Equivariant.FilteredFibers
+import Equivariant.FilteredFunctionalEquation
+import Equivariant.FilteredPeriodicity
+import Equivariant.FilteredTriangleAgreement
+import Equivariant.FilteredTwoEdgeRelation
+import Equivariant.FilteredUniqueness
+import Equivariant.GlobalFilteredEdges
+import Equivariant.GlobalFilteredReconstruction
+import Equivariant.LocalFilteredWitness
+import Equivariant.SymmetryInverse
+import Equivariant.TraceFilter
+import Equivariant.TriangleCoordinates
+import Equivariant.TriangleGridVertices
+import Equivariant.TriangleSides
+import Equivariant.TriangleSymmetries
+import Equivariant.TwoEdgeCanonicalVertex
+import Equivariant.Reflection
+import Equivariant.Literature
+import Equivariant.Geometry
+import Equivariant.TriangleRigidity
+import Equivariant.FaceEquations
+import Equivariant.Separability
+import Equivariant.Transport
+import Equivariant.BoundaryReconstruction
+import Equivariant.TriangulationTransport
+
+import Equivariant.RefinedReconstruction
+import Equivariant.Gluing
+import Equivariant.TriangulationGeometry
+import Equivariant.MeshRefinement
+import Equivariant.TriangulationGluing
+import Equivariant.TransportUniqueness
+import Equivariant.SignedMove
+import Equivariant.ComponentReconstruction
+import Equivariant.IntervalConsequences
+import Equivariant.NodalTent
+import Equivariant.AffineTriangles
+import Equivariant.CanonicalVertices
+import Equivariant.VertexRelations
+
+import Equivariant.UnimodularCoordinates
+import Equivariant.FaceDirections
+import Equivariant.FaceKinds
+import Equivariant.FaceClassification
+
+import Equivariant.EdgeParameters
+import Equivariant.TraceEquations
+
+import Equivariant.AdditiveDomains
+import Equivariant.TriangleDomains
+import Equivariant.IntervalTransfer
+import Equivariant.GridTriangleRigidity
+import Equivariant.ThreeTriangleRelations
+import Equivariant.ParallelEdgeRelations
+
+import Equivariant.EdgeGeometry
+import Equivariant.ParallelGridEdges
+
+import Equivariant.TriangleHull
+import Equivariant.PairCoordinates
+import Equivariant.CornerNormalization
+import Equivariant.UnimodularNormalization
+import Equivariant.GridCharts
+import Equivariant.TwoEdgeDomains
+import Equivariant.TwoEdgeRelations
+import Equivariant.FiniteInequalities
+
+import Equivariant.FiniteGroupCriterion
+import Equivariant.GroupProblem
+import Equivariant.GroupFinsupp
+
+import Equivariant.LocalAdditiveBound
+import Equivariant.SubadditiveRegularity
+import Equivariant.CoordinateRegularity
+import Equivariant.ScaledTent
+
+import Equivariant.GridArithmetic
+import Equivariant.TransportedTent
+
+import Equivariant.TriangleInteriors
+import Equivariant.TriangleIntersections
+import Equivariant.TriangleCopies
+import Equivariant.PeriodicComponentTent
+import Equivariant.GridSkeleton
+import Equivariant.FreeFaceRelations
+import Equivariant.FreeComponents
+import Equivariant.VertexMesh
+import Equivariant.GroupFacetCriterion
+import Equivariant.PeriodicQuotient
+import Equivariant.FiniteGridQuotient
+import Equivariant.ProfileRestriction
+import Equivariant.FacetApplication
+import Equivariant.FacePermutation
+import Equivariant.TwoEdgeProfiles
+import Equivariant.TwoEdgePermutations
+import Equivariant.RelativeInteriorSegments
+import Equivariant.IntervalAllFibers
+import Equivariant.SegmentDomain
+import Equivariant.SegmentInterval
+import Equivariant.SegmentTransfer
+import Equivariant.EdgeTriangleRelations
+
+import Equivariant.EdgeTriangleProfiles
+import Equivariant.EdgeTriangleReduction
+import Equivariant.FiberCanonical
+import Equivariant.TransverseCoordinates
+import Equivariant.TransverseEdges
+import Equivariant.TransverseMatching
+import Equivariant.ZeroEdgeConstraints
+import Equivariant.ZeroEdgeWitness
+
+import Equivariant.EdgeTriangleProfileReduction
+import Equivariant.EdgeTrianglePermutations
+
+/-! Audit: the checked theorems below have no project-specific axioms.
+The literature proposition and the target proposition are definitions only. -/
+#print axioms Equivariant.reflection_witness
+#print axioms Equivariant.edge_solution_iff_kernelPair
+#print axioms Equivariant.signed_transport_composition
+#print axioms Equivariant.interior_sample
+#print axioms Equivariant.witness_implies_nonzero
+
+#print axioms Equivariant.triangle_signed_selfmap
+
+#print axioms Equivariant.local_additive_zero
+#print axioms Equivariant.two_separability
+#print axioms Equivariant.two_edge_functional_iff
+#print axioms Equivariant.affine_triangle_cycle
+#print axioms Equivariant.periodic_cycle_value
+#print axioms Equivariant.canonical_reconstruction
+#print axioms Equivariant.canonical_unique
+#print axioms Equivariant.fromBoundary_affine_rectangle
+#print axioms Equivariant.horizontal_fibers_iff
+#print axioms Equivariant.piecewiseAffine_signed_copy
+
+#print axioms Equivariant.fromBoundary_piecewiseAffineOn
+#print axioms Equivariant.continuous_gluing
+#print axioms Equivariant.triangle_cover
+#print axioms Equivariant.triangle_locallyFinite
+#print axioms Equivariant.mesh_refines
+#print axioms Equivariant.refined_triangle_gluing
+#print axioms Equivariant.triangle_gluing_periodic
+#print axioms Equivariant.signed_transport_unique
+#print axioms Equivariant.path_signed_transport
+#print axioms Equivariant.component_reconstruction
+#print axioms Equivariant.interval_zero_edge_slices
+#print axioms Equivariant.interval_full_dimensional
+#print axioms Equivariant.free_interior_witness
+#print axioms Equivariant.triangle_affine_presentation
+#print axioms Equivariant.affine_triangle_zero
+#print axioms Equivariant.origin_top_separability
+#print axioms Equivariant.right_top_separability
+#print axioms Equivariant.vertex_first_equation_iff
+#print axioms Equivariant.vertex_sum_equation_iff
+
+#print axioms Equivariant.unimodular_square_corners
+#print axioms Equivariant.valid_face_classification
+
+#print axioms Equivariant.distinct_edge_parameters
+#print axioms Equivariant.trace_system_witness
+
+#print axioms Equivariant.three_triangle_relation_iff
+#print axioms Equivariant.parallel_profiles_zero
+
+#print axioms Equivariant.valid_distinct_edge_parameters
+#print axioms Equivariant.three_parallel_edges_zero
+
+#print axioms Equivariant.two_edge_triangle_normalization
+#print axioms Equivariant.two_edge_relation_canonical
+#print axioms Equivariant.finite_active_constraint_criterion
+
+#print axioms Equivariant.finite_minimal_profile_kernel_criterion
+#print axioms Equivariant.groupFacet_extreme
+#print axioms Equivariant.minimalProfile_groupMinimal
+#print axioms Equivariant.finite_group_perturbation_criterion
+#print axioms Equivariant.groupValid_finsupp_iff
+
+#print axioms Equivariant.additive_competitor_lipschitz
+#print axioms Equivariant.coarse_origin_tent
+
+#print axioms Equivariant.coarse_triangle_tent
+
+#print axioms Equivariant.periodic_component_tent
+#print axioms Equivariant.free_family_finite_witness
+
+#print axioms Equivariant.unmarked_component_witness
+#print axioms Equivariant.all_vertex_reconstruction_piecewise
+
+#print axioms Equivariant.groupFacet_iff_additivity_rigidity
+#print axioms Equivariant.finite_group_extreme_iff_kernel
+#print axioms Equivariant.finite_group_facet_iff_extreme
+
+#print axioms Equivariant.torus_valid_iff
+#print axioms Equivariant.grid_extreme_iff_kernel
+#print axioms Equivariant.finite_extreme_grid_zero
+
+#print axioms Equivariant.finite_extreme_implies_facet
+
+#print axioms Equivariant.face_equation_rotate_iff
+#print axioms Equivariant.triangle_edge_edge_canonical
+#print axioms Equivariant.edge_triangle_edge_canonical
+
+#print axioms Equivariant.edge_triangle_triangle_fibers
+
+#print axioms Equivariant.edge_triangle_relation_iff
+#print axioms Equivariant.grid_triangle_fibers_canonical
+#print axioms Equivariant.nonvertex_relation_zero
+#print axioms Equivariant.zero_edge_finite_witness
+
+#print axioms Equivariant.triangle_triangle_edge_relation_iff
+#print axioms Equivariant.triangle_edge_triangle_relation_iff
+
+#print axioms Equivariant.traceFilter_preserves_row
+
+#print axioms Equivariant.filtered_canonical_reconstruction
+
+#print axioms Equivariant.filtered_canonical_unique
+
+#print axioms Equivariant.filtered_canonical_mul
+
+#print axioms Equivariant.filtered_canonical_congr
+
+#print axioms Equivariant.triangleCoordinates_fine_image
+
+#print axioms Equivariant.piecewiseAffineOn_triangleCoordinates
+
+#print axioms Equivariant.trianglePoint_refined_side
+
+#print axioms Equivariant.local_filtered_reconstruction
+
+#print axioms Equivariant.local_filtered_detection
+
+#print axioms Equivariant.edge_interior_unique
+
+#print axioms Equivariant.filtered_edge_agreement
+
+#print axioms Equivariant.filtered_triangle_agreement
+
+#print axioms Equivariant.filtered_triangle_gluing
+
+#print axioms Equivariant.filtered_triangle_periodic_assignment
+
+#print axioms Equivariant.global_filtered_reconstruction
+
+#print axioms Equivariant.global_filtered_detected
+
+#print axioms Equivariant.filtered_reconstruction_symmetry
+
+#print axioms Equivariant.affine_triangle_symmetry
+
+#print axioms Equivariant.edgePairChart_symmetry
+
+#print axioms Equivariant.global_filtered_edges_of_boundary
+
+#print axioms Equivariant.filtered_two_edge_profiles
+
+#print axioms Equivariant.filtered_two_edge_relation
+
+#print axioms Equivariant.two_edge_profiles_canonical_vertex
+
+#print axioms Equivariant.filtered_grid_parallel_fibers
+
+#print axioms Equivariant.filtered_edge_triangle_relation
+
+#print axioms Equivariant.filtered_edge_triangle_profiles
+
+#print axioms Equivariant.filtered_triangle_edge_edge
+
+#print axioms Equivariant.filtered_edge_triangle_edge
+
+#print axioms Equivariant.filtered_triangle_triangle_edge
+
+#print axioms Equivariant.filtered_triangle_edge_triangle
+
+#print axioms Equivariant.canonical_vertex_signed_transport
+
+#print axioms Equivariant.filtered_signed_transport
+
+#print axioms Equivariant.canonical_vertex_signed_iff
+
+#print axioms Equivariant.component_triangle_canonical_iff
+
+#print axioms Equivariant.filtered_distinct_edges
+
+#print axioms Equivariant.filtered_parallel_edges
+
+#print axioms Equivariant.filtered_three_triangles
+
+#print axioms Equivariant.filtered_nonvertex_relation
+
+#print axioms Equivariant.all_components_canonical
+
+#print axioms Equivariant.signed_edge_chart
+
+#print axioms Equivariant.filtered_signed_face_transport
+
+#print axioms Equivariant.filtered_face_relation
+
+#print axioms Equivariant.filtered_face_system_solution
+
+#print axioms Equivariant.constrained_nonzero_edge_witness
+
+#print axioms Equivariant.finite_witness
+
+#print axioms Equivariant.finite_extreme_implies_facet_from_interval
+
+#print axioms Equivariant.canonical_zero_of_zero_edges
+
+#print axioms Equivariant.piecewiseAffine_eq_of_grid_eq
+
+#print axioms Equivariant.extreme_implies_finite_extreme
+
+#print axioms Equivariant.facet_extreme_finite_equivalence
+
+#print axioms Equivariant.FaceSystem.AdditiveFaceCover.exact
+
+#print axioms Equivariant.affine_zero_of_intrinsicInterior
+
+#print axioms Equivariant.additive_face_of_relativeInterior
+
+#print axioms Equivariant.finite_samples_determine_interpolant
+
+#print axioms Equivariant.finite_witness_detection_criterion
+
+#print axioms Equivariant.refinedSampling_injective
+
+#print axioms Equivariant.refinedSolutionSpace_finiteDimensional
+
+#print axioms Equivariant.refinedSolutionSpace_finrank_le
+
+#print axioms Equivariant.continuous_solutions_zero_iff_refined_finrank_zero
+
+#print axioms Equivariant.main_equivalence_from_cover
+
+#print axioms Equivariant.main_equivalence_from_literature
+
+#print axioms Equivariant.original_valid_finsupp_iff
+
+#print axioms Equivariant.original_plane_valid_iff
+
+#print axioms Equivariant.original_tight_competitor_fibers
+
+#print axioms Equivariant.original_facet_iff
+
+#print axioms Equivariant.original_extreme_iff
+
+#print axioms Equivariant.minimalProfile_of_pullback
+
+#print axioms Equivariant.originalGridProjection_eq_iff
+
+#print axioms Equivariant.manuscript_main

@@ -1,0 +1,173 @@
+Paper-to-Lean correspondence review — 2026-10-09
+================================================
+
+Resolution after implementation (2026-10-09)
+-------------------------------------------
+Validation: both new modules compiled; the integrated root check passed
+with 142 modules and 145 declaration audits. Only standard foundational
+axioms appeared. The four literature premises remain theorem parameters.
+The findings below describe the state BEFORE the subsequent bridge work.
+OriginalGroupTransfer.lean now proves original_facet_iff and
+original_extreme_iff, including descent of arbitrary competitors; it also
+proves original_valid_finsupp_iff and original_plane_valid_iff.
+ManuscriptMain.lean now states manuscript_main with OriginalMinimal and
+OriginalFacet on the plane and OriginalValid on the actual refined grid.
+The originalGridProjection_eq_iff lemma identifies grid feasibility with
+integer congruence. The reference profile is obtained from the explicit
+OriginalMinimalityNecessity premise and proved descent.
+
+Finding 2 is resolved by proofs. Finding 1 is resolved at the interface by
+adding the paper's cited Gomory--Johnson necessity direction as a FOURTH
+literature premise, then proving its use and profile descent. That cited
+necessity theorem has not itself been formalized. The three-premise
+quotient core is unchanged. These changes address the identified statement
+mismatches without changing the manuscript or assuming the main conclusion.
+
+Scope
+-----
+Reviewed streamlined-main-proof.tex in MOOR-May-2026-Revision1 against the
+formal definitions, finite-witness theorem, and main_equivalence_from_literature.
+This is a statement/dependency review, not a new line-by-line audit of every
+manuscript proof, example, or algorithm. No manuscript or Lean source changed.
+
+Verdict
+-------
+The finite-witness theorem matches the paper. The checked main theorem is
+an appropriate quotient-group, minimal-profile formulation of the main
+result, relative to the three agreed literature premises. However, the
+literal manuscript statement is NOT yet connected to that formulation by
+Lean proofs at both ends. Two standard bridges remain. Earlier descriptions
+of full conditional verification of the paper need this qualification.
+No counterexample or contradiction in the checked theorem was found.
+
+Finding 1 — minimal validity versus MinimalProfile
+-------------------------------------------------
+Paper: main theorem, lines 322--333; minimality definition and characterization,
+lines 453--480.
+Lean: GeometricPresentationLiterature.lean:22 takes nonnegativity and
+MinimalProfile, defined at FiniteGroupCriterion.lean:14. The latter means
+pi(0)=0, pi(f)=1, subadditivity, and symmetry. It is NOT a definition of
+order-theoretic minimality among valid functions.
+GroupProblem.lean:95 proves nonnegative MinimalProfile implies GroupMinimal.
+The converse is not proved on the main theorem's dependency path.
+GroupMinimalityCharacterization exists as a proposition at GroupProblem.lean:132,
+but is neither proved nor supplied to main_equivalence_from_literature.
+
+Mathematically, the paper's Gomory--Johnson characterization supplies this
+bridge and gives periodicity on the original group. Normalization pi(f)=1
+then follows from symmetry and pi(0)=0. This is familiar background, but
+it is not one of the three parameters of the current checked main theorem.
+To obtain the literal paper statement, either explicitly include this
+published characterization at the outer interface, or prove its needed
+necessity direction. Do not silently count it as already checked.
+
+Finding 2 — quotient competitors versus original-group competitors
+------------------------------------------------------------------
+Paper: valid competitors are arbitrary nonnegative functions on R^2 or
+G_mq, with feasible sums congruent to f modulo Z^2 (lines 446--466).
+Lean: GroupFacet and MidpointExtreme quantify over functions on PlaneTorus
+or gridTorus(m*q). All their pullbacks are automatically periodic.
+PeriodicQuotient.lean:71 proves validity equivalence for a pullback, and
+periodic_iff_torus_profile proves descent of periodic functions. Neither
+asserts equivalence of facetness/extremality against ALL original-group
+competitors. Such competitors must first be shown periodic in the relevant
+comparison. No original-group facet/extreme transfer theorem was found.
+
+This bridge is elementary, not an extra research conjecture. For a periodic
+normalized symmetric reference pi, both [x,f-x] and [x+z,f-x] are feasible
+tight lists when z is integral. A tightness-preserving competitor psi must
+therefore satisfy psi(x)=psi(x+z), by subtracting their tight equations.
+In a valid midpoint decomposition, every reference-tight list is tight for
+both summands. This proves periodicity for both summands as well. One can
+then descend the competitors and apply the quotient theorem. The same
+argument works on G_mq because it contains Z^2.
+These arguments are described here, not claimed to be formalized.
+
+Positive matches and harmless representation differences
+---------------------------------------------------------
+* Ambient plane: Point = real x real. OnGrid q is exactly (1/q)Z^2 with
+  integer coordinates. The two triangle orientations in Geometry.lean
+  match v +/- (1/q)conv{0,e1,e2} in manuscript lines 114--143.
+* Piecewise linear: PiecewiseAffine explicitly requires global continuity
+  and an affine scalar formula on each closed triangle. The paper's
+  matching formulas give the same notion on this locally finite mesh.
+* Quantifiers: q>0 and integer m>=3 match. No diagonal constrainedness,
+  rational function values, or genuine two-dimensionality is assumed.
+* f: Lean requires OnGrid q f. It does not separately require f outside
+  Z^2, but MinimalProfile forces the class of f to be nonzero: otherwise
+  pi(0)=0 and pi(f)=1 contradict each other. This omission does not weaken
+  the formal conclusion or introduce a degenerate case.
+* Midpoints: y+z=x+x is algebraically equivalent to x=(y+z)/2. Although
+  MidpointExtreme does not itself assert validity of x, main-theorem
+  validity follows from its nonnegative MinimalProfile hypotheses.
+* Integer vectors: GroupFinsupp.lean proves the two-way correspondence
+  with finite lists, preserving sums and evaluations, including repeated
+  arguments. For periodic plane functions, torus_valid_iff handles the
+  change from congruence to equality in the quotient. The competitor
+  issue in Finding 2 is additional to this correct validity equivalence.
+* Facets: GroupFacet tests inclusion of all tight feasible lists against
+  all valid functions on its chosen group. It is not merely a finite or
+  restricted facet notion. The only restriction of concern is the choice
+  of quotient group noted above.
+* Finite grid: gridTorus is the image of the actual grid subgroup in the
+  plane quotient. grid_torus_representatives proves finiteness using q^2
+  representatives. This is not an arbitrary abstract finite group.
+* Face validity: FaceTriple.Valid has all three projection-surjectivity
+  clauses; it does not merely require a nonempty feasible triple.
+* W_Sigma: FaceSystem.Solution requires continuity, integer periodicity,
+  zero on G_q, and every representative additivity equation. Integer
+  translates impose identical equations by periodicity. Thus a finite
+  FaceSystem represents the paper's invariant finite-orbit family.
+* Structural result: FiniteWitnessStatement and finite_witness match
+  thm:finite-witness (lines 896--907), including a NEW witness nonzero at
+  a refined-grid node. They do not claim every original solution is
+  detected by sampling or is piecewise affine.
+* Competitor continuity is derived in CoordinateRegularity.lean:108,
+  then used in FacetApplication.lean. No unannounced regularity hypothesis
+  is placed on the quotient competitor.
+
+Three agreed literature boundaries
+----------------------------------
+1. ConvexDomainIntervalLemma (Literature.lean:34) matches the continuous
+   directional form of BHK III Corollary 2.14, including convexity,
+   intrinsic-interior anchor, and (L x L)+Omega within the affine hull.
+   AffineWith uses a common real linear functional instead of a gradient
+   vector; these are equivalent in finite Euclidean dimension. The anchor
+   supplies nonemptiness. This is a premise, not a checked proof.
+2. StandardTriangulationExtension (InterpolationApplication.lean:11)
+   supplies minimal-profile interpolation from the finite quotient. It
+   asks only for the extension direction needed by the formal proof;
+   linear midpoint preservation is proved using nodal uniqueness. It
+   does not assume the main extremality conclusion. Interpreting minimal
+   profiles as minimal valid functions uses Finding 1 at the outer level.
+3. FiniteAdditiveFacePresentation (GeometricPresentationLiterature.lean:14)
+   supplies valid finite additive-face covers for periodic subadditive PL
+   functions. It is a packaged consequence of BHK III Lemmas 3.5, 3.12,
+   4.4(i), and periodic representatives, not a verbatim named theorem.
+   It is stronger in scope than the paper's minimal-function lemma, but
+   uses exactly the subadditivity/periodicity needed by that argument.
+   It does not assume finite witnesses, extremality, or facetness.
+Source checked: https://arxiv.org/pdf/1403.4628 . See STATUS.txt for the
+geometric derivation and interpolation citation details.
+
+Proof organization and excluded claims
+-------------------------------------
+The Lean proof uses a common reflected-hat filter and canonical boundary
+reconstruction. It verifies the structural conclusion, not a line-for-line
+translation of the paper's matrix elimination exposition. It also proves
+the quotient facet criterion directly via tight pairs/triples, rather than
+assuming the paper's cited criterion. Algorithmic complexity, a computable
+constraint-matrix implementation, plotted examples, and all appendices are
+not certified by main_equivalence_from_literature.
+
+Recommended next work
+---------------------
+1. Formalize original-group tight-competitor periodicity and facet/extreme
+   transfer for the plane and finite grid.
+2. Add a clearly named outer minimality-characterization premise (already
+   a cited theorem in the paper), or prove the needed characterization.
+3. State a final theorem with the paper's original validity/minimality and
+   facet/extreme predicates, then repeat this correspondence check.
+Until then, describe the result as a checked quotient/minimal-profile
+formulation relative to three background premises, with the standard
+translation to the literal paper statement not yet fully formalized.
