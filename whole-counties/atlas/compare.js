@@ -35,7 +35,7 @@ function pick(i,move=false){
   el.textContent=r?r.name+' · '+plural(r[k],'split'):'';
   el.title=r?'Districts: '+r.districts[k==='a'?0:1]:'';
  }
- $('peek').textContent=r?r.name+'  ·  A: '+plural(r.a,'split')+'  →  B: '+plural(r.b,'split')+'  ·  '+r.note+'  ·  '+fmt(r.pop)+' residents':'Hover over a county or choose one below. Select it to zoom both maps.';
+ $('peek').textContent=r?r.name+'  ·  A: '+plural(r.a,'split')+'  →  B: '+plural(r.b,'split')+'  ·  '+r.note+'  ·  '+fmt(r.pop)+' residents':'Hover over a county or select it to zoom in.';
  if(move&&r){
   selected=i;
   fit(maps[0].querySelector('[data-i="'+i+'"]').getBBox(),.23);
@@ -82,7 +82,7 @@ function paint(){
   }
   m.innerHTML='<g class="counties">'+(mode==='splits'?fills.join(''):'')+'</g>'+districts+edges.join('')+'<path class="focus" stroke="#102a43" stroke-width="3" fill="#fff" fill-opacity=".16"/>';
  });
- $('how').textContent=(mode==='splits'?'Shading marks divided counties. Thin dark lines show district boundaries. ':'Colors distinguish neighboring districts within each map. Colors and district numbers are local to each plan. ')+'Colored outlines show changes from A to B. Drag or zoom either map to move both.';
+ $('how').textContent=plans[0].identical?(mode==='splits'?'Shaded counties are divided. Thin dark lines mark district boundaries.':'Colors distinguish neighboring districts.'):(mode==='splits'?'Shading marks divided counties. Thin dark lines show district boundaries. ':'Colors distinguish neighboring districts within each map. Colors and district numbers are local to each plan. ')+'Colored outlines show changes from A to B. Drag or zoom either map to move both.';
  pick(selected);
 }
 function table(){
@@ -107,10 +107,10 @@ function download(){
  link.download=key+'-comparison.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
 }
 async function init(){
- const catalog=await load('catalog.json?v=7');
+ const catalog=await load('catalog.json?v=8');
  if(!Object.hasOwn(catalog,key))throw Error('Unknown plan');
  const info=catalog[key];
- for(const [id,t] of Object.entries(catalog).sort((a,b)=>a[1].state.localeCompare(b[1].state)))$('plan').add(new Option(t.state+' · '+t.chamber+(+t.upper>+t.unrestricted?'  (+'+plural(t.upper-t.unrestricted,'split')+')':''),id));
+ for(const [id,t] of Object.entries(catalog).sort((a,b)=>a[1].state.localeCompare(b[1].state)))$('plan').add(new Option(t.state+' · '+t.chamber+(t.identical?' · Identical maps':+t.upper>+t.unrestricted?'  (+'+plural(t.upper-t.unrestricted,'split')+')':' · Different maps, same split total'),id));
  $('plan').value=key;$('plan').onchange=()=>location.search='?plan='+$('plan').value;
  $('single').href='map.html?plan='+key;
  document.title=info.state+' · '+info.chamber+' | Compare plans';
@@ -136,8 +136,27 @@ async function init(){
  $('summary').textContent=count('less')+' with fewer splits · '+count('more')+' with more · '+count('redrawn')+' redrawn at the same count · '+count('same')+' unchanged';
  if(count('same')===rows.length){
   $('filter').value='all';
-  $('samePlan').hidden=!a.identical;
+  if(a.identical){
+   $('net').textContent='Same boundaries · Same split count';
+   $('reason').textContent='All '+fmt(+info.blocks)+' Census blocks are assigned to the same districts. Both objectives are met by this map.';
+   $('samePlan').hidden=false;
+   document.querySelector('.legend').hidden=true;
+   $('tableTitle').textContent='County splits';
+   $('summary').textContent='All '+rows.length+' counties have the same splits in both plans.';
+   $('filter').hidden=true;
+   function layout(two){
+    $('panes').classList.toggle('shared',!two);
+    $('both').textContent=two?'Show one map':'Show side by side';
+    $('both').setAttribute('aria-expanded',String(two));
+    const top=maps[0].parentElement.querySelector('.top');
+    top.querySelector('b').textContent=two?'A':'A = B';
+    top.querySelector('h2').textContent=two?'Minimize splits':'One map for both objectives';
+   }
+   layout(false);
+   $('both').onclick=()=>layout($('panes').classList.contains('shared'));
+  }
  }
+ if(!a.identical&&ds===0)$('net').insertAdjacentHTML('beforeend','<b>Different maps, same split total</b>');
  paint();table();fit(maps[0].querySelector('.counties').getBBox(),.044);base=box;
  maps.forEach(events);
  $('reset').onclick=()=>{view(base);selected=null;pick(null);table()};

@@ -2,12 +2,12 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare two plans · County splits</title>
-<link rel="stylesheet" href="compare.css">
+<link rel="stylesheet" href="compare.css?v=2">
 <header><a href="./">← Plan atlas</a><select id="plan" aria-label="State and chamber"></select><a id="single">Explore Plan B</a><a href="../main.pdf">Read the paper</a></header>
 <main>
 <div class="heading"><div><small id="ch">PLAN COMPARISON</small><h1 id="title">Compare plans</h1></div><div id="net" aria-live="polite">Loading maps…</div></div>
 <div id="err" role="alert" hidden></div>
-<p id="samePlan" hidden>Both objectives select the same map in this pair. Every block has the same assignment.</p>
+<div id="samePlan" hidden><div><strong>Plans A and B are identical</strong><div id="reason"></div></div><button id="both" aria-expanded="false" aria-controls="panes">Show side by side</button></div>
 <div class="toolbar">
 <div id="modes" role="group" aria-label="Map display"><button data-mode="splits" aria-pressed="true">County splits</button><button data-mode="districts" aria-pressed="false">District colors</button></div>
 <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
@@ -20,7 +20,7 @@
 <p id="how">Shading marks divided counties. Outlines show changes from A to B. Drag or zoom either map to move both.</p>
 <div id="peek" aria-live="polite">Hover over a county or choose one below. Select it to zoom both maps.</div>
 <section class="details">
-<div><h2>County changes</h2><p id="summary"></p></div>
+<div><h2 id="tableTitle">County changes</h2><p id="summary"></p></div>
 <div class="filters"><input id="find" type="search" aria-label="Find county" placeholder="Find a county"><select id="filter" aria-label="Filter counties"><option value="changed">All changes</option><option value="less">Fewer splits</option><option value="more">More splits</option><option value="redrawn">Redrawn only</option><option value="all">All counties</option></select><button id="csv">CSV ↓</button></div>
 </section>
 <div class="scroll"><table><thead><tr><th>County</th><th>Splits A</th><th>Splits B</th><th>Change</th><th>What changed</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>No matching counties. Try “All counties” or clear your search.</p></div>
@@ -31,5 +31,5 @@
 </details>
 </main>
 <footer>2020 Census TIGER/Line · This analysis was conducted using data from the Redistricting Data Hub. This data was generated using data from the Redistricting Data Hub.</footer>
-<script src="compare.js"></script>
+<script src="compare.js?v=2"></script>
 </html>

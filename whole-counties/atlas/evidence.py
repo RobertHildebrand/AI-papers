@@ -7,7 +7,9 @@ def make(out):
     assert plans.keys()==evidence.keys() and len(plans)==140
     portable=list(csv.DictReader((out.parent/'cert/portable.csv').open()))
     assert len(portable)==272 and len({x['case'] for x in portable})==30
+    starts={r['case']:r['seed_sha256'] for r in csv.DictReader((out.parent/'data/Frozen-140.csv').open())}
     for k,r in plans.items():
+        r['identical']=starts[k]==r['sha256']
         subset=[x for x in portable if x['case']==k]
         r['proofs']=sum(x['method']=='cuts' for x in subset)
         r['leaves']=sum(int(x['leaves'] or 0) for x in subset)

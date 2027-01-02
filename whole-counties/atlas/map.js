@@ -116,9 +116,10 @@ async function download(){
  }catch(e){btn.textContent='Download DRA CSV';fail(e)}finally{btn.disabled=false}
 }
 async function init(){
- const catalog=await (await read('catalog.json?v=7')).json();
+ const catalog=await (await read('catalog.json?v=8')).json();
  if(!Object.hasOwn(catalog,key))throw Error('Unknown case');
  info=catalog[key];
+ if(info.identical)$('compare').textContent='Compare plans · Identical maps';
  $('compare').href='compare.html?plan='+key;
  for(const [k,v] of Object.entries(catalog).sort((a,b)=>a[1].state.localeCompare(b[1].state)))plan.add(new Option(v.state+' · '+v.chamber,k));
  plan.value=key;plan.onchange=()=>location.search='?plan='+plan.value;
