@@ -1,6 +1,47 @@
 \section{Introduction}
-A mapmaker can preserve more counties by concentrating boundary crossings in fewer of them. That choice can leave a divided county spread across more districts.
-How many extra splits must we accept to keep as many counties whole as possible?
+Which congressional map does a better job of keeping counties together? In Maryland, the answer depends on what we count. A county official might ask whether all residents will share one representative. In a county too populous to fit in a district, the question becomes how many representatives will serve parts of it.
+
+A county stays \emph{whole} if all of its Census blocks belong to one district. Otherwise we count it as one \emph{divided county}, however many districts it meets. To measure how far the division goes, we count one \emph{split} for each district after the first. A county shared by four districts counts once in the first measure and three times in the second.
+
+\begin{center}
+\includegraphics[width=\linewidth]{maryland.png}
+\captionof{figure}{Maryland's eight congressional districts. County shading shows how many districts each county meets. Gray means one, teal two and orange four. Baltimore City counts separately from Baltimore County. Plan A is the minimum-split starting plan~\cite{code}. Plan B is our \href{https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/map.html?plan=MD_CD}{interactive plan}.}\label{fig:md}
+\end{center}
+
+Plan B keeps Anne Arundel County whole but divides Baltimore County among four districts instead of two. Montgomery and Prince George's each still meet two. Maryland gains one whole county and the split count rises from four to five.
+\clearpage
+
+\subsection*{What changes inside a county?}
+\begin{center}
+\includegraphics[width=.89\linewidth]{baltimore.png}
+\captionof{figure}{Baltimore County under the same two plans. Here colors distinguish districts, and the numbers identify them within each plan. White lines separate districts. The gray area is Baltimore City. Only the portions inside the county are shown.}\label{fig:baltimore}
+\end{center}
+
+\noindent Follow the white lines in Figure~\ref{fig:baltimore}. In Plan A the county meets districts 2 and 3. In Plan B it meets districts 1 through 4. Count each district once, even if the boundary winds back into the county. The length of the line and the number of times it crosses a county border do not enter the score.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& Whole counties & Divided counties & Baltimore County splits & Total splits\\\midrule
+Plan A & 20 & 4 & 1 & 4\\
+Plan B & 21 & 3 & 3 & 5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Which boundaries can move?}
+Maryland has 6,177,224 residents in the 2020 Census data. Dividing by eight gives a target population of 772,153. The benchmark allows between 768,293 and 776,013 residents per district. Baltimore County alone has 854,535 residents. Even if we put no one else in its district, it cannot stay whole. Montgomery and Prince George's also exceed the limit. These three counties explain why no plan can keep more than 21 of Maryland's 24 counties and equivalents whole.
+
+A mapmaker must assign every Census block to exactly one district. Each district must also be connected. You must be able to trace a path between any two of its blocks by stepping from block to adjacent block within the district. A close-up can hide a connection outside the county. We check connectivity on the full state graph, including the specified links across water.
+
+\paragraph{What the pictures leave open.}
+Plan B reaches the upper bound of 21 whole counties. Could a different map keep 21 whole and use just four splits? Comparing two maps cannot settle that question. Our computation rules out every such map on this graph. Five splits are necessary, although the particular way Plan B distributes them need not be unique.
+\clearpage
+
+\subsection*{From a choice of priorities to an optimization problem}
+A commission that gives first priority to keeping counties whole can use a two-step rule. First find the largest possible number of whole counties. Then consider \emph{all} maps reaching that number and choose one with the fewest splits. This is called \emph{lexicographic optimization}. It gives no exchange rate at which a reduction in splits can justify dividing one more county.
+
+For comparison, we also ask how few splits are possible if the first priority is removed. The difference measures the cost of the priority in extra splits. It is zero in 111 of our 140 congressional and state legislative cases. In the other 29, the cost ranges from one to four. Florida Congress has the largest increase, from 19 to 23.
+
+These scores describe how district boundaries divide political subdivisions. They give the same weight to an additional district whether it contains ten residents of a county or ten thousand. They do not measure electoral competition, representation of communities of interest or partisan outcomes. The maps illustrate a choice among criteria under specified population and connectivity rules. We have not assessed their suitability for enactment.
 
 \begin{definition}[Plans and scores]
 Let $G=(V,A)$ be a finite undirected graph of Census blocks with nonnegative integer populations. Edges represent allowed adjacencies.
@@ -18,7 +59,9 @@ $\opt=\min_P S(P)$, $\lex=\min_{P:S(P)=\opt} E(P)$ and $E_0=\min_P E(P)$.
 The extra cost is $\lex-E_0$.
 \end{definition}
 
-\noindent\textbf{Example.}
+In Maryland, Plan A has $(S,E)=(4,4)$ and Plan B has $(3,5)$. Thus $\opt=3$, $\lex=5$ and $E_0=4$. To prove the cost is one, we need a plan attaining each claimed minimum and a reason no plan can improve it. The maps supply the plans. The integer arguments below supply the lower bounds.
+
+\medskip\noindent\textbf{A case we can solve by inspection.}
 Each block on this path has population one.
 County $A$ contains the three $a_i$.
 Each endpoint forms its own county.

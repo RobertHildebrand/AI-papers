@@ -16,7 +16,7 @@ The expected result is **Verified 272 exclusions in 30 instances**. [portable.cs
 Each result requires a feasible assignment and two lower bounds. All 140 primary bounds can be checked without a solver. [status.csv](status.csv) distinguishes the evidence for the second bound. These tests concern the reconstructed graph with the specified population limits. They do not certify identity to another block graph, the unrestricted reference optima, or legal compliance.
 
 * **integer** means every retained choice is covered by integer arithmetic, an exhaustive search or a checked branch tree. The regional cases need a longer replay.
-* **cuts** uses [translated population inequalities and modular cuts](../main.pdf#page=36). Each file specifies the initial anchor group size, whether to propagate bounds, an ordered cut list and a branch tree. The translated column in the CSV excludes the initial rows from cuts.py. A translated record gives anchor indices, whole counties and a signed scale. A modular record gives a modulus, integer row multipliers, upper-bound shifts and a coefficient scale. The checker derives the rows from scratch. No solver basis or tolerance enters verification.
+* **cuts** uses [translated population inequalities and modular cuts](../main.pdf#page=38). Each file specifies the initial anchor group size, whether to propagate bounds, an ordered cut list and a branch tree. The translated column in the CSV excludes the initial rows from cuts.py. A translated record gives anchor indices, whole counties and a signed scale. A modular record gives a modulus, integer row multipliers, upper-bound shifts and a coefficient scale. The checker derives the rows from scratch. No solver basis or tolerance enters verification.
 * **components** exhausts possible incidence components with fixed contact counts. For each California Senate choice the first line of components.txt uses −1 for no extra contact. Subsequent lines identify the county receiving the sole extra contact. The last two columns count uncached search states and connected-set generation calls. A memoization limit only prevents storing additional failures.
 
 ## Run from this directory
@@ -56,7 +56,7 @@ Each xz branch file contains a JSON tree. An internal [i,t,left,right] covers va
 
 ## The last five cases
 
-The five cases have 70 surviving choices in total. See the [component model](../main.pdf#page=8), [five results](../main.pdf#page=21) and [North Carolina proof](../main.pdf#page=30).
+The five cases have 70 surviving choices in total. See the [component model](../main.pdf#page=10), [five results](../main.pdf#page=23) and [North Carolina proof](../main.pdf#page=32).
 
 * North Carolina Congress has one choice. Run `python3 -B pivot.py` after compiling pivot.cpp. The population argument excludes a shared district. The program exhausts connected groups for the two pairs and for single districts. Truncation skips a possible pivot, never a necessary row. Incomplete anchor lists are fatal. The expected output is `NC_CD excluded 1175`.
 * California Senate uses the enumeration above on choices 5 and 7. The earlier solver check used clusters.py. The other six use fragment flows. In the component model a root can only serve counties no earlier in the ordering. The code allows a superset of paths during preliminary screening. The final flow constraints remove edges between whole counties whose combined population exceeds U.

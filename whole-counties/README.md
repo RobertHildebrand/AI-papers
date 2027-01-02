@@ -6,15 +6,19 @@ Robert Hildebrand · OpenAI Codex. AI-generated manuscript, pending independent 
 
 A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. Both objectives are solved in all 140 instances on the reconstructed graphs. There are 111 common optima and 29 positive penalties. The total cost of the priority is 45 splits. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
+## The opening maps
+
+[Maryland on pages 1–2](main.pdf#page=1) shows why one more whole county can cost one extra split. Plan A uses the [minimum-split starting assignment](data/MD_CD-start.xz) from Shahmizad and Buchanan. The script checks its hash against the paired benchmark. Plan B is [the atlas plan](atlas/map.html?plan=MD_CD). To reproduce Figures 1 and 2, follow the [atlas instructions](atlas/README.md) for Maryland and run `python3 maryland.py` in the atlas directory with the compiled rings program and the original TIGER archive.
+
 ## Comparison with Shahmizad and Buchanan
 
 Their [whole-county study](https://optimization-online.org/wp-content/uploads/2025/10/manuscript.pdf#page=27) settled 126 instances with default settings and 13 more with extra work. Florida Congress remained at 56–57. We reach 57 on the reconstructed graph. Identity with their original block files is unverified.
 
-The [comparison table](main.pdf#page=17) covers all 14 exceptions. Under matched starts and 120-second limits, our development solver proved 140 optima and the authors’ code proved 98. The [42 timed differences](data/Matched-shortfalls.csv) include 29 default successes in their study, 12 settled with additional work and Florida Congress. The final column records the published outcome. The numeric columns come from [our paired runs](data/Frozen-140.csv).
+The [comparison table](main.pdf#page=19) covers all 14 exceptions. Under matched starts and 120-second limits, our development solver proved 140 optima and the authors’ code proved 98. The [42 timed differences](data/Matched-shortfalls.csv) include 29 default successes in their study, 12 settled with additional work and Florida Congress. The final column records the published outcome. The numeric columns come from [our paired runs](data/Frozen-140.csv).
 
 ## Independent audit and maps
 
-The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) reports independent checks of all 140 split optima. All 140 have solver-free checks. The [30 new certificates](cert/portable.csv) replace 272 CP-SAT exclusions with 270 checked cut-and-branch proofs and two component enumerations. [Download the replay kit](cert/proofs.zip) or read the [proofs](main.pdf#page=36). The [earlier solver results](cert/five.csv) are retained for comparison. The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
+The [audit](cert/) reproduces every whole-county optimum. The [case table](cert/status.csv) reports independent checks of all 140 split optima. All 140 have solver-free checks. The [30 new certificates](cert/portable.csv) replace 272 CP-SAT exclusions with 270 checked cut-and-branch proofs and two component enumerations. [Download the replay kit](cert/proofs.zip) or read the [proofs](main.pdf#page=38). The [earlier solver results](cert/five.csv) are retained for comparison. The audit verifies coverage of all 17 archived tree lists. The [paper](main.pdf) includes a linked map compendium. The [atlas](atlas/) adds road overlays, population and compactness scores. Regenerate the state sheets with `python3 compendium.py` before compiling main.tex twice.
 
 ## Read the results
 

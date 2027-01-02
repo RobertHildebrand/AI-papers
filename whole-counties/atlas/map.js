@@ -135,7 +135,7 @@ async function init(){
   NC_SH:'The audit ruled out 79 splits on all 56 choices of divided counties. Filtering incompatible rows resolved the last two.'
  };
  const proofInfo=info.proofs?'<p>For this plan the new checker verifies '+fmt(info.proofs)+' proof '+(info.proofs===1?'tree':'trees')+' with '+fmt(info.leaves)+' '+(info.leaves===1?'leaf':'leaves')+' in total. <a href="../cert/portable.csv">Proof records</a></p>':'';
- const detail=finalChecks[key]?'<p>'+finalChecks[key]+'</p><a href="../main.pdf#page='+(key==='NC_CD'?30:key==='CA_SS'?37:21)+'">Read the argument</a><br>':'';
+ const detail=finalChecks[key]?'<p>'+finalChecks[key]+'</p><a href="../main.pdf#page='+(key==='NC_CD'?32:key==='CA_SS'?39:23)+'">Read the argument</a><br>':'';
  if(evidence[info.evidence])$('summary').insertAdjacentHTML('beforeend','<details><summary>How was this result checked?</summary><p>The block assignment passed the connectivity and population checks. An independent search verified the maximum number of whole counties.</p><p>'+evidence[info.evidence]+'</p>'+proofInfo+detail+'<a href="../cert/proofs.zip">Replay kit</a> · <a href="https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/cert">Audit guide</a> · <a href="../cert/status.csv">All cases CSV</a></details>');
  $('csv').disabled=false;$('csv').onclick=download;
  [data,cs]=await Promise.all([unpack(key),unpack(key.slice(0,2))]);names=Object.fromEntries(cs.map(a=>a.slice(0,2)));
