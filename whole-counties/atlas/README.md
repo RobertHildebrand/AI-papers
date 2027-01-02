@@ -4,6 +4,19 @@
 
 Select a map in the atlas to zoom, pan, or look up a district or county. In the [Florida example](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/map.html?plan=FL_CD), switch to Counties and select Hillsborough to see which four districts meet it. Population counts use every block. Interactive outlines are simplified for display.
 
+## Compare the two objectives
+
+[Compare plans](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/compare.html?plan=MD_CD) for any of the 140 cases. Plan A is the minimum-split assignment from Shahmizad and Buchanan used to start the paired experiment. Plan B maximizes whole counties and then minimizes splits. Both plans have been checked on the reconstructed block graph. In 73 cases the two assignments are identical. In the other 67 cases, splits move between counties, even when the statewide total stays the same.
+
+[County comparison CSV](comparison.csv) gives every county in every case. The signed change is B minus A. District IDs are local to each plan. A county is redrawn when the partition of its blocks changes even though its split count stays constant. To check for the same partition, the occupied pairs of district labels within a county must map one-to-one in both directions. Changes outside the county do not count. We include all blocks regardless of population.
+
+To rebuild the comparisons after building the atlas and compiling rings, run in this directory
+
+    python3 compare_data.py ../data/comparison-starts.zip
+    python3 compare_table.py
+
+The [starting labels](../data/comparison-starts.zip) are XZ-compressed unsigned 16-bit little-endian district numbers in ascending GEOID20 order. The generator validates each decompressed assignment against seed_sha256 in Frozen-140.csv. Use a fresh cache/baseline directory when replacing source geometry. The second step cross-checks population, blocks and county counts on both layers.
+
 ### Dave’s Redistricting
 
 Use **Download DRA CSV** on a map. The browser verifies the district labels against the plan checksum and creates a two-column GEOID,DISTRICT file. In [Dave’s Redistricting](https://davesredistricting.org/), create a 2020 map for that state and district count, then import the CSV using Color Map from File. See the [Data Hub guide](https://redistrictingdatahub.org/tools/choose-your-own-mapping-tool/how-to-import-and-export-maps-across-mapping-tools/). No plan is automatically sent or published. The benchmark graph has supplemental connections, so a different mapping service may report different connectivity.

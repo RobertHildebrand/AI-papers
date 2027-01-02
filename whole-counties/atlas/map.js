@@ -119,6 +119,7 @@ async function init(){
  const catalog=await (await read('catalog.json?v=7')).json();
  if(!Object.hasOwn(catalog,key))throw Error('Unknown case');
  info=catalog[key];
+ $('compare').href='compare.html?plan='+key;
  for(const [k,v] of Object.entries(catalog).sort((a,b)=>a[1].state.localeCompare(b[1].state)))plan.add(new Option(v.state+' · '+v.chamber,k));
  plan.value=key;plan.onchange=()=>location.search='?plan='+plan.value;
  $('zip').href='assignments/'+key.slice(0,2)+'.zip';$('png').href='maps/'+key+'.png';

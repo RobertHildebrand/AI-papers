@@ -15,7 +15,7 @@ th:first-child,td:first-child{text-align:left}
 #info{padding-bottom:12px}
 #streets{position:absolute;inset:0;z-index:1}#tools{z-index:3;right:10px}#fade{background:#fff;padding:6px 10px;border-radius:6px;font-size:13px;box-shadow:0 1px 5px #14253620}#opacity{vertical-align:middle;width:95px;accent-color:#126871}#alpha{display:inline-block;width:40px}#streetToggle[aria-pressed=true]{background:#126871;color:white}#tileWarning{position:absolute;z-index:2;left:10px;bottom:24px;background:white;padding:5px}#streets .leaflet-tooltip{font:13px/1.5 system-ui;pointer-events:none}#mode{font-weight:600}
 </style>
-<header><nav><a href="./" class="brand">← All plans</a><select id="plan" aria-label="Plan"></select></nav><nav><a href="./#methods">Data &amp; method</a><a id="png">Map image</a><a id="zip">State ZIP</a><button class="choice" id="csv" disabled>Download DRA CSV</button></nav></header>
+<header><nav><a href="./" class="brand">← All plans</a><select id="plan" aria-label="Plan"></select></nav><nav><a id="compare">Compare plans</a><a href="./#methods">Data &amp; method</a><a id="png">Map image</a><a id="zip">State ZIP</a><button class="choice" id="csv" disabled>Download DRA CSV</button></nav></header>
 <div id="fatal" role="alert" hidden></div>
 <main><div id="panel"><svg id="map" aria-label="Plan map. Use the district or county list to inspect areas."><g id="districts"></g><g id="counties"></g><path id="focus" fill="none" stroke="#102c40" stroke-width="2.5"/><path id="hover" pointer-events="none" fill="#ffeb94" fill-opacity=".34" fill-rule="evenodd" stroke="#102c40" stroke-width="2.4"/></svg>
 <div id="streets" hidden></div><small id="tileWarning" hidden>Some street tiles could not load. The plain map is still available.</small><div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit map</button><button id="streetToggle" aria-pressed="false" disabled title="Show OpenStreetMap roads and cities">Streets</button><label id="fade" hidden>Opacity <input id="opacity" type="range" min="0" max="100" value="45"><output id="alpha" for="opacity">45%</output></label></div>
@@ -28,4 +28,4 @@ th:first-child,td:first-child{text-align:left}
 <select id="pick" aria-label="Selected area"></select>
 <section id="info"></section></aside></main>
 <footer><span>2020 Census TIGER/Line · Redistricting Data Hub · Research benchmark</span><nav><a href="plans.csv">Plan statistics</a><a href="districts.csv">Districts</a><a href="shape-summary.csv">Plan compactness</a><a href="compactness.csv">District compactness</a><a href="counties.csv">Counties</a><a href="../main.pdf">Paper</a></nav></footer>
-<script src="leaflet/leaflet.js"></script><script src="streets.js"></script><script src="map.js?v=8"></script></html>
+<script src="leaflet/leaflet.js"></script><script src="streets.js"></script><script src="map.js?v=9"></script></html>

@@ -10,7 +10,7 @@ def labels(case,old=False):
  with zipfile.ZipFile(root/('four' if old else 'data')/'Plans.zip') as z:raw=lzma.decompress(z.read(case+'.xz'))
  if not old:assert hashlib.sha256(raw).hexdigest()==rows[case]['sha256']
  return np.frombuffer(raw,'<u2')
-def prep(s):
+def prep(s,assignment=labels):
  fips=refs[s][0][0][:2]
  cases=[k for k in rows if k[:2]==s]
  with zipfile.ZipFile('raw/'+fips+'.zip') as z:
@@ -29,7 +29,7 @@ def prep(s):
    with zipfile.ZipFile('../portfolio/RDH-adjacency.zip') as a:
     old=np.frombuffer(lzma.decompress(a.read(s.lower()+'.ids.xz')),'<u8').cumsum()
     assert np.array_equal(ids.astype('uint64'),old)
-  plans=[labels(k) for k in cases]+[counties]
+  plans=[assignment(k) for k in cases]+[counties]
   if s=='TX':plans.append(labels('TX_SH',True))
   np.savez(cache/(s+'.npz'),ids=ids,pop=pop,land=land,counties=counties)
   with open(cache/(s+'.tmp'),'wb') as f:

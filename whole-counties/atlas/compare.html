@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two plans · County splits</title>
+<link rel="stylesheet" href="compare.css">
+<header><a href="./">← Plan atlas</a><select id="plan" aria-label="State and chamber"></select><a id="single">Explore Plan B</a><a href="../main.pdf">Read the paper</a></header>
+<main>
+<div class="heading"><div><small id="ch">PLAN COMPARISON</small><h1 id="title">Compare plans</h1></div><div id="net" aria-live="polite">Loading maps…</div></div>
+<div id="err" role="alert" hidden></div>
+<p id="samePlan" hidden>Both objectives select the same map in this pair. Every block has the same assignment.</p>
+<div class="toolbar">
+<div id="modes" role="group" aria-label="Map display"><button data-mode="splits" aria-pressed="true">County splits</button><button data-mode="districts" aria-pressed="false">District colors</button></div>
+<div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+</div>
+<section id="panes">
+<article><div class="top"><b>A</b><h2>Minimize splits</h2></div><div class="stats" id="a"></div><div class="local" id="aCounty"></div><svg aria-label="Minimum-split plan"></svg></article>
+<article><div class="top"><b>B</b><h2>Keep the most counties whole</h2></div><div class="stats" id="b"></div><div class="local" id="bCounty"></div><svg aria-label="Whole-county-first plan"></svg></article>
+</section>
+<div class="legend"><span class="less">Fewer splits in B</span><span class="more">More splits in B</span><span class="redrawn">Redrawn, same count</span><span class="same">Same internal boundaries</span></div>
+<p id="how">Shading marks divided counties. Outlines show changes from A to B. Drag or zoom either map to move both.</p>
+<div id="peek" aria-live="polite">Hover over a county or choose one below. Select it to zoom both maps.</div>
+<section class="details">
+<div><h2>County changes</h2><p id="summary"></p></div>
+<div class="filters"><input id="find" type="search" aria-label="Find county" placeholder="Find a county"><select id="filter" aria-label="Filter counties"><option value="changed">All changes</option><option value="less">Fewer splits</option><option value="more">More splits</option><option value="redrawn">Redrawn only</option><option value="all">All counties</option></select><button id="csv">CSV ↓</button></div>
+</section>
+<div class="scroll"><table><thead><tr><th>County</th><th>Splits A</th><th>Splits B</th><th>Change</th><th>What changed</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>No matching counties. Try “All counties” or clear your search.</p></div>
+<details><summary>What do these maps measure?</summary>
+<p>Plan A is the minimum-split plan from Shahmizad and Buchanan used to start our benchmark. Plan B keeps as many counties whole as possible, then minimizes splits at that count. Both use the same 2020 Census blocks, district count, population limits and adjacency rules. These are research plans. Other plans may tie either score.</p>
+<p>Each county contributes one split for every district after its first. We count every assigned block, including those with no residents. We compare which blocks in each county stay together, ignoring district numbers. A county that stays whole has no internal change even if its neighbors in the district change. The two maps use simplified boundaries for display. All counts use the original blocks.</p>
+<p id="limits"></p><a href="comparison.csv">All 140 comparisons (CSV)</a> · <a href="../main.pdf#page=2">Maryland worked example</a> · <a href="https://github.com/RobertHildebrand/AI-papers/tree/main/whole-counties/atlas">Sources and reproduction</a>
+</details>
+</main>
+<footer>2020 Census TIGER/Line · This analysis was conducted using data from the Redistricting Data Hub. This data was generated using data from the Redistricting Data Hub.</footer>
+<script src="compare.js"></script>
+</html>

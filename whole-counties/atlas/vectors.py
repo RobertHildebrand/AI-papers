@@ -7,19 +7,7 @@ with zipfile.ZipFile('raw/counties.zip') as z:
  names={t[j+14:j+19].decode():t[j+119:j+219].strip().decode('latin1') for j in range(h,h+n*b,b)}
 def pack(key,data):
  (out/'vectors'/(key+'.bin')).write_bytes(gzip.compress(json.dumps(data,separators=(',',':')).encode(),compresslevel=6,mtime=0))
-def path(p):
- # Display coordinates in units of ten metres. Original blocks control all scores.
- v=p.vertices
- rings=np.split(v,np.flatnonzero(p.codes==MP.MOVETO)[1:])
- z=[]
- for r in rings:
-  if len(r)>6:
-   from shapely import LineString
-   u=np.asarray(LineString(r).simplify(.035,preserve_topology=False).coords)
-   if len(u)>3:r=u
-  r=np.rint(r*[100,-100]).astype(int)
-  z.append('M'+' '.join('%d,%d'%(x,y) for x,y in r[:-1])+'Z')
- return ''.join(z)
+from paths_svg import path
 (out/'vectors').mkdir(exist_ok=True)
 from evidence import make
 plans=make(out.resolve())

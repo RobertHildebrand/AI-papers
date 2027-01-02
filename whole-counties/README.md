@@ -6,6 +6,8 @@ Robert Hildebrand · OpenAI Codex. AI-generated manuscript, pending independent 
 
 A county touching four districts counts as one divided county and three splits. We first minimize the number of divided counties, then minimize splits at that count. Both objectives are solved in all 140 instances on the reconstructed graphs. There are 111 common optima and 29 positive penalties. The total cost of the priority is 45 splits. Cases count chambers, including identical parameters for some pairs. None of these maps is an enactment recommendation.
 
+[Compare both plans for all 140 cases](https://roberthildebrand.github.io/AI-papers/whole-counties/atlas/compare.html?plan=MD_CD) · [Download all county changes](atlas/comparison.csv)
+
 ## The opening maps
 
 [Maryland on pages 1–2](main.pdf#page=1) shows why one more whole county can cost one extra split. Plan A uses the [minimum-split starting assignment](data/MD_CD-start.xz) from Shahmizad and Buchanan. The script checks its hash against the paired benchmark. Plan B is [the atlas plan](atlas/map.html?plan=MD_CD). To reproduce Figures 1 and 2, follow the [atlas instructions](atlas/README.md) for Maryland and run `python3 maryland.py` in the atlas directory with the compiled rings program and the original TIGER archive.
